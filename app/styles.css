@@ -1074,3 +1074,39 @@ html, body { overflow-x: clip; }
 @media (orientation: landscape) and (max-height: 600px) {
   body:not(.mview) .dock { top: 100svh; bottom: auto; transform: translateY(-100%); }
 }
+
+/* ---- Hearing view, phone on its side: once the video locks at the top, nothing can move it. ----
+   Before, the right-hand column was a tall grade band with the cards below it, so the page kept scrolling after the
+   video had locked, and at the end of the page the video was pushed up off the screen. Now the right-hand column is
+   one pane exactly as tall as the screen (a one-line grade strip, then the cards scrolling inside it), and both
+   columns stay locked for as far as the page can scroll. Sizes use lvh, which the browser's toolbars do not change. */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.mview .dock { grid-column: 1; grid-row: 2 / span 2; top: 4px; }
+  body.mview #view { display: flex; flex-direction: column; gap: 6px; grid-column: 2; grid-row: 2 / span 2; position: sticky; top: 4px; align-self: start; height: calc(100lvh - 8px); min-width: 0; min-height: 0; }
+  /* room for the page to scroll while the toolbars are showing, without unlocking either column */
+  body.mview .shell::after { content: ""; grid-column: 1 / -1; grid-row: 3; height: calc(100lvh - 100svh + 16px); }
+  body.mview .shell { padding-bottom: 0; }
+
+  /* the grade band as one line: "Overall", the overall grade, the five sub-grades, and the (i) */
+  body.mview .m-report { flex: none; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 5px 46px 5px 10px; border-radius: 10px; min-height: 40px; }
+  body.mview .m-rtop { display: contents; }
+  body.mview .m-rtop .eyebrow, body.mview .m-oneline { display: none; }
+  body.mview .m-rhead { display: flex; align-items: center; gap: 6px; flex: none; order: 0; }
+  body.mview .m-rhead h1 { font-size: 13.5px; margin: 0; }
+  body.mview .m-overall.grade { width: 26px; height: 26px; border-radius: 6px; order: 0; }
+  body.mview .m-overall b { font-size: 14px; }
+  body.mview .m-sub { flex: 1 1 auto; min-width: 0; order: 1; }
+  body.mview .m-sub-strip { flex-wrap: nowrap; gap: 4px; justify-content: flex-end; }
+  body.mview .m-sub-strip .sub-s, body.mview .m-sub-strip .sub-l { display: none; }
+  body.mview .m-report .m-info { top: 50%; right: 8px; transform: translateY(-50%); }
+
+  /* the cards fill the rest of the pane and scroll inside it */
+  body.mview .m-body { flex: 1 1 auto; min-height: 0; height: auto; display: flex; flex-direction: column; }
+  body.mview .m-carousel { flex: 1 1 auto; min-height: 0; height: auto; }
+  body.mview { --card-h: calc(100lvh - 76px); }
+  body.mview .md { flex: 1 1 auto; min-height: 0; height: auto; overflow-y: auto; overscroll-behavior: contain; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  body.mview .m-rhead { padding-right: 8px; border-right: 1px solid var(--line); }
+}
