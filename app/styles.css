@@ -1010,3 +1010,21 @@ body.mview.m-fill .md { height: calc(100dvh - var(--top-h, 48px) - var(--trk-h, 
 .maptip.touch { pointer-events: auto; padding-right: 44px; }
 .tip-x { position: absolute; top: 5px; right: 5px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 600 14px/1 var(--sans); cursor: pointer; }
 .maptip:not(.touch) .tip-x { display: none; }
+
+/* a phone on its side: sizes must not follow the browser's toolbars as they slide in and out while the cards are
+   scrolled, or the video visibly resizes. lvh is the height with the toolbars away, and it never changes. */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.mview .player-frame { width: min(100%, calc((100lvh - 118px) * 16 / 9)); }
+  .m-carousel { height: calc(100lvh - 12px); }
+  body.mview { --card-h: calc(100lvh - 24px); }
+}
+
+/* Analyze and Judge on a phone or tablet: the small player at the foot of the screen is one fixed size. It used to
+   grow and shrink with the length of the quote beside the video and with how its buttons wrapped; now the text
+   beside the video scrolls inside the box instead. */
+@media (max-width: 1080px) {
+  body:not(.mview) .dock:not(.idle) .player-card { height: 150px; grid-template-rows: minmax(0, 1fr); }
+  body:not(.mview) .dock:not(.idle) .player-frame { align-self: center; }
+  body:not(.mview) .dock:not(.idle) .now { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  body:not(.mview) .dock:not(.idle) .now-quote { max-height: none; overflow: visible; }
+}

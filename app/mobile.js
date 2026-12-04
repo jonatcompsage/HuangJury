@@ -990,7 +990,16 @@ document.addEventListener("keydown", (e) => {
 });
 window.addEventListener("hashchange", () => Info.close());
 window.addEventListener("hashchange", () => { Menu.close(); Seg.close(); });
-window.addEventListener("resize", () => { if (S.d && S.route[0] === "mobile") { Menu.close(); mFit(); mTrackFit(); mFitCards(); mCarouselTo(S.m.t || 0, false); } });
+/* A phone reports a "resize" every time its toolbars slide in or out, which happens while scrolling: only the height
+   changes then, and nothing here should move. A real change (turning the phone, resizing a window) changes the width. */
+let mLastW = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (!S.d || S.route[0] !== "mobile") return;
+  const toolbarsOnly = mTouch && window.innerWidth === mLastW;
+  mLastW = window.innerWidth;
+  if (toolbarsOnly) return;
+  Menu.close(); mFit(); mTrackFit(); mFitCards(); mCarouselTo(S.m.t || 0, false);
+});
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.d && S.route[0] === "mobile") mTrackFit(); });  // turning the phone re-places the cards
 document.addEventListener("toggle", (e) => { if (e.target.classList && e.target.classList.contains("m-sub")) { S.m.subOpen = e.target.open; mFit(); } }, true);  // remember whether the sub-grades are open
 window.addEventListener("blur", () => Menu.close());  // a tap on the video (another frame) never reaches this page as a click
