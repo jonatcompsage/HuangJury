@@ -974,3 +974,27 @@ body.mview .dock { top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 44px) 
 
 /* header without the download button: the theme switch sits at the right end of the row */
 .theme-btn { margin-left: auto; }
+
+/* a phone on its side, hearing view: the video's column takes two thirds of the width and the cards one third.
+   Height is the scarce thing here, so the header row and the three bars are not anchored (they scroll away) and
+   the video is as large as fits with the timeline and the two dropdowns still on screen under it. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .top, body.mview .top { position: static; }
+  body.mview .m-trk { position: static; }
+  body.mview .shell { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 10px; }
+  body.mview .dock { top: 4px; }
+  body.mview .player-frame { width: min(100%, calc((100dvh - 118px) * 16 / 9)); margin-inline: auto; }
+  .m-carousel { height: calc(100dvh - 12px); }
+  body.mview { --card-h: calc(100dvh - 24px); }
+  .mcard-top { flex-wrap: wrap; }
+}
+
+/* upright phone (body.m-fill, set by mFitCards): the cards end the page, so nothing scrolls under the video. A card
+   whose text is longer than the card scrolls inside itself; the fade at its foot says there is more. */
+body.mview.m-fill .shell { padding-bottom: 8px; }
+body.m-fill .m-carousel { padding-bottom: 12px; }
+body.m-fill .m-carousel .mcard, body.m-fill .m-carousel .mcard.open { height: var(--card-h); min-height: 0; }
+body.m-fill .mcard-clip, body.m-fill .mcard.open .mcard-clip { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+body.m-fill .mcard.over .mcard-clip { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
+body.m-fill .mcard.over:not(.open) .mcard-clip::after { display: none; }
+body.m-fill .mcard-more { display: none !important; }

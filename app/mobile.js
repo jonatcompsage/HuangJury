@@ -496,7 +496,9 @@ const M_TRK = [   // each category: [key, full label, colour, short label]
 document.querySelector(".shell").insertAdjacentHTML("afterbegin", `<div id="m-trk" class="m-trk"></div>`);
 const mTrkH = () => { const el = $("#m-trk"); return el ? el.offsetHeight : 0; };
 const mTopH = () => { const el = $(".top"); return el ? el.offsetHeight : 0; };
-const mStickH = () => mTopH() + mTrkH();  // height of what stays anchored above the video: the header row and the three bars
+// height of what stays anchored above the video: the header row and the three bars, where the layout anchors them
+// (a phone on its side lets both scroll away, to leave the height to the video)
+const mStickH = () => [$(".top"), $("#m-trk")].reduce((h, el) => h + (el && getComputedStyle(el).position === "sticky" ? el.offsetHeight : 0), 0);
 /* every category is its own progress bar: an empty track that fills as the video reaches each one of its items,
    and is full when the last one has gone by */
 function mTrackInit() {
@@ -739,6 +741,16 @@ function mFit() {
   if (!dock || !mDesk()) { document.body.style.removeProperty("--m-avail"); return; }
   document.body.style.setProperty("--m-avail", `${Math.max(380, Math.round(window.innerHeight - (dock.getBoundingClientRect().top + window.scrollY) - 12))}px`);
 }
+/* an upright phone: the cards fill exactly the space left under the video and its timeline, so the page ends at the
+   bottom of the cards and they can never slide up underneath the video. A long card scrolls inside itself. */
+function mFitCards() {
+  const car = $("#m-car"), dock = $("#dock"), body = $(".m-body");
+  if (!car || !dock || !body || mWide()) { document.body.style.removeProperty("--card-h"); document.body.classList.remove("m-fill"); return; }
+  const chips = car.getBoundingClientRect().top - body.getBoundingClientRect().top;  // the row of ticked filters, when there is one
+  const h = window.innerHeight - mStickH() - dock.offsetHeight - 12 - chips - 14 - 8;
+  document.body.style.setProperty("--card-h", `${Math.max(200, Math.round(h))}px`);
+  document.body.classList.add("m-fill");
+}
 const mVert = (car) => getComputedStyle(car).flexDirection === "column";
 /* where the carousel must be scrolled to for a card to be the one in view: centred when sideways, at the top when stacked */
 const mCardAt = (car, card) => (mVert(car) ? card.offsetTop : card.offsetLeft - (car.clientWidth - card.clientWidth) / 2);
@@ -784,6 +796,7 @@ function mBindDeck() {
   const car = $("#m-car");
   if (!car) return;
   const touched = () => { S.m.touchedAt = Date.now(); };
+  mFitCards();
   // every card is the same size: the ones whose text does not fit get the fade and the "Show the rest" button
   car.querySelectorAll(".mcard").forEach((c) => { const clip = c.querySelector(".mcard-clip"); c.classList.toggle("over", c.classList.contains("open") || clip.scrollHeight > clip.clientHeight + 4); });
   ["touchstart", "touchmove", "pointerdown", "wheel"].forEach((ev) => car.addEventListener(ev, touched, { passive: true }));
@@ -944,7 +957,7 @@ document.addEventListener("keydown", (e) => {
 });
 window.addEventListener("hashchange", () => Info.close());
 window.addEventListener("hashchange", () => { Menu.close(); Seg.close(); });
-window.addEventListener("resize", () => { if (S.d && S.route[0] === "mobile") { Menu.close(); mFit(); mTrackFit(); mCarouselTo(S.m.t || 0, false); } });
+window.addEventListener("resize", () => { if (S.d && S.route[0] === "mobile") { Menu.close(); mFit(); mTrackFit(); mFitCards(); mCarouselTo(S.m.t || 0, false); } });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.d && S.route[0] === "mobile") mTrackFit(); });  // turning the phone re-places the cards
 document.addEventListener("toggle", (e) => { if (e.target.classList && e.target.classList.contains("m-sub")) { S.m.subOpen = e.target.open; mFit(); } }, true);  // remember whether the sub-grades are open
 window.addEventListener("blur", () => Menu.close());  // a tap on the video (another frame) never reaches this page as a click
