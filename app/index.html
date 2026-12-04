@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261204022425">
+<link rel="stylesheet" href="styles.css?v=20261204022905">
 </head>
 <body>
 <header class="top">
@@ -34,7 +34,7 @@
     <a class="brand" href="#mobile" aria-label="HuangJury, Jensen Under Oath: home"><b>HuangJury</b><span>Jensen Under Oath</span></a>
     <nav class="modes" id="modes" aria-label="Ways to use this"></nav>
     <button class="theme-btn" type="button" id="theme" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
-    <button class="fb-btn" id="feedback" type="button" aria-haspopup="dialog" title="Send feedback" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Feedback</span></button>
+    <a class="fb-btn" id="feedback" href="mailto:compsage@gmail.com?subject=HuangJury%20feedback" title="Send feedback by email" aria-label="Send feedback by email"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Feedback</span></a>
   </div>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </header>
@@ -53,13 +53,7 @@
     <p class="dock-note">Clips stop at the end of the quoted words. Use “Wider context” to hear what came before and after.</p>
   </aside>
 </div>
-<div id="fbpop" class="popup fb-pop" hidden role="dialog" aria-modal="true" aria-labelledby="fb-title">
-  <div class="popup-card">
-    <div class="popup-head"><b id="fb-title">Feedback</b><button class="btn sheet-x" type="button" data-fb-close aria-label="Close" title="Close">✕</button></div>
-    <p class="fb-msg">Email <a href="mailto:compsage@gmail.com?subject=HuangJury%20feedback">compsage@gmail.com</a> with your feedback, ideas and improvements.</p>
-  </div>
-</div>
-<script src="app.js?v=20261204022425"></script>
-<script src="mobile.js?v=20261204022425"></script>
+<script src="app.js?v=20261204022905"></script>
+<script src="mobile.js?v=20261204022905"></script>
 </body>
 </html>
