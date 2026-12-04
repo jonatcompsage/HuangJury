@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 02 — fetch timestamped transcripts from Supadata (https://docs.supadata.ai).
 
-Reads the API key from .sd-api, loops over videos.txt and stores the raw API
+Reads the API key from SUPADATA_API_KEY (or a .sd-api file), loops over videos.txt and stores the raw API
 response in each video's folder as transcript.supadata.json so the transcripts
 are kept for future reference.
 
@@ -27,7 +27,12 @@ API = "https://api.supadata.ai/v1"
 
 
 def headers():
-    return {"x-api-key": (ROOT / ".sd-api").read_text().strip()}
+    import os
+
+    key = os.environ.get("SUPADATA_API_KEY") or ((ROOT / ".sd-api").read_text().strip() if (ROOT / ".sd-api").exists() else "")
+    if not key:
+        raise SystemExit("No Supadata API key: set SUPADATA_API_KEY or put the key in a file named .sd-api in the project folder.")
+    return {"x-api-key": key}
 
 
 def credits():

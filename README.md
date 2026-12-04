@@ -1,5 +1,19 @@
 # HuangJury — Jensen Under Oath
 
+**Live site:** https://jonatcompsage.github.io/HuangJury/
+
+What NVIDIA CEO Jensen Huang said under oath to the U.S. Senate Banking Committee on 3 December 2026,
+set against four earlier public appearances: every statement with its verbatim quote and a link to the
+second, graded for consistency with the rest, with the questions, the answers and the conflicts.
+
+- The site is static: the `app/` folder is everything it needs. `./publish_site.sh` publishes it.
+- No keys are stored in this repository. Two optional steps need one: step 02 (`SUPADATA_API_KEY`) and
+  step 12, the Judge's rulings (`ANTHROPIC_API_KEY`). Everything else runs locally.
+- Full transcripts are published for the sworn hearing only. For the three podcasts and the keynote the
+  repository holds the quoted statements, each with a link to the second, but not the full text; a
+  fresh clone must run steps 02–05 to rebuild those transcripts before re-running later steps on them.
+- Audio and the downloaded models are not in the repository (step 01 and step 03 fetch them).
+
 What NVIDIA CEO Jensen Huang said across five recordings, verified to the second, compared
 against his own record — with the sworn Senate hearing of 3 December 2026 as the anchor.
 
@@ -39,8 +53,8 @@ data/videos/<date>_<key>_<id>/ ONE FOLDER PER VIDEO with all of its underlying f
 data/analysis/                 cross-video results (pairs, verdicts, grades, metrics, profile)
 models/                        speaker-ID models (downloaded, git-ignored)
 app_server.py                  local server: static app + POST /api/judge
-.sd-api                        Supadata API key (git-ignored)
-.ant-api                       Anthropic API key for the Judge (git-ignored)
+.sd-api                        Supadata API key, if you create one (git-ignored; or set SUPADATA_API_KEY)
+.ant-api                       Anthropic API key, if you create one (git-ignored; or set ANTHROPIC_API_KEY)
 ```
 
 Per-video folder contents:
