@@ -1,9 +1,8 @@
 #!/bin/zsh
-# Publish the site: push the app/ folder to the gh-pages branch, which GitHub Pages serves.
-# Run after committing. The page itself is static, so this is all a release needs.
+# Publish the site to https://huangjury.ai : upload the app/ folder to its S3 bucket and tell CloudFront to refresh.
+# The dataset folder is not uploaded (the app no longer links to it). Needs the AWS command line tool, signed in.
 set -e
 cd "$(dirname "$0")"
-git diff --quiet && git diff --cached --quiet || { echo "Commit your changes first."; exit 1; }
-git push origin main
-git push origin "$(git subtree split --prefix app main)":refs/heads/gh-pages --force
-echo "Published. GitHub takes a minute or two to update the site."
+aws s3 sync app/ s3://huangjury-ai-site/ --exclude "data/dataset/*" --exclude ".nojekyll" --exclude "*.DS_Store" --cache-control "public, max-age=300" --delete
+aws cloudfront create-invalidation --distribution-id E26THLZ5600TIM --paths "/*" --query 'Invalidation.Status' --output text
+echo "Published to https://huangjury.ai (changes show within a minute or two)."

@@ -971,3 +971,6 @@ body.mview .dock { top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 44px) 
 .top-in .brand b { font-size: 17px; }
 .top-in .brand span { display: inline; font-size: 12.5px; }
 @media (max-width: 900px) { .top-in .brand { display: none; } }
+
+/* header without the download button: the theme switch sits at the right end of the row */
+.theme-btn { margin-left: auto; }

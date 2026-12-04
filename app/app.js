@@ -19,7 +19,7 @@ const S = { d: null, V: {}, ST: {}, QA: {}, T: {}, clips: [], f: {}, lim: {}, tr
 
 // Three doors: watch the hearing, analyze the evidence, put a claim to the Judge.
 const MODES = [
-  ["mobile", "Hearing", "the video, the timeline and every statement", [["mobile", "The hearing"]]],
+  ["mobile", "Hearing", "the video, the timeline and Huang’s statements under oath", [["mobile", "The hearing"]]],
   ["analyze", "Analyze", "the evidence behind what Huang said", [
     ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["positions", "Positions over time"], ["map", "Topic map"],
     ["statements", "All statements"], ["qa", "Questions & answers"], ["interactions", "Interactions"], ["talks", "The five talks"], ["profile", "What makes Huang tick"], ["method", "Method"]]],
@@ -246,7 +246,7 @@ Views.overview = () => {
     <p>${esc(P.headline || "")}</p>
   </div>
   <div class="grid g3">
-    <a class="door" href="#mobile"><span class="eyebrow">Hearing</span><b>The video, the timeline and every statement</b><span>Watch the hearing with a timeline of who is asking, progress bars for Huang’s answers, statements and record, and every statement as a card that follows the video.</span></a>
+    <a class="door" href="#mobile"><span class="eyebrow">Hearing</span><b>The video, the timeline and Huang’s statements under oath</b><span>Watch the hearing with a timeline of who is asking, progress bars for Huang’s answers, statements and record, and every statement as a card that follows the video.</span></a>
     <a class="door" href="#hearing"><span class="eyebrow">Analyze</span><b>The evidence behind what Huang said</b><span>Every sworn statement set against Huang’s earlier record, contradictions, positions over time, the full Q&amp;A catalog, and how it was all built.</span></a>
     <a class="door" href="#judge"><span class="eyebrow">Judge</span><b>Different claims put to the test</b><span>Write a claim about Huang and get a ruling from Huang's own recorded statements, element by element, with the clips.</span></a>
   </div>
