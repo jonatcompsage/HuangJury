@@ -7,6 +7,7 @@ set against four earlier public appearances: every statement with its verbatim q
 second, graded for consistency with the rest, with the questions, the answers and the conflicts.
 
 - The site is static: the `app/` folder is everything it needs. It is hosted on AWS: a private S3 bucket (`huangjury-ai-site`) behind CloudFront, with the domain and HTTPS certificate managed in Route 53 and ACM. `./publish_site.sh` uploads `app/` and refreshes CloudFront. The dataset folder (`app/data/dataset/`) is not uploaded.
+- `pipeline/13_seo_pages.py` writes the pages search engines read: `app/senate-testimony.html` (the hearing in summary), one page per senator under `app/senators/`, `sitemap.xml`, `robots.txt`, and the description, structured data, loading text and footer links in `app/index.html`. Everything on them comes from `app/data/data.json`; run it again after the data changes, then publish.
 - No keys are stored in this repository. Two optional steps need one: step 02 (`SUPADATA_API_KEY`) and
   step 12, the Judge's rulings (`ANTHROPIC_API_KEY`). Everything else runs locally.
 - Full transcripts are published for the sworn hearing only. For the three podcasts and the keynote the
