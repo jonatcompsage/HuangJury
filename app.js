@@ -747,8 +747,9 @@ function talkDetail(v, pid) {
 }
 
 async function loadTranscript(key, pid) {
-  if (!S.tr[key]) {
-    try { S.tr[key] = await (await fetch(`data/transcripts/${key}.json`)).json(); } catch (e) { S.tr[key] = { paragraphs: [], error: true }; }
+  await null;  // let the page be drawn first: when the transcript is already in memory there is no fetch to wait for
+  if (!S.tr[key] || (S.tr[key].error && !S.tr[key].checked)) {
+    try { const r = await fetch(`data/transcripts/${key}.json`); if (!r.ok) throw new Error("not published"); S.tr[key] = await r.json(); } catch (e) { S.tr[key] = { paragraphs: [], error: true, checked: true }; }
   }
   renderTranscript(key, pid);
   const q = $("#trq"), j = $("#trj");
