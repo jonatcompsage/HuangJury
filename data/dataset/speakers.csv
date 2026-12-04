@@ -1,0 +1,42 @@
+video,speaker,seconds,share_of_speech,units
+jre,Jensen Huang,5737.2,0.786,1801
+jre,Joe Rogan,1539.9,0.211,573
+jre,Other voice,18.5,0.003,8
+jre,Show intro,7.0,0.001,3
+gtc,Jensen Huang,5615.4,0.863,1417
+gtc,Video narration,842.8,0.13,204
+gtc,Robot / demo voice,26.3,0.004,17
+gtc,Guest: Peter Steinberger,12.2,0.002,2
+gtc,Announcer,4.4,0.001,1
+gtc,Other voice,3.8,0.001,4
+lex,Jensen Huang,5989.3,0.774,1352
+lex,Lex Fridman,1748.2,0.226,473
+dwarkesh,Jensen Huang,4046.5,0.754,1038
+dwarkesh,Dwarkesh Patel,1305.1,0.243,361
+dwarkesh,Other voice,17.2,0.003,3
+senate,Jensen Huang,3278.5,0.323,826
+senate,Sen. Elizabeth Warren,854.3,0.084,174
+senate,Sen. Tim Scott,777.6,0.077,209
+senate,Sen. Thom Tillis,546.4,0.054,111
+senate,Sen. Catherine Cortez Masto,302.7,0.03,65
+senate,Sen. Ruben Gallego,292.2,0.029,69
+senate,Sen. Dave McCormick,290.5,0.029,89
+senate,Sen. Pete Ricketts,285.3,0.028,61
+senate,Sen. Bernie Moreno,283.2,0.028,67
+senate,Sen. Lisa Blunt Rochester,281.8,0.028,51
+senate,Sen. Chris Van Hollen,278.4,0.027,56
+senate,Sen. Jack Reed,277.5,0.027,65
+senate,Sen. Raphael Warnock,263.8,0.026,63
+senate,Sen. Mark Warner,245.5,0.024,55
+senate,Sen. Katie Britt,239.9,0.024,61
+senate,Sen. John Kennedy,236.4,0.023,69
+senate,Sen. Angela Alsobrooks,225.3,0.022,44
+senate,Sen. Jim Banks,222.7,0.022,51
+senate,Sen. Bill Hagerty,210.8,0.021,49
+senate,Sen. Kevin Cramer,188.2,0.019,60
+senate,Sen. Mike Rounds,183.1,0.018,42
+senate,Sen. Andy Kim,160.7,0.016,30
+senate,Sen. Cynthia Lummis,125.1,0.012,26
+senate,Sen. Mike Crapo,103.1,0.01,20
+senate,Pre-hearing (no speech),4.8,0.0,8
+senate,Other (staff / off-mic),1.7,0.0,2

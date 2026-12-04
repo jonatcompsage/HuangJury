@@ -1,0 +1,408 @@
+{
+ "built": "2026-12-03 19:29",
+ "zip": {
+  "path": "huang-record-dataset.zip",
+  "bytes": 2593969
+ },
+ "transcripts_zip": {
+  "path": "huang-record-transcripts.zip",
+  "bytes": 136274,
+  "videos": 1
+ },
+ "files": [
+  {
+   "path": "appearances.csv",
+   "table": "appearances",
+   "title": "The five appearances",
+   "description": "One row per recording: date, venue, weights, counts, summaries and the grades for its questions and answers.",
+   "rows": 5,
+   "columns": 50,
+   "key": "key",
+   "json": "json/appearances.json",
+   "bytes": 23888
+  },
+  {
+   "path": "statements.csv",
+   "table": "statements",
+   "title": "Every statement",
+   "description": "Every major statement Huang made, with its verbatim quote, the second it starts, and every label: kind, topic, certainty, consistency score and grade, and for sworn statements how it stands against the rest of the record.",
+   "rows": 704,
+   "columns": 41,
+   "key": "sid",
+   "json": "json/statements.json",
+   "bytes": 638480
+  },
+  {
+   "path": "statement_pairs.csv",
+   "table": "statement_pairs",
+   "title": "Reviewed statement pairs",
+   "description": "Pairs of statements that were read side by side and labelled contradiction, reversal, shift, tension, refinement, consistent or unrelated, with the reviewer's reasoning and the machine scores for the same pair.",
+   "rows": 788,
+   "columns": 23,
+   "key": "pair_id",
+   "json": "json/statement_pairs.json",
+   "bytes": 855383
+  },
+  {
+   "path": "statement_relations.csv",
+   "table": "statement_relations",
+   "title": "Relations used in scoring",
+   "description": "For each statement, every other statement that supports it or conflicts with it. This is what the consistency score is computed from.",
+   "rows": 690,
+   "columns": 11,
+   "key": null,
+   "json": "json/statement_relations.json",
+   "bytes": 451800
+  },
+  {
+   "path": "conflicts.csv",
+   "table": "conflicts",
+   "title": "Conflicts",
+   "description": "The contradictions, reversals, shifts and tensions shown in the app, with both statements and the explanation.",
+   "rows": 90,
+   "columns": 20,
+   "key": "id",
+   "json": "json/conflicts.json",
+   "bytes": 113279
+  },
+  {
+   "path": "questions_answers.csv",
+   "table": "questions_answers",
+   "title": "Every question and answer",
+   "description": "Every exchange: who asked, the question and answer with verbatim quotes and timecodes, tone, difficulty, quality, how Huang answered, and the grades.",
+   "rows": 507,
+   "columns": 41,
+   "key": "qid",
+   "json": "json/questions_answers.json",
+   "bytes": 447532
+  },
+  {
+   "path": "question_pairs.csv",
+   "table": "question_pairs",
+   "title": "Reviewed question pairs",
+   "description": "Pairs of exchanges that ask the same thing, labelled for whether Huang's answers agree.",
+   "rows": 140,
+   "columns": 14,
+   "key": null,
+   "json": "json/question_pairs.json",
+   "bytes": 127041
+  },
+  {
+   "path": "question_groups.csv",
+   "table": "question_groups",
+   "title": "Repeated questions",
+   "description": "Questions Huang was asked more than once, with the verdict on whether the answers agree.",
+   "rows": 11,
+   "columns": 7,
+   "key": "id",
+   "json": "json/question_groups.json",
+   "bytes": 8344
+  },
+  {
+   "path": "questioners.csv",
+   "table": "questioners",
+   "title": "Questioners",
+   "description": "One row per questioner per appearance: tone, difficulty, quality, and the three interaction grades.",
+   "rows": 26,
+   "columns": 29,
+   "key": null,
+   "json": "json/questioners.json",
+   "bytes": 31558
+  },
+  {
+   "path": "topics.csv",
+   "table": "topics",
+   "title": "Topics",
+   "description": "The topic vocabulary, with Huang's position on each and how it moved.",
+   "rows": 23,
+   "columns": 13,
+   "key": "slug",
+   "json": "json/topics.json",
+   "bytes": 17398
+  },
+  {
+   "path": "topic_positions.csv",
+   "table": "topic_positions",
+   "title": "Positions over time",
+   "description": "For each topic in each appearance: what Huang said, how many statements, and the range of sentiment.",
+   "rows": 75,
+   "columns": 16,
+   "key": null,
+   "json": "json/topic_positions.json",
+   "bytes": 40344
+  },
+  {
+   "path": "threads.csv",
+   "table": "threads",
+   "title": "Recurring threads",
+   "description": "Lines of thought Huang repeats across appearances.",
+   "rows": 41,
+   "columns": 9,
+   "key": "tid",
+   "json": "json/threads.json",
+   "bytes": 11211
+  },
+  {
+   "path": "profile_findings.csv",
+   "table": "profile_findings",
+   "title": "Character, beliefs and philosophies",
+   "description": "The findings of the profile, each with the statements it cites.",
+   "rows": 56,
+   "columns": 12,
+   "key": "id",
+   "json": "json/profile_findings.json",
+   "bytes": 59928
+  },
+  {
+   "path": "transcript_paragraphs.csv",
+   "table": "transcript_paragraphs",
+   "title": "Hearing transcript with speakers",
+   "description": "Every paragraph of the sworn Senate hearing with its speaker and timecode. Full transcripts of the other four recordings are not published; their statements carry verbatim quotes and links to the second.",
+   "rows": 754,
+   "columns": 10,
+   "key": "pid",
+   "json": "json/transcript_paragraphs.json",
+   "bytes": 257456
+  },
+  {
+   "path": "speakers.csv",
+   "table": "speakers",
+   "title": "Speaking time",
+   "description": "How long each person spoke in each recording.",
+   "rows": 41,
+   "columns": 5,
+   "key": null,
+   "json": "json/speakers.json",
+   "bytes": 1656
+  },
+  {
+   "path": "machine_pairs.csv",
+   "table": "machine_pairs",
+   "title": "Machine-compared pairs",
+   "description": "Every pair of statements the similarity and NLI models scored, before any review.",
+   "rows": 6977,
+   "columns": 8,
+   "key": null,
+   "json": "json/machine_pairs.json",
+   "bytes": 407241
+  },
+  {
+   "path": "word_timings.csv",
+   "table": "word_timings",
+   "title": "Word-level timings",
+   "description": "Every transcribed word of the sworn Senate hearing with start and end time.",
+   "rows": 29030,
+   "columns": 6,
+   "key": null,
+   "json": null,
+   "bytes": 1163520
+  },
+  {
+   "path": "transcripts/2026-12-03_senate.txt",
+   "table": null,
+   "group": "transcripts",
+   "title": "Transcript: U.S. Senate hearing testimony",
+   "description": "U.S. Senate hearing testimony, 2026-12-03: the full transcript with speakers and timecodes, as readable text.",
+   "rows": 754,
+   "key": null,
+   "json": null,
+   "bytes": 185129
+  },
+  {
+   "path": "judge/c01.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Huang’s view of the China threat, taken as a whole",
+   "description": "The Judge's saved ruling (conflicted) on the claim: Huang holds that China’s government is a national-security threat to the United States and that NVIDIA’s chips can be put to military use by China, yet that export controls have not slowed China’s AI progress, because China already has the computing power it needs and its real advantage in AI is its researchers, not its access to chips.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 21619
+  },
+  {
+   "path": "judge/c02.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Do the “don’t recall” answers show culpability?",
+   "description": "The Judge's saved ruling (not established) on the claim: Huang’s “I don’t recall” answers show that he was culpable and reckless.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 16996
+  },
+  {
+   "path": "judge/c03.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Did Huang recall more than he said?",
+   "description": "The Judge's saved ruling (not established) on the claim: Huang does recall some of the answers he said he could not recall, and chose not to give them.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 15874
+  },
+  {
+   "path": "judge/c04.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Did the relationship with Alice Huang harm U.S. security?",
+   "description": "The Judge's saved ruling (not established) on the claim: Huang’s relationship with Alice Huang harmed U.S. national security and U.S. interests.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 17501
+  },
+  {
+   "path": "judge/c05.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Do chip sales to China serve U.S. security?",
+   "description": "The Judge's saved ruling (conflicted) on the claim: Selling NVIDIA’s chips to China serves America’s national security.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 19665
+  },
+  {
+   "path": "judge/c06.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Can NVIDIA tell where its chips end up?",
+   "description": "The Judge's saved ruling (conflicted) on the claim: NVIDIA can tell where its chips end up after they are sold.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 17965
+  },
+  {
+   "path": "judge/c07.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Did NVIDIA sell to a customer it believed was diverting?",
+   "description": "The Judge's saved ruling (sustained) on the claim: NVIDIA has never sold chips to a customer it believed was diverting them to China.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 16991
+  },
+  {
+   "path": "judge/c08.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Has NVIDIA always complied with export controls?",
+   "description": "The Judge's saved ruling (conflicted) on the claim: NVIDIA has always complied with U.S. export controls.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 17626
+  },
+  {
+   "path": "judge/c09.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Is NVIDIA’s lead secure?",
+   "description": "The Judge's saved ruling (not established) on the claim: NVIDIA’s lead over its competitors is secure.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 16015
+  },
+  {
+   "path": "judge/c10.json",
+   "table": null,
+   "group": "judge",
+   "title": "Judge ruling: Did export controls hand China’s market to Huawei?",
+   "description": "The Judge's saved ruling (sustained) on the claim: Export controls cost NVIDIA the Chinese market and handed it to Chinese chip makers such as Huawei.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 17537
+  },
+  {
+   "path": "README.md",
+   "table": null,
+   "title": "Read me first",
+   "description": "What the dataset is, how the labels were made and what to keep in mind.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 6348
+  },
+  {
+   "path": "labels.csv",
+   "table": "labels",
+   "title": "Codebook",
+   "description": "Every label value and what it means (90 values).",
+   "rows": 90,
+   "key": null,
+   "json": "json/labels.json",
+   "bytes": 10360
+  },
+  {
+   "path": "data_dictionary.csv",
+   "table": "data_dictionary",
+   "title": "Data dictionary",
+   "description": "Every column of every table: type and meaning (315 columns).",
+   "rows": 315,
+   "key": null,
+   "json": "json/data_dictionary.json",
+   "bytes": 23744
+  },
+  {
+   "path": "huang_record.json",
+   "table": null,
+   "title": "Everything, nested",
+   "description": "The app's complete data in one JSON file, for developers.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 2053337
+  },
+  {
+   "path": "profile.json",
+   "table": null,
+   "title": "Profile",
+   "description": "The character evaluation, policy beliefs and philosophies, nested.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 77238
+  },
+  {
+   "path": "benchmark.json",
+   "table": null,
+   "title": "Benchmark",
+   "description": "How the retrieval and NLI models score against the reviewers' labels.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 1092
+  },
+  {
+   "path": "method.json",
+   "table": null,
+   "title": "Method",
+   "description": "The pipeline steps, weights and scoring formula.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 6173
+  },
+  {
+   "path": "datapackage.json",
+   "table": null,
+   "title": "Schema",
+   "description": "The schema of every table, machine-readable.",
+   "rows": null,
+   "key": null,
+   "json": null,
+   "bytes": 46981
+  }
+ ],
+ "counts": {
+  "statements": 704,
+  "exchanges": 507,
+  "pairs": 788,
+  "tables": 17
+ }
+}

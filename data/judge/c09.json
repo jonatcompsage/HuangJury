@@ -1,0 +1,498 @@
+{
+ "claim": "NVIDIA’s lead over its competitors is secure.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s002",
+   "senate-s036",
+   "lex-s065",
+   "senate-s192",
+   "lex-s068",
+   "senate-s009",
+   "senate-s007",
+   "senate-s114",
+   "jre-s099",
+   "senate-s019",
+   "dwarkesh-s106",
+   "jre-s093",
+   "senate-s208",
+   "senate-s209",
+   "jre-s128",
+   "dwarkesh-s005",
+   "senate-s037",
+   "dwarkesh-s006",
+   "gtc-s040",
+   "senate-s106",
+   "dwarkesh-s058",
+   "dwarkesh-s097",
+   "dwarkesh-s090",
+   "senate-s122",
+   "dwarkesh-s017",
+   "gtc-s013",
+   "senate-s020",
+   "senate-s107",
+   "senate-s210"
+  ],
+  "qa": [
+   "lex-q039",
+   "jre-q057",
+   "senate-q137",
+   "senate-q122",
+   "dwarkesh-q025",
+   "senate-q158",
+   "senate-q253",
+   "senate-q148"
+  ],
+  "signals": {
+   "senate-s002": {
+    "dense": 0.663,
+    "bm25": 9.55,
+    "rank_dense": 3,
+    "rank_bm25": 2,
+    "nli_contra": 0.034,
+    "nli_entail": 0.003
+   },
+   "senate-s036": {
+    "dense": 0.668,
+    "bm25": 3.46,
+    "rank_dense": 1,
+    "rank_bm25": 84,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "lex-s065": {
+    "dense": 0.65,
+    "bm25": 4.67,
+    "rank_dense": 7,
+    "rank_bm25": 32,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s192": {
+    "dense": 0.652,
+    "bm25": 3.62,
+    "rank_dense": 6,
+    "rank_bm25": 77,
+    "nli_contra": 0.0,
+    "nli_entail": 0.006
+   },
+   "lex-s068": {
+    "dense": 0.665,
+    "bm25": 3.42,
+    "rank_dense": 2,
+    "rank_bm25": 85,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s009": {
+    "dense": 0.613,
+    "bm25": 7.19,
+    "rank_dense": 22,
+    "rank_bm25": 7,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s007": {
+    "dense": 0.631,
+    "bm25": 3.33,
+    "rank_dense": 12,
+    "rank_bm25": 94,
+    "nli_contra": 0.003,
+    "nli_entail": 0.0
+   },
+   "senate-s114": {
+    "dense": 0.654,
+    "bm25": 1.77,
+    "rank_dense": 4,
+    "rank_bm25": 265,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "jre-s099": {
+    "dense": 0.652,
+    "bm25": 2.15,
+    "rank_dense": 5,
+    "rank_bm25": 190,
+    "nli_contra": 0.007,
+    "nli_entail": 0.0
+   },
+   "senate-s019": {
+    "dense": 0.623,
+    "bm25": 4.4,
+    "rank_dense": 16,
+    "rank_bm25": 44,
+    "nli_contra": 0.016,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s106": {
+    "dense": 0.649,
+    "bm25": 2.81,
+    "rank_dense": 8,
+    "rank_bm25": 126,
+    "nli_contra": 0.001,
+    "nli_entail": 0.005
+   },
+   "jre-s093": {
+    "dense": 0.646,
+    "bm25": 2.47,
+    "rank_dense": 9,
+    "rank_bm25": 152,
+    "nli_contra": 0.866,
+    "nli_entail": 0.002
+   },
+   "senate-s208": {
+    "dense": 0.624,
+    "bm25": 2.25,
+    "rank_dense": 15,
+    "rank_bm25": 179,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "senate-s209": {
+    "dense": 0.628,
+    "bm25": 1.78,
+    "rank_dense": 13,
+    "rank_bm25": 263,
+    "nli_contra": 0.665,
+    "nli_entail": 0.0
+   },
+   "jre-s128": {
+    "dense": 0.637,
+    "bm25": 2.21,
+    "rank_dense": 10,
+    "rank_bm25": 185,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s005": {
+    "dense": 0.601,
+    "bm25": 7.25,
+    "rank_dense": 35,
+    "rank_bm25": 5,
+    "nli_contra": 0.0,
+    "nli_entail": 0.006
+   },
+   "senate-s037": {
+    "dense": 0.595,
+    "bm25": 6.05,
+    "rank_dense": 42,
+    "rank_bm25": 10,
+    "nli_contra": 0.005,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s006": {
+    "dense": 0.596,
+    "bm25": 6.35,
+    "rank_dense": 40,
+    "rank_bm25": 8,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "gtc-s040": {
+    "dense": 0.626,
+    "bm25": 2.12,
+    "rank_dense": 14,
+    "rank_bm25": 198,
+    "nli_contra": 0.0,
+    "nli_entail": 0.005
+   },
+   "senate-s106": {
+    "dense": 0.619,
+    "bm25": 1.91,
+    "rank_dense": 18,
+    "rank_bm25": 232,
+    "nli_contra": 0.003,
+    "nli_entail": 0.005
+   },
+   "dwarkesh-s058": {
+    "dense": 0.631,
+    "bm25": 1.27,
+    "rank_dense": 11,
+    "rank_bm25": 393,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s097": {
+    "dense": 0.61,
+    "bm25": 3.4,
+    "rank_dense": 24,
+    "rank_bm25": 87,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s090": {
+    "dense": 0.622,
+    "bm25": 2.82,
+    "rank_dense": 17,
+    "rank_bm25": 124,
+    "nli_contra": 0.0,
+    "nli_entail": 0.006
+   },
+   "senate-s122": {
+    "dense": 0.594,
+    "bm25": 4.77,
+    "rank_dense": 43,
+    "rank_bm25": 31,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s017": {
+    "dense": 0.613,
+    "bm25": 2.59,
+    "rank_dense": 19,
+    "rank_bm25": 139,
+    "nli_contra": 0.0,
+    "nli_entail": 0.002
+   },
+   "gtc-s013": {
+    "dense": 0.611,
+    "bm25": 3.4,
+    "rank_dense": 23,
+    "rank_bm25": 86,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s020": {
+    "expanded": true,
+    "nli_contra": 0.411,
+    "nli_entail": 0.0
+   },
+   "senate-s107": {
+    "expanded": true,
+    "nli_contra": 0.019,
+    "nli_entail": 0.0
+   },
+   "senate-s210": {
+    "expanded": true,
+    "nli_contra": 0.985,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "NVIDIA currently leads its competitors, and that lead is secure, meaning durable and not at real risk of being lost.",
+   "negation": "NVIDIA does not lead its competitors, or its lead is not secure and could be lost.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "NVIDIA currently holds a lead over its competitors.",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "Huang holds that NVIDIA has durable competitive advantages (moats) protecting that lead.",
+     "kind": "position"
+    },
+    {
+     "id": "E3",
+     "element": "The lead is secure, i.e. not at risk and not dependent on outcomes that could fail.",
+     "kind": "fact"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "Present tense; 'secure' implies durability into the future.",
+    "numeric": "None.",
+    "modal": "'Secure' is an evaluative, forward-looking qualifier rather than a measurable fact."
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Huang states under oath that NVIDIA is the world leader in advanced computing, and in April 2026 said NVIDIA's share is growing and its market reach exceeds any TPU or ASIC.",
+    "evidence": [
+     "senate-s002",
+     "dwarkesh-s106",
+     "dwarkesh-s017"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "asserted",
+    "note": "Huang names the CUDA install base as NVIDIA's most important property, promises CUDA's maintenance, and describes supply-chain commitments and stack advantages as reasons customers and suppliers stay with NVIDIA.",
+    "evidence": [
+     "lex-s065",
+     "lex-q039",
+     "lex-s068",
+     "dwarkesh-s005",
+     "dwarkesh-s006",
+     "dwarkesh-s090",
+     "gtc-s040"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "not_addressed",
+    "note": "Huang never says the lead is 'secure'; Huang pairs the growing-share claim with 'We have to keep innovating' and describes a persistent sense of insecurity and a drive not to fail, which frames the position as dependent on continued effort rather than assured.",
+    "evidence": [
+     "dwarkesh-s106",
+     "jre-s093",
+     "jre-q057"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2025-12-03",
+    "what": "On Joe Rogan, Huang says the sense of vulnerability, uncertainty and insecurity never leaves, and that the drive not to fail exceeds the drive to succeed.",
+    "evidence": [
+     "jre-s093",
+     "jre-q057"
+    ]
+   },
+   {
+    "when": "2026-03-16",
+    "what": "At GTC, Huang calls NVIDIA's platform the only infrastructure that can be built anywhere with complete confidence.",
+    "evidence": [
+     "gtc-s040"
+    ]
+   },
+   {
+    "when": "2026-03-23",
+    "what": "On Lex Fridman, Huang names the CUDA install base as NVIDIA's biggest moat and commits to maintaining CUDA.",
+    "evidence": [
+     "lex-s065",
+     "lex-q039",
+     "lex-s068"
+    ]
+   },
+   {
+    "when": "2026-04-15",
+    "what": "On Dwarkesh Patel, Huang says NVIDIA's share is growing but that NVIDIA has to keep innovating, and cites supply-chain commitments and broad market reach as advantages.",
+    "evidence": [
+     "dwarkesh-s106",
+     "dwarkesh-s017",
+     "dwarkesh-s005",
+     "dwarkesh-s006"
+    ]
+   },
+   {
+    "when": "2026-12-03",
+    "what": "Under oath at the Senate, Huang describes NVIDIA as the world leader in advanced computing technologies.",
+    "evidence": [
+     "senate-s002"
+    ]
+   }
+  ],
+  "verdict": "not_established",
+  "confidence": "medium",
+  "ruling": "Huang's own words consistently assert that NVIDIA leads and has strong moats, but Huang never says the lead is secure, and Huang's statements cannot establish whether it is.",
+  "reasoning": "Under oath on 2026-12-03, Huang described NVIDIA as the world leader in advanced computing (senate-s002), and in unsworn 2026 interviews Huang named the CUDA install base, supply-chain commitments and broad market reach as competitive advantages (lex-s065, dwarkesh-s005, dwarkesh-s017). These statements support that NVIDIA leads and that Huang believes its advantages are substantial. However, the claim that the lead is 'secure' is a forward-looking assertion about the competitive landscape, and Huang does not make it. In the same April 2026 answer that reports growing share, Huang adds 'We have to keep innovating' (dwarkesh-s106), and in December 2025 Huang described an enduring sense of insecurity and a drive not to fail (jre-s093, jre-q057). Huang's statements about NVIDIA's own position are self-reports and cannot by themselves settle whether competitors pose a real threat.",
+  "supports": [
+   {
+    "point": "Under oath, Huang calls NVIDIA the world leader in advanced computing technologies.",
+    "evidence": [
+     "senate-s002"
+    ]
+   },
+   {
+    "point": "Huang says NVIDIA's share is growing, not decreasing, and that its market reach is greater than any TPU or ASIC.",
+    "evidence": [
+     "dwarkesh-s106",
+     "dwarkesh-s017"
+    ]
+   },
+   {
+    "point": "Huang identifies the CUDA install base as NVIDIA's most important competitive property and promises to maintain CUDA indefinitely.",
+    "evidence": [
+     "lex-s065",
+     "lex-q039",
+     "lex-s068"
+    ]
+   },
+   {
+    "point": "Huang says suppliers invest in capacity for NVIDIA rather than competitors and that NVIDIA has the supply chain to support a trillion-dollar scale.",
+    "evidence": [
+     "dwarkesh-s005",
+     "dwarkesh-s006"
+    ]
+   },
+   {
+    "point": "Huang says models built on NVIDIA's stack run best on it, and calls NVIDIA's platform the only infrastructure that can be built anywhere with complete confidence.",
+    "evidence": [
+     "dwarkesh-s090",
+     "gtc-s040"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Huang conditions the growing-share claim on continued effort: 'We have to keep innovating.'",
+    "evidence": [
+     "dwarkesh-s106"
+    ]
+   },
+   {
+    "point": "Huang says the sense of vulnerability, uncertainty and insecurity does not leave, and that Huang is driven more by not wanting to fail than by wanting to succeed.",
+    "evidence": [
+     "jre-s093",
+     "jre-q057"
+    ]
+   },
+   {
+    "point": "Huang did not substantively answer a senator's statement that NVIDIA has significant key-man risk and a governance issue.",
+    "evidence": [
+     "senate-q122"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements are self-assessments and never use the word 'secure' or address specific competitive threats in measurable terms. Settling the claim would require evidence outside Huang's words: independent market-share data over time, competitor product and adoption figures (for TPUs, ASICs and other accelerators), customer switching behaviour, supply-chain allocation data, and NVIDIA's own risk-factor disclosures in financial filings."
+ },
+ "panel": {
+  "verdict": "not_established",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's own words consistently assert that NVIDIA leads and has strong moats, but Huang never says the lead is secure, and Huang's statements cannot establish whether it is."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's record asserts current leadership, a growing share and specific competitive moats (senate-s002, dwarkesh-s106, lex-s065), but Huang never states that the lead is secure and frames it as requiring continued innovation (dwarkesh-s106). Whether the lead is secure is a claim about the world that Huang's own words cannot settle.",
+    "major_premise": "To sustain the claim, Huang's statements would need to affirm that NVIDIA's lead over competitors is secure, not merely that NVIDIA leads today or has competitive strengths. Statements from Huang that the lead is at risk or depends on conditions would cut against it. Because whether a lead is secure is a fact about the world, Huang's own assertions could at most show what Huang believes.",
+    "minor_premise": "Huang states under oath that NVIDIA is the 'world leader in advanced computing technologies' (senate-s002). Huang names the CUDA install base as NVIDIA's 'single most important' asset (lex-s065, lex-q039) and says developers can trust '100%' that NVIDIA will maintain CUDA (lex-s068). Huang says NVIDIA's share is 'growing, not decreasing' (dwarkesh-s106) and its market reach is 'far greater than any TPU, any ASIC' (dwarkesh-s017). Huang also describes supply commitments as an advantage (dwarkesh-s005, dwarkesh-s006). However, the same answer begins 'We have to keep innovating' (dwarkesh-s106), which makes continued position depend on continued effort. Huang also says the 'sense of insecurity' never leaves (jre-s093) and that the 'drive from not wanting to fail' exceeds the drive to succeed (jre-q057). None of Huang's statements says the lead is secure."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's statements do not reach the negation: Huang asserts strengths such as the CUDA install base (lex-s065), growing share (dwarkesh-s106) and broader market reach than any TPU or ASIC (dwarkesh-s017), which pull against it, while Huang's remarks that 'We have to keep innovating' (dwarkesh-s106) and that a sense of insecurity 'doesn't leave you' (jre-s093) describe a personal outlook rather than conceding that NVIDIA's lead is insecure. Whether the lead is secure is a fact about the market that Huang's own words, which do not address it as such, cannot settle either way."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "not_established",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "NVIDIA's lead over its competitors is not secure.",
+   "verdict_on_negation": "not_established",
+   "implies": "not_established",
+   "ruling": "Huang's statements do not reach the negation: Huang asserts strengths such as the CUDA install base (lex-s065), growing share (dwarkesh-s106) and broader market reach than any TPU or ASIC (dwarkesh-s017), which pull against it, while Huang's remarks that 'We have to keep innovating' (dwarkesh-s106) and that a sense of insecurity 'doesn't leave you' (jre-s093) describe a personal outlook rather than conceding that NVIDIA's lead is insecure. Whether the lead is secure is a fact about the market that Huang's own words, which do not address it as such, cannot settle either way.",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 2,
+   "found": 2,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 36212,
+  "output_tokens": 4776
+ },
+ "id": "c09",
+ "theme": "NVIDIA against global competition",
+ "title": "Is NVIDIA’s lead secure?",
+ "ran": "2026-12-04 00:22"
+}

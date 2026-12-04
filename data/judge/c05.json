@@ -1,0 +1,537 @@
+{
+ "claim": "Selling NVIDIA’s chips to China serves America’s national security.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s179",
+   "senate-s037",
+   "dwarkesh-s119",
+   "senate-s007",
+   "senate-s078",
+   "senate-s095",
+   "senate-s002",
+   "senate-s121",
+   "senate-s114",
+   "senate-s165",
+   "senate-s034",
+   "senate-s011",
+   "senate-s132",
+   "senate-s044",
+   "dwarkesh-s120",
+   "senate-s021",
+   "senate-s036",
+   "dwarkesh-s114",
+   "dwarkesh-s123",
+   "dwarkesh-s098",
+   "lex-s083",
+   "senate-s164",
+   "dwarkesh-s105",
+   "senate-s038",
+   "dwarkesh-s100",
+   "senate-s096",
+   "senate-s131",
+   "dwarkesh-s092",
+   "senate-s005",
+   "senate-s186",
+   "senate-s168",
+   "dwarkesh-s054",
+   "senate-s028",
+   "senate-s133"
+  ],
+  "qa": [
+   "senate-q243",
+   "senate-q215",
+   "senate-q214",
+   "senate-q251",
+   "dwarkesh-q049",
+   "senate-q015",
+   "senate-q017",
+   "senate-q150"
+  ],
+  "signals": {
+   "senate-s179": {
+    "dense": 0.719,
+    "bm25": 11.29,
+    "rank_dense": 1,
+    "rank_bm25": 13,
+    "nli_contra": 0.007,
+    "nli_entail": 0.04
+   },
+   "senate-s037": {
+    "dense": 0.696,
+    "bm25": 10.83,
+    "rank_dense": 2,
+    "rank_bm25": 15,
+    "nli_contra": 0.006,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s119": {
+    "dense": 0.677,
+    "bm25": 12.99,
+    "rank_dense": 5,
+    "rank_bm25": 8,
+    "nli_contra": 0.978,
+    "nli_entail": 0.0
+   },
+   "senate-s007": {
+    "dense": 0.648,
+    "bm25": 20.69,
+    "rank_dense": 11,
+    "rank_bm25": 1,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s078": {
+    "dense": 0.673,
+    "bm25": 11.41,
+    "rank_dense": 6,
+    "rank_bm25": 12,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s095": {
+    "dense": 0.654,
+    "bm25": 10.21,
+    "rank_dense": 9,
+    "rank_bm25": 19,
+    "nli_contra": 0.98,
+    "nli_entail": 0.004
+   },
+   "senate-s002": {
+    "dense": 0.682,
+    "bm25": 7.62,
+    "rank_dense": 3,
+    "rank_bm25": 48,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s121": {
+    "dense": 0.679,
+    "bm25": 7.3,
+    "rank_dense": 4,
+    "rank_bm25": 52,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s114": {
+    "dense": 0.637,
+    "bm25": 12.15,
+    "rank_dense": 16,
+    "rank_bm25": 10,
+    "nli_contra": 0.009,
+    "nli_entail": 0.001
+   },
+   "senate-s165": {
+    "dense": 0.626,
+    "bm25": 18.35,
+    "rank_dense": 24,
+    "rank_bm25": 3,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s034": {
+    "dense": 0.64,
+    "bm25": 8.07,
+    "rank_dense": 15,
+    "rank_bm25": 39,
+    "nli_contra": 0.006,
+    "nli_entail": 0.006
+   },
+   "senate-s011": {
+    "dense": 0.628,
+    "bm25": 9.65,
+    "rank_dense": 21,
+    "rank_bm25": 24,
+    "nli_contra": 0.011,
+    "nli_entail": 0.0
+   },
+   "senate-s132": {
+    "dense": 0.646,
+    "bm25": 6.37,
+    "rank_dense": 12,
+    "rank_bm25": 67,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s044": {
+    "dense": 0.622,
+    "bm25": 14.19,
+    "rank_dense": 26,
+    "rank_bm25": 6,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s120": {
+    "dense": 0.642,
+    "bm25": 8.24,
+    "rank_dense": 14,
+    "rank_bm25": 36,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s021": {
+    "dense": 0.65,
+    "bm25": 3.92,
+    "rank_dense": 10,
+    "rank_bm25": 122,
+    "nli_contra": 0.132,
+    "nli_entail": 0.0
+   },
+   "senate-s036": {
+    "dense": 0.656,
+    "bm25": 3.36,
+    "rank_dense": 8,
+    "rank_bm25": 158,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s114": {
+    "dense": 0.634,
+    "bm25": 7.97,
+    "rank_dense": 18,
+    "rank_bm25": 41,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s123": {
+    "dense": 0.605,
+    "bm25": 12.73,
+    "rank_dense": 33,
+    "rank_bm25": 9,
+    "nli_contra": 0.008,
+    "nli_entail": 0.002
+   },
+   "dwarkesh-s098": {
+    "dense": 0.66,
+    "bm25": 2.25,
+    "rank_dense": 7,
+    "rank_bm25": 325,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "lex-s083": {
+    "dense": 0.643,
+    "bm25": 3.55,
+    "rank_dense": 13,
+    "rank_bm25": 142,
+    "nli_contra": 0.003,
+    "nli_entail": 0.001
+   },
+   "senate-s164": {
+    "dense": 0.626,
+    "bm25": 6.36,
+    "rank_dense": 23,
+    "rank_bm25": 68,
+    "nli_contra": 0.009,
+    "nli_entail": 0.005
+   },
+   "dwarkesh-s105": {
+    "dense": 0.637,
+    "bm25": 4.05,
+    "rank_dense": 17,
+    "rank_bm25": 117,
+    "nli_contra": 0.008,
+    "nli_entail": 0.0
+   },
+   "senate-s038": {
+    "dense": 0.587,
+    "bm25": 10.23,
+    "rank_dense": 48,
+    "rank_bm25": 18,
+    "nli_contra": 0.011,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s100": {
+    "dense": 0.629,
+    "bm25": 4.46,
+    "rank_dense": 20,
+    "rank_bm25": 107,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s096": {
+    "dense": 0.605,
+    "bm25": 6.08,
+    "rank_dense": 32,
+    "rank_bm25": 76,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s131": {
+    "expanded": true,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s092": {
+    "expanded": true,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "senate-s005": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s186": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s168": {
+    "expanded": true,
+    "nli_contra": 0.016,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s054": {
+    "expanded": true,
+    "nli_contra": 0.007,
+    "nli_entail": 0.0
+   },
+   "senate-s028": {
+    "expanded": true,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s133": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "Huang's own position is that NVIDIA selling its chips to China serves the national security of the United States.",
+   "negation": "Huang's own position is not that selling NVIDIA's chips to China serves America's national security; Huang holds that such sales do not serve, or harm, U.S. national security.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "Huang maintains that selling NVIDIA chips to China benefits the United States.",
+     "kind": "position"
+    },
+    {
+     "id": "E2",
+     "element": "The benefit Huang claims runs specifically to U.S. national security, including military strength, rather than only to commerce or technology leadership.",
+     "kind": "position"
+    },
+    {
+     "id": "E3",
+     "element": "The position covers selling NVIDIA's chips to China generally, without limitation to previous-generation products or to whatever the government decides.",
+     "kind": "position"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "None stated; the claim is a general present-tense proposition.",
+    "numeric": "None.",
+    "modal": "None; the claim is phrased as an assertion of effect (\"serves\"), not as an obligation or state of knowledge."
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "In April 2026 Huang argued unsworn that the U.S. benefits from China sales through technology leadership, developers on the American stack and access to the second-largest market, and under oath in December 2026 Huang linked worldwide sales to more U.S. tax revenue.",
+    "evidence": [
+     "dwarkesh-s120",
+     "dwarkesh-s105",
+     "dwarkesh-s100",
+     "dwarkesh-s123",
+     "dwarkesh-s119",
+     "senate-s179",
+     "lex-s083"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "conflicting",
+    "note": "Under oath Huang said sales generate tax revenue that funds the U.S. military race, but in the same hearing agreed NVIDIA chips can strengthen a military and serve intelligence and surveillance, and in April conceded that Chinese firms reaching Mythos-class cyber capability first on NVIDIA hardware would be \"not good\"; reviewers flagged both pairs as conflicts.",
+    "evidence": [
+     "senate-s179",
+     "senate-q243",
+     "senate-s131",
+     "dwarkesh-s092",
+     "dwarkesh-s119",
+     "senate-q214"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "conflicting",
+    "note": "In April Huang accepted that sales would \"of course\" send China compute and answered \"So what?\", but under oath in December Huang said NVIDIA should sell to China \"Only if the U.S. government determines that it is policy to do so\", confined advocacy to previous-generation technology and called the matter \"more nuanced\".",
+    "evidence": [
+     "dwarkesh-s119",
+     "senate-s132",
+     "senate-s133",
+     "senate-s095",
+     "senate-s007",
+     "senate-s005"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2026-03-23",
+    "what": "Huang tells Lex Fridman that NVIDIA's success is very important to the United States through tax revenue and technology leadership.",
+    "evidence": [
+     "lex-s083"
+    ]
+   },
+   {
+    "when": "2026-04-15",
+    "what": "Unsworn, Huang argues the U.S. benefits from selling to China, accepts that sales send China compute (\"So what?\"), and also concedes a Mythos-class model built first in China on NVIDIA hardware would be \"not good\".",
+    "evidence": [
+     "dwarkesh-s120",
+     "dwarkesh-s105",
+     "dwarkesh-s100",
+     "dwarkesh-s123",
+     "dwarkesh-s119",
+     "dwarkesh-s092",
+     "dwarkesh-q049"
+    ]
+   },
+   {
+    "when": "2026-12-03",
+    "what": "Under oath, Huang says worldwide sales fund the U.S. military through tax revenue, agrees the chips can strengthen a military, says sales to China should happen only if the government so determines, advocates only previous-generation sales, and says the report of NVIDIA chips training a Chinese satellite AI used against U.S. troops makes Huang feel \"Terrible\".",
+    "evidence": [
+     "senate-s179",
+     "senate-q243",
+     "senate-s131",
+     "senate-s132",
+     "senate-s133",
+     "senate-s095",
+     "senate-s007",
+     "senate-q214",
+     "senate-s164"
+    ]
+   }
+  ],
+  "verdict": "conflicted",
+  "confidence": "medium",
+  "ruling": "Huang's record argues that sales abroad, China included, benefit the United States, but Huang's sworn testimony narrows that position to previous-generation chips and government-set policy and concedes the chips have military uses, so Huang's own words do not consistently affirm the claim.",
+  "reasoning": "In the unsworn Dwarkesh Patel interview of 15 April 2026, Huang argued that the U.S. gains technology leadership, developer reach and market scale from selling to China and dismissed the added compute for China with \"So what?\" (dwarkesh-s119, dwarkesh-s120, dwarkesh-s123). In the same interview Huang conceded that China building a Mythos-class cyber model first on NVIDIA hardware would be \"not good\" (dwarkesh-s092), a reviewed severity-3 conflict. Under oath on 3 December 2026, the only answer tying sales to national security was that worldwide sales raise tax revenue that funds the military (senate-s179), while Huang also agreed the chips can strengthen a military and intelligence services (senate-s131), a reviewed severity-2 conflict. The sworn, more recent testimony carries more weight and is narrower: sales to China only if the government decides (senate-s132), advocacy limited to previous-generation technology (senate-s133), and \"different views\" on keeping AI technology out of China (senate-s095). Because Huang's record contains statements on both sides and the reviewed conflicts bear directly on the claim, the verdict is conflicted.",
+  "supports": [
+   {
+    "point": "Under oath, asked whether China sales help or harm the U.S. in the military race, Huang answered that more sales generate tax revenue that will \"fund more military\".",
+    "evidence": [
+     "senate-s179",
+     "senate-q243"
+    ]
+   },
+   {
+    "point": "Huang argued the U.S. benefits from China sales through American technology leadership, developers on the American stack and diffusion of models built on it.",
+    "evidence": [
+     "dwarkesh-s120",
+     "dwarkesh-s105",
+     "dwarkesh-s100"
+    ]
+   },
+   {
+    "point": "Huang framed the cost of not selling as conceding the world's second-largest market so Chinese chip makers gain scale and their own ecosystem.",
+    "evidence": [
+     "dwarkesh-s123"
+    ]
+   },
+   {
+    "point": "Huang said NVIDIA's success matters to the U.S. through tax revenue and technology leadership.",
+    "evidence": [
+     "lex-s083",
+     "senate-s002"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Under oath Huang agreed NVIDIA technology can strengthen a military and be used for intelligence gathering and surveillance because computing is general-purpose.",
+    "evidence": [
+     "senate-s131"
+    ]
+   },
+   {
+    "point": "Huang conceded it would be \"not good\" if Chinese companies built the next Mythos-class model first on NVIDIA hardware.",
+    "evidence": [
+     "dwarkesh-s092"
+    ]
+   },
+   {
+    "point": "Under oath Huang offered no view that sales should occur, answering \"Only if the U.S. government determines that it is policy to do so\", and limited advocacy to previous-generation technology, calling the matter \"more nuanced\".",
+    "evidence": [
+     "senate-s132",
+     "senate-s133",
+     "senate-s095"
+    ]
+   },
+   {
+    "point": "Huang testified that the government's national-security goal and a chip company's export-compliance goal are \"related but not fully overlapping\" and that America's national security comes first.",
+    "evidence": [
+     "senate-s037",
+     "senate-s007"
+    ]
+   },
+   {
+    "point": "Asked about a report that NVIDIA chips helped train a Chinese satellite AI used against U.S. troops, Huang said it made Huang feel \"Terrible\" and did not know how it happened.",
+    "evidence": [
+     "senate-q214",
+     "senate-s164",
+     "senate-q215"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements show only Huang's arguments, not whether China sales in fact advance or weaken U.S. national security. Huang never quantified the tax revenue tied to China sales, never said what would prevent the Chinese cyber capability Huang called \"not good\", and gave no account of how NVIDIA chips reached the Chinese satellite program. Settling the underlying question would require evidence outside Huang's words: government security assessments, data on Chinese military and intelligence use of NVIDIA hardware, the revenue attributable to China, and the outcome of the inquiry Huang promised the committee."
+ },
+ "panel": {
+  "verdict": "conflicted",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's record argues that sales abroad, China included, benefit the United States, but Huang's sworn testimony narrows that position to previous-generation chips and government-set policy and concedes the chips have military uses, so Huang's own words do not consistently affirm the claim."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's record argues that chip sales to China benefit the United States through tax revenue, technology leadership and ecosystem reach (senate-s179, dwarkesh-s120). The same record concedes security harms (dwarkesh-s092, senate-s131) and, under oath, narrows the position to previous-generation chips and deference to government policy (senate-s132, senate-s133). Reviewed conflicts bear directly on the claim, so Huang's own words do not settle it in either direction.",
+    "major_premise": "For the claim to be sustained, Huang's statements would need to affirm consistently that selling NVIDIA chips to China benefits U.S. national security. Consistent statements that such sales harm U.S. security, with nothing supporting the claim, would contradict it. Statements on both sides, or reviewed conflicts that bear directly on the point, would make it conflicted.",
+    "minor_premise": "Some of Huang's statements support the claim. Under oath, asked whether sales to China help or harm the U.S. in the military race, Huang answered that more sales generate tax revenue that will 'fund more military' (senate-s179, senate-q243). In April, Huang dismissed the compute concern with 'So what?' (dwarkesh-s119), cited benefits from 'American technology leadership' and developers on the American stack (dwarkesh-s120, dwarkesh-s105), and framed the cost of not selling as conceding the second-largest market (dwarkesh-s123). Other statements cut the other way. Huang conceded that Chinese firms building a Mythos-class model first on NVIDIA hardware is 'not good' (dwarkesh-s092). Huang agreed under oath that the chips are general-purpose and can strengthen a military (senate-s131). Huang called the reported satellite use against U.S. troops 'Terrible' (senate-q214). Huang also qualified the position under oath. Asked whether NVIDIA should be permitted to sell to China, Huang answered 'Only if the U.S. government determines that it is policy' (senate-s132). Huang confined advocacy to 'previous generation technologies' and said 'It is more nuanced than that' (senate-s133). Huang said 'I have different views on that policy' without stating them (senate-s095). Reviewed conflicts link senate-s179 with senate-s131, dwarkesh-s119 with dwarkesh-s092, and dwarkesh-s119 with senate-s132, and each bears directly on whether China's access to NVIDIA compute serves or harms U.S. security."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's record mostly argues against the negation: under oath, Huang said worldwide sales raise tax revenue that funds the U.S. military (senate-s179), and earlier described U.S. benefits from China sales (dwarkesh-s120, dwarkesh-s105). However, Huang also conceded under oath that NVIDIA chips can strengthen a military (senate-s131, a reviewed conflict with senate-s179), called a Chinese lead on Mythos-class capability with NVIDIA hardware 'not good' (dwarkesh-s092), and narrowed the advocacy under oath to previous-generation technology 'only if the U.S. government determines that it is policy' (senate-s132, senate-s133), so Huang's own words support both sides."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "conflicted",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "Selling NVIDIA's chips to China does not serve America's national security.",
+   "verdict_on_negation": "conflicted",
+   "implies": "conflicted",
+   "ruling": "Huang's record mostly argues against the negation: under oath, Huang said worldwide sales raise tax revenue that funds the U.S. military (senate-s179), and earlier described U.S. benefits from China sales (dwarkesh-s120, dwarkesh-s105). However, Huang also conceded under oath that NVIDIA chips can strengthen a military (senate-s131, a reviewed conflict with senate-s179), called a Chinese lead on Mythos-class capability with NVIDIA hardware 'not good' (dwarkesh-s092), and narrowed the advocacy under oath to previous-generation technology 'only if the U.S. government determines that it is policy' (senate-s132, senate-s133), so Huang's own words support both sides.",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 3,
+   "found": 3,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 46646,
+  "output_tokens": 5466
+ },
+ "id": "c05",
+ "theme": "National security and export controls",
+ "title": "Do chip sales to China serve U.S. security?",
+ "ran": "2026-12-04 00:20"
+}

@@ -1,0 +1,78 @@
+{
+ "built": "2026-12-03 19:29",
+ "anchor": "senate",
+ "half_life_days": 270,
+ "appearance_weights": {
+  "jre": 0.313,
+  "gtc": 0.306,
+  "lex": 0.416,
+  "dwarkesh": 0.496,
+  "senate": 1.0
+ },
+ "consistency_score": "72 + 26 × (1 − e^(−support / 0.9)) − 55 × (1 − e^(−conflict)); support and conflict are sums of the related statements' appearance weights (conflicts also scaled by severity). Grades: A ≥ 86, B ≥ 66, C ≥ 48, D ≥ 30, F below 30.",
+ "counts": {
+  "statements": 704,
+  "qa": 507,
+  "conflicts": 90,
+  "pairs_compared": 6977,
+  "pairs_reviewed": 788,
+  "questions_matched": 140
+ },
+ "method": {
+  "steps": [
+   {
+    "name": "Audio and captions",
+    "what": "Audio for each video was downloaded with yt-dlp; existing YouTube captions were fetched through the Supadata API and kept as a reference copy."
+   },
+   {
+    "name": "Transcription",
+    "what": "Every video was transcribed locally with Whisper large-v3-turbo, with a timestamp for every word, so quotes can be cut to the exact seconds."
+   },
+   {
+    "name": "Speaker identification",
+    "what": "Each sentence was turned into a voiceprint (WeSpeaker ResNet34). Jensen Huang's reference voice is his sworn, self-identified opening statement in the hearing; a classifier per recording then scores every sentence for 'is this his voice'. Senators were named from the hearing's formal recognition of each questioner, in a separate review pass."
+   },
+   {
+    "name": "Extraction",
+    "what": "A language model read each full transcript and recorded his major statements, every question and answer, and a summary. It was not trusted on wording: each quote was then matched back to the transcript, replaced by the transcript's own words, timed from the word timestamps, and dropped if it could not be found or was not in his voice."
+   },
+   {
+    "name": "Semantic comparison",
+    "what": "Sentence embeddings (BGE) find statements about the same thing; a natural-language-inference model (DeBERTa) scores each related pair for contradiction and entailment. The hearing is the anchor: every sworn statement is paired with its nearest statements from each earlier appearance."
+   },
+   {
+    "name": "Review of conflicts",
+    "what": "Machine-flagged pairs were reviewed in context and labelled contradiction, reversal, shift, tension, refinement, consistent or unrelated, with a written reason. Nothing is shown as a conflict on the model's word alone."
+   },
+   {
+    "name": "Grades",
+    "what": "Each statement gets a consistency score from its corroborations and conflicts, weighted by how recent and how formal the other statement's venue was."
+   },
+   {
+    "name": "The Judge",
+    "what": "A claim typed into the Judge is handled as a legal-case-entailment problem: his statements are the premises, the claim is the hypothesis. Keyword (BM25) and embedding retrieval are rank-fused; a cross-encoder scores each retrieved statement against the claim; a language model splits the claim into elements and rules on each; a fixed rule turns the element findings into a verdict; and in full-bench mode three independent rulings, one of them on the negated claim, are aggregated by majority. Quoted fragments in the ruling are checked against the evidence."
+   },
+   {
+    "name": "Interactions",
+    "what": "Every exchange was rated for tone, difficulty, quality and responsiveness on fixed scales, and independently scored by sentiment and emotion models. Three grades follow by rule. The questioner's grade is the insight of their questions (65% quality, 35% difficulty). His grade is how he answered: a direct answer scores 1, a partial one 0.6, a deflection or 'don't recall' 0.2, a refusal 0, with hard questions weighted more; turns where he was cut off or given no chance are not held against him. The interaction grade is what the exchange produced: an insightful question that got a real answer scores high, and a speech with no question, a cut-off or a dodge scores low. Rhetoric measures (hedges, absolutes, 'I' vs 'we', non-recall, speaking rate, pause before answering) are computed directly from the transcripts."
+   }
+  ],
+  "grading": "A grade says how well a statement holds up against the rest of his own record. It starts at 72 of 100. Corroboration by other statements raises it (more if they come from another appearance, most if from sworn testimony). Reviewed conflicts lower it, in proportion to severity and to how much heavier the conflicting statement is: a podcast remark contradicted under oath falls far, while sworn testimony contradicted only by an old podcast remark falls less but still shows the conflict.",
+  "grades": {
+   "A": "Repeated or corroborated elsewhere in the record, with nothing against it.",
+   "B": "Nothing found against it; little or no independent repetition.",
+   "C": "Pulls against something else he said, or has shifted over time.",
+   "D": "In conflict with several of his other statements, or with one that carries more weight (later or sworn).",
+   "F": "Directly contradicted by another of his statements, or in conflict with many of them."
+  },
+  "weights": "Recency halves every 270 days counted back from the hearing. Venue weights: sworn testimony 1.0, challenging interview 0.9, friendly interviews 0.8, scripted keynote 0.6.",
+  "limits": [
+   "Consistency is not truth. A statement repeated five times can be false; a statement contradicted once can be the true one.",
+   "Five recordings is a sample, not his whole public record. 'Nothing found against it' means nothing in these five.",
+   "Transcripts are automatic. Names and numbers are sometimes misheard; play the clip before relying on a quote.",
+   "Speaker identification is automatic outside the hearing and reviewed inside it. Each statement shows a voice-match figure; low values deserve a listen.",
+   "Tone, difficulty and quality ratings are judgments applied with one fixed rubric; the sentiment-model scores are shown alongside as an independent check.",
+   "The profile describes patterns in public speech. It is not a psychological assessment, and it draws no conclusion about facts in dispute before Congress or regulators."
+  ]
+ }
+}

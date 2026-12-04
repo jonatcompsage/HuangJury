@@ -1,0 +1,502 @@
+{
+ "claim": "NVIDIA can tell where its chips end up after they are sold.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s036",
+   "senate-s022",
+   "senate-s011",
+   "senate-s021",
+   "senate-s121",
+   "dwarkesh-s114",
+   "senate-s192",
+   "senate-s135",
+   "senate-s034",
+   "senate-s044",
+   "dwarkesh-s054",
+   "jre-s087",
+   "senate-s038",
+   "senate-s193",
+   "senate-s078",
+   "senate-s035",
+   "senate-s126",
+   "senate-s037",
+   "senate-s179",
+   "dwarkesh-s097",
+   "senate-s049",
+   "senate-s027",
+   "lex-s012",
+   "senate-s122",
+   "senate-s136",
+   "senate-s002",
+   "dwarkesh-s113",
+   "senate-s020",
+   "senate-s028",
+   "senate-s165"
+  ],
+  "qa": [
+   "senate-q261",
+   "senate-q166",
+   "senate-q167",
+   "senate-q017",
+   "senate-q023",
+   "senate-q237",
+   "senate-q084",
+   "senate-q161"
+  ],
+  "signals": {
+   "senate-s036": {
+    "dense": 0.747,
+    "bm25": 9.96,
+    "rank_dense": 1,
+    "rank_bm25": 11,
+    "nli_contra": 0.001,
+    "nli_entail": 0.983
+   },
+   "senate-s022": {
+    "dense": 0.687,
+    "bm25": 9.45,
+    "rank_dense": 2,
+    "rank_bm25": 12,
+    "nli_contra": 0.011,
+    "nli_entail": 0.102
+   },
+   "senate-s011": {
+    "dense": 0.65,
+    "bm25": 12.61,
+    "rank_dense": 9,
+    "rank_bm25": 2,
+    "nli_contra": 0.015,
+    "nli_entail": 0.004
+   },
+   "senate-s021": {
+    "dense": 0.661,
+    "bm25": 8.36,
+    "rank_dense": 6,
+    "rank_bm25": 24,
+    "nli_contra": 0.004,
+    "nli_entail": 0.003
+   },
+   "senate-s121": {
+    "dense": 0.675,
+    "bm25": 8.01,
+    "rank_dense": 5,
+    "rank_bm25": 30,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s114": {
+    "dense": 0.644,
+    "bm25": 9.03,
+    "rank_dense": 10,
+    "rank_bm25": 16,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s192": {
+    "dense": 0.637,
+    "bm25": 8.7,
+    "rank_dense": 14,
+    "rank_bm25": 20,
+    "nli_contra": 0.0,
+    "nli_entail": 0.007
+   },
+   "senate-s135": {
+    "dense": 0.686,
+    "bm25": 5.67,
+    "rank_dense": 4,
+    "rank_bm25": 91,
+    "nli_contra": 0.915,
+    "nli_entail": 0.001
+   },
+   "senate-s034": {
+    "dense": 0.652,
+    "bm25": 4.64,
+    "rank_dense": 8,
+    "rank_bm25": 144,
+    "nli_contra": 0.001,
+    "nli_entail": 0.002
+   },
+   "senate-s044": {
+    "dense": 0.624,
+    "bm25": 8.83,
+    "rank_dense": 21,
+    "rank_bm25": 17,
+    "nli_contra": 0.305,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s054": {
+    "dense": 0.641,
+    "bm25": 6.29,
+    "rank_dense": 12,
+    "rank_bm25": 62,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "jre-s087": {
+    "dense": 0.687,
+    "bm25": 2.9,
+    "rank_dense": 3,
+    "rank_bm25": 277,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "senate-s038": {
+    "dense": 0.63,
+    "bm25": 6.55,
+    "rank_dense": 19,
+    "rank_bm25": 58,
+    "nli_contra": 0.628,
+    "nli_entail": 0.001
+   },
+   "senate-s193": {
+    "dense": 0.653,
+    "bm25": 3.4,
+    "rank_dense": 7,
+    "rank_bm25": 232,
+    "nli_contra": 0.004,
+    "nli_entail": 0.002
+   },
+   "senate-s078": {
+    "dense": 0.623,
+    "bm25": 7.84,
+    "rank_dense": 23,
+    "rank_bm25": 31,
+    "nli_contra": 0.003,
+    "nli_entail": 0.0
+   },
+   "senate-s035": {
+    "dense": 0.63,
+    "bm25": 5.73,
+    "rank_dense": 18,
+    "rank_bm25": 86,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s126": {
+    "dense": 0.634,
+    "bm25": 4.67,
+    "rank_dense": 15,
+    "rank_bm25": 142,
+    "nli_contra": 0.003,
+    "nli_entail": 0.002
+   },
+   "senate-s037": {
+    "dense": 0.642,
+    "bm25": 1.83,
+    "rank_dense": 11,
+    "rank_bm25": 369,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s179": {
+    "dense": 0.633,
+    "bm25": 2.93,
+    "rank_dense": 16,
+    "rank_bm25": 275,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s097": {
+    "dense": 0.62,
+    "bm25": 7.47,
+    "rank_dense": 29,
+    "rank_bm25": 37,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s049": {
+    "dense": 0.622,
+    "bm25": 6.0,
+    "rank_dense": 24,
+    "rank_bm25": 74,
+    "nli_contra": 0.008,
+    "nli_entail": 0.001
+   },
+   "senate-s027": {
+    "dense": 0.619,
+    "bm25": 6.28,
+    "rank_dense": 31,
+    "rank_bm25": 63,
+    "nli_contra": 0.002,
+    "nli_entail": 0.002
+   },
+   "lex-s012": {
+    "dense": 0.64,
+    "bm25": 0.74,
+    "rank_dense": 13,
+    "rank_bm25": 494,
+    "nli_contra": 0.001,
+    "nli_entail": 0.002
+   },
+   "senate-s122": {
+    "dense": 0.615,
+    "bm25": 6.69,
+    "rank_dense": 34,
+    "rank_bm25": 54,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s136": {
+    "dense": 0.632,
+    "bm25": 0.66,
+    "rank_dense": 17,
+    "rank_bm25": 506,
+    "nli_contra": 0.006,
+    "nli_entail": 0.001
+   },
+   "senate-s002": {
+    "dense": 0.623,
+    "bm25": 3.67,
+    "rank_dense": 22,
+    "rank_bm25": 203,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s113": {
+    "expanded": true,
+    "nli_contra": 0.126,
+    "nli_entail": 0.0
+   },
+   "senate-s020": {
+    "expanded": true,
+    "nli_contra": 0.809,
+    "nli_entail": 0.0
+   },
+   "senate-s028": {
+    "expanded": true,
+    "nli_contra": 0.003,
+    "nli_entail": 0.01
+   },
+   "senate-s165": {
+    "expanded": true,
+    "nli_contra": 0.005,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "NVIDIA has the ability to determine the location of its chips after it has sold them, including once they pass beyond its direct customers.",
+   "negation": "NVIDIA does not have the ability to determine where its chips end up after they are sold.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "NVIDIA has a means of identifying where its chips are located after sale.",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "That ability reaches beyond NVIDIA's direct customers (computer makers) to downstream buyers such as data centres and cloud operators.",
+     "kind": "fact"
+    },
+    {
+     "id": "E3",
+     "element": "The ability is general rather than partial: it applies to NVIDIA's sold chips broadly, not only to some customers or some cases.",
+     "kind": "quantity"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "Present tense ('can tell'); no specific date, so the most recent record (the sworn hearing of 3 Dec 2026) is most relevant.",
+    "numeric": "None stated; implicitly general in scope ('its chips').",
+    "modal": "'can' asserts a capability, not that NVIDIA always does track every chip."
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Under oath Huang described a technology called Fleet Intelligence that 'allows us to verify the identity and the location of our chip', and said Singapore reporting was changed to show 'where our chips were being shipped to'.",
+    "evidence": [
+     "senate-s036",
+     "senate-s022",
+     "senate-q237",
+     "senate-q023"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "conflicting",
+    "note": "Huang said Fleet Intelligence reaches 'our customers' customers' and that NVIDIA increasingly vets customers' customers, but also said it is 'nearly impossible for a chip company several several layers down the supply chain' to know what happens, placed leakage 'somewhere down the road from our customers, customers, customer', and did not dispute McCormick's summary that NVIDIA loses track beyond direct customers.",
+    "evidence": [
+     "senate-s036",
+     "senate-s122",
+     "senate-s126",
+     "senate-s038",
+     "senate-s035",
+     "senate-q261",
+     "senate-s192"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "denied",
+    "note": "Huang's own account limits the capability: Fleet Intelligence is only starting to be imposed and not all customers or countries will accept it, tracking chips inside computers is described as difficult, and NVIDIA did not know about Megaspeed affiliates until recent weeks.",
+    "evidence": [
+     "senate-s036",
+     "senate-s192",
+     "senate-s126",
+     "senate-q166",
+     "senate-s135",
+     "senate-s020"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "June 2025",
+    "what": "NVIDIA places Megaspeed on its no-sell list; Huang says this came 'quite some time later' than first awareness of diversion concerns, during a period of frequent site visits.",
+    "evidence": [
+     "senate-s049"
+    ]
+   },
+   {
+    "when": "2026-12-03 (sworn)",
+    "what": "Huang describes Fleet Intelligence as verifying chip identity and location at customers' customers, while saying not all customers or countries will accept it.",
+    "evidence": [
+     "senate-s036",
+     "senate-q023"
+    ]
+   },
+   {
+    "when": "2026-12-03 (sworn)",
+    "what": "Huang says it is nearly impossible for a chip company to know what happens several layers down the supply chain, and that leakage occurs downstream of direct customers.",
+    "evidence": [
+     "senate-s126",
+     "senate-s038",
+     "senate-s035"
+    ]
+   },
+   {
+    "when": "2026-12-03 (sworn)",
+    "what": "Huang says NVIDIA only learned of Megaspeed affiliates in the last several weeks and has teams studying reported Blackwell cases in China; does not dispute that NVIDIA loses track beyond direct customers.",
+    "evidence": [
+     "senate-q166",
+     "senate-s193",
+     "senate-q261"
+    ]
+   }
+  ],
+  "verdict": "conflicted",
+  "confidence": "medium",
+  "ruling": "Huang's sworn testimony points both ways: Huang describes a Fleet Intelligence tool that verifies chip location at customers' customers, yet also says it is nearly impossible to know what happens several layers down the supply chain and did not dispute that NVIDIA loses track beyond its direct customers.",
+  "reasoning": "All of the directly relevant statements come from the sworn Senate Banking hearing on 3 Dec 2026, so recency and oath do not separate them. On one side, Huang said NVIDIA created Fleet Intelligence to verify 'the identity and the location of our chip' at customers' customers (senate-s036) and that Singapore reporting now shows where chips are shipped (senate-s022, senate-q237). On the other, Huang said 'It is nearly impossible for a chip company several several layers down the supply chain' (senate-s126), located leakage downstream of NVIDIA's customers (senate-s038, senate-s035), and when McCormick summarised that NVIDIA's confidence covers only direct customers and it loses track beyond them, Huang did not dispute it (senate-q261). Huang himself qualified Fleet Intelligence as newly imposed and not accepted by all customers or countries (senate-s036), and a reviewed conflict notes tension between senate-s126 and a later claim of awareness of customers' customers' customers. Because the record supports a partial, emerging capability while also conceding a lack of visibility downstream, Huang's words do not settle the claim in either direction.",
+  "supports": [
+   {
+    "point": "Huang testified that Fleet Intelligence allows NVIDIA to verify the identity and location of its chips held by customers' customers.",
+    "evidence": [
+     "senate-s036",
+     "senate-q023"
+    ]
+   },
+   {
+    "point": "Huang said Singapore revenue reporting was changed to show where chips were actually shipped, and that much of the Singapore-billed product ends up in America.",
+    "evidence": [
+     "senate-s022",
+     "senate-q237"
+    ]
+   },
+   {
+    "point": "Huang said NVIDIA knows its direct customers and is increasingly vetting its customers' customers.",
+    "evidence": [
+     "senate-s122",
+     "senate-s192"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Huang said it is nearly impossible for a chip company to know what happens several layers down the supply chain.",
+    "evidence": [
+     "senate-s126"
+    ]
+   },
+   {
+    "point": "Huang did not dispute McCormick's summary that NVIDIA's confidence covers only direct customers and that it loses track beyond them; Huang also noted tracking chips inside computers is difficult.",
+    "evidence": [
+     "senate-q261",
+     "senate-s192"
+    ]
+   },
+   {
+    "point": "Huang said leakage happens downstream, after computer makers sell systems on to data centres, and that computers with NVIDIA chips are being smuggled.",
+    "evidence": [
+     "senate-s038",
+     "senate-s035",
+     "senate-s020"
+    ]
+   },
+   {
+    "point": "Huang said NVIDIA learned of Megaspeed affiliates only in recent weeks, could not describe standing steps to keep chips from affiliates, and has assigned teams to find out what happened in reported Blackwell cases.",
+    "evidence": [
+     "senate-q166",
+     "senate-s135",
+     "senate-s193"
+    ]
+   },
+   {
+    "point": "Huang said Fleet Intelligence is only starting to be imposed and that not all customers or countries will accept it.",
+    "evidence": [
+     "senate-s036"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements do not say when Fleet Intelligence was deployed, how many chips or customers it covers, what share of customers have accepted it, or whether it detects chips once resold or moved across borders. The record also does not include the Southeast Asia shipment accounting Huang promised the committee (senate-s021) or the results of the investigations into Megaspeed affiliates and the reported Blackwell cases. Technical documentation of Fleet Intelligence, NVIDIA's customer contracts requiring it, coverage data, and the promised accounting to the committee would settle how far NVIDIA can in fact tell where its chips end up."
+ },
+ "panel": {
+  "verdict": "conflicted",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's sworn testimony points both ways: Huang describes a Fleet Intelligence tool that verifies chip location at customers' customers, yet also says it is nearly impossible to know what happens several layers down the supply chain and did not dispute that NVIDIA loses track beyond its direct customers."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "conflicted",
+    "confidence": "high",
+    "ruling": "Huang's sworn testimony both asserts a technology for verifying chip location at customers' customers (senate-s036) and concedes that knowing what happens several layers down is 'nearly impossible' (senate-s126, senate-q261). Huang's own record therefore points both ways on whether NVIDIA can tell where its chips end up.",
+    "major_premise": "To sustain the claim, Huang's statements would need to affirm that NVIDIA can determine where its chips end up after sale, including beyond its direct customers. Statements that NVIDIA cannot know what happens downstream would cut against it; statements on both sides would make the record conflicted.",
+    "minor_premise": "On one side, Huang testified under oath that NVIDIA's Fleet Intelligence technology lets it 'verify the identity and the location of our chip' at customers' customers (senate-s036). Huang also said 'we know our customers' (senate-s192) and that NVIDIA is 'increasingly' vetting customers' customers (senate-s122). Revenue reporting was changed to show 'where our chips were being shipped to' (senate-s022). On the other side, in the same hearing Huang said it is 'nearly impossible for a chip company several several layers down the supply chain' (senate-s126). The context to senate-s192 records Huang adding that tracking chips inside computers is difficult. Huang did not dispute McCormick's summary that NVIDIA loses track beyond direct customers (senate-q261). Huang placed leakage 'somewhere down the road' from customers' customers (senate-s038) and could not describe steps for no-sell affiliates: 'I don't know yet' (senate-s135, senate-q167). Huang also said Fleet Intelligence is being imposed on customers but not all customers or countries will accept it (senate-s036). Reviewers flagged a tension between senate-s126 and senate-s197 ('I believe we are aware of our customers' customers' customers')."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's sworn record supports the negation in senate-s126 ('nearly impossible for a chip company several several layers down the supply chain'), in senate-q261, where Huang does not dispute that NVIDIA loses track beyond direct customers, and in senate-s135 ('I don't know yet'). It also cuts against the negation in senate-s036 (Fleet Intelligence 'allows us to verify the identity and the location of our chip' at customers' customers), senate-s022 (reporting 'where our chips were being shipped to') and the reviewed tension with senate-s197 ('aware of our customers' customers' customers')."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "conflicted",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "NVIDIA cannot tell where its chips end up after they are sold.",
+   "verdict_on_negation": "conflicted",
+   "implies": "conflicted",
+   "ruling": "Huang's sworn record supports the negation in senate-s126 ('nearly impossible for a chip company several several layers down the supply chain'), in senate-q261, where Huang does not dispute that NVIDIA loses track beyond direct customers, and in senate-s135 ('I don't know yet'). It also cuts against the negation in senate-s036 (Fleet Intelligence 'allows us to verify the identity and the location of our chip' at customers' customers), senate-s022 (reporting 'where our chips were being shipped to') and the reviewed tension with senate-s197 ('aware of our customers' customers' customers').",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 7,
+   "found": 7,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 42212,
+  "output_tokens": 4275
+ },
+ "id": "c06",
+ "theme": "National security and export controls",
+ "title": "Can NVIDIA tell where its chips end up?",
+ "ran": "2026-12-04 00:21"
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try { var t = localStorage.getItem("theme-v2"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HuangJury — Jensen Under Oath</title>
+<meta name="description" content="Every major statement by NVIDIA CEO Jensen Huang across five recordings, verified to the second, compared against Huang’s own record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231c3f94%27/%3E%3Cpath d=%27M12 9l12 7-12 7z%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261204003041">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#mobile" aria-label="HuangJury, Jensen Under Oath: home"><b>HuangJury</b><span>Jensen Under Oath</span></a>
+    <nav class="modes" id="modes" aria-label="Ways to use this"></nav>
+    <button class="dl-btn" type="button" data-dl-open aria-haspopup="dialog" aria-label="Download dataset" title="Download dataset"><span aria-hidden="true">↓</span> <span class="dl-long">Download dataset</span><span class="dl-short">Dataset</span></button>
+    <button class="theme-btn" type="button" id="theme" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<div class="shell">
+  <main id="view"><div class="empty">Loading the record…</div></main>
+  <aside class="dock idle" id="dock" aria-label="Evidence player">
+    <div class="player-card">
+      <div class="player-frame">
+        <div id="yt"></div>
+        <div class="player-empty" id="player-empty"><div><b>Evidence player</b>Press any ▶ timecode to hear those exact seconds from the source video.</div></div>
+      </div>
+      <div class="now" id="now">
+        <div class="now-label"><span>Evidence player</span><span>nothing playing</span></div>
+      </div>
+    </div>
+    <p class="dock-note">Clips stop at the end of the quoted words. Use “Wider context” to hear what came before and after.</p>
+  </aside>
+</div>
+<script src="app.js?v=20261204003041"></script>
+<script src="mobile.js?v=20261204003041"></script>
+</body>
+</html>

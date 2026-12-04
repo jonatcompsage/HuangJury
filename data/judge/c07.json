@@ -1,0 +1,515 @@
+{
+ "claim": "NVIDIA has never sold chips to a customer it believed was diverting them to China.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s011",
+   "senate-s038",
+   "senate-s135",
+   "senate-s044",
+   "senate-s081",
+   "senate-s025",
+   "senate-s192",
+   "dwarkesh-s057",
+   "senate-s027",
+   "dwarkesh-s119",
+   "dwarkesh-s107",
+   "senate-s034",
+   "senate-s160",
+   "senate-s126",
+   "senate-s012",
+   "dwarkesh-s118",
+   "senate-s121",
+   "senate-s164",
+   "senate-s194",
+   "senate-s137",
+   "senate-s161",
+   "lex-s019",
+   "senate-s053",
+   "senate-s043",
+   "dwarkesh-s130",
+   "jre-s087",
+   "senate-s136",
+   "senate-s080",
+   "senate-s020",
+   "dwarkesh-s092",
+   "senate-s132",
+   "senate-s028",
+   "senate-s197"
+  ],
+  "qa": [
+   "senate-q015",
+   "senate-q017",
+   "senate-q007",
+   "senate-q021",
+   "senate-q023",
+   "senate-q161",
+   "dwarkesh-q053",
+   "dwarkesh-q061"
+  ],
+  "signals": {
+   "senate-s011": {
+    "dense": 0.818,
+    "bm25": 44.17,
+    "rank_dense": 1,
+    "rank_bm25": 1,
+    "nli_contra": 0.001,
+    "nli_entail": 0.974
+   },
+   "senate-s038": {
+    "dense": 0.718,
+    "bm25": 13.53,
+    "rank_dense": 3,
+    "rank_bm25": 4,
+    "nli_contra": 0.986,
+    "nli_entail": 0.0
+   },
+   "senate-s135": {
+    "dense": 0.69,
+    "bm25": 11.47,
+    "rank_dense": 7,
+    "rank_bm25": 12,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s044": {
+    "dense": 0.705,
+    "bm25": 8.49,
+    "rank_dense": 4,
+    "rank_bm25": 45,
+    "nli_contra": 0.124,
+    "nli_entail": 0.001
+   },
+   "senate-s081": {
+    "dense": 0.677,
+    "bm25": 10.13,
+    "rank_dense": 13,
+    "rank_bm25": 19,
+    "nli_contra": 0.434,
+    "nli_entail": 0.0
+   },
+   "senate-s025": {
+    "dense": 0.682,
+    "bm25": 9.45,
+    "rank_dense": 11,
+    "rank_bm25": 28,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "senate-s192": {
+    "dense": 0.702,
+    "bm25": 7.04,
+    "rank_dense": 5,
+    "rank_bm25": 77,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s057": {
+    "dense": 0.734,
+    "bm25": 6.86,
+    "rank_dense": 2,
+    "rank_bm25": 82,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s027": {
+    "dense": 0.664,
+    "bm25": 13.53,
+    "rank_dense": 22,
+    "rank_bm25": 3,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s119": {
+    "dense": 0.673,
+    "bm25": 11.7,
+    "rank_dense": 15,
+    "rank_bm25": 11,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s107": {
+    "dense": 0.694,
+    "bm25": 8.07,
+    "rank_dense": 6,
+    "rank_bm25": 51,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s034": {
+    "dense": 0.665,
+    "bm25": 10.23,
+    "rank_dense": 21,
+    "rank_bm25": 18,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "senate-s160": {
+    "dense": 0.687,
+    "bm25": 5.85,
+    "rank_dense": 8,
+    "rank_bm25": 129,
+    "nli_contra": 0.012,
+    "nli_entail": 0.0
+   },
+   "senate-s126": {
+    "dense": 0.682,
+    "bm25": 6.29,
+    "rank_dense": 10,
+    "rank_bm25": 105,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s012": {
+    "dense": 0.645,
+    "bm25": 24.43,
+    "rank_dense": 36,
+    "rank_bm25": 2,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s118": {
+    "dense": 0.67,
+    "bm25": 9.4,
+    "rank_dense": 17,
+    "rank_bm25": 29,
+    "nli_contra": 0.013,
+    "nli_entail": 0.0
+   },
+   "senate-s121": {
+    "dense": 0.679,
+    "bm25": 5.96,
+    "rank_dense": 12,
+    "rank_bm25": 122,
+    "nli_contra": 0.06,
+    "nli_entail": 0.0
+   },
+   "senate-s164": {
+    "dense": 0.67,
+    "bm25": 7.01,
+    "rank_dense": 18,
+    "rank_bm25": 79,
+    "nli_contra": 1.0,
+    "nli_entail": 0.0
+   },
+   "senate-s194": {
+    "dense": 0.672,
+    "bm25": 5.4,
+    "rank_dense": 16,
+    "rank_bm25": 159,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "senate-s137": {
+    "dense": 0.646,
+    "bm25": 9.11,
+    "rank_dense": 34,
+    "rank_bm25": 34,
+    "nli_contra": 0.158,
+    "nli_entail": 0.0
+   },
+   "senate-s161": {
+    "dense": 0.674,
+    "bm25": 2.23,
+    "rank_dense": 14,
+    "rank_bm25": 513,
+    "nli_contra": 0.18,
+    "nli_entail": 0.001
+   },
+   "lex-s019": {
+    "dense": 0.683,
+    "bm25": 2.75,
+    "rank_dense": 9,
+    "rank_bm25": 443,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s053": {
+    "dense": 0.654,
+    "bm25": 7.11,
+    "rank_dense": 27,
+    "rank_bm25": 75,
+    "nli_contra": 0.007,
+    "nli_entail": 0.001
+   },
+   "senate-s043": {
+    "dense": 0.65,
+    "bm25": 8.89,
+    "rank_dense": 32,
+    "rank_bm25": 39,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s130": {
+    "dense": 0.665,
+    "bm25": 5.34,
+    "rank_dense": 19,
+    "rank_bm25": 162,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "jre-s087": {
+    "dense": 0.656,
+    "bm25": 8.32,
+    "rank_dense": 25,
+    "rank_bm25": 49,
+    "nli_contra": 1.0,
+    "nli_entail": 0.0
+   },
+   "senate-s136": {
+    "expanded": true,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s080": {
+    "expanded": true,
+    "nli_contra": 0.578,
+    "nli_entail": 0.001
+   },
+   "senate-s020": {
+    "expanded": true,
+    "nli_contra": 0.984,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s092": {
+    "expanded": true,
+    "nli_contra": 0.307,
+    "nli_entail": 0.0
+   },
+   "senate-s132": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s028": {
+    "expanded": true,
+    "nli_contra": 0.21,
+    "nli_entail": 0.0
+   },
+   "senate-s197": {
+    "expanded": true,
+    "nli_contra": 0.003,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "At no time has NVIDIA sold chips to any customer that NVIDIA, at the time of sale, believed was diverting those chips to China.",
+   "negation": "On at least one occasion NVIDIA sold chips to a customer that NVIDIA believed was diverting chips to China.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "NVIDIA did not sell chips to any customer it believed was diverting, or would divert, chips to China.",
+     "kind": "state_of_mind"
+    },
+    {
+     "id": "E2",
+     "element": "This held at every point in time ('never'), including during the 2025 Megaspeed concerns.",
+     "kind": "timing"
+    },
+    {
+     "id": "E3",
+     "element": "The claim covers all NVIDIA chips, not only export-restricted chips.",
+     "kind": "quantity"
+    }
+   ],
+   "qualifiers": {
+    "negation": true,
+    "temporal": "'never': at all times, without limit",
+    "numeric": "none; universal ('a customer' meaning any customer)",
+    "modal": "'believed': turns on NVIDIA's state of mind at the time of sale, not on whether diversion actually occurred"
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Under oath Huang stated almost the exact proposition, hedged as a belief, and separately said NVIDIA does not sell to customers who divert or would divert.",
+    "evidence": [
+     "senate-s011",
+     "senate-s192",
+     "senate-s012",
+     "senate-s038"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "asserted",
+    "note": "Huang said NVIDIA's 2025 investigations did not lead it to believe Megaspeed was diverting, though Huang did not recall whether Commerce raised diversion concerns and said NVIDIA does not yet know Megaspeed's affiliates.",
+    "evidence": [
+     "senate-q007",
+     "senate-q021",
+     "senate-s027",
+     "senate-s161",
+     "senate-s080"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "asserted",
+    "note": "The sworn opening statement is limited to 'restricted chips', but Huang's later sworn answer ('we don't sell to customers who divert or would divert') is not so limited.",
+    "evidence": [
+     "senate-s011",
+     "senate-s192"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2025",
+    "what": "Commerce investigated Megaspeed. Huang said publicly there was no evidence of diversion. NVIDIA's own investigation did not lead it to believe Megaspeed diverted chips.",
+    "evidence": [
+     "senate-s160",
+     "senate-q007",
+     "senate-s028"
+    ]
+   },
+   {
+    "when": "Undated",
+    "what": "Megaspeed was placed on NVIDIA's no-sell list after it declined to let NVIDIA staff inspect boxes. NVIDIA says it still does not know the reason.",
+    "evidence": [
+     "senate-s053"
+    ]
+   },
+   {
+    "when": "2026-12-03 (sworn)",
+    "what": "Huang testified that, in Huang's belief, NVIDIA had not sold restricted chips to any customer it believed was diverting. Huang also said smuggling of computers containing NVIDIA chips is occurring downstream.",
+    "evidence": [
+     "senate-s011",
+     "senate-s020",
+     "senate-s034",
+     "senate-s192"
+    ]
+   }
+  ],
+  "verdict": "sustained",
+  "confidence": "medium",
+  "ruling": "Huang's sworn testimony affirms the claim almost word for word, though framed as Huang's belief and, in the opening statement, limited to restricted chips.",
+  "reasoning": "At the sworn Senate hearing on 3 Dec 2026, Huang stated: 'It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting or would divert chips to China.' Later in the same hearing Huang said 'we don't sell to customers who divert or would divert.' Huang's statements about smuggling (senate-s020), the indicted system-maker case (senate-s034) and the Blackwell reports (senate-s081) concern whether diversion happened downstream. They do not say that NVIDIA believed a direct customer was diverting when it sold to that customer, so the reviewed conflicts do not reach the belief-at-sale element. On Megaspeed, the one customer examined in detail, Huang consistently said NVIDIA did not believe it was diverting (senate-s012, senate-q007, senate-q021). Confidence is medium because the affirmation is hedged and self-serving, its opening version is scoped to restricted chips, and Huang could not say whether Commerce raised diversion concerns (senate-s161).",
+  "supports": [
+   {
+    "point": "Sworn near-verbatim statement of the claim.",
+    "evidence": [
+     "senate-s011"
+    ]
+   },
+   {
+    "point": "Sworn statement that NVIDIA knows its customers and does not sell to those who divert or would divert.",
+    "evidence": [
+     "senate-s192"
+    ]
+   },
+   {
+    "point": "Huang placed leakage downstream of NVIDIA's own shipments, at customers' customers' customers.",
+    "evidence": [
+     "senate-s038",
+     "senate-s034"
+    ]
+   },
+   {
+    "point": "Repeated sworn statements that NVIDIA did not believe Megaspeed was diverting, based on site visits and an investigation.",
+    "evidence": [
+     "senate-s012",
+     "senate-q007",
+     "senate-q021",
+     "senate-s027"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "The opening statement is hedged ('It is my belief') and limited to 'restricted chips', which is narrower than the claim.",
+    "evidence": [
+     "senate-s011"
+    ]
+   },
+   {
+    "point": "Huang did not recall whether Commerce raised diversion concerns about Megaspeed, which leaves open what NVIDIA had been told.",
+    "evidence": [
+     "senate-s161",
+     "senate-s160"
+    ]
+   },
+   {
+    "point": "Megaspeed was put on the no-sell list after refusing inspection, and NVIDIA does not know Megaspeed's affiliates or whether those relationships are real.",
+    "evidence": [
+     "senate-s053",
+     "senate-s080",
+     "senate-s025"
+    ]
+   },
+   {
+    "point": "Huang could not first describe a process for keeping chips from affiliates of no-sell customers, and called visibility several layers down 'nearly impossible'.",
+    "evidence": [
+     "senate-s135",
+     "senate-s136",
+     "senate-s126"
+    ]
+   },
+   {
+    "point": "Huang said under oath that computers containing NVIDIA chips are being smuggled, which reviewers flagged as in tension with Huang's confidence that chips are not diverted.",
+    "evidence": [
+     "senate-s020",
+     "senate-s192"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's words describe NVIDIA's asserted belief, not its documented knowledge at each sale. The record does not show when Megaspeed was placed on the no-sell list relative to the last sales to it, what Commerce communicated to NVIDIA in 2025, or what NVIDIA knew about Megaspeed's affiliates. Internal compliance records, sales and shipment logs, Commerce correspondence, and the results of NVIDIA's ongoing investigation would settle the claim."
+ },
+ "panel": {
+  "verdict": "sustained",
+  "confidence": "medium",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "sustained",
+    "confidence": "medium",
+    "ruling": "Huang's sworn testimony affirms the claim almost word for word, though framed as Huang's belief and, in the opening statement, limited to restricted chips."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "sustained",
+    "confidence": "medium",
+    "ruling": "In sworn testimony, Huang repeatedly asserts that NVIDIA has not sold to customers it believed were diverting chips to China (senate-s011, senate-s192), and nothing in Huang's record says otherwise. The assertion is hedged as a belief, is limited to \"restricted chips\", and sits alongside unresolved tensions about downstream diversion and Megaspeed's affiliates, so confidence is medium.",
+    "major_premise": "To sustain the claim, Huang's statements would need to assert, consistently, that NVIDIA did not sell chips to any customer it believed was diverting them to China. Statements acknowledging that NVIDIA sold to a customer while believing it was diverting would contradict it, and statements that pull both ways on that point would make it conflicted.",
+    "minor_premise": "Under oath, Huang states that \"It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting or would divert chips to China\" (senate-s011, grade A). Huang repeats this in substance with \"we don't sell to customers who divert or would divert\" (senate-s192) and places the leakage downstream at \"our customers, customers, customer\" (senate-s038). On Megaspeed, Huang says Huang \"did not believe\" Megaspeed was diverting (senate-s012, senate-s027, senate-q007), says NVIDIA found no evidence the concerns were substantiated (senate-q021), and says Megaspeed was put on no-sell after refusing inspection (senate-s053). Huang admits that smuggling of systems with NVIDIA chips occurs (senate-s020) and describes one diversion by a system maker's employees (senate-s034). Neither statement says NVIDIA sold to a customer it believed was diverting. The reviewed conflicts (senate-s020/s192, senate-s028/s034, senate-s025/s080, senate-s135/s136, senate-s126/s197) concern whether diversion occurred and how much NVIDIA can see downstream, not NVIDIA's belief at the point of sale. The sworn assertion is hedged (\"my belief\") and is scoped to \"restricted chips\", which is narrower than the claim's \"chips\"."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's sworn statements deny the negation, though in hedged terms: 'It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting' (senate-s011), and 'we don't sell to customers who divert or would divert' (senate-s192, also senate-s012, senate-s027). Huang's admissions that smuggling occurs downstream (senate-s020, senate-s034) and the open questions about Megaspeed's affiliates (senate-s080, senate-s135) concern what happened after sale, not what NVIDIA believed when it sold, so Huang's own words neither affirm the negation nor settle the underlying fact."
+   }
+  ],
+  "agreement": "2 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "sustained",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "NVIDIA has sold chips to at least one customer that it believed was diverting them to China.",
+   "verdict_on_negation": "not_established",
+   "implies": "not_established",
+   "ruling": "Huang's sworn statements deny the negation, though in hedged terms: 'It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting' (senate-s011), and 'we don't sell to customers who divert or would divert' (senate-s192, also senate-s012, senate-s027). Huang's admissions that smuggling occurs downstream (senate-s020, senate-s034) and the open questions about Megaspeed's affiliates (senate-s080, senate-s135) concern what happened after sale, not what NVIDIA believed when it sold, so Huang's own words neither affirm the negation nor settle the underlying fact.",
+   "consistent": false
+  },
+  "quotes": {
+   "quoted": 2,
+   "found": 2,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 44813,
+  "output_tokens": 5670
+ },
+ "id": "c07",
+ "theme": "National security and export controls",
+ "title": "Did NVIDIA sell to a customer it believed was diverting?",
+ "ran": "2026-12-04 00:21"
+}

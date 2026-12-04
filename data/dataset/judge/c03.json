@@ -1,0 +1,472 @@
+{
+ "claim": "Huang does recall some of the answers he said he could not recall, and chose not to give them.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s099",
+   "senate-s142",
+   "senate-s024",
+   "senate-s041",
+   "senate-s098",
+   "senate-s159",
+   "senate-s150",
+   "lex-s124",
+   "senate-s046",
+   "senate-s144",
+   "senate-s173",
+   "lex-s092",
+   "senate-s161",
+   "senate-s051",
+   "senate-s185",
+   "senate-s089",
+   "senate-s029",
+   "senate-s063",
+   "jre-s104",
+   "senate-s145",
+   "senate-s092",
+   "lex-s117",
+   "senate-s026",
+   "jre-s094",
+   "jre-s102",
+   "senate-s093",
+   "senate-s140"
+  ],
+  "qa": [
+   "senate-q193",
+   "jre-q028",
+   "senate-q074",
+   "senate-q200",
+   "senate-q185",
+   "senate-q260",
+   "senate-q224",
+   "senate-q272"
+  ],
+  "signals": {
+   "senate-s099": {
+    "dense": 0.664,
+    "bm25": 24.05,
+    "rank_dense": 2,
+    "rank_bm25": 2,
+    "nli_contra": 0.003,
+    "nli_entail": 0.001
+   },
+   "senate-s142": {
+    "dense": 0.632,
+    "bm25": 21.51,
+    "rank_dense": 5,
+    "rank_bm25": 11,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s024": {
+    "dense": 0.627,
+    "bm25": 22.39,
+    "rank_dense": 7,
+    "rank_bm25": 6,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s041": {
+    "dense": 0.651,
+    "bm25": 10.43,
+    "rank_dense": 3,
+    "rank_bm25": 37,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "senate-s098": {
+    "dense": 0.622,
+    "bm25": 21.51,
+    "rank_dense": 9,
+    "rank_bm25": 10,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s159": {
+    "dense": 0.618,
+    "bm25": 11.09,
+    "rank_dense": 12,
+    "rank_bm25": 31,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s150": {
+    "dense": 0.599,
+    "bm25": 20.58,
+    "rank_dense": 20,
+    "rank_bm25": 12,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "lex-s124": {
+    "dense": 0.62,
+    "bm25": 10.03,
+    "rank_dense": 11,
+    "rank_bm25": 42,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "senate-s046": {
+    "dense": 0.587,
+    "bm25": 21.75,
+    "rank_dense": 27,
+    "rank_bm25": 7,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s144": {
+    "dense": 0.634,
+    "bm25": 4.95,
+    "rank_dense": 4,
+    "rank_bm25": 235,
+    "nli_contra": 0.003,
+    "nli_entail": 0.001
+   },
+   "senate-s173": {
+    "dense": 0.593,
+    "bm25": 21.57,
+    "rank_dense": 24,
+    "rank_bm25": 9,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "lex-s092": {
+    "dense": 0.665,
+    "bm25": 1.71,
+    "rank_dense": 1,
+    "rank_bm25": 517,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s161": {
+    "dense": 0.579,
+    "bm25": 22.6,
+    "rank_dense": 36,
+    "rank_bm25": 5,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s051": {
+    "dense": 0.577,
+    "bm25": 24.64,
+    "rank_dense": 38,
+    "rank_bm25": 1,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "senate-s185": {
+    "dense": 0.612,
+    "bm25": 7.53,
+    "rank_dense": 13,
+    "rank_bm25": 111,
+    "nli_contra": 0.003,
+    "nli_entail": 0.001
+   },
+   "senate-s089": {
+    "dense": 0.611,
+    "bm25": 7.18,
+    "rank_dense": 14,
+    "rank_bm25": 126,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "senate-s029": {
+    "dense": 0.585,
+    "bm25": 12.45,
+    "rank_dense": 29,
+    "rank_bm25": 25,
+    "nli_contra": 0.01,
+    "nli_entail": 0.001
+   },
+   "senate-s063": {
+    "dense": 0.571,
+    "bm25": 23.57,
+    "rank_dense": 42,
+    "rank_bm25": 3,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "jre-s104": {
+    "dense": 0.629,
+    "bm25": 3.95,
+    "rank_dense": 6,
+    "rank_bm25": 321,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "senate-s145": {
+    "dense": 0.62,
+    "bm25": 3.33,
+    "rank_dense": 10,
+    "rank_bm25": 400,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s092": {
+    "dense": 0.602,
+    "bm25": 6.31,
+    "rank_dense": 17,
+    "rank_bm25": 170,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "lex-s117": {
+    "dense": 0.597,
+    "bm25": 10.53,
+    "rank_dense": 22,
+    "rank_bm25": 35,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s026": {
+    "dense": 0.583,
+    "bm25": 10.57,
+    "rank_dense": 31,
+    "rank_bm25": 34,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "jre-s094": {
+    "dense": 0.6,
+    "bm25": 7.81,
+    "rank_dense": 19,
+    "rank_bm25": 95,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "jre-s102": {
+    "dense": 0.609,
+    "bm25": 6.42,
+    "rank_dense": 16,
+    "rank_bm25": 166,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s093": {
+    "dense": 0.609,
+    "bm25": 4.15,
+    "rank_dense": 15,
+    "rank_bm25": 303,
+    "nli_contra": 0.003,
+    "nli_entail": 0.001
+   },
+   "senate-s140": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "At least some of the questions Huang answered with 'I don't recall' or similar were ones to which Huang in fact remembered the answer, and Huang deliberately withheld that answer.",
+   "negation": "Huang did not actually remember the answers to any of the questions Huang said Huang could not recall, or did not deliberately choose to withhold them.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "Huang said Huang could not recall the answers to certain questions",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "Huang in fact remembered at least some of those answers",
+     "kind": "state_of_mind"
+    },
+    {
+     "id": "E3",
+     "element": "Huang deliberately chose not to give those remembered answers",
+     "kind": "state_of_mind"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "none stated; the 'I don't recall' answers in the evidence come from the sworn Senate hearing of 2026-12-03",
+    "numeric": "'some': at least one such answer",
+    "modal": "'does recall' and 'chose' assert actual memory and intent"
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Huang's sworn testimony repeatedly answers questions with 'I don't recall' or 'Not that I recall', on topics including the clearance form and briefing, Megaspeed stop-ship timing, the 2022 SEC settlement, Commerce contacts and administration contacts.",
+    "evidence": [
+     "senate-s098",
+     "senate-s099",
+     "senate-s150",
+     "senate-s051",
+     "senate-s173",
+     "senate-s161",
+     "senate-s063",
+     "senate-s142",
+     "senate-s046",
+     "senate-s024"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "denied",
+    "note": "Huang says under oath that Huang does not recall these matters, and nowhere in the evidence does Huang say Huang actually remembered any of them; the shift from a flat 'No, sir.' to 'Not that I recall.' on the same question is a reviewed tension in certainty, not an admission of memory.",
+    "evidence": [
+     "senate-s140",
+     "senate-s142",
+     "senate-s173",
+     "senate-s098"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "not_addressed",
+    "note": "Huang never says Huang chose to withhold answers; when Gallego asserted that Huang had a 'conveniently poor memory', Huang deflected by saying NVIDIA is a very large company.",
+    "evidence": [
+     "senate-q193"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2026-12-03 (Senate hearing, earlier in Gallego's questioning)",
+    "what": "Asked whether anyone had suggested by 28 May 2025 that Alice Huang might be affiliated with Chinese intelligence, Huang answers 'No, sir.'",
+    "evidence": [
+     "senate-s140"
+    ]
+   },
+   {
+    "when": "2026-12-03 (Senate hearing, later, after the question is repeated and an oath warning is given)",
+    "what": "On the same subject Huang answers 'Not that I recall.'",
+    "evidence": [
+     "senate-s142"
+    ]
+   },
+   {
+    "when": "2026-12-03 (Senate hearing)",
+    "what": "Gallego asserts that Huang has a conveniently poor memory, and Huang replies that NVIDIA is a very large company with many things going on.",
+    "evidence": [
+     "senate-q193"
+    ]
+   }
+  ],
+  "verdict": "not_established",
+  "confidence": "medium",
+  "ruling": "Huang's own words show that Huang repeatedly said Huang could not recall, but they neither admit nor show that Huang actually remembered and withheld any answer. Whether Huang's memory lapses were genuine is a fact about Huang's state of mind that Huang's statements cannot settle.",
+  "reasoning": "The claim alleges Huang's actual memory and intent, which Huang's sworn 2026-12-03 Senate testimony addresses only by claiming lack of recall. Huang never concedes remembering any withheld answer. The closest point is the reviewed tension between senate-s140 ('No, sir.') and senate-s142 ('Not that I recall.'). That shows Huang's answer moving from certainty to hedged recollection, not that Huang recalled and concealed anything. Several answers mix partial recall with stated gaps, such as dating awareness of the Megaspeed investigation to 'sometime in 2024' and believing Teeter contacted Commerce. These show Huang giving what Huang says Huang remembers, not withholding it. Gallego's accusation of a 'conveniently poor memory' is not evidence, and Huang's deflecting reply neither admits nor denies it.",
+  "supports": [
+   {
+    "point": "On whether anyone had suggested Alice Huang might be linked to Chinese intelligence, Huang's sworn answer changed from a flat 'No, sir.' to 'Not that I recall.' after repetition and an oath warning, a reviewed tension in how Huang characterised Huang's own knowledge.",
+    "evidence": [
+     "senate-s140",
+     "senate-s142"
+    ]
+   },
+   {
+    "point": "Huang can date awareness of the Commerce investigation to 'sometime in 2024' while saying 'I don't recall', showing that some memory existed behind the non-answer.",
+    "evidence": [
+     "senate-s046"
+    ]
+   },
+   {
+    "point": "Asked about a 'conveniently poor memory', Huang deflected rather than affirming that the lapses were genuine.",
+    "evidence": [
+     "senate-q193"
+    ]
+   },
+   {
+    "point": "Huang did not go back and check Huang's clearance records before the Senate hearing.",
+    "evidence": [
+     "senate-s159"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Every relevant sworn answer states a lack of recall, and Huang nowhere admits remembering an answer Huang declined to give.",
+    "evidence": [
+     "senate-s098",
+     "senate-s099",
+     "senate-s150",
+     "senate-s051",
+     "senate-s173",
+     "senate-s161",
+     "senate-s063"
+    ]
+   },
+   {
+    "point": "Where Huang does remember part of a matter, Huang states it: seeing a video, the year 2024, and Teeter contacting Commerce.",
+    "evidence": [
+     "senate-s099",
+     "senate-s046",
+     "senate-s024"
+    ]
+   },
+   {
+    "point": "Huang offered a reason for the gaps, namely that NVIDIA is a very large company with many things going on, and that 'a lot of things have happened at NVIDIA'.",
+    "evidence": [
+     "senate-q193",
+     "senate-s173"
+    ]
+   },
+   {
+    "point": "Huang affirmed under oath that a recollection-based answer was 'my recollection'.",
+    "evidence": [
+     "senate-q185"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements cannot show whether Huang's lack of recall was genuine. That would require evidence outside Huang's words: contemporaneous emails, messages, calendars or notes showing Huang received the relevant information (for example, the Megaspeed stop-ship notice, Commerce communications, the security briefing, the 2022 SEC settlement, or warnings about Alice Huang), testimony from Teeter or other NVIDIA staff about what they told Huang, and the House hearing transcript for comparison with the Senate answers."
+ },
+ "panel": {
+  "verdict": "not_established",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's own words show that Huang repeatedly said Huang could not recall, but they neither admit nor show that Huang actually remembered and withheld any answer. Whether Huang's memory lapses were genuine is a fact about Huang's state of mind that Huang's statements cannot settle."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "not_established",
+    "confidence": "high",
+    "ruling": "The claim alleges a fact about Huang's actual memory and intent, and Huang's own words contain only professed non-recollection, never an admission of withholding. The shift between senate-s140 and senate-s142 and the deflection in senate-q193 do not settle whether Huang recalled more than Huang said.",
+    "major_premise": "To sustain the claim, Huang's own statements would need to show that Huang in fact remembered matters Huang said could not be recalled and chose to withhold them, for example an admission of withholding, or a later answer giving the detail Huang earlier said was not recalled. Statements consistently showing genuine lack of memory would not prove the opposite, because the claim alleges a fact about Huang's state of mind.",
+    "minor_premise": "Huang repeatedly says under oath that Huang does not recall: the security briefing (senate-s099), filling out the clearance form (senate-s098), when Huang learned of the Megaspeed stop-ship (senate-s150, senate-s051), whether Commerce raised concerns (senate-s161), the 2022 SEC settlement (senate-s173), and contacts during the 11 days (senate-s063). The record shows one shift. A flat 'No, sir' in senate-s140 became 'Not that I recall' in senate-s142 after a perjury warning. The flat 'No, sir' is a denial, not a recollection that was later withheld, so this shift does not show withheld memory. Senate-s046 gives 'I don't recall, but it was sometime in 2024', which is a partial recollection rather than a concealed one. When Gallego says Huang has a 'conveniently poor memory' (senate-q193), Huang deflects without admitting anything. No statement admits remembering and choosing not to answer."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's sworn record consistently states lack of recollection (senate-s099, senate-s150, senate-s173, senate-s063), and Huang meets the suggestion of a 'conveniently poor memory' only by deflecting (senate-q193). The shift from a flat 'No, sir' (senate-s140) to 'Not that I recall' (senate-s142) is a reviewed tension, but Huang's own words neither show nor rule out what Huang actually remembers, so the negation cannot be settled from this record."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "not_established",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "Huang does not recall any of the answers Huang said Huang could not recall, and did not choose to withhold them.",
+   "verdict_on_negation": "not_established",
+   "implies": "not_established",
+   "ruling": "Huang's sworn record consistently states lack of recollection (senate-s099, senate-s150, senate-s173, senate-s063), and Huang meets the suggestion of a 'conveniently poor memory' only by deflecting (senate-q193). The shift from a flat 'No, sir' (senate-s140) to 'Not that I recall' (senate-s142) is a reviewed tension, but Huang's own words neither show nor rule out what Huang actually remembers, so the negation cannot be settled from this record.",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 5,
+   "found": 5,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 30848,
+  "output_tokens": 4024
+ },
+ "id": "c03",
+ "theme": "Huang’s own conduct",
+ "title": "Did Huang recall more than he said?",
+ "ran": "2026-12-04 00:19"
+}
