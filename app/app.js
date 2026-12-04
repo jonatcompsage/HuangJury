@@ -1284,3 +1284,14 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
     $("#view").innerHTML = `<div class="panel"><h2>Could not load the data</h2><p class="lede">This app needs to be served over http so it can read <span class="mono">data/data.json</span>. From the project folder run <span class="mono">./run_app.sh</span> and open the address it prints.</p><p class="small muted">${esc(err.message)}</p></div>`;
   }
 })();
+
+/* ---- Feedback: the header button opens a small popup with the address to write to ---- */
+const Feedback = {
+  open() { $("#fbpop").hidden = false; $("#fbpop [data-fb-close]").focus(); },
+  close() { if ($("#fbpop").hidden) return; $("#fbpop").hidden = true; $("#feedback").focus(); },
+};
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#feedback")) { Feedback.open(); return; }
+  if (e.target.id === "fbpop" || e.target.closest("[data-fb-close]")) Feedback.close();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") Feedback.close(); });
