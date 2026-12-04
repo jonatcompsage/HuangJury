@@ -1,12 +1,12 @@
 # HuangJury — Jensen Under Oath
 
-**Live site:** https://jonatcompsage.github.io/HuangJury/
+**Not currently published.** The repository is private and the GitHub Pages site was taken down on 2026-12-04. The site is static, so it can be hosted anywhere that serves the `app/` folder.
 
 What NVIDIA CEO Jensen Huang said under oath to the U.S. Senate Banking Committee on 3 December 2026,
 set against four earlier public appearances: every statement with its verbatim quote and a link to the
 second, graded for consistency with the rest, with the questions, the answers and the conflicts.
 
-- The site is static: the `app/` folder is everything it needs. `./publish_site.sh` publishes it.
+- The site is static: the `app/` folder is everything it needs. `./publish_site.sh` pushes it to a `gh-pages` branch, for use if GitHub Pages is turned on again.
 - No keys are stored in this repository. Two optional steps need one: step 02 (`SUPADATA_API_KEY`) and
   step 12, the Judge's rulings (`ANTHROPIC_API_KEY`). Everything else runs locally.
 - Full transcripts are published for the sworn hearing only. For the three podcasts and the keynote the
