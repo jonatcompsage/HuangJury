@@ -1066,3 +1066,11 @@ html, body { overflow-x: clip; }
   .top-in .theme-btn, .top-in .fb-btn { width: 34px; }
 }
 @media (max-width: 345px) { .top-in .mode { padding: 7px 5px; font-size: 12.5px; } .top-in .modes { gap: 3px; } }
+
+/* Analyze and Judge, phone on its side: the small player is anchored at the higher of the two places it used to
+   sit. Pinned to the bottom edge it rode up and down with the browser's toolbars, and at the low point part of the
+   video was cut off. Its bottom edge is now fixed at the height of the screen with the toolbars showing (100svh,
+   which never changes), measured from the top, so it stays put and is always whole. */
+@media (orientation: landscape) and (max-height: 600px) {
+  body:not(.mview) .dock { top: 100svh; bottom: auto; transform: translateY(-100%); }
+}
