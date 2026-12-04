@@ -1,0 +1,114 @@
+{
+ "method": "Jensen voice detector (seed: sworn opening statement) + logistic regression + Viterbi; others named from registry / speakers.manual.json",
+ "detector": {
+  "voices_found": 8,
+  "voice_clusters": [
+   {
+    "seconds": 1069,
+    "jensen_vote": 1.0,
+    "cohort_z": 2.91,
+    "decision": "jensen (by content hints)",
+    "hint_units": 46,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 775,
+    "jensen_vote": 0.84,
+    "cohort_z": 2.36,
+    "decision": "jensen (by content hints)",
+    "hint_units": 22,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 768,
+    "jensen_vote": 0.08,
+    "cohort_z": 0.99,
+    "decision": "other"
+   },
+   {
+    "seconds": 763,
+    "jensen_vote": 0.83,
+    "cohort_z": 2.29,
+    "decision": "jensen (by content hints)",
+    "hint_units": 30,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 687,
+    "jensen_vote": 0.83,
+    "cohort_z": 1.96,
+    "decision": "jensen (by content hints)",
+    "hint_units": 32,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 528,
+    "jensen_vote": 0.86,
+    "cohort_z": 2.23,
+    "decision": "jensen (by content hints)",
+    "hint_units": 14,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 524,
+    "jensen_vote": 0.95,
+    "cohort_z": 2.83,
+    "decision": "jensen (by content hints)",
+    "hint_units": 14,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 368,
+    "jensen_vote": 0.66,
+    "cohort_z": 2.08,
+    "decision": "jensen (by content hints)",
+    "hint_units": 9,
+    "hint_jensen_share": 1.0
+   }
+  ],
+  "train_units": {
+   "jensen": 824,
+   "other": 147,
+   "undecided": 0,
+   "from_content_hints": 167
+  }
+ },
+ "manual_review": {
+  "blocks": 21,
+  "overrides": 34,
+  "voice_label_flipped_by_review": 24,
+  "units_split": 0
+ },
+ "speakers": {
+  "Jensen Huang": {
+   "seconds": 5615.4,
+   "share": 0.863,
+   "units": 1417
+  },
+  "Video narration": {
+   "seconds": 842.8,
+   "share": 0.13,
+   "units": 204
+  },
+  "Robot / demo voice": {
+   "seconds": 26.3,
+   "share": 0.004,
+   "units": 17
+  },
+  "Guest: Peter Steinberger": {
+   "seconds": 12.2,
+   "share": 0.002,
+   "units": 2
+  },
+  "Announcer": {
+   "seconds": 4.4,
+   "share": 0.001,
+   "units": 1
+  },
+  "Other voice": {
+   "seconds": 3.8,
+   "share": 0.001,
+   "units": 4
+  }
+ }
+}

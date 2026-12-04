@@ -1,0 +1,3560 @@
+{
+ "statement_pairs": [
+  {
+   "n": 254,
+   "group": "C",
+   "nli_contradiction": 0.0,
+   "similarity": 0.839,
+   "a": {
+    "sid": "jre-s062",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says that in 2012 NVIDIA became convinced it had to put everything into deep learning and help create the AI industry.",
+    "quote": "we were convinced that we had to put everything into this and help create this industry because we're going to solve a whole bunch of interesting problems. And that was in 2012.",
+    "context": "Huang's account of NVIDIA's bet on AI",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "gtc-s066",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says NVIDIA has gone from being a chip company to an AI infrastructure company that now builds entire AI factories.",
+    "quote": "NVIDIA went from a chip company to an AI factory company, or AI infrastructure company, AI computing company, these systems. And now we're building entire AI factories.",
+    "context": "Introducing the Omniverse DSX platform for designing gigawatt AI factories as digital twins",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   }
+  },
+  {
+   "n": 255,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.784,
+   "a": {
+    "sid": "jre-s078",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA competed against some 30 other 3D graphics companies by building its chip for a single application, video games.",
+    "quote": "One, instead of building a 3D graphics chip for every 3D graphics application, we decided to build a 3D graphics chip for one application.",
+    "context": "Rogan asks what NVIDIA did that changed 3D graphics",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s121",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's chips are used across the world, including by Chinese companies.",
+    "quote": "NVIDIA's chips are used across the world, and some of it is used by Chinese companies as well.",
+    "context": "Kim asks whether he can say for certain whether NVIDIA chips have been used by Chinese models like DeepSeek for distillation campaigns and training",
+    "type": "admission",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 256,
+   "group": "A",
+   "nli_contradiction": 0.008,
+   "similarity": 0.776,
+   "a": {
+    "sid": "jre-s099",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says there is nothing inconsistent about being a leader and being vulnerable, and that NVIDIA does not need him to be a genius who is right all the time.",
+    "quote": "But I think there's nothing inconsistent with being a leader and being vulnerable. You know, the company doesn't need me to be a genius right all along, right all the time,",
+    "context": "Rogan contrasts him with founders who rewrite history to make themselves geniuses; paragraph is labelled Joe Rogan but these words are Huang's",
+    "type": "value",
+    "topic": "leadership-management"
+   },
+   "b": {
+    "sid": "senate-s110",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not think he is irreplaceable, and that NVIDIA's succession philosophy rests on a deep bench of expertise.",
+    "quote": "I do not. I'm very proud of the organization that we have built. Our succession planning philosophy is based on large pool of deep bench of great expertise.",
+    "context": "Warnock: 'Do you think you're irreplaceable, Mr. Huang?' He adds that 'No one is irreplaceable' (senate-0331)",
+    "type": "position",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 257,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.776,
+   "a": {
+    "sid": "dwarkesh-s038",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA had not made large outside investments at the time and did not realize it needed to, because he assumed AI labs could simply raise venture capital like other companies.",
+    "quote": "We never invested outside the company at the time and not that much. And we didn't realize we needed to. You know, I always thought that they could just go raise VCs for God's sakes, like all companies do.",
+    "context": "Patel asks whether the obstacle to investing earlier was cash",
+    "type": "admission",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s018",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says that, having devoted himself to engineering and building a business, he did not see NVIDIA's place in geopolitics clearly enough until recently.",
+    "quote": "I've been devoted to engineering and building a business and did not see clearly enough until recently NVIDIA's place in geopolitics.",
+    "context": "Close of opening statement",
+    "type": "admission",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 258,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.776,
+   "a": {
+    "sid": "dwarkesh-s120",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States benefits from selling chips to China through technology leadership, developers working on the American tech stack, and their AI models diffusing to the rest of the world on that stack.",
+    "quote": "Don't forget, we get the benefit of American technology leadership. We get the benefit of developers working on the American tech stack. We get the benefit as those AI models diffuse out into the rest of the world.",
+    "context": "Same answer on why more compute for China is acceptable",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s187",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says that when American technology companies win business around the world it lowers costs and improves technology for American companies, creates American jobs, re-industrialises U.S. manufacturing and enhances national security.",
+    "quote": "We reduce the cost for American companies. We also enhance the technology for American companies. We create more jobs in America. We re-industrialize manufacturing in the United States. It enhances our national security.",
+    "context": "Close of his answer to Cramer on why selling outside the United States helps rather than harms American customers",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 259,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.768,
+   "a": {
+    "sid": "dwarkesh-s038",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA had not made large outside investments at the time and did not realize it needed to, because he assumed AI labs could simply raise venture capital like other companies.",
+    "quote": "We never invested outside the company at the time and not that much. And we didn't realize we needed to. You know, I always thought that they could just go raise VCs for God's sakes, like all companies do.",
+    "context": "Patel asks whether the obstacle to investing earlier was cash",
+    "type": "admission",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s153",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's board did not ask him directly about his relationships until recently, and that he did not volunteer the information before then.",
+    "quote": "The board did not ask me directly until recently, and I did not volunteer it before that.",
+    "context": "Ricketts: 'So did the board ask you directly and you told them no, you were not?'",
+    "type": "factual_claim",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 260,
+   "group": "A",
+   "nli_contradiction": 0.02,
+   "similarity": 0.767,
+   "a": {
+    "sid": "dwarkesh-s113",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says an AI chip is not comparable to enriched uranium: it is a chip, and one that China can make itself.",
+    "quote": "It's a chip and it's a chip that they can make themselves.",
+    "context": "Patel says the U.S. has the most nuclear weapons but still does not send enriched uranium abroad; Huang replies 'We're not enriched uranium'",
+    "type": "factual_claim",
+    "topic": "china-capability"
+   },
+   "b": {
+    "sid": "senate-s071",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says AI capability does not come from the mere existence of a chip but from very large-scale AI supercomputers: AI is effective when computing is brought to bear at large scale.",
+    "quote": "Artificial intelligence is effective not just by the existence of a chip that does computation and math. It is effective when the large scale of computing is put to bear.",
+    "context": "Sen. Tillis asks what Americans should know about the risk from smuggled chips combined with AI that could break current cryptography; the answer is cut off",
+    "type": "position",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 261,
+   "group": "B",
+   "nli_contradiction": 0.999,
+   "similarity": 0.743,
+   "a": {
+    "sid": "senate-s055",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not know the details of when, or whether, BIS or the Commerce Department was told about NVIDIA's concerns over Megaspeed and its decision to stop selling to it.",
+    "quote": "I don't know the details of that sir.",
+    "context": "Rounds notes that Commerce did not put Megaspeed on its own list for about 18 months and asks when BIS or Commerce was made aware of NVIDIA's concerns",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   },
+   "b": {
+    "sid": "senate-s206",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is having conversations with both the Department of Justice and the SEC.",
+    "quote": "We have conversations with the DOJ. We have conversations with the SEC.",
+    "context": "Warren asks whether DOJ has asked NVIDIA for information even though he has not been interviewed",
+    "type": "admission",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 262,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.76,
+   "a": {
+    "sid": "dwarkesh-s107",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang rejects as a 'loser premise' the idea that NVIDIA would lose the Chinese market to domestic chips even if it were allowed to compete there.",
+    "quote": "The premise that even if we competed in China, that we're going to lose that market anyways. You're not talking to somebody who woke up a loser. And that loser attitude, that loser premise makes no sense to me.",
+    "context": "Same answer on whether selling to China would create durable lock-in",
+    "type": "self_description",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s012",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says diversion is unacceptable and will not be tolerated, and that he did not believe NVIDIA's customer Megaspeed was diverting chips to China.",
+    "quote": "Diversion is not acceptable and will not be tolerated. I did not believe Megaspeed was diverting chips to China.",
+    "context": "Opening statement",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 263,
+   "group": "A",
+   "nli_contradiction": 1.0,
+   "similarity": 0.725,
+   "a": {
+    "sid": "jre-s069",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he argued NVIDIA should stop pursuing its flawed technology even though it did not yet know what the right strategy was.",
+    "quote": "I eventually advocated for, we don't know what the right strategy is, but we know what the wrong technology is. So let's stop doing it the wrong way.",
+    "context": "Huang on the 1995 decision to abandon NVIDIA's first architecture",
+    "type": "self_description",
+    "topic": "leadership-management"
+   },
+   "b": {
+    "sid": "senate-s150",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked when he talked to Alice Huang about why NVIDIA banned her company, Huang says he does not recall when he was told that Megaspeed had been put on stop-ship.",
+    "quote": "I don't recall when I was told that the company was put on stock ship.",
+    "context": "Gallego: 'When did you talk to Alice Huang about why her company got banned by your company?' Huang does not say whether he discussed it with her ('stock ship' is the transcript's rendering of 'stop ship')",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 264,
+   "group": "B",
+   "nli_contradiction": 0.985,
+   "similarity": 0.773,
+   "a": {
+    "sid": "senate-s099",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he recalls seeing a video in connection with his security clearance but does not recall receiving a briefing on what he had to do to keep it.",
+    "quote": "Recall seeing a video, but I don't recall right and in that I did not recall a briefing.",
+    "context": "Cortez Masto: 'There's a briefing that comes after you receive that clearance ... isn't that correct?' He repeats to Sen. Blunt Rochester that he recalls 'watching a video a long time ago' (senate-0505)",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   },
+   "b": {
+    "sid": "senate-s159",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he did not go back and check his security-clearance records after the House hearing, that he held the clearance in order to visit a couple of labs commissioning new computers, and that he has no regular access to national-security information nor recalls ever having had any.",
+    "quote": "No, and the reason why I had security was so that I could visit a couple of labs that were commissioning the some new computers that we were part of. And I'm not privily, I don't have access, I don't have regular access nor do I remember having any access of national security information.",
+    "context": "Blunt Rochester notes he told the House he could not recall his clearance level, training or whether he reported foreign contacts, and asks whether he went back and checked his records before this hearing",
+    "type": "admission",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 265,
+   "group": "A",
+   "nli_contradiction": 0.024,
+   "similarity": 0.766,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s076",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's business relationship with Megaspeed was managed by his business team, not by him, for the entire time.",
+    "quote": "The business relationship was managed by my business team. I can assure you that was clearly the case the entire time.",
+    "context": "Van Hollen asks whether he agrees that a sexual relationship with a big recipient of NVIDIA chips is not normal; asked just before whether he stands by calling the interactions 'normal and not unusual', Huang says he did not share that he had sex with her (senate-0208)",
+    "type": "denial",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 266,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.767,
+   "a": {
+    "sid": "gtc-s011",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says NVIDIA's relationship with cloud service providers is essentially one of bringing customers to them: NVIDIA integrates its libraries into software companies' workloads and then lands those customers on the clouds.",
+    "quote": "Our relationship with cloud service providers are essentially us bringing customers to them. We integrate our libraries, we accelerate workloads, and we land those customers in the clouds.",
+    "context": "Cloud-partner slides; he adds that cloud providers 'are always asking us to land the next customer on their cloud'",
+    "type": "position",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s122",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says Megaspeed is a customer of a customer of NVIDIA, that NVIDIA knows its direct customers, which are computer makers, and that it is increasingly vetting its customers' customers as well.",
+    "quote": "Well, first of all, Megaspeed is a customer of a customer of ours. We know our customers, which are computer makers. Increasingly, we are vetting also our customers' customers.",
+    "context": "Kim asks what vetting NVIDIA did before Megaspeed joined as a cloud partner in November 2023",
+    "type": "factual_claim",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 267,
+   "group": "A",
+   "nli_contradiction": 0.999,
+   "similarity": 0.717,
+   "a": {
+    "sid": "dwarkesh-s022",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA assigns a very large number of its own engineers to AI labs to optimize their software stacks, because nobody knows NVIDIA's architecture better than NVIDIA.",
+    "quote": "The number of engineers we have assigned to these AI labs is insane. Working with them, optimizing their stack. And the reason for that is because nobody knows our architecture better than we do.",
+    "context": "Patel asks whether CUDA's advantages matter to big customers who can build their own software stack",
+    "type": "factual_claim",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s195",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says knowing the end users is a very complicated problem and that NVIDIA does not have a system that enables it to do so.",
+    "quote": "knowing the end users is a very complicated problem. We don't have a system that enables that to happen.",
+    "context": "McCormick asks whether NVIDIA has a system that gives him confidence Chinese entities accessing cloud capacity in Singapore and Malaysia are not on the Entity List",
+    "type": "admission",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 268,
+   "group": "A",
+   "nli_contradiction": 0.998,
+   "similarity": 0.717,
+   "a": {
+    "sid": "lex-s062",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA has done tens or hundreds of billions of dollars of business with TSMC over three decades without having a contract.",
+    "quote": "Three decades. I don't know how many tens, hundreds of billions of dollars of business we've done through them and we don't have a contract.",
+    "context": "Fridman notes the trust and human relationships behind NVIDIA's dependence on TSMC",
+    "type": "factual_claim",
+    "topic": "supply-chain-taiwan"
+   },
+   "b": {
+    "sid": "senate-s149",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he was not made aware that Megaspeed was on NVIDIA's stop-ship list until some time after it happened.",
+    "quote": "I wasn't made aware of them being on the stop ship until sometime later.",
+    "context": "Gallego asks whether, during the affair, he ever spoke to Alice Huang about NVIDIA having banned her company from buying chips",
+    "type": "factual_claim",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 269,
+   "group": "A",
+   "nli_contradiction": 0.127,
+   "similarity": 0.768,
+   "a": {
+    "sid": "dwarkesh-s042",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's philosophy is to do as much as needed and as little as possible, concentrating on computing-platform work that he believes would not get done if NVIDIA did not do it.",
+    "quote": "This is a philosophy of the company and I think it's wise. We should do as much as needed, as little as possible. And what that means is the work that we do with building our computing platform, if we don't do it, I genuinely believe it doesn't get done.",
+    "context": "Patel asks why NVIDIA, with all its cash, does not become a cloud or hyperscaler itself",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s110",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not think he is irreplaceable, and that NVIDIA's succession philosophy rests on a deep bench of expertise.",
+    "quote": "I do not. I'm very proud of the organization that we have built. Our succession planning philosophy is based on large pool of deep bench of great expertise.",
+    "context": "Warnock: 'Do you think you're irreplaceable, Mr. Huang?' He adds that 'No one is irreplaceable' (senate-0331)",
+    "type": "position",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 270,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.774,
+   "a": {
+    "sid": "jre-s077",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says what makes NVIDIA special is that its people start from first principles, learn the best known art and re-implement it in ways never done before.",
+    "quote": "what makes NVIDIA special today is that the people that are there are able to start from first principles, learn best known art, but re-implement it in a way that's never been done before.",
+    "context": "Huang on how NVIDIA reinvented 3D graphics",
+    "type": "promotion",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s189",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the lessons he has learned make him a better CEO than he was before and that he will take NVIDIA to new heights.",
+    "quote": "I'm a better CEO going forward than I was before. I will take the company to new heights.",
+    "context": "Sen. Moreno asks him to tell the American people plainly what he will do differently and why they should have confidence in him and his company",
+    "type": "self_description",
+    "topic": "leadership-management"
+   }
+  },
+  {
+   "n": 271,
+   "group": "A",
+   "nli_contradiction": 0.056,
+   "similarity": 0.756,
+   "a": {
+    "sid": "jre-s054",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says the United States needs frontier AI because it wants to be the world leader, while other countries do not need frontier AI and will be well served by older generations of AI.",
+    "quote": "You don't need frontier AI like we need frontier AI because we want to be the world leader. But for every single country, everybody, I think the capability to elevate everybody's knowledge and capability and intelligence, that day is coming.",
+    "context": "Huang on whether AI will be available only to nations with vast resources",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s166",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says American companies should be allowed to sell older generations of technology around the world to compete for and win the AI infrastructure layer.",
+    "quote": "However, the older generations, we should let American companies go around the world to compete and win the AI infrastructure layer.",
+    "context": "Same answer to Banks: each new generation should go to U.S. companies first",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 272,
+   "group": "A",
+   "nli_contradiction": 0.843,
+   "similarity": 0.724,
+   "a": {
+    "sid": "dwarkesh-s123",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Asked to acknowledge that selling chips to China carries a security cost, Huang responds that the cost of not selling is conceding the world's second-largest market so that Chinese chip makers gain scale and build their own ecosystem.",
+    "quote": "I will also tell you the potential cost is we allow one of the most important layers of the AI stack, the chip layer, to concede an entire market, the second largest market in the world, so that they could develop scale, so that they could develop their own ecosystem",
+    "context": "Patel asks him, leaving benefits aside, to acknowledge that helping China reach Mythos-level cyber capability sooner is a potential cost; Huang does not say yes or no",
+    "type": "position",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s078",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked why NVIDIA sold chips to Megaspeed while American companies were clamouring for them, Huang says America is a large part of the world's computing market but not all of it.",
+    "quote": "America represents a large, large part of the world's computing market it doesn't represent a hundred percent of the world's computing market",
+    "context": "Van Hollen: 'why did NVIDIA choose to sell these chips to Megaspeed and its affiliates when you had all these American companies wanting the same chips?'",
+    "type": "position",
+    "topic": "customers-investments"
+   }
+  },
+  {
+   "n": 273,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.773,
+   "a": {
+    "sid": "jre-s054",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says the United States needs frontier AI because it wants to be the world leader, while other countries do not need frontier AI and will be well served by older generations of AI.",
+    "quote": "You don't need frontier AI like we need frontier AI because we want to be the world leader. But for every single country, everybody, I think the capability to elevate everybody's knowledge and capability and intelligence, that day is coming.",
+    "context": "Huang on whether AI will be available only to nations with vast resources",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s003",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says America must win the global AI competition, which he calls imperative for U.S. national security and economic prosperity.",
+    "quote": "America must win the global AI competition. This is imperative for our national security and our economic prosperity.",
+    "context": "Opening statement, introducing the principles that guide his thinking on America's AI leadership",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 274,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.773,
+   "a": {
+    "sid": "dwarkesh-s106",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's market share is growing, not decreasing.",
+    "quote": "We have to keep innovating. And, you know, as you probably know, our share is growing, not decreasing.",
+    "context": "Patel says U.S. labs use NVIDIA and still adopt other accelerators, so Chinese labs could do the same after buying NVIDIA chips",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s104",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA continuously adds board members as it evolves, and that its board is serious about succession planning but does not use heir-apparent designation.",
+    "quote": "We are continuously adding members to our corporate board as we evolve as a company. But I just want to say that our corporate board is serious about succession planning. It's just that we don't use this system called heir apparent designation.",
+    "context": "Hagerty gives NVIDIA's board an 'F' on succession planning and asks whether Huang plans to add directors or change the governance structure; Huang says the philosophy is 'leadership development and deep bench'",
+    "type": "position",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 275,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.773,
+   "a": {
+    "sid": "dwarkesh-s093",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says that if the next few years are critical for AI, the priority should be making sure all of the world's AI models are built on the American tech stack.",
+    "quote": "If the critical years, the next critical years is critical, then we have to make sure that all of the world's AI models are built on American tech stack. These critical years.",
+    "context": "Patel says the next few years matter because models will be able to carry out cyber attacks",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s003",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says America must win the global AI competition, which he calls imperative for U.S. national security and economic prosperity.",
+    "quote": "America must win the global AI competition. This is imperative for our national security and our economic prosperity.",
+    "context": "Opening statement, introducing the principles that guide his thinking on America's AI leadership",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 276,
+   "group": "A",
+   "nli_contradiction": 0.107,
+   "similarity": 0.76,
+   "a": {
+    "sid": "dwarkesh-s044",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not become a cloud provider because the world already has many clouds and someone else will build them if NVIDIA does not.",
+    "quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "context": "Direct answer to why NVIDIA does not become a hyperscaler",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s191",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked to commit that NVIDIA will refuse to sell to customers that take tax incentives to build U.S. data centres, Huang says that as described he would clearly say yes, but that he does not understand all the nuances.",
+    "quote": "The way you described it, I would clearly say yes. However, I don't understand all the nuances of it.",
+    "context": "Moreno asks for a yes or no under oath; by the end of the exchange Huang says 'I'm delighted to consider it' and to partner with him (senate-0631)",
+    "type": "commitment",
+    "topic": "energy-infrastructure"
+   }
+  },
+  {
+   "n": 277,
+   "group": "A",
+   "nli_contradiction": 0.013,
+   "similarity": 0.757,
+   "a": {
+    "sid": "lex-s081",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is not in the market-share business because almost everything its growth depends on does not yet exist, which makes the opportunity hard for shareholders to imagine.",
+    "quote": "Now, NVIDIA is not in the market share business. Almost everything that I just talked about don't exist. That's the part that's hard.",
+    "context": "Explaining why outsiders struggle to see NVIDIA's growth",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s174",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he is aware of 'SEC discussions' involving NVIDIA but does not know the details.",
+    "quote": "I'm aware that there's SEC discussions. I don't know the details of it.",
+    "context": "Alsobrooks: 'can you confirm then that the SEC has an active investigation into NVIDIA's accounting practices?'",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 278,
+   "group": "A",
+   "nli_contradiction": 0.01,
+   "similarity": 0.757,
+   "a": {
+    "sid": "dwarkesh-s047",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says his aim is for AI to reach as many industries and countries as possible so that the planet is built on AI and on the American tech stack.",
+    "quote": "I want AI to be able to connect with as many industries as possible, as many countries as possible, and make it possible for the planet to be built on AI and to be built on the American tech stack.",
+    "context": "Explaining why NVIDIA invests in its ecosystem; first mention of the 'American tech stack' in the interview",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s166",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says American companies should be allowed to sell older generations of technology around the world to compete for and win the AI infrastructure layer.",
+    "quote": "However, the older generations, we should let American companies go around the world to compete and win the AI infrastructure layer.",
+    "context": "Same answer to Banks: each new generation should go to U.S. companies first",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 279,
+   "group": "A",
+   "nli_contradiction": 0.999,
+   "similarity": 0.73,
+   "a": {
+    "sid": "dwarkesh-s062",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's position as the foundation of the world's AI industry took a couple of decades of commitment to reach, and that the company's stability and consistency are essential to it.",
+    "quote": "this ability for NVIDIA to be the foundation of the world's AI industry, this is a position that has taken us several decades, a couple of decades to arrive at. Enormous commitment, enormous dedication, and the stability of our company, the consistency of our company is really, really important.",
+    "context": "After saying NVIDIA is the only company that can fill an order of any size from one graphics card to a $100 billion AI factory",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s117",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his perception of himself and of NVIDIA as a startup has needed to evolve, and that over the last several years he has come to deeply internalise NVIDIA's position in geopolitics.",
+    "quote": "My own perception of myself and NVIDIA as a startup company has needed to evolve. In the last several years, I've come to deeply internalize our position in geopolitics.",
+    "context": "Lummis asks how he can assure shareholders and the public that the company's information is being protected",
+    "type": "admission",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 280,
+   "group": "C",
+   "nli_contradiction": 0.985,
+   "similarity": 0.793,
+   "a": {
+    "sid": "lex-s008",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says putting CUDA on GeForce was a very hard strategic decision that cost NVIDIA enormous profits it could not afford at the time, taken because NVIDIA wanted to be a computing company.",
+    "quote": "putting CUDA on G-Force that was a strategic decision that was very very hard to do because it cost the company enormous amounts of our profits and we couldn't afford it at the time but we did it anyways because we wanted to be a computing company",
+    "context": "Tracing NVIDIA's steps from accelerator company to computing platform",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "dwarkesh-s052",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA makes investments such as the one in OpenAI because those companies need NVIDIA to do it, not because NVIDIA is trying to do as much as possible.",
+    "quote": "The world wants them to exist. I want them to exist. And they have everything, they have the wind at their back. Let's support them and let them scale. And so those investments will do because they need us to do it. But we're not trying to do as much as possible.",
+    "context": "Same answer on investing in OpenAI",
+    "type": "position",
+    "topic": "customers-investments"
+   }
+  },
+  {
+   "n": 281,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.772,
+   "a": {
+    "sid": "dwarkesh-s107",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang rejects as a 'loser premise' the idea that NVIDIA would lose the Chinese market to domestic chips even if it were allowed to compete there.",
+    "quote": "The premise that even if we competed in China, that we're going to lose that market anyways. You're not talking to somebody who woke up a loser. And that loser attitude, that loser premise makes no sense to me.",
+    "context": "Same answer on whether selling to China would create durable lock-in",
+    "type": "self_description",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s186",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang rejects the theory that NVIDIA sells abroad to create scarcity and raise prices in the United States, saying foreign sales reduce costs for American customers because higher volume lowers amortised cost.",
+    "quote": "If we could sell supply outside of the United States, all of the cost of the technology we sell inside the United States is reduced because the higher the volume, the lower the amortized cost. It's precisely the opposite of what you described.",
+    "context": "Cramer suggests that selling enough to non-U.S. customers creates scarcity at home and lets NVIDIA charge more: 'Is that a plausible reason?'",
+    "type": "denial",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 282,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.757,
+   "a": {
+    "sid": "lex-s012",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he had to make clear to NVIDIA's board what the CUDA bet was trying to do, and that the management team knew gross margins would be crushed.",
+    "quote": "Well, I had to make it clear to the board what we're trying to do. And the management team knew our gross margins were to get crushed.",
+    "context": "Asked what the meetings were like when the company was risking everything on CUDA",
+    "type": "factual_claim",
+    "topic": "board-governance"
+   },
+   "b": {
+    "sid": "senate-s017",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his affairs brought turmoil to NVIDIA, that he fell short of the standards expected of everyone at the company, and that he takes full responsibility and is deeply sorry.",
+    "quote": "My affairs brought Turmoil to the company worked so hard to build. I fell short of the standards expected of everyone at NVIDIA. I take full responsibility for these mistakes, and I'm deeply sorry.",
+    "context": "Opening statement; he uses the plural 'affairs'",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 283,
+   "group": "B",
+   "nli_contradiction": 0.997,
+   "similarity": 0.747,
+   "a": {
+    "sid": "senate-s037",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he has learned over the past couple of years that the U.S. government wants NVIDIA's support and partnership in enforcing national security, and that this goal is related to, but does not fully overlap with, a chip company's goal of complying with export-control law.",
+    "quote": "But one of the things that I'm starting to realize, and I've learned over the couple of years, and we've done many things to support it, is that the United States government would like our support and partnership to enforce national security. These two goals are related but not fully overlapping.",
+    "context": "Same answer to Crapo; he says it took him and the company 'a couple of years' to realise this, and repeats the point to Sens. Lummis and Moreno",
+    "type": "admission",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s096",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA has complied fully, at all times, with U.S. export-control rules on its chips and technology, and that the U.S. government itself does not agree on the best AI policy.",
+    "quote": "We've complied with the U.S. export control rules associated with NVIDIA chips or technology fully at all times. It is the case that United States government itself does not agree on what is the best policy for AI",
+    "context": "Cortez Masto, after he promises to comply with whatever policy is set: 'You will now, but you didn't then.'",
+    "type": "denial",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 284,
+   "group": "B",
+   "nli_contradiction": 0.994,
+   "similarity": 0.762,
+   "a": {
+    "sid": "senate-s052",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he learned that Megaspeed had been put on NVIDIA's no-sell list through a conversation with general counsel Tim Teeter.",
+    "quote": "through a conversation with TIMSER.",
+    "context": "Rounds: 'Do you recall how you were made aware?' (the transcript renders 'Tim Teeter' as 'TIMSER')",
+    "type": "factual_claim",
+    "topic": "knowledge-recollection"
+   },
+   "b": {
+    "sid": "senate-s150",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked when he talked to Alice Huang about why NVIDIA banned her company, Huang says he does not recall when he was told that Megaspeed had been put on stop-ship.",
+    "quote": "I don't recall when I was told that the company was put on stock ship.",
+    "context": "Gallego: 'When did you talk to Alice Huang about why her company got banned by your company?' Huang does not say whether he discussed it with her ('stock ship' is the transcript's rendering of 'stop ship')",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 285,
+   "group": "A",
+   "nli_contradiction": 0.003,
+   "similarity": 0.764,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s152",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he did not volunteer his affairs to NVIDIA's board of directors or to the company.",
+    "quote": "I did not volunteer my affairs to the board of directors or the company.",
+    "context": "Sen. Ricketts cites reports that he denied an inappropriate relationship when questioned by the board last year and asks, yes or no, whether he ever gave the board false or misleading information about his romantic relationships",
+    "type": "admission",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 286,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.764,
+   "a": {
+    "sid": "dwarkesh-s074",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States should always be first and always have more compute, but that the case for denying China chips only holds if China would otherwise have no compute at all.",
+    "quote": "We should always be first and we should always have more. But in order for that outcome for you to, what you described to be true, you have to take it to the extremes. They have to have no compute.",
+    "context": "Patel argues China has about a tenth of U.S. compute, so U.S. labs reach Mythos-level capability first and can patch vulnerabilities before China gets there",
+    "type": "position",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s165",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang rejects Senator Banks's assertion that he has argued for no restrictions on selling NVIDIA's best chips to China, saying his view is that America should have the most advanced chips first and in the greatest quantity.",
+    "quote": "I disagree sir I I believe the policy should be America should have the most advanced first and most",
+    "context": "Banks says Huang has privately lectured and publicly attacked committee members over chip restrictions and believes there should be no restrictions on selling his best chips to China: 'is that correct'",
+    "type": "denial",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 287,
+   "group": "B",
+   "nli_contradiction": 0.997,
+   "similarity": 0.754,
+   "a": {
+    "sid": "senate-s150",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked when he talked to Alice Huang about why NVIDIA banned her company, Huang says he does not recall when he was told that Megaspeed had been put on stop-ship.",
+    "quote": "I don't recall when I was told that the company was put on stock ship.",
+    "context": "Gallego: 'When did you talk to Alice Huang about why her company got banned by your company?' Huang does not say whether he discussed it with her ('stock ship' is the transcript's rendering of 'stop ship')",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   },
+   "b": {
+    "sid": "senate-s200",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says Alice Huang had some good ideas, that he made them available to the rest of his team, and that NVIDIA decided not to proceed.",
+    "quote": "Nonetheless, she had some good ideas, and I simply made it available to the rest of the team. We decided not to.",
+    "context": "McCormick asks whether he really thought hiring a former customer with whom he had had an affair was viable, and calls it a conflict of interest; Huang first says 'Our relationship had terminated then' (senate-0661)",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 288,
+   "group": "A",
+   "nli_contradiction": 0.003,
+   "similarity": 0.756,
+   "a": {
+    "sid": "dwarkesh-s097",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA makes sure U.S. AI labs are the first to hear about and the first to be able to buy its most advanced technology, and that NVIDIA even invests in them if they lack the money.",
+    "quote": "NVIDIA builds the most advanced technologies. We make sure that the US labs are the first to hear about it and the first chance to buy it. And if they don't have enough money, we even invest in them.",
+    "context": "Same answer; he presents this as NVIDIA doing everything it can to keep the United States ahead",
+    "type": "factual_claim",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s095",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he holds different views on whether American AI technology needs to be kept out of China for national-security reasons, but that NVIDIA will comply fully with whatever policy the United States decides.",
+    "quote": "I have different views on that policy, ma'am, Senator. But whatever policy the United States decides, we will comply with it fully.",
+    "context": "Cortez Masto: 'Do you believe that American AI technology needs to be kept out of China for national security reasons?'",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 289,
+   "group": "A",
+   "nli_contradiction": 0.493,
+   "similarity": 0.724,
+   "a": {
+    "sid": "lex-s088",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he can sleep because he has listed what needs to be done and has made sure that everything that could put NVIDIA, its partners or its industry in harm's way has been told to somebody.",
+    "quote": "I can go to sleep because I've made the list of things that needed to be done. and I've made sure that everything that could put our company in harm's way, could put my partners in harm's way, put our industry in harm's way, I've told somebody.",
+    "context": "Asked how he deals with the pressure of nations and economies depending on NVIDIA",
+    "type": "self_description",
+    "topic": "leadership-management"
+   },
+   "b": {
+    "sid": "senate-s206",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is having conversations with both the Department of Justice and the SEC.",
+    "quote": "We have conversations with the DOJ. We have conversations with the SEC.",
+    "context": "Warren asks whether DOJ has asked NVIDIA for information even though he has not been interviewed",
+    "type": "admission",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 290,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.756,
+   "a": {
+    "sid": "dwarkesh-s120",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States benefits from selling chips to China through technology leadership, developers working on the American tech stack, and their AI models diffusing to the rest of the world on that stack.",
+    "quote": "Don't forget, we get the benefit of American technology leadership. We get the benefit of developers working on the American tech stack. We get the benefit as those AI models diffuse out into the rest of the world.",
+    "context": "Same answer on why more compute for China is acceptable",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s179",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked whether selling NVIDIA chips to China helps or harms the U.S. in the military race, Huang says that more sales around the world generate more tax revenue, which funds the U.S. military.",
+    "quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "context": "Cramer: 'Is the sale of NVIDIA chips to China helpful or harmful to the United States in winning that race?'",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 291,
+   "group": "B",
+   "nli_contradiction": 0.996,
+   "similarity": 0.746,
+   "a": {
+    "sid": "senate-s152",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he did not volunteer his affairs to NVIDIA's board of directors or to the company.",
+    "quote": "I did not volunteer my affairs to the board of directors or the company.",
+    "context": "Sen. Ricketts cites reports that he denied an inappropriate relationship when questioned by the board last year and asks, yes or no, whether he ever gave the board false or misleading information about his romantic relationships",
+    "type": "admission",
+    "topic": "board-governance"
+   },
+   "b": {
+    "sid": "senate-s196",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang agrees NVIDIA had a due-care responsibility even before the new rule to ensure its customers' customers were not on the Entity List, and points out that Alibaba is not on the Entity List.",
+    "quote": "That's correct. And, for example, Alibaba is not on the entity list.",
+    "context": "McCormick: 'You do have that responsibility even before the new rule went into place.'",
+    "type": "admission",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 292,
+   "group": "A",
+   "nli_contradiction": 0.014,
+   "similarity": 0.755,
+   "a": {
+    "sid": "dwarkesh-s120",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States benefits from selling chips to China through technology leadership, developers working on the American tech stack, and their AI models diffusing to the rest of the world on that stack.",
+    "quote": "Don't forget, we get the benefit of American technology leadership. We get the benefit of developers working on the American tech stack. We get the benefit as those AI models diffuse out into the rest of the world.",
+    "context": "Same answer on why more compute for China is acceptable",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s166",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says American companies should be allowed to sell older generations of technology around the world to compete for and win the AI infrastructure layer.",
+    "quote": "However, the older generations, we should let American companies go around the world to compete and win the AI infrastructure layer.",
+    "context": "Same answer to Banks: each new generation should go to U.S. companies first",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 293,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.763,
+   "a": {
+    "sid": "dwarkesh-s138",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not pursue alternative chip architectures such as wafer-scale designs in parallel because its simulations show them to be provably worse than its current approach.",
+    "quote": "Oh, we could. It's just that we don't have a better idea. Yeah, yeah, we could do all of those things. It's just not better. And we simulate it all. They're in our simulator provably worse.",
+    "context": "Patel asks why NVIDIA does not hedge with several completely different chip architectures",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s025",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not believe Megaspeed diverted chips to China, but that NVIDIA wants to get to the bottom of recent media reports and of Megaspeed's affiliated companies.",
+    "quote": "I do not believe Megaspeed diverted chips to China. However, all the recent media reports and the affiliated companies, we want to get to the bottom of it ourselves.",
+    "context": "Scott asks what facts he is aware of about Megaspeed and chip smuggling; Huang adds that NVIDIA is learning about the affiliates 'in real time' and will share what it learns with the government",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 294,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.763,
+   "a": {
+    "sid": "lex-s123",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang calls what he is going through a 'once-in-a-humanity experience' and says NVIDIA is one of the most consequential technology companies in history.",
+    "quote": "This is a once-in-a-humanity experience, what I'm going through. NVIDIA is one of the most consequential technology companies in history. We're doing very important work. I take it very seriously.",
+    "context": "Fridman asks whether he thinks about his mortality and fears death",
+    "type": "self_description",
+    "topic": "personal-values-character"
+   },
+   "b": {
+    "sid": "senate-s189",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the lessons he has learned make him a better CEO than he was before and that he will take NVIDIA to new heights.",
+    "quote": "I'm a better CEO going forward than I was before. I will take the company to new heights.",
+    "context": "Sen. Moreno asks him to tell the American people plainly what he will do differently and why they should have confidence in him and his company",
+    "type": "self_description",
+    "topic": "leadership-management"
+   }
+  },
+  {
+   "n": 295,
+   "group": "A",
+   "nli_contradiction": 0.376,
+   "similarity": 0.744,
+   "a": {
+    "sid": "gtc-s079",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says different countries and industries need to customise their own AI models, and that NVIDIA can work with every region to create its domain-specific, sovereign AI.",
+    "quote": "And we have the ability to work with every single region to create their domain-specific, their sovereign AI. Today, we're announcing a coalition to partner with us to make NemoTron 4 even more amazing.",
+    "context": "Announcing the Nemotron coalition; the need to customise models by country and industry is stated at the end of the previous paragraph (gtc-0151)",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s095",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he holds different views on whether American AI technology needs to be kept out of China for national-security reasons, but that NVIDIA will comply fully with whatever policy the United States decides.",
+    "quote": "I have different views on that policy, ma'am, Senator. But whatever policy the United States decides, we will comply with it fully.",
+    "context": "Cortez Masto: 'Do you believe that American AI technology needs to be kept out of China for national security reasons?'",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 296,
+   "group": "A",
+   "nli_contradiction": 0.003,
+   "similarity": 0.755,
+   "a": {
+    "sid": "jre-s093",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says the sense of vulnerability, uncertainty and insecurity from NVIDIA's early days has never left him, even though NVIDIA is now one of the biggest companies on Earth.",
+    "quote": "The sense of vulnerability, the sense of uncertainty, the sense of insecurity, it doesn't leave you.",
+    "context": "Rogan points out NVIDIA is one of the biggest companies on Earth; paragraph is labelled Joe Rogan but these words are Huang's",
+    "type": "self_description",
+    "topic": "personal-values-character"
+   },
+   "b": {
+    "sid": "senate-s027",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his earlier public statement that NVIDIA had studied all deployments of its GPUs and counted every one was not a lie, and that it is his belief Megaspeed had not diverted chips to China.",
+    "quote": "It was not a lie. it is my belief that Megaspeed had not diverted chips to China.",
+    "context": "Warren asks whether his statement two months earlier (studied all deployments, counted every chip) was a lie, or else how many chips NVIDIA sold to Megaspeed and which were deployed to China",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 297,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.77,
+   "a": {
+    "sid": "lex-s085",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is generating re-industrialisation in the United States, creating 'mountains of jobs' and helping bring the building of chips, computers and AI factories back to the country.",
+    "quote": "Because we're generating so much re-industrialization in the United States, we're creating mountains of jobs. We're helping shift how we build things back to the United States in so many different plants, chips, computers, and of course these AI factories.",
+    "context": "Asked how he deals with the pressure of nations and economies depending on NVIDIA",
+    "type": "factual_claim",
+    "topic": "supply-chain-taiwan"
+   },
+   "b": {
+    "sid": "senate-s002",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is an American company, the world leader in advanced computing technologies, and is determined to help keep America in the lead.",
+    "quote": "NVIDIA is an American company. We are proud to be the world leader in advanced computing technologies, and we are determined to help keep America in the lead.",
+    "context": "Opening statement, after recalling that he co-founded NVIDIA 33 years ago in the United States",
+    "type": "self_description",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 298,
+   "group": "C",
+   "nli_contradiction": 0.998,
+   "similarity": 0.79,
+   "a": {
+    "sid": "gtc-s003",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says the single hardest thing to achieve in NVIDIA's strategy is installed base, and that it took 20 years to build up hundreds of millions of GPUs and computing systems worldwide that run CUDA.",
+    "quote": "And ultimately, the single hardest thing to achieve is the thing on the bottom, installed base. It has taken us 20 years to now have built up hundreds of millions of GPUs and computing systems around the world that run CUDA.",
+    "context": "Walking through the CUDA flywheel slide on CUDA's 20th anniversary; he says the slide 'describes 100% of NVIDIA's strategies'",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "lex-s067",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA's install base is amplified by its execution velocity: no company in history has built systems this complex, and NVIDIA builds a new one every year.",
+    "quote": "That install base, when you amplify it with the velocity of our execution at the scale that we're talking about. No company in history had ever built systems of this complexity, period. And then to build it once a year is impossible.",
+    "context": "Asked what NVIDIA's biggest moat is",
+    "type": "promotion",
+    "topic": "nvidia-strategy-moat"
+   }
+  },
+  {
+   "n": 299,
+   "group": "B",
+   "nli_contradiction": 0.998,
+   "similarity": 0.745,
+   "a": {
+    "sid": "senate-s089",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he did not believe Alice Huang was a spy and that the circumstances did not raise a red flag for him.",
+    "quote": "I did not believe she was a spy. It did not raise a red flag.",
+    "context": "Kennedy, after noting that Chinese intelligence uses intermediaries: 'And none of this raised a red flag.'",
+    "type": "denial",
+    "topic": "national-security"
+   },
+   "b": {
+    "sid": "senate-s092",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang denies giving Alice Huang unsupervised access to his phone and computer, while saying he needed to be more careful.",
+    "quote": "I did not, sir. However, I needed to be more careful. And it is the exact reason.",
+    "context": "Kennedy: 'you gave Ms. Huang, Alice Huang, unsupervised access to your phone and to your computer, didn't you?'",
+    "type": "denial",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 300,
+   "group": "A",
+   "nli_contradiction": 0.047,
+   "similarity": 0.76,
+   "a": {
+    "sid": "dwarkesh-s057",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA never sells to the highest bidder or raises prices when demand is high, calling that a bad business practice that others in the chip industry follow but NVIDIA does not.",
+    "quote": "Because it's a bad business practice. You set your price, you set your price, and then people decide to buy it or not. I understand that others in the chip industry change their prices when demand is higher, but we just don't.",
+    "context": "Patel asks why NVIDIA does not simply allocate scarce GPUs to the highest bidder",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s135",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not yet know what steps NVIDIA takes to keep chips from companies affiliated with a customer on its no-sell list, and that NVIDIA first has to study what is happening.",
+    "quote": "first of all, we have to go study what is happening. I don't know yet.",
+    "context": "Britt asks generally what NVIDIA does to ensure that affiliates of a company on its no-sell list do not get chips",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 301,
+   "group": "A",
+   "nli_contradiction": 0.795,
+   "similarity": 0.73,
+   "a": {
+    "sid": "lex-s012",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he had to make clear to NVIDIA's board what the CUDA bet was trying to do, and that the management team knew gross margins would be crushed.",
+    "quote": "Well, I had to make it clear to the board what we're trying to do. And the management team knew our gross margins were to get crushed.",
+    "context": "Asked what the meetings were like when the company was risking everything on CUDA",
+    "type": "factual_claim",
+    "topic": "board-governance"
+   },
+   "b": {
+    "sid": "senate-s193",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA has assigned teams to study the reported cases of Blackwell chips reaching China and will figure out what happened.",
+    "quote": "And in the cases that you've described, we've assigned teams to go study it. We're going to figure out what happens.",
+    "context": "McCormick restates his answer: confident about direct customers, but losing track further down the supply chain",
+    "type": "commitment",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 302,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.762,
+   "a": {
+    "sid": "dwarkesh-s027",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says most of the business NVIDIA does with the top five hyperscalers, which Patel put at 60% of revenue, serves those hyperscalers' external cloud customers rather than their internal use, including most of NVIDIA's capacity at AWS.",
+    "quote": "you say 60% of our customers are the top five, but most of that business is external. For example, most of AWS is, most of NVIDIA and AWS is for external customers, not internal use.",
+    "context": "Responding to Patel's premise that 60% of NVIDIA revenue comes from five hyperscalers able to build their own chips and software",
+    "type": "factual_claim",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s123",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA did vet smaller, newer cloud providers such as Megaspeed, checking among other things that they had the operational engineering capability to run a data centre and customers able to take up their capacity.",
+    "quote": "in the case of some of these smaller and new cloud service providers, we did vet them for several things. One, we have to make sure that they have the operational engineering capability to run a data center. Two, that their customers are sufficiently able to provide the offtake that they have.",
+    "context": "Kim: 'NVIDIA didn't do any vetting of their cloud partners?' Huang replies 'That's not true'; the other criteria he lists are proper financing and having land, power and shell",
+    "type": "factual_claim",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 303,
+   "group": "A",
+   "nli_contradiction": 0.264,
+   "similarity": 0.741,
+   "a": {
+    "sid": "dwarkesh-s044",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not become a cloud provider because the world already has many clouds and someone else will build them if NVIDIA does not.",
+    "quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "context": "Direct answer to why NVIDIA does not become a hyperscaler",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s051",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not recall when he learned that NVIDIA had stopped shipping to Megaspeed, only that it was some time after the decision.",
+    "quote": "I learned sometimes after. I don't remember. I don't recall when I learned.",
+    "context": "Rounds assumes he was told around June 2025 that Megaspeed would no longer receive NVIDIA chips",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 304,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.754,
+   "a": {
+    "sid": "jre-s020",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he is happy that the U.S. military is going to use AI technology for defense.",
+    "quote": "Well, I'm happy that our military is going to use AI technology for defense.",
+    "context": "Rogan says people fear military AI systems making decisions an ethical person would not make",
+    "type": "position",
+    "topic": "national-security"
+   },
+   "b": {
+    "sid": "senate-s004",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the United States is best served when the world's AI infrastructure is built on American technology.",
+    "quote": "First, our nation is best served when the world's AI infrastructure is built on American technology.",
+    "context": "Opening statement: first of three principles on America's AI leadership",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 305,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.769,
+   "a": {
+    "sid": "dwarkesh-s057",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA never sells to the highest bidder or raises prices when demand is high, calling that a bad business practice that others in the chip industry follow but NVIDIA does not.",
+    "quote": "Because it's a bad business practice. You set your price, you set your price, and then people decide to buy it or not. I understand that others in the chip industry change their prices when demand is higher, but we just don't.",
+    "context": "Patel asks why NVIDIA does not simply allocate scarce GPUs to the highest bidder",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s186",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang rejects the theory that NVIDIA sells abroad to create scarcity and raise prices in the United States, saying foreign sales reduce costs for American customers because higher volume lowers amortised cost.",
+    "quote": "If we could sell supply outside of the United States, all of the cost of the technology we sell inside the United States is reduced because the higher the volume, the lower the amortized cost. It's precisely the opposite of what you described.",
+    "context": "Cramer suggests that selling enough to non-U.S. customers creates scarcity at home and lets NVIDIA charge more: 'Is that a plausible reason?'",
+    "type": "denial",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 306,
+   "group": "A",
+   "nli_contradiction": 0.381,
+   "similarity": 0.735,
+   "a": {
+    "sid": "dwarkesh-s059",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA and TSMC operate without a legal contract, on the basis of 'rough justice' and trust, and that he can completely trust and depend on TSMC.",
+    "quote": "And NVIDIA and TSMC don't have a legal contract. There is always some rough justice. And sometimes I'm right. Sometimes I'm wrong. Sometimes I got a better deal. Sometimes I got a worse deal. But overall and the whole, the relationship is incredible. And I can completely trust them. I can completely depend on them.",
+    "context": "Patel suggests the same dependability explains NVIDIA's relationship with TSMC",
+    "type": "factual_claim",
+    "topic": "supply-chain-taiwan"
+   },
+   "b": {
+    "sid": "senate-s076",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's business relationship with Megaspeed was managed by his business team, not by him, for the entire time.",
+    "quote": "The business relationship was managed by my business team. I can assure you that was clearly the case the entire time.",
+    "context": "Van Hollen asks whether he agrees that a sexual relationship with a big recipient of NVIDIA chips is not normal; asked just before whether he stands by calling the interactions 'normal and not unusual', Huang says he did not share that he had sex with her (senate-0208)",
+    "type": "denial",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 307,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.769,
+   "a": {
+    "sid": "dwarkesh-s106",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's market share is growing, not decreasing.",
+    "quote": "We have to keep innovating. And, you know, as you probably know, our share is growing, not decreasing.",
+    "context": "Patel says U.S. labs use NVIDIA and still adopt other accelerators, so Chinese labs could do the same after buying NVIDIA chips",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s110",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not think he is irreplaceable, and that NVIDIA's succession philosophy rests on a deep bench of expertise.",
+    "quote": "I do not. I'm very proud of the organization that we have built. Our succession planning philosophy is based on large pool of deep bench of great expertise.",
+    "context": "Warnock: 'Do you think you're irreplaceable, Mr. Huang?' He adds that 'No one is irreplaceable' (senate-0331)",
+    "type": "position",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 308,
+   "group": "A",
+   "nli_contradiction": 0.879,
+   "similarity": 0.725,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s205",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is in communication with the Department of Justice, that he does not know what document-preservation requirements DOJ has made of NVIDIA, and that it has made none of him personally that he knows of.",
+    "quote": "No, we're in communications with the DOJ. I don't know what requirements they have made to us about preservation. They've not made any that I know of to me.",
+    "context": "Warren: 'Wait, you have been contacted by the DOJ?'",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 309,
+   "group": "A",
+   "nli_contradiction": 0.965,
+   "similarity": 0.698,
+   "a": {
+    "sid": "dwarkesh-s044",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not become a cloud provider because the world already has many clouds and someone else will build them if NVIDIA does not.",
+    "quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "context": "Direct answer to why NVIDIA does not become a hyperscaler",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s050",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA got the impression that Megaspeed did not want it to look at some boxes of equipment during site visits, that general counsel Tim Teeter put Megaspeed on the no-ship list when he learned of this, and that Huang himself learned of it later.",
+    "quote": "So at some point, they felt that they did not, we got the impression they did not want us to look at some of the boxes for whatever reason. So when Tim Teeter learned about that, he put them on no ship list. And I learned about that later.",
+    "context": "Rounds presses on the June 2025 no-sell decision; Huang explains that shipped computers can sit in boxes awaiting deployment",
+    "type": "factual_claim",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 310,
+   "group": "A",
+   "nli_contradiction": 0.722,
+   "similarity": 0.725,
+   "a": {
+    "sid": "lex-s123",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang calls what he is going through a 'once-in-a-humanity experience' and says NVIDIA is one of the most consequential technology companies in history.",
+    "quote": "This is a once-in-a-humanity experience, what I'm going through. NVIDIA is one of the most consequential technology companies in history. We're doing very important work. I take it very seriously.",
+    "context": "Fridman asks whether he thinks about his mortality and fears death",
+    "type": "self_description",
+    "topic": "personal-values-character"
+   },
+   "b": {
+    "sid": "senate-s157",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he has not thrown away the phone and laptop he previously used; he has new devices and has given the old ones to NVIDIA.",
+    "quote": "No, I've given those devices to the company.",
+    "context": "Sen. Blunt Rochester asks whether he still has or uses the phone and laptop that, in her words, suspected Chinese spy Alice Huang had access to; he first answers 'I have new devices now' (senate-0495)",
+    "type": "factual_claim",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 311,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.776,
+   "a": {
+    "sid": "dwarkesh-s062",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's position as the foundation of the world's AI industry took a couple of decades of commitment to reach, and that the company's stability and consistency are essential to it.",
+    "quote": "this ability for NVIDIA to be the foundation of the world's AI industry, this is a position that has taken us several decades, a couple of decades to arrive at. Enormous commitment, enormous dedication, and the stability of our company, the consistency of our company is really, really important.",
+    "context": "After saying NVIDIA is the only company that can fill an order of any size from one graphics card to a $100 billion AI factory",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s002",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is an American company, the world leader in advanced computing technologies, and is determined to help keep America in the lead.",
+    "quote": "NVIDIA is an American company. We are proud to be the world leader in advanced computing technologies, and we are determined to help keep America in the lead.",
+    "context": "Opening statement, after recalling that he co-founded NVIDIA 33 years ago in the United States",
+    "type": "self_description",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 312,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.768,
+   "a": {
+    "sid": "dwarkesh-s086",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says China's AI development is going just fine and that Chinese researchers, because they are limited in compute, come up with extremely smart algorithms.",
+    "quote": "But your premise is just wrong. The fact of the matter is their AI development is going just fine. And the best AI researchers in the world, because they are limited in compute, they also come up with extremely smart algorithms.",
+    "context": "Same answer; note that he describes Chinese researchers as 'limited in compute'",
+    "type": "factual_claim",
+    "topic": "china-capability"
+   },
+   "b": {
+    "sid": "senate-s071",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says AI capability does not come from the mere existence of a chip but from very large-scale AI supercomputers: AI is effective when computing is brought to bear at large scale.",
+    "quote": "Artificial intelligence is effective not just by the existence of a chip that does computation and math. It is effective when the large scale of computing is put to bear.",
+    "context": "Sen. Tillis asks what Americans should know about the risk from smuggled chips combined with AI that could break current cryptography; the answer is cut off",
+    "type": "position",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 313,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.768,
+   "a": {
+    "sid": "dwarkesh-s090",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's own success is perfect evidence that AI models created on a given hardware stack run best on that stack.",
+    "quote": "nvidia success is perfect evidence the fact that ai models are created on our stack runs best on our stack. How is that illogical to understand?",
+    "context": "Patel says he sees no evidence of disparities that stop models switching accelerators, since U.S. labs run across all clouds",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s102",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's flat structure, with a large staff of experts reporting to him, is precisely why the company achieves its technological breakthroughs.",
+    "quote": "The reason why the company is able to achieve the technology, the technological breakthroughs that we have, is precisely because of the structure of the company.",
+    "context": "Sen. Hagerty calls his 60-plus direct reports, including the new compliance and security roles, 'significant key man risk' and a governance shortfall, and asks whether he will change the structure",
+    "type": "position",
+    "topic": "leadership-management"
+   }
+  },
+  {
+   "n": 314,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.768,
+   "a": {
+    "sid": "dwarkesh-s103",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says AI is a five-layer industry and not just models, and that the United States should win at every layer, including the chip layer.",
+    "quote": "However, we also have to recognize that AI is not just a model, that AI is a five-layer cake, that AI industry matters across every single layer. And we want the United States to win at every single layer, including the chip layer.",
+    "context": "Patel asks how compute that can run a model capable of zero-day exploits against American software is not a weapon, after Huang calls nuclear and enriched-uranium analogies 'lunacy' and 'lousy'",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s003",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says America must win the global AI competition, which he calls imperative for U.S. national security and economic prosperity.",
+    "quote": "America must win the global AI competition. This is imperative for our national security and our economic prosperity.",
+    "context": "Opening statement, introducing the principles that guide his thinking on America's AI leadership",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 315,
+   "group": "B",
+   "nli_contradiction": 0.998,
+   "similarity": 0.743,
+   "a": {
+    "sid": "senate-s076",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's business relationship with Megaspeed was managed by his business team, not by him, for the entire time.",
+    "quote": "The business relationship was managed by my business team. I can assure you that was clearly the case the entire time.",
+    "context": "Van Hollen asks whether he agrees that a sexual relationship with a big recipient of NVIDIA chips is not normal; asked just before whether he stands by calling the interactions 'normal and not unusual', Huang says he did not share that he had sex with her (senate-0208)",
+    "type": "denial",
+    "topic": "personal-conduct-scandal"
+   },
+   "b": {
+    "sid": "senate-s200",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says Alice Huang had some good ideas, that he made them available to the rest of his team, and that NVIDIA decided not to proceed.",
+    "quote": "Nonetheless, she had some good ideas, and I simply made it available to the rest of the team. We decided not to.",
+    "context": "McCormick asks whether he really thought hiring a former customer with whom he had had an affair was viable, and calls it a conflict of interest; Huang first says 'Our relationship had terminated then' (senate-0661)",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 316,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.76,
+   "a": {
+    "sid": "dwarkesh-s058",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says he prefers NVIDIA to be dependable and the foundation of the industry, honouring a quoted price even if demand goes through the roof.",
+    "quote": "I prefer to be dependable, to be the foundation of the industry. And you don't need the second guess. You know, if I quoted you a price, we quoted you a price. That's it. And if demand goes through the roof, so be it.",
+    "context": "Same answer on pricing",
+    "type": "value",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s192",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he still has great confidence that NVIDIA chips are not being diverted, because NVIDIA knows its customers and does not sell to customers who divert or would divert.",
+    "quote": "I still have great confidence that NVIDIA chips are not being diverted. And the reason for that is because we know our customers, and we don't sell to customers who divert or would divert.",
+    "context": "Sen. McCormick says Huang assured the committee six months ago that Blackwell chips would not reach China, cites reports of Blackwell chips at a Shanghai data centre linked to Alice Huang and on sale in Shenzhen, and asks why he was so confident; Huang adds that tracking chips once they are inside computers is difficult",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 317,
+   "group": "A",
+   "nli_contradiction": 0.004,
+   "similarity": 0.759,
+   "a": {
+    "sid": "dwarkesh-s057",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA never sells to the highest bidder or raises prices when demand is high, calling that a bad business practice that others in the chip industry follow but NVIDIA does not.",
+    "quote": "Because it's a bad business practice. You set your price, you set your price, and then people decide to buy it or not. I understand that others in the chip industry change their prices when demand is higher, but we just don't.",
+    "context": "Patel asks why NVIDIA does not simply allocate scarce GPUs to the highest bidder",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s173",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not recall whether NVIDIA settled with the SEC in 2022 over inadequate disclosures, saying a lot has happened at NVIDIA and he does not remember at this moment.",
+    "quote": "I just don't recall. A lot of things have happened at NVIDIA over the... I just don't remember at this moment.",
+    "context": "Alsobrooks asks him to confirm that NVIDIA settled with the SEC in 2022 for inadequate disclosures about its China-related business; he first answers 'I don't recall' (senate-0558)",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 318,
+   "group": "A",
+   "nli_contradiction": 0.017,
+   "similarity": 0.758,
+   "a": {
+    "sid": "dwarkesh-s098",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States gets NVIDIA's newest Vera Rubin platform, and insists that NVIDIA itself is part of the United States whose interests should count in the chip-export debate.",
+    "quote": "No, no, no. We got Vera Rubin for United States. We got Vera Rubin for United States. Now, United States, am I in United States? Do you consider me part of the United States?",
+    "context": "Patel asks whether shipping chips to China is keeping the U.S. ahead",
+    "type": "position",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s095",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he holds different views on whether American AI technology needs to be kept out of China for national-security reasons, but that NVIDIA will comply fully with whatever policy the United States decides.",
+    "quote": "I have different views on that policy, ma'am, Senator. But whatever policy the United States decides, we will comply with it fully.",
+    "context": "Cortez Masto: 'Do you believe that American AI technology needs to be kept out of China for national security reasons?'",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 319,
+   "group": "A",
+   "nli_contradiction": 0.057,
+   "similarity": 0.741,
+   "a": {
+    "sid": "dwarkesh-s119",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang acknowledges that selling NVIDIA chips to China would of course send China compute, and dismisses the concern with 'So what?'.",
+    "quote": "It's better because it's easier to program. We have a better ecosystem. Whatever the better is, whatever the better is. And of course, we're going to send them compute. So what? So what?",
+    "context": "Patel says the reason China wants NVIDIA chips is that better chips mean more compute and therefore better models",
+    "type": "admission",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s137",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says there is largely no difference in AI capability between a Chinese company remotely accessing advanced NVIDIA chips abroad and physically possessing them, and that remote access was a feature, not a loophole, of the previous export policy.",
+    "quote": "There's largely no difference. Remote access is not a loophole of the last policy, it's a feature of the last policy.",
+    "context": "Britt asks what difference it makes to an end user whether a Chinese company accesses NVIDIA chips in Singapore remotely or holds them physically",
+    "type": "admission",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 320,
+   "group": "B",
+   "nli_contradiction": 0.996,
+   "similarity": 0.734,
+   "a": {
+    "sid": "senate-s017",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his affairs brought turmoil to NVIDIA, that he fell short of the standards expected of everyone at the company, and that he takes full responsibility and is deeply sorry.",
+    "quote": "My affairs brought Turmoil to the company worked so hard to build. I fell short of the standards expected of everyone at NVIDIA. I take full responsibility for these mistakes, and I'm deeply sorry.",
+    "context": "Opening statement; he uses the plural 'affairs'",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   },
+   "b": {
+    "sid": "senate-s152",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he did not volunteer his affairs to NVIDIA's board of directors or to the company.",
+    "quote": "I did not volunteer my affairs to the board of directors or the company.",
+    "context": "Sen. Ricketts cites reports that he denied an inappropriate relationship when questioned by the board last year and asks, yes or no, whether he ever gave the board false or misleading information about his romantic relationships",
+    "type": "admission",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 321,
+   "group": "A",
+   "nli_contradiction": 0.994,
+   "similarity": 0.709,
+   "a": {
+    "sid": "dwarkesh-s062",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's position as the foundation of the world's AI industry took a couple of decades of commitment to reach, and that the company's stability and consistency are essential to it.",
+    "quote": "this ability for NVIDIA to be the foundation of the world's AI industry, this is a position that has taken us several decades, a couple of decades to arrive at. Enormous commitment, enormous dedication, and the stability of our company, the consistency of our company is really, really important.",
+    "context": "After saying NVIDIA is the only company that can fill an order of any size from one graphics card to a $100 billion AI factory",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s007",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the U.S. government sets policy, NVIDIA's responsibility is to comply fully whatever the outcome, and America's national security comes first.",
+    "quote": "Whatever the policy outcome, the U.S. government sets policy, and NVIDIA's responsibility is to comply fully. America's national security comes first.",
+    "context": "Opening statement, after acknowledging 'earnest policy debates' about the approach to China and open models",
+    "type": "commitment",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 322,
+   "group": "A",
+   "nli_contradiction": 0.994,
+   "similarity": 0.701,
+   "a": {
+    "sid": "lex-s012",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he had to make clear to NVIDIA's board what the CUDA bet was trying to do, and that the management team knew gross margins would be crushed.",
+    "quote": "Well, I had to make it clear to the board what we're trying to do. And the management team knew our gross margins were to get crushed.",
+    "context": "Asked what the meetings were like when the company was risking everything on CUDA",
+    "type": "factual_claim",
+    "topic": "board-governance"
+   },
+   "b": {
+    "sid": "senate-s086",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he violated NVIDIA's code of conduct, took it very seriously and submitted his resignation for that reason, and that the board did not ask him to leave.",
+    "quote": "I violated the code of conduct. I took it very seriously. I submitted my resignation. The board did not ask me to leave. I submitted my resignation because of that.",
+    "context": "Kennedy says NVIDIA should not be known as 'Me Too for everybody except for NVIDIA'",
+    "type": "admission",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 323,
+   "group": "A",
+   "nli_contradiction": 0.004,
+   "similarity": 0.758,
+   "a": {
+    "sid": "dwarkesh-s128",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang predicts that in a few years, when the U.S. wants to export its AI technology and standards worldwide, it will be clear that restricting chip sales caused the United States to concede the world's second-largest market for no good reason.",
+    "quote": "I will tell you exactly about today's conversation, about how your policy and what you imagined literally caused the United States to concede the second largest market in the world for no good reason at all.",
+    "context": "Same answer, addressed to Patel as a prediction about a future conversation between them",
+    "type": "prediction",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s180",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the U.S. should not sell China its best weapons systems, but that letting previous-generation chip technology, far inferior to what the U.S. has, compete around the world would make the United States the foundation on which the world builds.",
+    "quote": "We should surely not do that. However, previous generation technology, which is far inferior to the ones that we have in the United States, using those technologies competing around the world would allow the United States to be the foundation by which the world builds upon.",
+    "context": "Cramer asks whether, by the same logic, the U.S. should sell China Sentinel missiles and F-47s",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 324,
+   "group": "A",
+   "nli_contradiction": 0.992,
+   "similarity": 0.716,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s196",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang agrees NVIDIA had a due-care responsibility even before the new rule to ensure its customers' customers were not on the Entity List, and points out that Alibaba is not on the Entity List.",
+    "quote": "That's correct. And, for example, Alibaba is not on the entity list.",
+    "context": "McCormick: 'You do have that responsibility even before the new rule went into place.'",
+    "type": "admission",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 325,
+   "group": "C",
+   "nli_contradiction": 0.0,
+   "similarity": 0.828,
+   "a": {
+    "sid": "jre-s041",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says nearly every radiologist now uses AI and yet the number of radiologists has grown, because AI lets hospitals read more scans, serve more patients and hire more radiologists.",
+    "quote": "Today, just about every radiologist is using AI in some way. And what's ironic, though, what's interesting is that the number of radiologists has actually grown.",
+    "context": "Huang's main example of why AI will not simply eliminate jobs",
+    "type": "factual_claim",
+    "topic": "ai-jobs-labor"
+   },
+   "b": {
+    "sid": "lex-s108",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says that although computer vision became superhuman and every radiology platform is now AI-driven, the number of radiologists grew rather than fell.",
+    "quote": "Computer vision is completely superhuman. Every radiology platform and package today is driven by AI. And yet, the number of radiologists grew.",
+    "context": "Turning unprompted to people's worries about AI and jobs",
+    "type": "factual_claim",
+    "topic": "ai-jobs-labor"
+   }
+  },
+  {
+   "n": 326,
+   "group": "C",
+   "nli_contradiction": 0.0,
+   "similarity": 0.828,
+   "a": {
+    "sid": "lex-s065",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA's single most important competitive asset is the install base of its computing platform, CUDA.",
+    "quote": "our single most important uh property as a company is the install base of our computing platform our single most important thing is the involved today is our is the install base of cuda",
+    "context": "Asked what NVIDIA's biggest moat is",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "dwarkesh-s021",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the CUDA ecosystem is NVIDIA's great treasure, with an installed base of several hundred million GPUs that is present in every cloud.",
+    "quote": "NVIDIA's CUDA ecosystem is ultimately its great treasure. We are now, I don't know how many, several hundred million GPUs. Every cloud has it.",
+    "context": "Patel asks how much CUDA matters when hyperscalers and labs such as OpenAI write their own kernels",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   }
+  },
+  {
+   "n": 327,
+   "group": "B",
+   "nli_contradiction": 1.0,
+   "similarity": 0.733,
+   "a": {
+    "sid": "senate-s017",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his affairs brought turmoil to NVIDIA, that he fell short of the standards expected of everyone at the company, and that he takes full responsibility and is deeply sorry.",
+    "quote": "My affairs brought Turmoil to the company worked so hard to build. I fell short of the standards expected of everyone at NVIDIA. I take full responsibility for these mistakes, and I'm deeply sorry.",
+    "context": "Opening statement; he uses the plural 'affairs'",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   },
+   "b": {
+    "sid": "senate-s057",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he is not willing to acknowledge that NVIDIA violated U.S. export-control laws.",
+    "quote": "No, sir.",
+    "context": "Sen. Warner notes that Huang dropped from today's opening statement the sentence in his House statement that NVIDIA complied with all U.S. export controls, and asks whether he now acknowledges NVIDIA violated those laws",
+    "type": "denial",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 328,
+   "group": "A",
+   "nli_contradiction": 0.996,
+   "similarity": 0.708,
+   "a": {
+    "sid": "jre-s031",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang answers the fear of a sentient AI taking over the world by saying that each person's own AI will protect them, as in cybersecurity.",
+    "quote": "Yeah, but my AI is going to take care of me. So this is the cybersecurity argument.",
+    "context": "Rogan says the layperson's fear is that AI becomes sentient and decides to govern the world",
+    "type": "position",
+    "topic": "ai-regulation-safety"
+   },
+   "b": {
+    "sid": "senate-s008",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he knows that China, like every other global power, wants access to the most sophisticated AI chips.",
+    "quote": "I, of course, know that China, along with every other global power, wants access to the most sophisticated AI chips.",
+    "context": "Opening statement; Sen. Reed later says this contradicts what Huang told the House earlier in the week about not knowing whether Chinese intelligence is interested in NVIDIA chips",
+    "type": "admission",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 329,
+   "group": "A",
+   "nli_contradiction": 0.012,
+   "similarity": 0.757,
+   "a": {
+    "sid": "jre-s081",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he told TSMC that NVIDIA had a lot of customers when it had one, Diamond Multimedia.",
+    "quote": "I told them I had a lot of customers. I had one, Diamond Multimedia.",
+    "context": "Huang recounts persuading TSMC to produce the RIVA 128; paragraph is labelled Joe Rogan but these words are Huang's",
+    "type": "admission",
+    "topic": "personal-values-character"
+   },
+   "b": {
+    "sid": "senate-s197",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked yes or no whether he and his senior team treated the customers of NVIDIA's customers as an important responsibility, Huang says he believes NVIDIA is aware of its customers' customers' customers.",
+    "quote": "i believe we are aware of our customers customers customers",
+    "context": "McCormick: 'were you even trying?' Huang had just said knowing a customer's customer 'is harder to do' (senate-0649); when McCormick says the evidence does not support him, Huang replies 'I do believe we knew' (senate-0653)",
+    "type": "position",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 330,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.75,
+   "a": {
+    "sid": "dwarkesh-s057",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA never sells to the highest bidder or raises prices when demand is high, calling that a bad business practice that others in the chip industry follow but NVIDIA does not.",
+    "quote": "Because it's a bad business practice. You set your price, you set your price, and then people decide to buy it or not. I understand that others in the chip industry change their prices when demand is higher, but we just don't.",
+    "context": "Patel asks why NVIDIA does not simply allocate scarce GPUs to the highest bidder",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s038",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the leakage of chips to China did not come from NVIDIA's own shipments but from somewhere further down the chain, at its customers' customers' customers.",
+    "quote": "The leakages did not happen from NVIDIA shipping our chips that were diverted to China. It's somewhere down the road from our customers, customers, customer.",
+    "context": "Crapo summarises his position and asks whether smuggling and diversion need continued focus",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 331,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.75,
+   "a": {
+    "sid": "dwarkesh-s057",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA never sells to the highest bidder or raises prices when demand is high, calling that a bad business practice that others in the chip industry follow but NVIDIA does not.",
+    "quote": "Because it's a bad business practice. You set your price, you set your price, and then people decide to buy it or not. I understand that others in the chip industry change their prices when demand is higher, but we just don't.",
+    "context": "Patel asks why NVIDIA does not simply allocate scarce GPUs to the highest bidder",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s045",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang denies that he ever indicated to President Trump, or that the President ever said to him, that the President would make money from NVIDIA's profitability or that this was a consideration between them.",
+    "quote": "Absolutely not, sir.",
+    "context": "Reed's final question about his multiple conversations with the President",
+    "type": "denial",
+    "topic": "trump-administration"
+   }
+  },
+  {
+   "n": 332,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.75,
+   "a": {
+    "sid": "dwarkesh-s099",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang calls for a more balanced export regulation that lets NVIDIA win around the world rather than, as he puts it, having the United States give up the world.",
+    "quote": "why is it that we don't come up with a regulation that's more balanced so that Nvidia can win around the world instead of giving up the world. Why would you want United States to give up the world?",
+    "context": "Same answer on whether shipping chips to China keeps the U.S. ahead",
+    "type": "position",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s037",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he has learned over the past couple of years that the U.S. government wants NVIDIA's support and partnership in enforcing national security, and that this goal is related to, but does not fully overlap with, a chip company's goal of complying with export-control law.",
+    "quote": "But one of the things that I'm starting to realize, and I've learned over the couple of years, and we've done many things to support it, is that the United States government would like our support and partnership to enforce national security. These two goals are related but not fully overlapping.",
+    "context": "Same answer to Crapo; he says it took him and the company 'a couple of years' to realise this, and repeats the point to Sens. Lummis and Moreno",
+    "type": "admission",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 333,
+   "group": "D",
+   "nli_contradiction": 0.994,
+   "similarity": 0.8,
+   "a": {
+    "sid": "dwarkesh-s044",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not become a cloud provider because the world already has many clouds and someone else will build them if NVIDIA does not.",
+    "quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "context": "Direct answer to why NVIDIA does not become a hyperscaler",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "dwarkesh-s050",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not want to be in the financing business and would rather work with financiers than be one.",
+    "quote": "your question was do we want to be in the financing business the answer is no yeah we don't want to be we want to we because there are people in the financing business and we'd rather work with all of the people who are in the financing business than to be a financier ourselves",
+    "context": "Patel asks how 'we are not propping up neoclouds' squares with 'they would not exist without NVIDIA'",
+    "type": "position",
+    "topic": "customers-investments"
+   }
+  },
+  {
+   "n": 334,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.742,
+   "a": {
+    "sid": "dwarkesh-s133",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says forcing NVIDIA to leave China is a policy mistake that obviously has backlash.",
+    "quote": "But if we are forced to leave China, if we're forced to leave China, it would be, well, first of all, it's a policy mistake, obviously has backlash.",
+    "context": "Same answer on whether a Chinese stack could displace NVIDIA",
+    "type": "position",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s017",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his affairs brought turmoil to NVIDIA, that he fell short of the standards expected of everyone at the company, and that he takes full responsibility and is deeply sorry.",
+    "quote": "My affairs brought Turmoil to the company worked so hard to build. I fell short of the standards expected of everyone at NVIDIA. I take full responsibility for these mistakes, and I'm deeply sorry.",
+    "context": "Opening statement; he uses the plural 'affairs'",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 335,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.757,
+   "a": {
+    "sid": "dwarkesh-s030",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says OpenAI's compute is vastly NVIDIA despite its AMD deal and its in-house chip project, and that NVIDIA and OpenAI will continue to do a lot of work together.",
+    "quote": "Yeah, but they're mostly, I think we could all acknowledge they're vastly NVIDIA. And we're going to still do a lot of work together.",
+    "context": "Patel points out that OpenAI has a deal with AMD and is building its own Titan accelerator",
+    "type": "factual_claim",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s106",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is the largest contributor to open AI technologies in the United States and that the best way to keep AI safe is with open models and open systems.",
+    "quote": "NVIDIA is the largest contributor to open democratic AI technologies here in the United States. We continue to do so because I believe in exactly the same thing as you. We must keep AI safe. And the best way to do that is with open models and open systems.",
+    "context": "Close of his answer to Hagerty on bias and public trust in AI",
+    "type": "position",
+    "topic": "ai-regulation-safety"
+   }
+  },
+  {
+   "n": 336,
+   "group": "A",
+   "nli_contradiction": 0.894,
+   "similarity": 0.697,
+   "a": {
+    "sid": "dwarkesh-s044",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not become a cloud provider because the world already has many clouds and someone else will build them if NVIDIA does not.",
+    "quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "context": "Direct answer to why NVIDIA does not become a hyperscaler",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s039",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Asked whether NVIDIA's spokesman's statement that his interactions with Alice Huang were 'not unusual or unexpected' was true, Huang says he did not share that he had had sex with Alice Huang.",
+    "quote": "I did not share my... I did not share that I had sex with Alice.",
+    "context": "Sen. Reed quotes NVIDIA spokesman John Rizzo's 29 October statement to the New York Times and asks 'Is that a true statement?'; asked next whether he deliberately misled his spokesman, Huang repeats the same answer (senate-0091)",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 337,
+   "group": "A",
+   "nli_contradiction": 0.013,
+   "similarity": 0.756,
+   "a": {
+    "sid": "dwarkesh-s099",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang calls for a more balanced export regulation that lets NVIDIA win around the world rather than, as he puts it, having the United States give up the world.",
+    "quote": "why is it that we don't come up with a regulation that's more balanced so that Nvidia can win around the world instead of giving up the world. Why would you want United States to give up the world?",
+    "context": "Same answer on whether shipping chips to China keeps the U.S. ahead",
+    "type": "position",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s002",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is an American company, the world leader in advanced computing technologies, and is determined to help keep America in the lead.",
+    "quote": "NVIDIA is an American company. We are proud to be the world leader in advanced computing technologies, and we are determined to help keep America in the lead.",
+    "context": "Opening statement, after recalling that he co-founded NVIDIA 33 years ago in the United States",
+    "type": "self_description",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 338,
+   "group": "A",
+   "nli_contradiction": 0.032,
+   "similarity": 0.755,
+   "a": {
+    "sid": "gtc-s059",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang acknowledges that NVIDIA's NVLink 72 GPU systems do not have the bandwidth to serve inference at around 1,000 tokens per second, and says the Groq chips are what fill that gap.",
+    "quote": "all of a sudden, MVLink 72 runs out of steam and simply can't get there. We just don't have enough bandwidth. And so this is where Grok comes in",
+    "context": "Justifying the Groq integration; he says NVLink 72 remains the right architecture for most workloads and that Groq alone could not hold large models, which 'limited Grok's ability to really reach the mainstream'",
+    "type": "admission",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s025",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not believe Megaspeed diverted chips to China, but that NVIDIA wants to get to the bottom of recent media reports and of Megaspeed's affiliated companies.",
+    "quote": "I do not believe Megaspeed diverted chips to China. However, all the recent media reports and the affiliated companies, we want to get to the bottom of it ourselves.",
+    "context": "Scott asks what facts he is aware of about Megaspeed and chip smuggling; Huang adds that NVIDIA is learning about the affiliates 'in real time' and will share what it learns with the government",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 339,
+   "group": "B",
+   "nli_contradiction": 0.998,
+   "similarity": 0.739,
+   "a": {
+    "sid": "senate-s096",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA has complied fully, at all times, with U.S. export-control rules on its chips and technology, and that the U.S. government itself does not agree on the best AI policy.",
+    "quote": "We've complied with the U.S. export control rules associated with NVIDIA chips or technology fully at all times. It is the case that United States government itself does not agree on what is the best policy for AI",
+    "context": "Cortez Masto, after he promises to comply with whatever policy is set: 'You will now, but you didn't then.'",
+    "type": "denial",
+    "topic": "export-controls"
+   },
+   "b": {
+    "sid": "senate-s165",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang rejects Senator Banks's assertion that he has argued for no restrictions on selling NVIDIA's best chips to China, saying his view is that America should have the most advanced chips first and in the greatest quantity.",
+    "quote": "I disagree sir I I believe the policy should be America should have the most advanced first and most",
+    "context": "Banks says Huang has privately lectured and publicly attacked committee members over chip restrictions and believes there should be no restrictions on selling his best chips to China: 'is that correct'",
+    "type": "denial",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 340,
+   "group": "A",
+   "nli_contradiction": 0.003,
+   "similarity": 0.756,
+   "a": {
+    "sid": "dwarkesh-s031",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says he is not offended when customers try other accelerators, and that NVIDIA has to continuously earn its position.",
+    "quote": "And I'm not offended by other people using something else and trying things. If they don't try these other things, how would they know And sometimes you've got to be reminded of it. And we have to continuously earn the position that we're in.",
+    "context": "Same answer on OpenAI diversifying away from NVIDIA",
+    "type": "value",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s125",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA had no concerns that Alibaba was a Megaspeed client and was in fact delighted that Megaspeed had a substantial customer to support its offtake.",
+    "quote": "No we were actually delighted that they had a substantial customer that could support their offtake.",
+    "context": "Kim: 'Did you have any concerns that Alibaba was a client of Megaspeed's?'",
+    "type": "admission",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 341,
+   "group": "C",
+   "nli_contradiction": 0.002,
+   "similarity": 0.826,
+   "a": {
+    "sid": "jre-s125",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA kept investing in CUDA, which later enabled AI, despite much higher costs because it believed in that future, and that failing to act on such a belief means regretting it for life.",
+    "quote": "And in the case of CUDA that enabled AI, the cost increased a lot. But we really believed it. And so if you believe in that future and you don't do anything about it, you're going to regret it for your life.",
+    "context": "Huang on why NVIDIA persisted with CUDA",
+    "type": "value",
+    "topic": "leadership-management"
+   },
+   "b": {
+    "sid": "lex-s008",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says putting CUDA on GeForce was a very hard strategic decision that cost NVIDIA enormous profits it could not afford at the time, taken because NVIDIA wanted to be a computing company.",
+    "quote": "putting CUDA on G-Force that was a strategic decision that was very very hard to do because it cost the company enormous amounts of our profits and we couldn't afford it at the time but we did it anyways because we wanted to be a computing company",
+    "context": "Tracing NVIDIA's steps from accelerator company to computing platform",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   }
+  },
+  {
+   "n": 342,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.771,
+   "a": {
+    "sid": "dwarkesh-s052",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA makes investments such as the one in OpenAI because those companies need NVIDIA to do it, not because NVIDIA is trying to do as much as possible.",
+    "quote": "The world wants them to exist. I want them to exist. And they have everything, they have the wind at their back. Let's support them and let them scale. And so those investments will do because they need us to do it. But we're not trying to do as much as possible.",
+    "context": "Same answer on investing in OpenAI",
+    "type": "position",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s033",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is still learning about Megaspeed's affiliate companies, which may be holding companies or financial entities, and that he does not personally know all the details at this moment.",
+    "quote": "We are learning about these affiliate companies that somehow are holding companies, maybe they're financial entities. I don't personally at this moment know all the details.",
+    "context": "Crapo asks what a 'Megaspeed affiliate company' is",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 343,
+   "group": "A",
+   "nli_contradiction": 0.04,
+   "similarity": 0.739,
+   "a": {
+    "sid": "dwarkesh-s130",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says nobody is advocating shipping everything to China at all times: the United States should always have the best technology, the most of it and have it first, while NVIDIA also competes to win around the world.",
+    "quote": "Nobody is advocating an all or nothing. all or nothing, meaning we ship everything to China at all times. Nobody's advocating that. We should always have the best technology here. We should always have the most technology here and the first, but we should also try to compete and win around the world.",
+    "context": "Same answer; he states the limits of what he is asking for",
+    "type": "position",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s182",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA had 95% of the market in China four years ago and has practically zero today, which he calls disadvantageous for the United States.",
+    "quote": "Computing technology works very differently. four years ago, NVIDIA had 95% of the market in China. Today, we have practically zero. It is disadvantageous for the United States today.",
+    "context": "Cramer argues China reverse-engineers American technology until the U.S. becomes dependent on it",
+    "type": "factual_claim",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 344,
+   "group": "B",
+   "nli_contradiction": 0.999,
+   "similarity": 0.746,
+   "a": {
+    "sid": "senate-s165",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang rejects Senator Banks's assertion that he has argued for no restrictions on selling NVIDIA's best chips to China, saying his view is that America should have the most advanced chips first and in the greatest quantity.",
+    "quote": "I disagree sir I I believe the policy should be America should have the most advanced first and most",
+    "context": "Banks says Huang has privately lectured and publicly attacked committee members over chip restrictions and believes there should be no restrictions on selling his best chips to China: 'is that correct'",
+    "type": "denial",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s180",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the U.S. should not sell China its best weapons systems, but that letting previous-generation chip technology, far inferior to what the U.S. has, compete around the world would make the United States the foundation on which the world builds.",
+    "quote": "We should surely not do that. However, previous generation technology, which is far inferior to the ones that we have in the United States, using those technologies competing around the world would allow the United States to be the foundation by which the world builds upon.",
+    "context": "Cramer asks whether, by the same logic, the U.S. should sell China Sentinel missiles and F-47s",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 345,
+   "group": "A",
+   "nli_contradiction": 0.939,
+   "similarity": 0.694,
+   "a": {
+    "sid": "lex-s088",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he can sleep because he has listed what needs to be done and has made sure that everything that could put NVIDIA, its partners or its industry in harm's way has been told to somebody.",
+    "quote": "I can go to sleep because I've made the list of things that needed to be done. and I've made sure that everything that could put our company in harm's way, could put my partners in harm's way, put our industry in harm's way, I've told somebody.",
+    "context": "Asked how he deals with the pressure of nations and economies depending on NVIDIA",
+    "type": "self_description",
+    "topic": "leadership-management"
+   },
+   "b": {
+    "sid": "senate-s066",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says Vice President Vance called him and offered that NVIDIA's board could have access to the administration, which would be willing to assure the board that his return as CEO would not pose a national-security risk.",
+    "quote": "Vice President Vance called me and he offered, if it was helpful to our board of directors, that they could have access to the administration and the administration be willing to provide assurances that my return as the CEO of NVIDIA would not pose a national security risk",
+    "context": "Warner asks whether the President or Vice President offered any assistance with the hearings or investigations; Huang first says 'Not related to hearing' (senate-0170)",
+    "type": "admission",
+    "topic": "trump-administration"
+   }
+  },
+  {
+   "n": 346,
+   "group": "A",
+   "nli_contradiction": 0.016,
+   "similarity": 0.755,
+   "a": {
+    "sid": "gtc-s039",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says open-source AI models, which as a group he puts at about one-third of the world's AI compute, have reached near the frontier and are everywhere.",
+    "quote": "And meanwhile, as a collection, as a group, this represents one-third of the world's AI compute, open-source models. have reached near the frontier, and it is literally everywhere.",
+    "context": "Slide of AI model makers; the transcript's punctuation leaves it unclear whether 'one-third of the world's AI compute' refers to open-source models or to the labs just named. He goes on to say NVIDIA is the only platform that runs every domain of AI and every model",
+    "type": "factual_claim",
+    "topic": "open-models-distillation"
+   },
+   "b": {
+    "sid": "senate-s118",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he believes almost every AI model company does some form of distillation.",
+    "quote": "I believe that almost every model company does some form of distillation.",
+    "context": "Sen. Kim asks whether he believes China is engaged in industrial-scale distillation of American AI models",
+    "type": "position",
+    "topic": "open-models-distillation"
+   }
+  },
+  {
+   "n": 347,
+   "group": "A",
+   "nli_contradiction": 0.002,
+   "similarity": 0.763,
+   "a": {
+    "sid": "dwarkesh-s120",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States benefits from selling chips to China through technology leadership, developers working on the American tech stack, and their AI models diffusing to the rest of the world on that stack.",
+    "quote": "Don't forget, we get the benefit of American technology leadership. We get the benefit of developers working on the American tech stack. We get the benefit as those AI models diffuse out into the rest of the world.",
+    "context": "Same answer on why more compute for China is acceptable",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s181",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says that just as U.S. reliance on foreign rare earths advantages other countries, it is advantageous for the United States that the world builds its economy on American technology.",
+    "quote": "The opposite is equally true, sir. The opposite is equally true. It is advantageous for the United States that the world builds their economy upon American technology.",
+    "context": "Cramer raises pharmaceutical ingredients and rare earths as cases of ceding American industrial leadership; Huang says he makes 'an excellent point' and adds 'So long as United States have the best and the most at all times' (senate-0594)",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 348,
+   "group": "A",
+   "nli_contradiction": 0.92,
+   "similarity": 0.717,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s070",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not believe President Trump expects anything from him in return for intervening in his reinstatement, and that he believes the President thinks he is good for NVIDIA and NVIDIA is good for the industry.",
+    "quote": "No, sir. I believe the president believes that I am good for NVIDIA, and NVIDIA is good for the industry.",
+    "context": "Warner asks whether the President expects anything in return for his 'unprecedented interference' in getting Huang reinstated",
+    "type": "denial",
+    "topic": "trump-administration"
+   }
+  },
+  {
+   "n": 349,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.748,
+   "a": {
+    "sid": "dwarkesh-s106",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA's market share is growing, not decreasing.",
+    "quote": "We have to keep innovating. And, you know, as you probably know, our share is growing, not decreasing.",
+    "context": "Patel says U.S. labs use NVIDIA and still adopt other accelerators, so Chinese labs could do the same after buying NVIDIA chips",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s125",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA had no concerns that Alibaba was a Megaspeed client and was in fact delighted that Megaspeed had a substantial customer to support its offtake.",
+    "quote": "No we were actually delighted that they had a substantial customer that could support their offtake.",
+    "context": "Kim: 'Did you have any concerns that Alibaba was a client of Megaspeed's?'",
+    "type": "admission",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 350,
+   "group": "A",
+   "nli_contradiction": 0.999,
+   "similarity": 0.713,
+   "a": {
+    "sid": "jre-s092",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he has used the phrase '30 days from going out of business' for 33 years and still wakes every morning feeling that NVIDIA will soon be out of business.",
+    "quote": "The phrase, 30 days from going out of business, I've used for 33 years.",
+    "context": "Huang on living on fumes; Rogan asks if he still feels that",
+    "type": "self_description",
+    "topic": "personal-values-character"
+   },
+   "b": {
+    "sid": "senate-s151",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang explains his lack of recall by saying NVIDIA is a very large company with many things going on.",
+    "quote": "NVIDIA is a very large company with many things going on.",
+    "context": "Gallego says he seems to have no recall of 'a lot of things that are going to be very convenient'",
+    "type": "position",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 351,
+   "group": "D",
+   "nli_contradiction": 0.998,
+   "similarity": 0.798,
+   "a": {
+    "sid": "dwarkesh-s092",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang concedes that it would not be good if Chinese companies built the next Mythos-class cyber-capable model first using NVIDIA hardware, and says that should not be allowed to happen.",
+    "quote": "It's not good. Right. It's not good. So let's not let it happen.",
+    "context": "Patel asks how it would be good if Chinese companies trained the next Mythos first on NVIDIA hardware and found the vulnerabilities in American software",
+    "type": "admission",
+    "topic": "national-security"
+   },
+   "b": {
+    "sid": "dwarkesh-s107",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang rejects as a 'loser premise' the idea that NVIDIA would lose the Chinese market to domestic chips even if it were allowed to compete there.",
+    "quote": "The premise that even if we competed in China, that we're going to lose that market anyways. You're not talking to somebody who woke up a loser. And that loser attitude, that loser premise makes no sense to me.",
+    "context": "Same answer on whether selling to China would create durable lock-in",
+    "type": "self_description",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 352,
+   "group": "B",
+   "nli_contradiction": 0.996,
+   "similarity": 0.73,
+   "a": {
+    "sid": "senate-s204",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang volunteers that NVIDIA has questions from the Department of Justice.",
+    "quote": "We have questions from the DOJ.",
+    "context": "Seconds after saying he did not know of, and did not believe he was aware of, anyone at NVIDIA being questioned (senate-0675, senate-0677), Huang interrupts Warren's next question with this",
+    "type": "admission",
+    "topic": "chip-smuggling-diversion"
+   },
+   "b": {
+    "sid": "senate-s208",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says his understanding is that the administration gave NVIDIA's board access to the highest levels of government and gave the board assurances about him.",
+    "quote": "my understanding is that they gave our board access to the highest levels of government. who they spoke to, but they provided my board assurances that I don't pose.",
+    "context": "Warren: 'You think they've gotten to the bottom of it and you haven't been able to in your own company?' The sentence is cut off before he says what the assurances covered",
+    "type": "admission",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 353,
+   "group": "A",
+   "nli_contradiction": 0.523,
+   "similarity": 0.736,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s035",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA complies fully with export controls and requires the computer makers it sells to to comply as well, but those companies then sell the computers on to data centres.",
+    "quote": "NVIDIA sells chips, and even though we comply fully with expert control, we sell it to computer companies, and we require that they fully comply with expert control. But then they sell those computers to data centers.",
+    "context": "Same answer to Crapo, explaining where he says leakage occurs ('expert control' is the transcript's rendering of 'export control')",
+    "type": "factual_claim",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 354,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.762,
+   "a": {
+    "sid": "jre-s079",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA built an ecosystem of game developers adapting their games to its silicon so that it could turn a technology business into a platform business.",
+    "quote": "So that we could turn essentially what is a technology business into a platform business, into a game platform business.",
+    "context": "Huang on how NVIDIA beat its graphics competitors",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s121",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's chips are used across the world, including by Chinese companies.",
+    "quote": "NVIDIA's chips are used across the world, and some of it is used by Chinese companies as well.",
+    "context": "Kim asks whether he can say for certain whether NVIDIA chips have been used by Chinese models like DeepSeek for distillation campaigns and training",
+    "type": "admission",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 355,
+   "group": "C",
+   "nli_contradiction": 1.0,
+   "similarity": 0.782,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "dwarkesh-s053",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang denies that NVIDIA divides up scarce GPU supply so as to fragment the market in favour of neoclouds.",
+    "quote": "No, no, no. Yeah, your premise is just wrong. Yeah. Yeah. We're sufficiently mindful about these things. We're very mindful about these things.",
+    "context": "Patel says NVIDIA is known for allocating scarce GPUs to CoreWeave, Crusoe and Lambda rather than to the highest bidder, and asks if 'fracturing the market' is a fair description",
+    "type": "denial",
+    "topic": "customers-investments"
+   }
+  },
+  {
+   "n": 356,
+   "group": "C",
+   "nli_contradiction": 0.0,
+   "similarity": 0.832,
+   "a": {
+    "sid": "gtc-s040",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says NVIDIA's platform is the only AI infrastructure that can be built with complete confidence anywhere in the world, and that NVIDIA is delighted to support customers who want to put it in any cloud, on-premises or in any country, anywhere.",
+    "quote": "It is the only infrastructure in the world that you could go anywhere in the world and build with complete confidence. You want to put it in any of the clouds, we're delighted by that. You want to put it on-prem, happy about that. You want to put it in any country, anywhere, we're delighted to support you.",
+    "context": "Arguing that buyers committing a trillion dollars need confidence the infrastructure will be utilised and long-lived; he states no qualification about export rules here or anywhere in the keynote",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "lex-s023",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is the only AI company in the world that works with literally every other AI company, which lets it sense the challenges they are experiencing.",
+    "quote": "We're also the only AI company in the world that works with literally every AI company in the world. And to the extent that we can, we try to get a sense of what are the challenges that people are experiencing.",
+    "context": "Asked how NVIDIA anticipates where AI architectures will go when hardware takes years to design",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   }
+  },
+  {
+   "n": 357,
+   "group": "B",
+   "nli_contradiction": 1.0,
+   "similarity": 0.737,
+   "a": {
+    "sid": "senate-s005",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says America should always get the most advanced chips first and be able to obtain more of them than any other country.",
+    "quote": "Second, America should always have access to the most advanced chips first and be able to access more of them than any other country.",
+    "context": "Opening statement: second principle",
+    "type": "position",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s180",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the U.S. should not sell China its best weapons systems, but that letting previous-generation chip technology, far inferior to what the U.S. has, compete around the world would make the United States the foundation on which the world builds.",
+    "quote": "We should surely not do that. However, previous generation technology, which is far inferior to the ones that we have in the United States, using those technologies competing around the world would allow the United States to be the foundation by which the world builds upon.",
+    "context": "Cramer asks whether, by the same logic, the U.S. should sell China Sentinel missiles and F-47s",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 358,
+   "group": "A",
+   "nli_contradiction": 0.999,
+   "similarity": 0.712,
+   "a": {
+    "sid": "jre-s085",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says Morris Chang flew to the United States as production was starting and, without asking directly, questioned him to find out whether NVIDIA had any money.",
+    "quote": "he didn't so many words ask me so, but he asked me a whole lot of questions that was trying to tease out, do I have any money?",
+    "context": "Huang on TSMC's decision to back NVIDIA in the 1990s",
+    "type": "factual_claim",
+    "topic": "supply-chain-taiwan"
+   },
+   "b": {
+    "sid": "senate-s203",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not know whether anyone else at NVIDIA has been questioned by the DOJ, FBI or other federal agencies about chip smuggling.",
+    "quote": "I don't know the answer to that.",
+    "context": "Warren: 'Has anyone else at Nvidia been questioned by those government officials, DOJ, FBI, and so on?' Asked whether he is aware of anyone being questioned, he adds 'I don't believe so' (senate-0677)",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 359,
+   "group": "C",
+   "nli_contradiction": 0.968,
+   "similarity": 0.791,
+   "a": {
+    "sid": "jre-s040",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says Geoffrey Hinton predicted about five years ago that within five years the world would not need any radiologists because AI would have swept the field.",
+    "quote": "And so he predicted about five years ago that in five years' time, the world won't need any radiologists because AI would have swept the whole field.",
+    "context": "Rogan asks what people will do for work and identity when AI does their jobs better",
+    "type": "factual_claim",
+    "topic": "ai-jobs-labor"
+   },
+   "b": {
+    "sid": "dwarkesh-s012",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says predictions made about ten years ago that AI would make radiologists the first profession to disappear were wrong, and that the world is now short of radiologists.",
+    "quote": "Radiology is going to be the first career to go. The world's not going to need any more radiologists. Guess what we're short of? Radiologists.",
+    "context": "Same digression; the first two sentences are Huang voicing the prediction he attributes to 'doomers'",
+    "type": "factual_claim",
+    "topic": "ai-jobs-labor"
+   }
+  },
+  {
+   "n": 360,
+   "group": "A",
+   "nli_contradiction": 0.748,
+   "similarity": 0.702,
+   "a": {
+    "sid": "dwarkesh-s044",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not become a cloud provider because the world already has many clouds and someone else will build them if NVIDIA does not.",
+    "quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "context": "Direct answer to why NVIDIA does not become a hyperscaler",
+    "type": "position",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s161",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not recall and does not know whether the Commerce Department ever asked NVIDIA to suspend sales to Megaspeed or raised concerns about potential diversion.",
+    "quote": "I don't recall. I don't know whether or not commerce had asked us to shut.",
+    "context": "Blunt Rochester: 'so you don't know if Commerce ever advised you to suspend sales or ... raised any concerns about potential diversion?'",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 361,
+   "group": "A",
+   "nli_contradiction": 0.005,
+   "similarity": 0.754,
+   "a": {
+    "sid": "dwarkesh-s098",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States gets NVIDIA's newest Vera Rubin platform, and insists that NVIDIA itself is part of the United States whose interests should count in the chip-export debate.",
+    "quote": "No, no, no. We got Vera Rubin for United States. We got Vera Rubin for United States. Now, United States, am I in United States? Do you consider me part of the United States?",
+    "context": "Patel asks whether shipping chips to China is keeping the U.S. ahead",
+    "type": "position",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s037",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he has learned over the past couple of years that the U.S. government wants NVIDIA's support and partnership in enforcing national security, and that this goal is related to, but does not fully overlap with, a chip company's goal of complying with export-control law.",
+    "quote": "But one of the things that I'm starting to realize, and I've learned over the couple of years, and we've done many things to support it, is that the United States government would like our support and partnership to enforce national security. These two goals are related but not fully overlapping.",
+    "context": "Same answer to Crapo; he says it took him and the company 'a couple of years' to realise this, and repeats the point to Sens. Lummis and Moreno",
+    "type": "admission",
+    "topic": "export-controls"
+   }
+  },
+  {
+   "n": 362,
+   "group": "B",
+   "nli_contradiction": 0.994,
+   "similarity": 0.737,
+   "a": {
+    "sid": "senate-s129",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he is not aware of his general counsel sharing draft BIS directives with Chinese companies including Alibaba and ByteDance.",
+    "quote": "I'm not aware of that, but whatever",
+    "context": "Kim says Teeter also testified that he shared the draft directives with Chinese companies and asks whether Huang directed him to engage with Chinese companies about the rulemaking",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   },
+   "b": {
+    "sid": "senate-s174",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he is aware of 'SEC discussions' involving NVIDIA but does not know the details.",
+    "quote": "I'm aware that there's SEC discussions. I don't know the details of it.",
+    "context": "Alsobrooks: 'can you confirm then that the SEC has an active investigation into NVIDIA's accounting practices?'",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 363,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.739,
+   "a": {
+    "sid": "dwarkesh-s116",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA used to have a very large share of the Chinese market and no longer does, and that China is about 40% of the world's technology industry.",
+    "quote": "we used to have a very large share in that market and we no longer have the We can also acknowledge that China is about 40% of the world's technology industry.",
+    "context": "Same answer on why Chinese firms want NVIDIA chips",
+    "type": "factual_claim",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s182",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA had 95% of the market in China four years ago and has practically zero today, which he calls disadvantageous for the United States.",
+    "quote": "Computing technology works very differently. four years ago, NVIDIA had 95% of the market in China. Today, we have practically zero. It is disadvantageous for the United States today.",
+    "context": "Cramer argues China reverse-engineers American technology until the U.S. becomes dependent on it",
+    "type": "factual_claim",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 364,
+   "group": "B",
+   "nli_contradiction": 0.998,
+   "similarity": 0.744,
+   "a": {
+    "sid": "senate-s044",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says the new export rules will not cause a comparable write-off because NVIDIA is no longer selling chips made only for China and most of its current products are fungible across customers.",
+    "quote": "This time it's different because we're not selling chips that are only for China. Most of that we have today are fungible across different customers.",
+    "context": "Reed: 'And that's not going to happen now?'",
+    "type": "factual_claim",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s192",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he still has great confidence that NVIDIA chips are not being diverted, because NVIDIA knows its customers and does not sell to customers who divert or would divert.",
+    "quote": "I still have great confidence that NVIDIA chips are not being diverted. And the reason for that is because we know our customers, and we don't sell to customers who divert or would divert.",
+    "context": "Sen. McCormick says Huang assured the committee six months ago that Blackwell chips would not reach China, cites reports of Blackwell chips at a Shanghai data centre linked to Alice Huang and on sale in Shenzhen, and asks why he was so confident; Huang adds that tracking chips once they are inside computers is difficult",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 365,
+   "group": "B",
+   "nli_contradiction": 0.996,
+   "similarity": 0.744,
+   "a": {
+    "sid": "senate-s148",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA's stop on sales to Megaspeed was not because of its ownership and that, as far as he recalls, Megaspeed was a Singaporean company with Singaporean owners.",
+    "quote": "Not because of ownership. They were, as far as I recall, Megaspeed was a Singaporean company with Singaporean owners.",
+    "context": "Gallego, citing export controls expanded to cover all China-headquartered companies: 'You were made at one point aware that Megaspeed ... was not allowed to be buying chips from you, correct?'",
+    "type": "factual_claim",
+    "topic": "chip-smuggling-diversion"
+   },
+   "b": {
+    "sid": "senate-s175",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA changed its disclosure to correct the misunderstanding that Singapore accounts for about a fifth of its business, which he says is impossible for a small city-state.",
+    "quote": "Senator, we changed our disclosure to address precisely your misunderstanding. Singapore, Singapore is a small city state. It is impossible that Singapore is 20% of our company's business.",
+    "context": "Alsobrooks notes NVIDIA's July 2025 filing showed Singapore generating 22% of revenue and that the October 2025 report stopped disclosing Singapore revenue, and asks whether that is not material information",
+    "type": "factual_claim",
+    "topic": "board-governance"
+   }
+  },
+  {
+   "n": 366,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.761,
+   "a": {
+    "sid": "gtc-s030",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says AI has progressed from perceiving to generating to reasoning and has now become able to actually perform work.",
+    "quote": "An AI that could generate became an AI that could reason. An AI that could reason now became an AI that can actually do work,",
+    "context": "Summing up the three steps; with agents 'you ask it, create, do, build' instead of asking questions",
+    "type": "position",
+    "topic": "ai-future-predictions"
+   },
+   "b": {
+    "sid": "senate-s071",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says AI capability does not come from the mere existence of a chip but from very large-scale AI supercomputers: AI is effective when computing is brought to bear at large scale.",
+    "quote": "Artificial intelligence is effective not just by the existence of a chip that does computation and math. It is effective when the large scale of computing is put to bear.",
+    "context": "Sen. Tillis asks what Americans should know about the risk from smuggled chips combined with AI that could break current cryptography; the answer is cut off",
+    "type": "position",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 367,
+   "group": "A",
+   "nli_contradiction": 0.0,
+   "similarity": 0.761,
+   "a": {
+    "sid": "dwarkesh-s098",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States gets NVIDIA's newest Vera Rubin platform, and insists that NVIDIA itself is part of the United States whose interests should count in the chip-export debate.",
+    "quote": "No, no, no. We got Vera Rubin for United States. We got Vera Rubin for United States. Now, United States, am I in United States? Do you consider me part of the United States?",
+    "context": "Patel asks whether shipping chips to China is keeping the U.S. ahead",
+    "type": "position",
+    "topic": "china-chip-sales"
+   },
+   "b": {
+    "sid": "senate-s002",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA is an American company, the world leader in advanced computing technologies, and is determined to help keep America in the lead.",
+    "quote": "NVIDIA is an American company. We are proud to be the world leader in advanced computing technologies, and we are determined to help keep America in the lead.",
+    "context": "Opening statement, after recalling that he co-founded NVIDIA 33 years ago in the United States",
+    "type": "self_description",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 368,
+   "group": "B",
+   "nli_contradiction": 0.996,
+   "similarity": 0.736,
+   "a": {
+    "sid": "senate-s011",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says it is his belief that NVIDIA has not sold restricted chips to any customer that NVIDIA believed was diverting or would divert chips to China.",
+    "quote": "It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting or would divert chips to China.",
+    "context": "Opening statement ('Let me be clear'); Sen. Warner later notes that the House version of the statement had said NVIDIA complied with all U.S. export control laws",
+    "type": "denial",
+    "topic": "chip-smuggling-diversion"
+   },
+   "b": {
+    "sid": "senate-s157",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he has not thrown away the phone and laptop he previously used; he has new devices and has given the old ones to NVIDIA.",
+    "quote": "No, I've given those devices to the company.",
+    "context": "Sen. Blunt Rochester asks whether he still has or uses the phone and laptop that, in her words, suspected Chinese spy Alice Huang had access to; he first answers 'I have new devices now' (senate-0495)",
+    "type": "factual_claim",
+    "topic": "national-security"
+   }
+  },
+  {
+   "n": 369,
+   "group": "A",
+   "nli_contradiction": 0.984,
+   "similarity": 0.704,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s050",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA got the impression that Megaspeed did not want it to look at some boxes of equipment during site visits, that general counsel Tim Teeter put Megaspeed on the no-ship list when he learned of this, and that Huang himself learned of it later.",
+    "quote": "So at some point, they felt that they did not, we got the impression they did not want us to look at some of the boxes for whatever reason. So when Tim Teeter learned about that, he put them on no ship list. And I learned about that later.",
+    "context": "Rounds presses on the June 2025 no-sell decision; Huang explains that shipped computers can sit in boxes awaiting deployment",
+    "type": "factual_claim",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 370,
+   "group": "C",
+   "nli_contradiction": 0.0,
+   "similarity": 0.838,
+   "a": {
+    "sid": "gtc-s005",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says putting CUDA on every GeForce product was one of NVIDIA's biggest investments, consuming the vast majority of the company's profits at a time it could not afford it, and that NVIDIA persisted for 20 years because it believed in the platform's potential.",
+    "quote": "assumed the vast majority of our company's profits was to take CUDA on the backs of GeForce to every single computer. We dedicated ourselves to create this platform because we felt so much, we felt so strongly about its potential,",
+    "context": "Company history; the sentence starts in the previous paragraph (gtc-0016: 'we couldn't afford it at the time'); 'assumed' is probably a mis-transcription of 'consumed'",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "dwarkesh-s043",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA dedicated itself to CUDA for 20 years while losing money on it most of that time, and that nobody else would have done it.",
+    "quote": "if we didn't dedicate ourselves to 20 years of CUDA while losing money most of that time, if we didn't do it, nobody else would have done it.",
+    "context": "Same answer on why NVIDIA is not a hyperscaler",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   }
+  },
+  {
+   "n": 371,
+   "group": "A",
+   "nli_contradiction": 0.033,
+   "similarity": 0.766,
+   "a": {
+    "sid": "gtc-s005",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says putting CUDA on every GeForce product was one of NVIDIA's biggest investments, consuming the vast majority of the company's profits at a time it could not afford it, and that NVIDIA persisted for 20 years because it believed in the platform's potential.",
+    "quote": "assumed the vast majority of our company's profits was to take CUDA on the backs of GeForce to every single computer. We dedicated ourselves to create this platform because we felt so much, we felt so strongly about its potential,",
+    "context": "Company history; the sentence starts in the previous paragraph (gtc-0016: 'we couldn't afford it at the time'); 'assumed' is probably a mis-transcription of 'consumed'",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s151",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang explains his lack of recall by saying NVIDIA is a very large company with many things going on.",
+    "quote": "NVIDIA is a very large company with many things going on.",
+    "context": "Gallego says he seems to have no recall of 'a lot of things that are going to be very convenient'",
+    "type": "position",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 372,
+   "group": "A",
+   "nli_contradiction": 1.0,
+   "similarity": 0.71,
+   "a": {
+    "sid": "jre-s085",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says Morris Chang flew to the United States as production was starting and, without asking directly, questioned him to find out whether NVIDIA had any money.",
+    "quote": "he didn't so many words ask me so, but he asked me a whole lot of questions that was trying to tease out, do I have any money?",
+    "context": "Huang on TSMC's decision to back NVIDIA in the 1990s",
+    "type": "factual_claim",
+    "topic": "supply-chain-taiwan"
+   },
+   "b": {
+    "sid": "senate-s090",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he does not know whether NVIDIA's security staff or anyone else vetted Alice Huang.",
+    "quote": "I don't know if anybody vetted her, sir.",
+    "context": "Kennedy: 'Did you have your security services vetted?'",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 373,
+   "group": "A",
+   "nli_contradiction": 1.0,
+   "similarity": 0.71,
+   "a": {
+    "sid": "gtc-s058",
+    "video": "GTC 2026 keynote",
+    "date": "2026-03-16",
+    "venue": "scripted corporate keynote",
+    "claim": "Huang says NVIDIA acquired the team that worked on the Groq inference chips (transcribed as 'Grok') and licensed the technology, and is integrating it with NVIDIA's systems.",
+    "quote": "And so we acquired a team that worked on the Grok chips and licensed the technology, and we've been working together now to integrate the system.",
+    "context": "Explaining that optimising one chip for both high throughput and low latency is contradictory",
+    "type": "factual_claim",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s193",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA has assigned teams to study the reported cases of Blackwell chips reaching China and will figure out what happened.",
+    "quote": "And in the cases that you've described, we've assigned teams to go study it. We're going to figure out what happens.",
+    "context": "McCormick restates his answer: confident about direct customers, but losing track further down the supply chain",
+    "type": "commitment",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 374,
+   "group": "A",
+   "nli_contradiction": 0.305,
+   "similarity": 0.737,
+   "a": {
+    "sid": "jre-s085",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says Morris Chang flew to the United States as production was starting and, without asking directly, questioned him to find out whether NVIDIA had any money.",
+    "quote": "he didn't so many words ask me so, but he asked me a whole lot of questions that was trying to tease out, do I have any money?",
+    "context": "Huang on TSMC's decision to back NVIDIA in the 1990s",
+    "type": "factual_claim",
+    "topic": "supply-chain-taiwan"
+   },
+   "b": {
+    "sid": "senate-s174",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says he is aware of 'SEC discussions' involving NVIDIA but does not know the details.",
+    "quote": "I'm aware that there's SEC discussions. I don't know the details of it.",
+    "context": "Alsobrooks: 'can you confirm then that the SEC has an active investigation into NVIDIA's accounting practices?'",
+    "type": "non_answer",
+    "topic": "knowledge-recollection"
+   }
+  },
+  {
+   "n": 375,
+   "group": "A",
+   "nli_contradiction": 0.995,
+   "similarity": 0.71,
+   "a": {
+    "sid": "jre-s054",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says the United States needs frontier AI because it wants to be the world leader, while other countries do not need frontier AI and will be well served by older generations of AI.",
+    "quote": "You don't need frontier AI like we need frontier AI because we want to be the world leader. But for every single country, everybody, I think the capability to elevate everybody's knowledge and capability and intelligence, that day is coming.",
+    "context": "Huang on whether AI will be available only to nations with vast resources",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s181",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says that just as U.S. reliance on foreign rare earths advantages other countries, it is advantageous for the United States that the world builds its economy on American technology.",
+    "quote": "The opposite is equally true, sir. The opposite is equally true. It is advantageous for the United States that the world builds their economy upon American technology.",
+    "context": "Cramer raises pharmaceutical ingredients and rare earths as cases of ceding American industrial leadership; Huang says he makes 'an excellent point' and adds 'So long as United States have the best and the most at all times' (senate-0594)",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   }
+  },
+  {
+   "n": 376,
+   "group": "A",
+   "nli_contradiction": 0.273,
+   "similarity": 0.731,
+   "a": {
+    "sid": "dwarkesh-s120",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says the United States benefits from selling chips to China through technology leadership, developers working on the American tech stack, and their AI models diffusing to the rest of the world on that stack.",
+    "quote": "Don't forget, we get the benefit of American technology leadership. We get the benefit of developers working on the American tech stack. We get the benefit as those AI models diffuse out into the rest of the world.",
+    "context": "Same answer on why more compute for China is acceptable",
+    "type": "position",
+    "topic": "us-ai-leadership"
+   },
+   "b": {
+    "sid": "senate-s005",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says America should always get the most advanced chips first and be able to obtain more of them than any other country.",
+    "quote": "Second, America should always have access to the most advanced chips first and be able to access more of them than any other country.",
+    "context": "Opening statement: second principle",
+    "type": "position",
+    "topic": "china-chip-sales"
+   }
+  },
+  {
+   "n": 377,
+   "group": "A",
+   "nli_contradiction": 0.001,
+   "similarity": 0.752,
+   "a": {
+    "sid": "dwarkesh-s046",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says supporting neoclouds is not a business model for NVIDIA; NVIDIA invests in its ecosystem because he wants the ecosystem to thrive.",
+    "quote": "Now they're doing fantastically. Is that a business model? No. We should do as much as needed, as little as possible. And so we invest in our ecosystem because I want our ecosystem to thrive.",
+    "context": "Same answer on neoclouds and investments",
+    "type": "position",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s134",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA does not believe Megaspeed had affiliates when NVIDIA first dealt with it, and that NVIDIA has been learning about the affiliates only in the last several weeks and is investigating.",
+    "quote": "At the time that we learned of Megaspeed, we don't believe there were affiliates. In the last several weeks, just as you're learning, we're learning about these affiliates, and we are chasing it to the ground.",
+    "context": "Britt asks what steps NVIDIA took, after it stopped selling to Megaspeed, to ensure no affiliated company would get its chips",
+    "type": "factual_claim",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 378,
+   "group": "A",
+   "nli_contradiction": 1.0,
+   "similarity": 0.717,
+   "a": {
+    "sid": "lex-s019",
+    "video": "Lex Fridman Podcast #494",
+    "date": "2026-03-23",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says NVIDIA is a computing platform company that builds neither computers nor clouds, so that in effect nobody buys anything directly from it and it depends on partners integrating its platform.",
+    "quote": "We don't build computers. We actually don't build clouds. We don't, as it turns out, we're a computing platform company. And so nobody can buy anything from us. That's the weird thing.",
+    "context": "Fridman says he is shaping the global landscape of innovation, not just NVIDIA",
+    "type": "self_description",
+    "topic": "nvidia-strategy-moat"
+   },
+   "b": {
+    "sid": "senate-s136",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA does have a process for the affiliates of no-sell customers, describing a large team that is investigating, and commits to bring the committee the information once the investigation is complete.",
+    "quote": "No, we do have a process. We have a large team of people chasing this to the ground. As soon as we chase it to the ground, we'll get all the information, we'll bring it back to you.",
+    "context": "Britt: 'So right now you don't have a process.'",
+    "type": "commitment",
+    "topic": "chip-smuggling-diversion"
+   }
+  },
+  {
+   "n": 379,
+   "group": "A",
+   "nli_contradiction": 0.999,
+   "similarity": 0.702,
+   "a": {
+    "sid": "dwarkesh-s050",
+    "video": "Dwarkesh Patel interview",
+    "date": "2026-04-15",
+    "venue": "challenging long-form interview",
+    "claim": "Huang says NVIDIA does not want to be in the financing business and would rather work with financiers than be one.",
+    "quote": "your question was do we want to be in the financing business the answer is no yeah we don't want to be we want to we because there are people in the financing business and we'd rather work with all of the people who are in the financing business than to be a financier ourselves",
+    "context": "Patel asks how 'we are not propping up neoclouds' squares with 'they would not exist without NVIDIA'",
+    "type": "position",
+    "topic": "customers-investments"
+   },
+   "b": {
+    "sid": "senate-s199",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says that after resigning from Megaspeed, Alice Huang asked his team to host a meeting about her interests, including investing and returning to investment banking, and that she thought NVIDIA's position in China needed to be enhanced.",
+    "quote": "she asked my team to host a meeting where where she could talk about the type of things she's interested in she was interested in maybe investing in companies going back to be an investment banker and she thought that nvidia's position in china really needed to be enhanced",
+    "context": "Same answer to McCormick, describing the last time he saw her",
+    "type": "admission",
+    "topic": "personal-conduct-scandal"
+   }
+  },
+  {
+   "n": 380,
+   "group": "A",
+   "nli_contradiction": 0.005,
+   "similarity": 0.759,
+   "a": {
+    "sid": "jre-s096",
+    "video": "Joe Rogan Experience #2422",
+    "date": "2025-12-03",
+    "venue": "friendly long-form interview",
+    "claim": "Huang says he is not ambitious and just wants NVIDIA to stay alive, thrive and make an impact.",
+    "quote": "I'm not ambitious, for example. I just want to stay alive, Joe. I want the company to thrive. I want us to make an impact.",
+    "context": "Rogan says fear of failure may be the healthier motive; paragraph is labelled Joe Rogan but these words are Huang's",
+    "type": "self_description",
+    "topic": "personal-values-character"
+   },
+   "b": {
+    "sid": "senate-s104",
+    "video": "U.S. Senate hearing testimony",
+    "date": "2026-12-03",
+    "venue": "sworn congressional testimony",
+    "claim": "Huang says NVIDIA continuously adds board members as it evolves, and that its board is serious about succession planning but does not use heir-apparent designation.",
+    "quote": "We are continuously adding members to our corporate board as we evolve as a company. But I just want to say that our corporate board is serious about succession planning. It's just that we don't use this system called heir apparent designation.",
+    "context": "Hagerty gives NVIDIA's board an 'F' on succession planning and asks whether Huang plans to add directors or change the governance structure; Huang says the philosophy is 'leadership development and deep bench'",
+    "type": "position",
+    "topic": "board-governance"
+   }
+  }
+ ]
+}

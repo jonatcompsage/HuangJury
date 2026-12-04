@@ -1,0 +1,1288 @@
+{
+ "jre": {
+  "words": 16455,
+  "minutes": 95.6,
+  "wpm": 172.1,
+  "hedges_per_1k": 9.24,
+  "absolutes_per_1k": 7.9,
+  "norecall_per_1k": 0.73,
+  "i_per_1k": 31.8,
+  "we_per_1k": 29.1,
+  "i_we_ratio": 1.09,
+  "grades": {
+   "questions": "C",
+   "questions_score": 2.77,
+   "answers": "B+",
+   "answers_score": 0.829,
+   "interaction": "B\u2212",
+   "interaction_score": 0.669,
+   "turns": 81,
+   "real_questions": 81,
+   "answerable": 81,
+   "answered": 77,
+   "direct": 60,
+   "no_recall": 1,
+   "deflected": 3,
+   "declined": 0,
+   "no_chance": 0
+  },
+  "n_qa": 81,
+  "responsiveness": {
+   "direct": 60,
+   "partial": 17,
+   "deflect": 3,
+   "no_recall": 1
+  },
+  "direct_rate": 0.741,
+  "norecall_rate": 0.012,
+  "mean_tone": 0.49,
+  "mean_challenge": 2.2,
+  "mean_quality": 3.07,
+  "mean_sent_q": -0.162,
+  "mean_sent_a": -0.007,
+  "by_questioner": {
+   "Joe Rogan": {
+    "n": 81,
+    "responsiveness": {
+     "direct": 60,
+     "partial": 17,
+     "deflect": 3,
+     "no_recall": 1
+    },
+    "direct_rate": 0.741,
+    "tone": 0.49,
+    "challenge": 2.2,
+    "quality": 3.07,
+    "sent": -0.162,
+    "anger": 0.111,
+    "latency": 3.71,
+    "grades": {
+     "questions": "C",
+     "questions_score": 2.77,
+     "answers": "B+",
+     "answers_score": 0.829,
+     "interaction": "B\u2212",
+     "interaction_score": 0.669,
+     "turns": 81,
+     "real_questions": 81,
+     "answerable": 81,
+     "answered": 77,
+     "direct": 60,
+     "no_recall": 1,
+     "deflected": 3,
+     "declined": 0,
+     "no_chance": 0
+    }
+   }
+  },
+  "by_topic": {
+   "trump-administration": {
+    "direct": 4
+   },
+   "us-ai-leadership": {
+    "partial": 2
+   },
+   "ai-future-predictions": {
+    "partial": 3,
+    "direct": 4
+   },
+   "ai-regulation-safety": {
+    "direct": 7,
+    "partial": 3,
+    "deflect": 2
+   },
+   "national-security": {
+    "deflect": 1,
+    "direct": 7,
+    "no_recall": 1,
+    "partial": 1
+   },
+   "ai-jobs-labor": {
+    "partial": 4,
+    "direct": 3
+   },
+   "energy-infrastructure": {
+    "direct": 3,
+    "partial": 1
+   },
+   "nvidia-strategy-moat": {
+    "direct": 5,
+    "partial": 1
+   },
+   "products-roadmap": {
+    "partial": 1
+   },
+   "customers-investments": {
+    "direct": 1
+   },
+   "personal-values-character": {
+    "partial": 1,
+    "direct": 22
+   },
+   "leadership-management": {
+    "direct": 3
+   },
+   "board-governance": {
+    "direct": 1
+   }
+  }
+ },
+ "gtc": {
+  "words": 14807,
+  "minutes": 93.6,
+  "wpm": 158.2,
+  "hedges_per_1k": 2.16,
+  "absolutes_per_1k": 7.63,
+  "norecall_per_1k": 0.14,
+  "i_per_1k": 11.2,
+  "we_per_1k": 33.5,
+  "i_we_ratio": 0.33
+ },
+ "lex": {
+  "words": 16874,
+  "minutes": 99.8,
+  "wpm": 169.0,
+  "hedges_per_1k": 6.34,
+  "absolutes_per_1k": 6.93,
+  "norecall_per_1k": 0.47,
+  "i_per_1k": 32.5,
+  "we_per_1k": 22.2,
+  "i_we_ratio": 1.46,
+  "grades": {
+   "questions": "C",
+   "questions_score": 2.58,
+   "answers": "A",
+   "answers_score": 0.862,
+   "interaction": "B\u2212",
+   "interaction_score": 0.662,
+   "turns": 68,
+   "real_questions": 68,
+   "answerable": 68,
+   "answered": 65,
+   "direct": 54,
+   "no_recall": 0,
+   "deflected": 3,
+   "declined": 0,
+   "no_chance": 0
+  },
+  "n_qa": 68,
+  "responsiveness": {
+   "partial": 11,
+   "direct": 54,
+   "deflect": 3
+  },
+  "direct_rate": 0.794,
+  "norecall_rate": 0.0,
+  "mean_tone": 1.1,
+  "mean_challenge": 1.75,
+  "mean_quality": 3.03,
+  "mean_sent_q": 0.004,
+  "mean_sent_a": 0.106,
+  "by_questioner": {
+   "Lex Fridman": {
+    "n": 68,
+    "responsiveness": {
+     "partial": 11,
+     "direct": 54,
+     "deflect": 3
+    },
+    "direct_rate": 0.794,
+    "tone": 1.1,
+    "challenge": 1.75,
+    "quality": 3.03,
+    "sent": 0.004,
+    "anger": 0.076,
+    "latency": 1.74,
+    "grades": {
+     "questions": "C",
+     "questions_score": 2.58,
+     "answers": "A",
+     "answers_score": 0.862,
+     "interaction": "B\u2212",
+     "interaction_score": 0.662,
+     "turns": 68,
+     "real_questions": 68,
+     "answerable": 68,
+     "answered": 65,
+     "direct": 54,
+     "no_recall": 0,
+     "deflected": 3,
+     "declined": 0,
+     "no_chance": 0
+    }
+   }
+  },
+  "by_topic": {
+   "nvidia-strategy-moat": {
+    "partial": 2,
+    "direct": 6
+   },
+   "leadership-management": {
+    "direct": 7,
+    "partial": 1
+   },
+   "board-governance": {
+    "direct": 1
+   },
+   "personal-values-character": {
+    "direct": 8,
+    "partial": 2
+   },
+   "ai-future-predictions": {
+    "direct": 9,
+    "deflect": 2,
+    "partial": 2
+   },
+   "ai-regulation-safety": {
+    "direct": 1
+   },
+   "energy-infrastructure": {
+    "partial": 2,
+    "direct": 4
+   },
+   "supply-chain-taiwan": {
+    "direct": 6
+   },
+   "products-roadmap": {
+    "deflect": 1,
+    "direct": 3
+   },
+   "china-capability": {
+    "direct": 2
+   },
+   "open-models-distillation": {
+    "direct": 2
+   },
+   "customers-investments": {
+    "direct": 2
+   },
+   "other": {
+    "direct": 1
+   },
+   "ai-jobs-labor": {
+    "direct": 2,
+    "partial": 2
+   }
+  }
+ },
+ "dwarkesh": {
+  "words": 11831,
+  "minutes": 67.4,
+  "wpm": 175.4,
+  "hedges_per_1k": 4.4,
+  "absolutes_per_1k": 8.03,
+  "norecall_per_1k": 0.17,
+  "i_per_1k": 16.4,
+  "we_per_1k": 35.8,
+  "i_we_ratio": 0.46,
+  "grades": {
+   "questions": "A\u2212",
+   "questions_score": 4.27,
+   "answers": "B\u2212",
+   "answers_score": 0.661,
+   "interaction": "B",
+   "interaction_score": 0.733,
+   "turns": 71,
+   "real_questions": 70,
+   "answerable": 71,
+   "answered": 57,
+   "direct": 28,
+   "no_recall": 0,
+   "deflected": 14,
+   "declined": 0,
+   "no_chance": 0
+  },
+  "n_qa": 71,
+  "responsiveness": {
+   "direct": 28,
+   "partial": 29,
+   "deflect": 14
+  },
+  "direct_rate": 0.394,
+  "norecall_rate": 0.0,
+  "mean_tone": -0.66,
+  "mean_challenge": 4,
+  "mean_quality": 4.41,
+  "mean_sent_q": -0.11,
+  "mean_sent_a": 0.013,
+  "by_questioner": {
+   "Dwarkesh Patel": {
+    "n": 71,
+    "responsiveness": {
+     "direct": 28,
+     "partial": 29,
+     "deflect": 14
+    },
+    "direct_rate": 0.394,
+    "tone": -0.66,
+    "challenge": 4,
+    "quality": 4.41,
+    "sent": -0.11,
+    "anger": 0.086,
+    "latency": 1.16,
+    "grades": {
+     "questions": "A\u2212",
+     "questions_score": 4.27,
+     "answers": "B\u2212",
+     "answers_score": 0.661,
+     "interaction": "B",
+     "interaction_score": 0.733,
+     "turns": 71,
+     "real_questions": 70,
+     "answerable": 71,
+     "answered": 57,
+     "direct": 28,
+     "no_recall": 0,
+     "deflected": 14,
+     "declined": 0,
+     "no_chance": 0
+    }
+   }
+  },
+  "by_topic": {
+   "nvidia-strategy-moat": {
+    "direct": 9,
+    "partial": 4
+   },
+   "supply-chain-taiwan": {
+    "direct": 5,
+    "partial": 1,
+    "deflect": 1
+   },
+   "ai-jobs-labor": {
+    "deflect": 1
+   },
+   "customers-investments": {
+    "direct": 5,
+    "partial": 3
+   },
+   "national-security": {
+    "partial": 7,
+    "deflect": 5,
+    "direct": 1
+   },
+   "export-controls": {
+    "partial": 3,
+    "deflect": 1,
+    "direct": 1
+   },
+   "china-capability": {
+    "direct": 5,
+    "partial": 4,
+    "deflect": 1
+   },
+   "us-ai-leadership": {
+    "direct": 1,
+    "partial": 2,
+    "deflect": 1
+   },
+   "china-chip-sales": {
+    "deflect": 4,
+    "partial": 4,
+    "direct": 1
+   },
+   "open-models-distillation": {
+    "partial": 1
+   }
+  }
+ },
+ "senate": {
+  "words": 9237,
+  "minutes": 54.6,
+  "wpm": 169.0,
+  "hedges_per_1k": 5.3,
+  "absolutes_per_1k": 3.79,
+  "norecall_per_1k": 4.44,
+  "i_per_1k": 48.9,
+  "we_per_1k": 42.1,
+  "i_we_ratio": 1.16,
+  "grades": {
+   "questions": "B+",
+   "questions_score": 3.78,
+   "answers": "B\u2212",
+   "answers_score": 0.647,
+   "interaction": "C+",
+   "interaction_score": 0.588,
+   "turns": 287,
+   "real_questions": 251,
+   "answerable": 245,
+   "answered": 186,
+   "direct": 102,
+   "no_recall": 26,
+   "deflected": 33,
+   "declined": 0,
+   "no_chance": 42
+  },
+  "n_qa": 287,
+  "responsiveness": {
+   "direct": 102,
+   "partial": 84,
+   "none": 32,
+   "cut_off": 10,
+   "deflect": 33,
+   "no_recall": 26
+  },
+  "direct_rate": 0.416,
+  "norecall_rate": 0.106,
+  "mean_tone": -0.91,
+  "mean_challenge": 3.8,
+  "mean_quality": 3.76,
+  "mean_sent_q": -0.243,
+  "mean_sent_a": 0.016,
+  "by_questioner": {
+   "Sen. Tim Scott": {
+    "n": 6,
+    "responsiveness": {
+     "direct": 3,
+     "partial": 2,
+     "none": 1
+    },
+    "direct_rate": 0.6,
+    "tone": -0.83,
+    "challenge": 3.33,
+    "quality": 3.5,
+    "sent": -0.126,
+    "anger": 0.129,
+    "latency": 5.55,
+    "grades": {
+     "questions": "B",
+     "questions_score": 3.44,
+     "answers": "B+",
+     "answers_score": 0.822,
+     "interaction": "B\u2212",
+     "interaction_score": 0.65,
+     "turns": 6,
+     "real_questions": 5,
+     "answerable": 5,
+     "answered": 5,
+     "direct": 3,
+     "no_recall": 0,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 1
+    }
+   },
+   "Sen. Elizabeth Warren": {
+    "n": 28,
+    "responsiveness": {
+     "partial": 10,
+     "none": 3,
+     "cut_off": 5,
+     "deflect": 5,
+     "no_recall": 3,
+     "direct": 2
+    },
+    "direct_rate": 0.1,
+    "tone": -1.21,
+    "challenge": 4.57,
+    "quality": 4.14,
+    "sent": -0.165,
+    "anger": 0.144,
+    "latency": 1.11,
+    "grades": {
+     "questions": "A\u2212",
+     "questions_score": 4.29,
+     "answers": "C\u2212",
+     "answers_score": 0.468,
+     "interaction": "C\u2212",
+     "interaction_score": 0.454,
+     "turns": 28,
+     "real_questions": 25,
+     "answerable": 20,
+     "answered": 12,
+     "direct": 2,
+     "no_recall": 3,
+     "deflected": 5,
+     "declined": 0,
+     "no_chance": 8
+    }
+   },
+   "Sen. Mike Crapo": {
+    "n": 4,
+    "responsiveness": {
+     "direct": 2,
+     "no_recall": 1,
+     "partial": 1
+    },
+    "direct_rate": 0.5,
+    "tone": 0.25,
+    "challenge": 2.25,
+    "quality": 3.25,
+    "sent": -0.293,
+    "anger": 0.046,
+    "latency": 0.31,
+    "grades": {
+     "questions": "C+",
+     "questions_score": 2.9,
+     "answers": "C+",
+     "answers_score": 0.6,
+     "interaction": "C+",
+     "interaction_score": 0.586,
+     "turns": 4,
+     "real_questions": 4,
+     "answerable": 4,
+     "answered": 3,
+     "direct": 2,
+     "no_recall": 1,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 0
+    }
+   },
+   "Sen. Jack Reed": {
+    "n": 14,
+    "responsiveness": {
+     "none": 4,
+     "partial": 4,
+     "direct": 5,
+     "deflect": 1
+    },
+    "direct_rate": 0.5,
+    "tone": -1,
+    "challenge": 3.71,
+    "quality": 3.64,
+    "sent": -0.444,
+    "anger": 0.315,
+    "latency": 1.85,
+    "grades": {
+     "questions": "B",
+     "questions_score": 3.67,
+     "answers": "B",
+     "answers_score": 0.747,
+     "interaction": "C",
+     "interaction_score": 0.531,
+     "turns": 14,
+     "real_questions": 10,
+     "answerable": 10,
+     "answered": 9,
+     "direct": 5,
+     "no_recall": 0,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 4
+    }
+   },
+   "Sen. Mike Rounds": {
+    "n": 12,
+    "responsiveness": {
+     "partial": 4,
+     "direct": 6,
+     "no_recall": 2
+    },
+    "direct_rate": 0.5,
+    "tone": -0.33,
+    "challenge": 3.75,
+    "quality": 4.33,
+    "sent": -0.138,
+    "anger": 0.039,
+    "latency": 2.24,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 4.13,
+     "answers": "B",
+     "answers_score": 0.707,
+     "interaction": "B",
+     "interaction_score": 0.751,
+     "turns": 12,
+     "real_questions": 12,
+     "answerable": 12,
+     "answered": 10,
+     "direct": 6,
+     "no_recall": 2,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 0
+    }
+   },
+   "Sen. Mark Warner": {
+    "n": 20,
+    "responsiveness": {
+     "cut_off": 1,
+     "direct": 14,
+     "partial": 4,
+     "none": 1
+    },
+    "direct_rate": 0.778,
+    "tone": -0.85,
+    "challenge": 3.95,
+    "quality": 4.25,
+    "sent": -0.162,
+    "anger": 0.105,
+    "latency": 0.8,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 4.14,
+     "answers": "A",
+     "answers_score": 0.901,
+     "interaction": "B+",
+     "interaction_score": 0.787,
+     "turns": 20,
+     "real_questions": 19,
+     "answerable": 18,
+     "answered": 18,
+     "direct": 14,
+     "no_recall": 0,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 2
+    }
+   },
+   "Sen. Thom Tillis": {
+    "n": 4,
+    "responsiveness": {
+     "none": 3,
+     "cut_off": 1
+    },
+    "direct_rate": 0.0,
+    "tone": 0.5,
+    "challenge": 2.75,
+    "quality": 3.5,
+    "sent": -0.42,
+    "anger": 0.043,
+    "latency": 1.9,
+    "grades": {
+     "questions": "B\u2212",
+     "questions_score": 3.24,
+     "answers": null,
+     "answers_score": null,
+     "interaction": "F",
+     "interaction_score": 0.0,
+     "turns": 4,
+     "real_questions": 4,
+     "answerable": 0,
+     "answered": 0,
+     "direct": 0,
+     "no_recall": 0,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 4
+    }
+   },
+   "Sen. Chris Van Hollen": {
+    "n": 14,
+    "responsiveness": {
+     "partial": 5,
+     "direct": 5,
+     "none": 3,
+     "deflect": 1
+    },
+    "direct_rate": 0.455,
+    "tone": -1.07,
+    "challenge": 4.21,
+    "quality": 4.07,
+    "sent": -0.175,
+    "anger": 0.185,
+    "latency": 1.44,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 4.12,
+     "answers": "B",
+     "answers_score": 0.755,
+     "interaction": "B\u2212",
+     "interaction_score": 0.63,
+     "turns": 14,
+     "real_questions": 12,
+     "answerable": 11,
+     "answered": 10,
+     "direct": 5,
+     "no_recall": 0,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 3
+    }
+   },
+   "Sen. John Kennedy": {
+    "n": 15,
+    "responsiveness": {
+     "direct": 7,
+     "partial": 5,
+     "no_recall": 2,
+     "deflect": 1
+    },
+    "direct_rate": 0.467,
+    "tone": -1.2,
+    "challenge": 3.47,
+    "quality": 2.93,
+    "sent": -0.254,
+    "anger": 0.241,
+    "latency": 2.0,
+    "grades": {
+     "questions": "B\u2212",
+     "questions_score": 3.12,
+     "answers": "B",
+     "answers_score": 0.7,
+     "interaction": "B\u2212",
+     "interaction_score": 0.638,
+     "turns": 15,
+     "real_questions": 14,
+     "answerable": 15,
+     "answered": 12,
+     "direct": 7,
+     "no_recall": 2,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 0
+    }
+   },
+   "Sen. Catherine Cortez Masto": {
+    "n": 14,
+    "responsiveness": {
+     "direct": 7,
+     "no_recall": 2,
+     "none": 4,
+     "partial": 1
+    },
+    "direct_rate": 0.7,
+    "tone": -0.93,
+    "challenge": 3.86,
+    "quality": 3.79,
+    "sent": -0.279,
+    "anger": 0.062,
+    "latency": 1.26,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 3.81,
+     "answers": "B",
+     "answers_score": 0.779,
+     "interaction": "C",
+     "interaction_score": 0.545,
+     "turns": 14,
+     "real_questions": 10,
+     "answerable": 10,
+     "answered": 8,
+     "direct": 7,
+     "no_recall": 2,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 4
+    }
+   },
+   "Sen. Bill Hagerty": {
+    "n": 6,
+    "responsiveness": {
+     "deflect": 3,
+     "partial": 1,
+     "none": 1,
+     "direct": 1
+    },
+    "direct_rate": 0.2,
+    "tone": -0.67,
+    "challenge": 3.17,
+    "quality": 3.67,
+    "sent": -0.234,
+    "anger": 0.059,
+    "latency": 0.22,
+    "grades": {
+     "questions": "B",
+     "questions_score": 3.49,
+     "answers": "D",
+     "answers_score": 0.325,
+     "interaction": "C\u2212",
+     "interaction_score": 0.411,
+     "turns": 6,
+     "real_questions": 5,
+     "answerable": 5,
+     "answered": 2,
+     "direct": 1,
+     "no_recall": 0,
+     "deflected": 3,
+     "declined": 0,
+     "no_chance": 1
+    }
+   },
+   "Sen. Raphael Warnock": {
+    "n": 11,
+    "responsiveness": {
+     "direct": 5,
+     "cut_off": 1,
+     "partial": 2,
+     "none": 2,
+     "deflect": 1
+    },
+    "direct_rate": 0.625,
+    "tone": -1.18,
+    "challenge": 3,
+    "quality": 2.64,
+    "sent": -0.297,
+    "anger": 0.284,
+    "latency": 1.09,
+    "grades": {
+     "questions": "C",
+     "questions_score": 2.76,
+     "answers": "B",
+     "answers_score": 0.776,
+     "interaction": "C",
+     "interaction_score": 0.488,
+     "turns": 11,
+     "real_questions": 8,
+     "answerable": 8,
+     "answered": 7,
+     "direct": 5,
+     "no_recall": 0,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 3
+    }
+   },
+   "Sen. Cynthia Lummis": {
+    "n": 5,
+    "responsiveness": {
+     "partial": 3,
+     "direct": 1,
+     "deflect": 1
+    },
+    "direct_rate": 0.2,
+    "tone": 0,
+    "challenge": 2.8,
+    "quality": 3.2,
+    "sent": -0.188,
+    "anger": 0.036,
+    "latency": 2.12,
+    "grades": {
+     "questions": "C+",
+     "questions_score": 3.06,
+     "answers": "C+",
+     "answers_score": 0.571,
+     "interaction": "C+",
+     "interaction_score": 0.587,
+     "turns": 5,
+     "real_questions": 5,
+     "answerable": 5,
+     "answered": 4,
+     "direct": 1,
+     "no_recall": 0,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 0
+    }
+   },
+   "Sen. Andy Kim": {
+    "n": 16,
+    "responsiveness": {
+     "deflect": 6,
+     "partial": 4,
+     "no_recall": 3,
+     "direct": 3
+    },
+    "direct_rate": 0.188,
+    "tone": -0.94,
+    "challenge": 4.12,
+    "quality": 4.25,
+    "sent": -0.23,
+    "anger": 0.099,
+    "latency": 1.13,
+    "grades": {
+     "questions": "A\u2212",
+     "questions_score": 4.21,
+     "answers": "C\u2212",
+     "answers_score": 0.442,
+     "interaction": "C+",
+     "interaction_score": 0.579,
+     "turns": 16,
+     "real_questions": 16,
+     "answerable": 16,
+     "answered": 7,
+     "direct": 3,
+     "no_recall": 3,
+     "deflected": 6,
+     "declined": 0,
+     "no_chance": 0
+    }
+   },
+   "Sen. Katie Britt": {
+    "n": 19,
+    "responsiveness": {
+     "direct": 5,
+     "deflect": 3,
+     "cut_off": 1,
+     "partial": 8,
+     "none": 1,
+     "no_recall": 1
+    },
+    "direct_rate": 0.294,
+    "tone": -0.63,
+    "challenge": 3.21,
+    "quality": 3.58,
+    "sent": -0.155,
+    "anger": 0.122,
+    "latency": 0.81,
+    "grades": {
+     "questions": "B",
+     "questions_score": 3.45,
+     "answers": "C+",
+     "answers_score": 0.564,
+     "interaction": "C+",
+     "interaction_score": 0.56,
+     "turns": 19,
+     "real_questions": 17,
+     "answerable": 17,
+     "answered": 13,
+     "direct": 5,
+     "no_recall": 1,
+     "deflected": 3,
+     "declined": 0,
+     "no_chance": 2
+    }
+   },
+   "Sen. Ruben Gallego": {
+    "n": 19,
+    "responsiveness": {
+     "direct": 6,
+     "partial": 7,
+     "no_recall": 4,
+     "none": 1,
+     "deflect": 1
+    },
+    "direct_rate": 0.333,
+    "tone": -1.11,
+    "challenge": 4.32,
+    "quality": 3.89,
+    "sent": -0.152,
+    "anger": 0.089,
+    "latency": 1.13,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 4.04,
+     "answers": "B\u2212",
+     "answers_score": 0.625,
+     "interaction": "B\u2212",
+     "interaction_score": 0.656,
+     "turns": 19,
+     "real_questions": 17,
+     "answerable": 18,
+     "answered": 13,
+     "direct": 6,
+     "no_recall": 4,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 1
+    }
+   },
+   "Sen. Pete Ricketts": {
+    "n": 8,
+    "responsiveness": {
+     "deflect": 1,
+     "partial": 2,
+     "direct": 3,
+     "none": 2
+    },
+    "direct_rate": 0.5,
+    "tone": -1.25,
+    "challenge": 4.25,
+    "quality": 4.12,
+    "sent": -0.42,
+    "anger": 0.165,
+    "latency": 1.17,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 4.17,
+     "answers": "B",
+     "answers_score": 0.714,
+     "interaction": "C+",
+     "interaction_score": 0.598,
+     "turns": 8,
+     "real_questions": 6,
+     "answerable": 6,
+     "answered": 5,
+     "direct": 3,
+     "no_recall": 0,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 2
+    }
+   },
+   "Sen. Lisa Blunt Rochester": {
+    "n": 11,
+    "responsiveness": {
+     "partial": 2,
+     "direct": 5,
+     "none": 2,
+     "no_recall": 2
+    },
+    "direct_rate": 0.556,
+    "tone": -1,
+    "challenge": 4,
+    "quality": 4.45,
+    "sent": -0.267,
+    "anger": 0.064,
+    "latency": 1.5,
+    "grades": {
+     "questions": "A\u2212",
+     "questions_score": 4.3,
+     "answers": "B",
+     "answers_score": 0.72,
+     "interaction": "B\u2212",
+     "interaction_score": 0.649,
+     "turns": 11,
+     "real_questions": 9,
+     "answerable": 9,
+     "answered": 7,
+     "direct": 5,
+     "no_recall": 2,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 2
+    }
+   },
+   "Sen. Jim Banks": {
+    "n": 16,
+    "responsiveness": {
+     "partial": 4,
+     "direct": 4,
+     "no_recall": 3,
+     "deflect": 3,
+     "none": 2
+    },
+    "direct_rate": 0.286,
+    "tone": -1.69,
+    "challenge": 3.75,
+    "quality": 3.25,
+    "sent": -0.449,
+    "anger": 0.439,
+    "latency": 1.08,
+    "grades": {
+     "questions": "B",
+     "questions_score": 3.43,
+     "answers": "C",
+     "answers_score": 0.511,
+     "interaction": "C",
+     "interaction_score": 0.503,
+     "turns": 16,
+     "real_questions": 13,
+     "answerable": 14,
+     "answered": 8,
+     "direct": 4,
+     "no_recall": 3,
+     "deflected": 3,
+     "declined": 0,
+     "no_chance": 2
+    }
+   },
+   "Sen. Angela Alsobrooks": {
+    "n": 10,
+    "responsiveness": {
+     "direct": 5,
+     "no_recall": 2,
+     "partial": 2,
+     "none": 1
+    },
+    "direct_rate": 0.556,
+    "tone": -1.2,
+    "challenge": 4.4,
+    "quality": 3.9,
+    "sent": -0.32,
+    "anger": 0.211,
+    "latency": 0.84,
+    "grades": {
+     "questions": "B+",
+     "questions_score": 4.08,
+     "answers": "B",
+     "answers_score": 0.737,
+     "interaction": "B\u2212",
+     "interaction_score": 0.685,
+     "turns": 10,
+     "real_questions": 9,
+     "answerable": 9,
+     "answered": 7,
+     "direct": 5,
+     "no_recall": 2,
+     "deflected": 0,
+     "declined": 0,
+     "no_chance": 1
+    }
+   },
+   "Sen. Kevin Cramer": {
+    "n": 13,
+    "responsiveness": {
+     "partial": 3,
+     "direct": 7,
+     "deflect": 1,
+     "no_recall": 1,
+     "none": 1
+    },
+    "direct_rate": 0.583,
+    "tone": -0.62,
+    "challenge": 2.85,
+    "quality": 3,
+    "sent": -0.186,
+    "anger": 0.187,
+    "latency": 1.38,
+    "grades": {
+     "questions": "C+",
+     "questions_score": 2.95,
+     "answers": "B",
+     "answers_score": 0.703,
+     "interaction": "C+",
+     "interaction_score": 0.59,
+     "turns": 13,
+     "real_questions": 12,
+     "answerable": 12,
+     "answered": 10,
+     "direct": 7,
+     "no_recall": 1,
+     "deflected": 1,
+     "declined": 0,
+     "no_chance": 1
+    }
+   },
+   "Sen. Bernie Moreno": {
+    "n": 8,
+    "responsiveness": {
+     "direct": 2,
+     "deflect": 3,
+     "partial": 3
+    },
+    "direct_rate": 0.25,
+    "tone": 0.25,
+    "challenge": 2.75,
+    "quality": 2.62,
+    "sent": -0.185,
+    "anger": 0.132,
+    "latency": 3.84,
+    "grades": {
+     "questions": "C",
+     "questions_score": 2.67,
+     "answers": "C\u2212",
+     "answers_score": 0.436,
+     "interaction": "C",
+     "interaction_score": 0.49,
+     "turns": 8,
+     "real_questions": 8,
+     "answerable": 8,
+     "answered": 5,
+     "direct": 2,
+     "no_recall": 0,
+     "deflected": 3,
+     "declined": 0,
+     "no_chance": 0
+    }
+   },
+   "Sen. Dave McCormick": {
+    "n": 14,
+    "responsiveness": {
+     "partial": 7,
+     "direct": 4,
+     "deflect": 2,
+     "cut_off": 1
+    },
+    "direct_rate": 0.308,
+    "tone": -1,
+    "challenge": 4.64,
+    "quality": 4.57,
+    "sent": -0.315,
+    "anger": 0.084,
+    "latency": 1.8,
+    "grades": {
+     "questions": "A",
+     "questions_score": 4.6,
+     "answers": "B\u2212",
+     "answers_score": 0.659,
+     "interaction": "B",
+     "interaction_score": 0.708,
+     "turns": 14,
+     "real_questions": 11,
+     "answerable": 13,
+     "answered": 11,
+     "direct": 4,
+     "no_recall": 0,
+     "deflected": 2,
+     "declined": 0,
+     "no_chance": 1
+    }
+   }
+  },
+  "by_topic": {
+   "chip-smuggling-diversion": {
+    "direct": 18,
+    "partial": 25,
+    "none": 6,
+    "cut_off": 4,
+    "deflect": 6,
+    "no_recall": 10
+   },
+   "knowledge-recollection": {
+    "partial": 7,
+    "direct": 9,
+    "no_recall": 7,
+    "deflect": 1
+   },
+   "china-chip-sales": {
+    "none": 5,
+    "direct": 7,
+    "deflect": 1,
+    "cut_off": 1,
+    "partial": 8
+   },
+   "export-controls": {
+    "partial": 6,
+    "deflect": 6,
+    "cut_off": 2,
+    "none": 3,
+    "direct": 6,
+    "no_recall": 4
+   },
+   "personal-values-character": {
+    "none": 2,
+    "direct": 2,
+    "partial": 1
+   },
+   "board-governance": {
+    "none": 6,
+    "deflect": 2,
+    "partial": 6,
+    "direct": 6,
+    "no_recall": 1
+   },
+   "national-security": {
+    "none": 5,
+    "direct": 20,
+    "cut_off": 1,
+    "partial": 8,
+    "no_recall": 2,
+    "deflect": 3
+   },
+   "personal-conduct-scandal": {
+    "partial": 10,
+    "none": 2,
+    "direct": 8,
+    "deflect": 3,
+    "no_recall": 1
+   },
+   "trump-administration": {
+    "direct": 21,
+    "deflect": 3,
+    "partial": 5,
+    "none": 3,
+    "cut_off": 1
+   },
+   "leadership-management": {
+    "cut_off": 1,
+    "deflect": 3,
+    "direct": 2
+   },
+   "ai-regulation-safety": {
+    "direct": 1
+   },
+   "open-models-distillation": {
+    "deflect": 2,
+    "partial": 2,
+    "no_recall": 1
+   },
+   "us-ai-leadership": {
+    "partial": 2,
+    "direct": 1
+   },
+   "other": {
+    "deflect": 2,
+    "partial": 1
+   },
+   "nvidia-strategy-moat": {
+    "direct": 1
+   },
+   "energy-infrastructure": {
+    "partial": 3,
+    "deflect": 1
+   }
+  }
+ }
+}

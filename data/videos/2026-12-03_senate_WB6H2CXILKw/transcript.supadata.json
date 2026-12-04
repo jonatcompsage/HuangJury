@@ -1,0 +1,12 @@
+{
+ "error": "transcript-unavailable",
+ "message": "Transcript Unavailable",
+ "details": "This video has no captions. Use mode=auto or mode=generate to create a transcript with AI.",
+ "documentationUrl": "https://docs.supadata.ai/errors/transcript-unavailable",
+ "_request": {
+  "url": "https://www.youtube.com/watch?v=WB6H2CXILKw",
+  "mode": "native",
+  "http_status": 206,
+  "fetched_at": "2026-12-03T17:01:12-0500"
+ }
+}

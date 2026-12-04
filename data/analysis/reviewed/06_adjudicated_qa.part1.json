@@ -1,0 +1,842 @@
+[
+ {
+  "n": 0,
+  "verdict": "consistent",
+  "label": "When and why did NVIDIA put Megaspeed on its no-sell list?",
+  "note": "Both in the Senate hearing: to Rounds he said the listing came 'quite some time later' than his first awareness of the concerns, amid site visits; to Cortez Masto he said her sequence (Commerce's May 2025 records request, then a June 2025 listing) was not correct. Neither answer confirms the June 2025 date outright."
+ },
+ {
+  "n": 1,
+  "verdict": "different_question",
+  "label": "No answers to compare: affiliate duty and succession statements",
+  "note": "Both are senators' closing statements in the Senate hearing (Van Hollen on Megaspeed's affiliates, Hagerty on succession planning) on unrelated subjects, and he gave no substantive reply to either."
+ },
+ {
+  "n": 2,
+  "verdict": "consistent",
+  "label": "When and why did NVIDIA put Megaspeed on its no-sell list?",
+  "note": "Both in the Senate hearing: to Rounds he said Megaspeed was listed after refusing to let NVIDIA inspect boxed systems; to Gallego, whose question tied the listing to the rule covering China-headquartered firms, he answered only that Megaspeed was Singaporean-owned and, on follow-up, that the listing was 'not because of ownership'. The later answer is narrower but does not conflict with the earlier reason."
+ },
+ {
+  "n": 3,
+  "verdict": "consistent",
+  "label": "Have NVIDIA chips been used by China's government or military?",
+  "note": "Both in the Senate hearing: asked by Kim how likely such use is, he said it is nearly impossible for a chip company to know several layers down the supply chain; asked by Banks how NVIDIA chips came to train a Chinese satellite AI, he said he did not know, suggested older chips available worldwide, and promised to look into it. Both times he says NVIDIA lacks visibility into downstream use."
+ },
+ {
+  "n": 4,
+  "verdict": "different_question",
+  "label": "Different questions: vetting Alice Huang vs her job approach",
+  "note": "Kennedy asked whether NVIDIA's security staff vetted Alice Huang (he did not know); McCormick asked whether she sought a job at NVIDIA (he described a meeting she requested after leaving Megaspeed). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 5,
+  "verdict": "consistent",
+  "label": "Why did NVIDIA change how it reports Singapore revenue?",
+  "note": "Both in the Senate hearing: to Scott and to Alsobrooks he gave the same reason, that Singapore is a billing and procurement hub and reporting by shipment destination is more informative to shareholders. With Alsobrooks he rejected her framing outright and added that much of the 22% billed through Singapore is destined for U.S. data centers."
+ },
+ {
+  "n": 6,
+  "verdict": "consistent",
+  "label": "When and why did NVIDIA put Megaspeed on its no-sell list?",
+  "note": "Both in the Senate hearing: to Rounds he said Megaspeed was listed after refusing a box inspection; to Cortez Masto, who suggested the listing followed Commerce's May 2025 records request, he disputed that sequence and, moments later, gave the same refused-inspection reason."
+ },
+ {
+  "n": 7,
+  "verdict": "evolved",
+  "label": "Should NVIDIA be allowed to sell its chips to China?",
+  "note": "Both in the Senate hearing: asked by Britt whether NVIDIA should be permitted to sell to China, he gave no personal view ('Only if the U.S. government determines that it is policy to do so'). Asked by Banks about half an hour later, he stated one: America should get the most advanced chips first and in the greatest quantity, with older generations free to compete worldwide, which is the position Britt's follow-ups had also drawn out."
+ },
+ {
+  "n": 8,
+  "verdict": "different_question",
+  "label": "Different questions: her chip-access boast vs her job approach",
+  "note": "Van Hollen asked about Alice Huang's reported claim that she could always get NVIDIA chips (he called it boasting and untrue); McCormick asked when she approached NVIDIA about employment (after the relationship). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 9,
+  "verdict": "different_question",
+  "label": "Different questions: discussing the ban with her vs her job approach",
+  "note": "Gallego asked when he spoke to Alice Huang about the ban on her company (he answered only that he did not recall when he was told of the stop-ship); McCormick asked whether she sought a job at NVIDIA. Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 10,
+  "verdict": "different_question",
+  "label": "Different questions: know-your-customer motive vs Alibaba as Megaspeed's customer",
+  "note": "Rounds asked whether NVIDIA's Megaspeed investigation was an effort to follow BIS know-your-customer guidance ('It may be'); Kim asked whether Alibaba being Megaspeed's customer was a concern ('No, we were actually delighted'). Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 11,
+  "verdict": "different_question",
+  "label": "Different questions: inaugural-fund gift vs ballroom gift",
+  "note": "Van Hollen asked about a $1 million gift to the inaugural fund and Warnock about a $25 million gift toward the White House ballroom; he confirmed each. Both in the Senate hearing, about two separate donations."
+ },
+ {
+  "n": 12,
+  "verdict": "consistent",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: asked by Crapo and then by Van Hollen to confirm that he does not believe Megaspeed transferred chips to China, he gave nearly the same sentence each time, that site visits and an investigation found no evidence that the claims were substantiated. Van Hollen's version added affiliates and Blackwell chips, which he then said NVIDIA was still looking into."
+ },
+ {
+  "n": 13,
+  "verdict": "consistent",
+  "label": "When and why did NVIDIA put Megaspeed on its no-sell list?",
+  "note": "Both in the Senate hearing: to Rounds he answered 'yes sir, I'm about to explain' without disputing the June 2025 date and said general counsel Tim Teeter listed Megaspeed after it refused a box inspection; to Cortez Masto, who said the listing followed from Commerce's May 2025 request, he rejected 'the sequence' and then gave the same refused-inspection reason, attributing the decision to his export-control team."
+ },
+ {
+  "n": 14,
+  "verdict": "different_question",
+  "label": "Different questions: her chip-access boast vs her job approach",
+  "note": "Van Hollen asked about Alice Huang's reported claim that she could always get NVIDIA chips (he called it boasting and untrue); McCormick asked whether she sought a job at NVIDIA (he described a meeting she requested after leaving Megaspeed). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 15,
+  "verdict": "evolved",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: to Warren he stated a belief ('it is my belief that Megaspeed had not diverted chips to China'); asked later by Van Hollen to confirm as testimony that he does not believe Megaspeed or its affiliates transferred chips, he answered only that NVIDIA's investigation 'found no evidence that the claims were substantiated'. The position is unchanged, but the later answer reports a finding instead of restating the belief."
+ },
+ {
+  "n": 16,
+  "verdict": "different_question",
+  "label": "Different questions: is smuggling happening vs when he learned of suspicions",
+  "note": "Scott asked whether he believes chip smuggling to China is happening at all (yes); Rounds asked when he first learned Megaspeed might be diverting chips (around 2025). Both in the Senate hearing; one is about his present belief, the other about timing."
+ },
+ {
+  "n": 17,
+  "verdict": "different_question",
+  "label": "Different questions: discussing the ban with her vs her job approach",
+  "note": "Gallego asked when he spoke to Alice Huang about the ban on her company (he answered only that he did not recall when he was told of the stop-ship); McCormick asked whether her approach about employment came before, during or after the relationship (after). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 18,
+  "verdict": "consistent",
+  "label": "Should NVIDIA be allowed to sell its chips to China?",
+  "note": "Both in the Senate hearing: to Britt he began the same answer he later completed for Banks, that America should get the most advanced chips first and in the greatest quantity while older generations compete worldwide; Britt cut him off before he reached the second half."
+ },
+ {
+  "n": 19,
+  "verdict": "different_question",
+  "label": "Different questions: discussing the ban with her vs her job approach",
+  "note": "Gallego asked whether he discussed the ban on Megaspeed with Alice Huang during the relationship (he said only that he learned of the stop-ship 'sometime later'); McCormick asked when she approached NVIDIA about employment (after the relationship). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 20,
+  "verdict": "consistent",
+  "label": "Why did NVIDIA change how it reports Singapore revenue?",
+  "note": "Both in the Senate hearing: to Scott he said the change shows shareholders where chips are shipped instead of where they are billed; to Alsobrooks he gave the same explanation in sharper terms, saying the change was made to correct 'precisely your misunderstanding' because Singapore, a small city-state, could not be 20% of NVIDIA's business."
+ },
+ {
+  "n": 21,
+  "verdict": "consistent",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: to Scott he said he believes computers containing NVIDIA chips are being smuggled through leaks in the supply chain; to Crapo he said NVIDIA's investigation found no evidence against Megaspeed specifically. The answers address different actors and fit together; later in Scott's round he also said he did not believe Megaspeed diverted chips."
+ },
+ {
+  "n": 22,
+  "verdict": "different_question",
+  "label": "Different questions: Commerce's reason for records vs trigger for no-sell",
+  "note": "Rounds asked what he understood Commerce's May 2025 records request to be about (the same diversion question NVIDIA was investigating); Cortez Masto asked whether that request caused the June 2025 no-sell listing (he disputed her sequence). Both in the Senate hearing; the first concerns Commerce's motive, the second NVIDIA's."
+ },
+ {
+  "n": 23,
+  "verdict": "different_question",
+  "label": "Different questions: vetting Alice Huang vs her job approach",
+  "note": "Kennedy asked whether NVIDIA's security staff vetted Alice Huang (he did not know); McCormick asked when she approached NVIDIA about employment (after the relationship). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 24,
+  "verdict": "consistent",
+  "label": "Does China's Communist Party pose a national security threat to America?",
+  "note": "Both in the Senate hearing: Cortez Masto and Britt asked the same question and each received an unqualified yes."
+ },
+ {
+  "n": 25,
+  "verdict": "evolved",
+  "label": "Did NVIDIA donate $25 million toward the White House ballroom?",
+  "note": "Both in the Senate hearing: Van Hollen's compound question (a reported $1-million-a-plate dinner and the $25 million ballroom gift) drew only a denial that he paid $1 million for the dinner, leaving the ballroom unaddressed. Asked about the ballroom alone by Warnock, he confirmed the $25 million and said it was for the United States' ballroom, not President Trump's."
+ },
+ {
+  "n": 26,
+  "verdict": "different_question",
+  "label": "Different questions: her chip-access boast vs discussing the ban with her",
+  "note": "Van Hollen asked about Alice Huang's reported claim that she could always get NVIDIA chips; Gallego asked whether he discussed NVIDIA's ban on Megaspeed with her. Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 27,
+  "verdict": "evolved",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: to Warren he said 'I still believe now' that Megaspeed did not divert chips; asked by Crapo minutes later whether it is accurate that he does not believe Megaspeed smuggled chips, he replied that site visits and an investigation 'found no evidence that the concerns were substantiated'. Same position, restated as a finding instead of a belief."
+ },
+ {
+  "n": 28,
+  "verdict": "consistent",
+  "label": "What is he changing so NVIDIA protects U.S. security interests?",
+  "note": "Both in the Senate hearing: Lummis's final question drew a general answer about his changed view of NVIDIA's role, after he had already described to her the elevated chief security officer and a new intelligence team; to Moreno he listed three changes (chief compliance officer, chief security officer reporting to him, intelligence organization). Same substance, with the compliance officer added in the Moreno answer."
+ },
+ {
+  "n": 29,
+  "verdict": "different_question",
+  "label": "Different questions: why sell to Megaspeed vs safeguards on affiliates",
+  "note": "Van Hollen asked why NVIDIA sold scarce chips to Megaspeed instead of U.S. buyers; Britt asked what NVIDIA did to keep chips from Megaspeed's affiliates after the cut-off. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 30,
+  "verdict": "different_question",
+  "label": "Different questions: board and resignation vs federal questioning",
+  "note": "Ricketts asked whether the board requested his resignation (no); Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 31,
+  "verdict": "different_question",
+  "label": "Different questions: anticipating AI's direction vs TPU specialization",
+  "note": "On Lex Fridman's podcast he was asked how NVIDIA anticipates where AI research will go; on Dwarkesh Patel's he was asked to respond to the claim that TPUs are optimized for AI's matrix-multiply workload. Both answers stress programmability, but the questions are different."
+ },
+ {
+  "n": 32,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs effect of China sales",
+  "note": "Warren asked what NVIDIA's license applications told Commerce about the Chinese military's reliance on diverted chips (he said he did not understand the question); Cramer asked whether China sales help or harm the U.S. in the military race. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 33,
+  "verdict": "different_question",
+  "label": "Different questions: Alice Huang relationship vs affair with NVIDIA employee",
+  "note": "Van Hollen asked whether a sexual relationship with a major chip buyer (Alice Huang) is normal; Kennedy asked whether he had an affair with a senior NVIDIA employee, a different person. Both in the Senate hearing."
+ },
+ {
+  "n": 34,
+  "verdict": "different_question",
+  "label": "Different questions: chips found in China vs policy on China sales",
+  "note": "Crapo asked whether NVIDIA chips have been located illegally in China (a factual question; he cited one case); Britt asked whether NVIDIA products should be sold to China at all (a policy question). Both in the Senate hearing."
+ },
+ {
+  "n": 35,
+  "verdict": "different_question",
+  "label": "Different questions: keeping AI out of China vs 'AI war' framing",
+  "note": "Cortez Masto asked whether American AI technology must be kept out of China (he said he holds different views but will comply); Cramer asked whether the U.S. is in an AI war with China (he preferred 'race' or 'competition'). Both in the Senate hearing; related subject, different questions."
+ },
+ {
+  "n": 36,
+  "verdict": "evolved",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: Warren asked whether chips were in fact being diverted when he made his 2025 statements, and he answered only about Megaspeed (NVIDIA did not believe it diverted chips) before being cut off. Asked by Crapo minutes later whether NVIDIA chips have been located illegally in China, he acknowledged one known case, a system maker whose employees were indicted, and described leakage in the supply chain."
+ },
+ {
+  "n": 37,
+  "verdict": "different_question",
+  "label": "Different questions: when NVIDIA told Commerce vs trigger for no-sell",
+  "note": "Rounds asked when NVIDIA told Commerce about the concerns behind its Megaspeed cut-off (he did not know the details); Cortez Masto asked whether Commerce's records request caused the no-sell listing (he disputed her sequence). Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 38,
+  "verdict": "different_question",
+  "label": "Different questions: when he learned of cut-off vs affiliate safeguards",
+  "note": "Rounds asked when he was told Megaspeed had been cut off (afterwards; he does not recall when); Britt asked what NVIDIA did about Megaspeed's affiliates after the cut-off. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 39,
+  "verdict": "different_question",
+  "label": "Different questions: June 2025 listing date vs ownership as reason",
+  "note": "Rounds asked him to confirm the June 2025 date of the no-sell listing ('quite some time later'); Gallego's question tied the listing to the rule covering China-headquartered firms, and he answered only that Megaspeed was Singaporean-owned. Both in the Senate hearing; the first is about the date and the second about ownership, so the answers do not address the same point."
+ },
+ {
+  "n": 40,
+  "verdict": "different_question",
+  "label": "Different questions: reason sales stopped vs Commerce advice to stop",
+  "note": "Ricketts asked him to confirm why NVIDIA stopped selling to Megaspeed (the refused box inspection, which he said he learned of recently); Blunt Rochester asked whether Commerce ever advised NVIDIA to suspend sales (he does not recall or know). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 41,
+  "verdict": "different_question",
+  "label": "Different questions: CUDA on GeForce vs hedging chip architectures",
+  "note": "On Lex Fridman's podcast he was asked why NVIDIA put CUDA on GeForce; on Dwarkesh Patel's he was asked why NVIDIA does not hedge with entirely different chip architectures. Different decisions, different questions."
+ },
+ {
+  "n": 42,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs Megaspeed diversion",
+  "note": "Warren asked what NVIDIA's license applications said about the Chinese military; Crapo asked whether he believes Megaspeed smuggled chips. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 43,
+  "verdict": "different_question",
+  "label": "Different questions: reason for no-sell vs affiliate safeguards",
+  "note": "Rounds asked why Megaspeed was put on the no-sell list (the refused box inspection); Britt asked what NVIDIA then did about Megaspeed's affiliates (it did not know of any at the time). Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 44,
+  "verdict": "different_question",
+  "label": "Different questions: relationship dates vs how they first met",
+  "note": "Van Hollen asked when the sexual relationship began and ended (late 2024 to about early 2026); Gallego asked how and when they first met (an NVIDIA customer dinner at the end of 2023). Both in the Senate hearing; the dates concern different events and do not conflict."
+ },
+ {
+  "n": 45,
+  "verdict": "different_question",
+  "label": "Different questions: 2022 SEC settlement vs federal questioning",
+  "note": "Alsobrooks asked him to confirm a 2022 SEC settlement (he did not recall); Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, about different matters."
+ },
+ {
+  "n": 46,
+  "verdict": "evolved",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: to Warren he said 'It was not a lie. It is my belief that Megaspeed had not diverted chips to China.' Asked by Crapo minutes later whether it is accurate that he does not believe Megaspeed smuggled chips, he answered that site visits and an investigation 'found no evidence that the concerns were substantiated', a finding in place of the stated belief."
+ },
+ {
+  "n": 47,
+  "verdict": "different_question",
+  "label": "Different questions: remote-access capability vs controls on cloud users",
+  "note": "Britt asked whether remote access to NVIDIA chips gives the same capability as possessing them ('largely no difference'); McCormick asked whether NVIDIA has controls to be confident that Chinese cloud users are not entity-listed (it has no such system). Both in the Senate hearing; one concerns capability, the other compliance controls."
+ },
+ {
+  "n": 48,
+  "verdict": "consistent",
+  "label": "Have NVIDIA chips been diverted to China, by Megaspeed or others?",
+  "note": "Both in the Senate hearing: to Scott he said he believes computers with NVIDIA chips are being smuggled somewhere in the supply chain; to Van Hollen he said NVIDIA's inventory checks found no evidence that Megaspeed transferred chips. The answers address different actors (the supply chain at large, Megaspeed in particular) and do not conflict."
+ },
+ {
+  "n": 49,
+  "verdict": "different_question",
+  "label": "Different questions: view on China sales vs Pentagon export review",
+  "note": "Britt asked whether he believes NVIDIA should be permitted to sell to China; Moreno asked whether he would accept Pentagon review of advanced-chip exports. Both in the Senate hearing and both drew a defer-to-policy reply, but they are different policy questions."
+ },
+ {
+  "n": 50,
+  "verdict": "different_question",
+  "label": "Different questions: security clearance vs federal questioning",
+  "note": "Cortez Masto asked whether he had held a security clearance (yes, in the past); Warren asked whether others at NVIDIA had been questioned by federal agencies (he did not know). Both in the Senate hearing, on unrelated facts."
+ },
+ {
+  "n": 51,
+  "verdict": "different_question",
+  "label": "Different questions: board and resignation vs 2022 SEC settlement",
+  "note": "Ricketts asked whether the board requested his resignation; Alsobrooks asked him to confirm a 2022 SEC settlement. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 52,
+  "verdict": "different_question",
+  "label": "Different questions: board and resignation vs Justice Department contact",
+  "note": "Ricketts asked whether the board requested his resignation; Warren asked whether the Justice Department had contacted him or NVIDIA. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 53,
+  "verdict": "different_question",
+  "label": "Different questions: CUDA moat with AI factories vs CUDA's value to labs",
+  "note": "On Lex Fridman's podcast he was asked how the CUDA install-base moat evolves with AI factories and answered about the AI factory as the product; on Dwarkesh Patel's he was asked whether CUDA matters when labs write their own stacks and defended its ecosystem and installed base. The first answer does not address the moat, so there is no answer to compare."
+ },
+ {
+  "n": 54,
+  "verdict": "different_question",
+  "label": "No answer to compare: why he left and returned vs resignation",
+  "note": "Tillis's question about why the board had him step down and then return was submitted for the record with no time to answer; Ricketts later asked whether the board requested his resignation and he said no, he resigned first. Both in the Senate hearing; there is no first answer to compare."
+ },
+ {
+  "n": 55,
+  "verdict": "different_question",
+  "label": "Different questions: told of Commerce request vs federal questioning",
+  "note": "Rounds asked whether he would have been promptly told of a Commerce records request ('I would think so'); Warren asked whether others at NVIDIA had been questioned by federal agencies ('I don't know the answer to that'). Both in the Senate hearing, about different events."
+ },
+ {
+  "n": 56,
+  "verdict": "different_question",
+  "label": "Different questions: her chip-access boast vs vetting Alice Huang",
+  "note": "Van Hollen asked about Alice Huang's reported claim that she could always get NVIDIA chips; Kennedy asked whether NVIDIA's security staff vetted her. Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 57,
+  "verdict": "different_question",
+  "label": "Different questions: protecting sensitive information vs federal questioning",
+  "note": "Lummis asked how he can assure the public that NVIDIA protects sensitive information; Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 58,
+  "verdict": "different_question",
+  "label": "Different questions: anticipating AI's direction vs NVIDIA without deep learning",
+  "note": "On Lex Fridman's podcast he was asked how NVIDIA anticipates where AI will go; on Dwarkesh Patel's he was asked what NVIDIA would be doing had deep learning never happened. Different questions."
+ },
+ {
+  "n": 59,
+  "verdict": "different_question",
+  "label": "Different questions: 2022 SEC settlement vs Justice Department contact",
+  "note": "Alsobrooks asked him to confirm a 2022 SEC settlement (he did not recall); Warren asked whether the Justice Department had contacted him or NVIDIA (NVIDIA is 'in communications' with it). Both in the Senate hearing, about different matters and agencies."
+ },
+ {
+  "n": 60,
+  "verdict": "evolved",
+  "label": "Is NVIDIA under investigation by federal authorities?",
+  "note": "Both in the Senate hearing: asked by Alsobrooks to confirm an active SEC investigation into NVIDIA's accounting, he acknowledged only 'SEC discussions' and said he did not know the details. Later, on chip smuggling, he told Warren there were investigations 'that we are part of', then answered 'No, NVIDIA is conducting' when she restated that NVIDIA was part of an ongoing investigation."
+ },
+ {
+  "n": 61,
+  "verdict": "different_question",
+  "label": "Different questions: White House promise on SEC vs federal questioning",
+  "note": "Alsobrooks asked whether the White House promised to protect him or NVIDIA from an SEC investigation (no); Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 62,
+  "verdict": "different_question",
+  "label": "Different questions: anticipating AI's direction vs not picking winners",
+  "note": "On Lex Fridman's podcast he was asked how NVIDIA anticipates where AI will go; on Dwarkesh Patel's he was asked why NVIDIA avoids picking winners among AI companies. Different questions."
+ },
+ {
+  "n": 63,
+  "verdict": "different_question",
+  "label": "Different questions: optimizing Chinese models vs policy on China sales",
+  "note": "On Dwarkesh Patel's podcast he was asked whether NVIDIA's engineers could optimize Chinese open models for NVIDIA hardware; in the Senate hearing Britt asked, yes or no, whether NVIDIA products should be sold to China. A technical point versus the policy question."
+ },
+ {
+  "n": 64,
+  "verdict": "different_question",
+  "label": "Different questions: discussing the ban with her vs her job approach",
+  "note": "Gallego asked whether he discussed NVIDIA's ban on Megaspeed with Alice Huang during the relationship; McCormick asked whether she later sought a job at NVIDIA. Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 65,
+  "verdict": "different_question",
+  "label": "Different questions: why Chinese firms buy NVIDIA vs policy on China sales",
+  "note": "On Dwarkesh Patel's podcast he was asked why Chinese firms buy NVIDIA chips if China can make its own ('Because our chips are better'); in the Senate hearing Britt asked, yes or no, whether NVIDIA products should be sold to China. The first asks him to explain Chinese demand, the second for his policy position."
+ },
+ {
+  "n": 66,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs policy on China sales",
+  "note": "Warren asked what NVIDIA's license applications told Commerce about the Chinese military (he said he did not understand the question); Britt asked whether NVIDIA products should be sold to China. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 67,
+  "verdict": "evolved",
+  "label": "Should NVIDIA be allowed to sell its chips to China?",
+  "note": "On Dwarkesh Patel's podcast (April 2026) he said 'of course, we're going to send them compute. So what?' and argued the U.S. gains technology leadership when Chinese developers build on its stack. Under oath in the Senate (December 2026), asked by Britt for a yes or no on selling NVIDIA products to China, he said previous-generation technologies should be able to compete worldwide, and only if the U.S. government makes that its policy; the April answer carried neither qualification, though in that interview he also said U.S. labs get the newest chips first."
+ },
+ {
+  "n": 68,
+  "verdict": "consistent",
+  "label": "Should NVIDIA be allowed to sell its chips to China?",
+  "note": "Both in the Senate hearing: to Britt he said previous-generation technologies should be able to compete around the world; to Cramer, who asked whether China sales help or harm the U.S. in the military race, he said worldwide sales generate tax revenue that funds the military and, when pressed, repeated the previous-generation point. Same position, with the tax-revenue argument added."
+ },
+ {
+  "n": 69,
+  "verdict": "different_question",
+  "label": "Different questions: what drives him vs why trust him",
+  "note": "On Joe Rogan's podcast he was asked whether insecurity fuels him (his drive not to fail exceeds his drive to succeed); in the Senate hearing Moreno asked why Americans should have confidence in him and NVIDIA. Different questions."
+ },
+ {
+  "n": 70,
+  "verdict": "different_question",
+  "label": "Different questions: nuclear-weapons analogy vs policy on China sales",
+  "note": "On Dwarkesh Patel's podcast he was asked to respond to an analogy likening China chip sales to selling nuclear weapons (he called the comparison 'lunacy'); in the Senate hearing Britt asked, yes or no, whether NVIDIA products should be sold to China. The first is a reaction to an analogy, the second a request for his policy position."
+ },
+ {
+  "n": 71,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs chips found in China",
+  "note": "Warren asked what NVIDIA's license applications told Commerce about the Chinese military; Crapo asked whether NVIDIA chips have been located illegally in China. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 72,
+  "verdict": "different_question",
+  "label": "Different questions: Chinese military use vs effect of China sales",
+  "note": "Kim asked how likely it is that the Chinese government or military has used NVIDIA chips (he said a chip maker cannot know several layers down); Cramer asked whether China sales help or harm the U.S. in the military race (he said sales fund the military through taxes). Both in the Senate hearing; one is about what has happened, the other about net effect."
+ },
+ {
+  "n": 73,
+  "verdict": "different_question",
+  "label": "Different questions: why Chinese firms buy NVIDIA vs license-application statements",
+  "note": "On Dwarkesh Patel's podcast he was asked why Chinese firms buy NVIDIA chips if China can make its own; in the Senate hearing Warren asked what NVIDIA's license applications told Commerce about the Chinese military. Different questions."
+ },
+ {
+  "n": 74,
+  "verdict": "consistent",
+  "label": "Why did NVIDIA change how it reports Singapore revenue?",
+  "note": "Both in the Senate hearing: to Scott and to Alsobrooks he gave the same explanation, that Singapore is a billing and procurement hub where companies locate their purchasing entities, not the destination of the chips."
+ },
+ {
+  "n": 75,
+  "verdict": "different_question",
+  "label": "Different questions: June 2025 listing date vs 2023 partner vetting",
+  "note": "Rounds asked him to confirm the June 2025 date of the no-sell listing; Kim asked what vetting NVIDIA did before making Megaspeed a cloud partner in 2023. Both in the Senate hearing, about different stages of the relationship."
+ },
+ {
+  "n": 76,
+  "verdict": "different_question",
+  "label": "Different questions: discussing the ban with her vs resignation",
+  "note": "Gallego asked when he spoke to Alice Huang about the ban on her company; Ricketts asked whether the board requested his resignation. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 77,
+  "verdict": "different_question",
+  "label": "Different questions: CUDA moat with AI factories vs hedging chip architectures",
+  "note": "On Lex Fridman's podcast he was asked how the CUDA moat evolves with AI factories; on Dwarkesh Patel's he was asked why NVIDIA does not hedge with entirely different chip architectures. Different questions."
+ },
+ {
+  "n": 78,
+  "verdict": "different_question",
+  "label": "Different questions: treatment of employee vs export-control compliance",
+  "note": "Kennedy's accusation concerned the treatment of an NVIDIA employee (he replied that he resigned without being asked); Cortez Masto's concerned past export-control compliance (he replied that NVIDIA complied at all times). Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 79,
+  "verdict": "different_question",
+  "label": "Different questions: vetting Alice Huang vs federal questioning",
+  "note": "Kennedy asked whether NVIDIA's security staff vetted Alice Huang; Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, on unrelated facts."
+ },
+ {
+  "n": 80,
+  "verdict": "different_question",
+  "label": "Different questions: trigger for no-sell vs official clearance to keep selling",
+  "note": "Cortez Masto asked whether Commerce's records request caused the no-sell listing (he disputed her sequence); Blunt Rochester asked whether any official told NVIDIA it could keep selling to Megaspeed (he recalled no conversation either way). Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 81,
+  "verdict": "different_question",
+  "label": "Different questions: Chinese labs reaching Mythos first vs Chinese military use",
+  "note": "On Dwarkesh Patel's podcast he was asked how it would be good if Chinese labs reached a Mythos-class model first on NVIDIA hardware ('It's not good'); in the Senate hearing Kim asked how likely it is that China's government or military has used NVIDIA chips. A hypothetical about Chinese labs versus a factual question about military use."
+ },
+ {
+  "n": 82,
+  "verdict": "different_question",
+  "label": "Different questions: CUDA on GeForce vs optimizing Chinese models",
+  "note": "On Lex Fridman's podcast he was asked why NVIDIA put CUDA on GeForce; on Dwarkesh Patel's he was asked whether NVIDIA's engineers could optimize Chinese open models for its hardware. Different questions."
+ },
+ {
+  "n": 83,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs Chinese military use",
+  "note": "Warren asked what NVIDIA's license applications told Commerce about the Chinese military (he said he did not understand the question); Kim asked how likely it is that China's government or military has used NVIDIA chips. Both in the Senate hearing; one is about what a filing said, the other about actual use."
+ },
+ {
+  "n": 84,
+  "verdict": "different_question",
+  "label": "No answer to compare: affiliate duty statement vs past compliance",
+  "note": "Van Hollen's remark about a duty to examine Megaspeed's affiliates came as his time expired and drew no reply; Cortez Masto's charge that NVIDIA had not complied before drew the answer that it complied 'fully at all times'. Both in the Senate hearing; there is no first answer to compare."
+ },
+ {
+  "n": 85,
+  "verdict": "different_question",
+  "label": "Different questions: his reaction to CNBC report vs effect of China sales",
+  "note": "Banks asked how a report that NVIDIA chips helped train a Chinese satellite AI used against U.S. troops made him feel ('Terrible'); Cramer asked whether China sales help or harm the U.S. in the military race. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 86,
+  "verdict": "different_question",
+  "label": "Different questions: Chinese labs switching chips vs why sell to Megaspeed",
+  "note": "On Dwarkesh Patel's podcast he was asked why selling chips to China would stop Chinese labs from switching to domestic chips; in the Senate hearing Van Hollen asked why NVIDIA sold scarce chips to Megaspeed instead of U.S. buyers. Different questions."
+ },
+ {
+  "n": 87,
+  "verdict": "different_question",
+  "label": "Different questions: Chinese labs switching chips vs policy on China sales",
+  "note": "On Dwarkesh Patel's podcast he was asked why selling chips to China would stop Chinese labs from switching to domestic chips (he rejected the 'loser premise'); in the Senate hearing Britt asked, yes or no, whether NVIDIA products should be sold to China. The first tests one argument for selling, the second asks for his position."
+ },
+ {
+  "n": 88,
+  "verdict": "different_question",
+  "label": "Different questions: more compute for China vs remote-access capability",
+  "note": "On Dwarkesh Patel's podcast he was asked whether better chips mean more compute and better models for China; in the Senate hearing Britt asked whether remote access to NVIDIA chips differs in capability from possessing them. Both answers grant the capability point, but the questions are different."
+ },
+ {
+  "n": 89,
+  "verdict": "different_question",
+  "label": "No answers to compare: China chips and key-man risk statements",
+  "note": "Scott's closing remark that giving China advanced chips is a mistake and Hagerty's remark on key-man risk and succession are on unrelated subjects, and he gave no substantive reply to either. Both in the Senate hearing."
+ },
+ {
+  "n": 90,
+  "verdict": "different_question",
+  "label": "Different questions: reason for no-sell vs why sell to Megaspeed",
+  "note": "Rounds asked why Megaspeed was put on the no-sell list; Van Hollen asked why NVIDIA sold scarce chips to Megaspeed in the first place. Both in the Senate hearing, about opposite ends of the relationship."
+ },
+ {
+  "n": 91,
+  "verdict": "different_question",
+  "label": "Different questions: succession plan vs resignation",
+  "note": "Hagerty asked what succession plan the board had (he described none); Ricketts asked whether the board requested his resignation (no). Both in the Senate hearing, on different governance points."
+ },
+ {
+  "n": 92,
+  "verdict": "different_question",
+  "label": "Different questions: told of the ban vs aware of earlier suspicions",
+  "note": "Gallego asked whether he was told NVIDIA had barred Megaspeed (he replied it was 'not because of ownership'); Ricketts asked whether he knew before June 2025 that Megaspeed was suspected of diversion ('I believe so'). Both in the Senate hearing; one concerns the ban, the other earlier suspicions."
+ },
+ {
+  "n": 93,
+  "verdict": "different_question",
+  "label": "Different questions: view on China sales vs Pentagon export review",
+  "note": "Banks asked whether his position is that there should be no restrictions on selling NVIDIA's best chips to China (he disagreed and stated his position); Moreno asked whether he would accept Pentagon review of advanced-chip exports (he would comply with whatever policy is set). Both in the Senate hearing; different policy questions."
+ },
+ {
+  "n": 94,
+  "verdict": "different_question",
+  "label": "Different questions: NVIDIA as a cloud vs tax-incentive condition",
+  "note": "On Dwarkesh Patel's podcast he was asked why NVIDIA does not become a cloud provider; in the Senate hearing Moreno asked whether NVIDIA could require data-center customers to refuse tax incentives. Different questions."
+ },
+ {
+  "n": 95,
+  "verdict": "evolved",
+  "label": "Should NVIDIA be allowed to sell its chips to China?",
+  "note": "On Dwarkesh Patel's podcast (April 2026), asked whether China having the chips for a Mythos-class model would threaten U.S. security, he argued at length that China already has ample compute and that dialogue and keeping developers on the American stack are the safer path. Under oath in the Senate (December 2026), asked by Cortez Masto whether American AI technology must be kept out of China for national security, he said only that he holds 'different views on that policy' and that NVIDIA will comply with whatever is decided."
+ },
+ {
+  "n": 96,
+  "verdict": "different_question",
+  "label": "Different questions: call to Commerce on detention vs Justice Department contact",
+  "note": "Scott asked whether he directed his general counsel's call to Commerce about Alice Huang's detention; Warren asked whether the Justice Department had contacted him or NVIDIA. Both in the Senate hearing, about different agencies and events."
+ },
+ {
+  "n": 97,
+  "verdict": "different_question",
+  "label": "Different questions: Bloomberg chip-count claim vs when he learned of suspicions",
+  "note": "Warren asked whether his 'counted every one' claim to Bloomberg was a lie (he said it was not); Rounds asked when he first learned Megaspeed might be diverting chips (around 2025). Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 98,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs effect of China sales",
+  "note": "Warren asked what NVIDIA's license applications told Commerce about the Chinese military's reliance on diverted chips; Cramer asked whether China sales help or harm the U.S. in the military race. Both in the Senate hearing; one is about a filing, the other about net effect."
+ },
+ {
+  "n": 99,
+  "verdict": "different_question",
+  "label": "No answers to compare: annual-report and clearance accusations",
+  "note": "Reed's charge about his annual-report certification and Cortez Masto's about his security-clearance obligations were statements on different subjects, and he had no opportunity to reply to either. Both in the Senate hearing."
+ },
+ {
+  "n": 100,
+  "verdict": "different_question",
+  "label": "Different questions: spokesman's statement vs her job approach",
+  "note": "Reed asked whether NVIDIA's spokesman was truthful in calling his interactions with Alice Huang 'not unusual or unexpected' (he said he had not told the spokesman about the sexual relationship); McCormick asked when she approached NVIDIA about employment. Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 101,
+  "verdict": "different_question",
+  "label": "No answer to compare: Commerce's reason for records vs timeline accusation",
+  "note": "Rounds asked what he understood Commerce's May 2025 records request to be about; Cortez Masto's later remark on the timeline was a statement to which he had no opportunity to reply. Both in the Senate hearing; there is no second answer to compare."
+ },
+ {
+  "n": 102,
+  "verdict": "different_question",
+  "label": "Different questions: lawyers' advice on disclosure vs 2022 SEC settlement",
+  "note": "Gallego asked whether his lawyers told him not to disclose the affair to the board (they advised it was unnecessary); Alsobrooks asked whether he was unfamiliar with a 2022 SEC matter (he said he did not remember). Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 103,
+  "verdict": "different_question",
+  "label": "Different questions: call to Commerce on detention vs federal questioning",
+  "note": "Scott asked whether he directed his general counsel's call to Commerce about Alice Huang's detention; Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, about different events."
+ },
+ {
+  "n": 104,
+  "verdict": "different_question",
+  "label": "Different questions: license-application statements vs Megaspeed diversion",
+  "note": "Warren asked what NVIDIA's license applications told Commerce about the Chinese military; Crapo asked whether he believes Megaspeed smuggled chips. Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 105,
+  "verdict": "evolved",
+  "label": "When and why did NVIDIA put Megaspeed on its no-sell list?",
+  "note": "Both in the Senate hearing: to Rounds he gave the reason as his 'understanding' and 'only recollection', that Megaspeed would not let NVIDIA inspect boxed systems. To Ricketts, who said that at Monday's House hearing he had been unable to recall the reason, he confirmed the same reason and said he had learned it between the two hearings."
+ },
+ {
+  "n": 106,
+  "verdict": "different_question",
+  "label": "Different questions: vetting Alice Huang vs discussing the ban with her",
+  "note": "Kennedy asked whether NVIDIA's security staff vetted Alice Huang; Gallego asked when he spoke to her about the ban on her company. Both in the Senate hearing, on different facts."
+ },
+ {
+  "n": 107,
+  "verdict": "different_question",
+  "label": "Different questions: Megaspeed diversion vs Alibaba as Megaspeed's customer",
+  "note": "Crapo asked whether he believes Megaspeed smuggled chips (no evidence found); Kim asked whether Alibaba being Megaspeed's customer was a concern ('No, we were actually delighted'). Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 108,
+  "verdict": "different_question",
+  "label": "Different questions: when he learned of cut-off vs 2023 partner vetting",
+  "note": "Rounds asked when he was told Megaspeed had been cut off; Kim asked what vetting NVIDIA did before making Megaspeed a cloud partner in 2023. Both in the Senate hearing, about different stages of the relationship."
+ },
+ {
+  "n": 109,
+  "verdict": "different_question",
+  "label": "Different questions: policy on China sales vs scarcity pricing at home",
+  "note": "Britt asked whether NVIDIA products should be sold to China; Cramer asked whether NVIDIA sells abroad to create scarcity and raise prices at home (he said the reverse is true). Both in the Senate hearing, on different points."
+ },
+ {
+  "n": 110,
+  "verdict": "different_question",
+  "label": "Different questions: Commerce advice to stop vs 2022 SEC settlement",
+  "note": "Blunt Rochester asked whether Commerce ever advised NVIDIA to suspend Megaspeed sales; Alsobrooks asked whether he was unfamiliar with a 2022 SEC matter. Both in the Senate hearing and both drew 'I don't recall', but about unrelated matters."
+ },
+ {
+  "n": 111,
+  "verdict": "different_question",
+  "label": "Different questions: 2022 SEC settlement vs Justice Department information requests",
+  "note": "Alsobrooks asked him to confirm a 2022 SEC settlement (he did not recall); Warren asked whether the Justice Department had asked NVIDIA for information (he said NVIDIA has 'conversations' with the Justice Department and the SEC). Both in the Senate hearing; a past settlement versus current contacts."
+ },
+ {
+  "n": 112,
+  "verdict": "different_question",
+  "label": "Different questions: psychological low points vs adequacy of compliance systems",
+  "note": "On Lex Fridman's podcast he was asked whether he has hit psychological low points; in the Senate hearing McCormick asked whether NVIDIA's compliance systems were adequate or his confidence overstated. Unrelated questions."
+ },
+ {
+  "n": 113,
+  "verdict": "different_question",
+  "label": "Different questions: more compute for China vs Chinese military use",
+  "note": "On Dwarkesh Patel's podcast he was asked whether better chips mean more compute and better models for China; in the Senate hearing Kim asked how likely it is that China's government or military has used NVIDIA chips. One is about the effect of sales, the other about actual military use."
+ },
+ {
+  "n": 114,
+  "verdict": "evolved",
+  "label": "Should NVIDIA be allowed to sell its chips to China?",
+  "note": "On Dwarkesh Patel's podcast (April 2026) he granted that sales would give China more compute ('So what?') and said the U.S. benefits through technology leadership and developers on its stack. Under oath in the Senate (December 2026), asked by Cramer whether China sales help or harm the U.S. in the military race, he said more worldwide sales generate tax revenue that funds the military: the same bottom line with a different justification, and without addressing what China gains."
+ },
+ {
+  "n": 115,
+  "verdict": "different_question",
+  "label": "Different questions: 7-nanometer competitiveness vs policy on China sales",
+  "note": "On Dwarkesh Patel's podcast he was asked whether China's 7-nanometer chips would have to beat NVIDIA's for its stack to become the standard; in the Senate hearing Britt asked whether NVIDIA products should be sold to China. A technical point versus the policy question."
+ },
+ {
+  "n": 116,
+  "verdict": "different_question",
+  "label": "Different questions: Megaspeed diversion vs policy on China sales",
+  "note": "Crapo asked whether he believes Megaspeed smuggled chips; Britt asked whether NVIDIA products should be sold to China. Both in the Senate hearing; a factual question versus a policy question."
+ },
+ {
+  "n": 117,
+  "verdict": "different_question",
+  "label": "No answer to compare: export-law violation vs affiliate duty statement",
+  "note": "Warner asked whether he now acknowledges that NVIDIA violated export-control law ('No, sir'); Van Hollen's remark about a duty to examine Megaspeed's affiliates came as his time expired and drew no reply. Both in the Senate hearing; there is no second answer to compare."
+ },
+ {
+  "n": 118,
+  "verdict": "different_question",
+  "label": "No answer to compare: timeline accusation vs ongoing investigation",
+  "note": "Cortez Masto's remark on the Megaspeed timeline was a statement to which he had no opportunity to reply; Warren later asked whether NVIDIA is part of an ongoing investigation. Both in the Senate hearing; there is no first answer to compare."
+ },
+ {
+  "n": 119,
+  "verdict": "different_question",
+  "label": "Different questions: Chinese labs reaching Mythos first vs effect of China sales",
+  "note": "On Dwarkesh Patel's podcast he was asked how it would be good if Chinese labs reached a Mythos-class model first on NVIDIA hardware ('It's not good'); in the Senate hearing Cramer asked whether China sales help or harm the U.S. in the military race. A specific hypothetical versus a general question about net effect."
+ },
+ {
+  "n": 120,
+  "verdict": "consistent",
+  "label": "Has NVIDIA complied with U.S. export controls?",
+  "note": "Both in the Senate hearing: asked by Warner whether he now acknowledges that NVIDIA violated export-control law, he said 'No, sir'; when Cortez Masto said NVIDIA had not complied before, he said it had complied 'fully at all times'. Same answer; the later one restates in full the compliance claim Warner had noted was absent from his opening statement."
+ },
+ {
+  "n": 121,
+  "verdict": "different_question",
+  "label": "Different questions: satellite AI incident vs effect of China sales",
+  "note": "Banks asked how NVIDIA chips came to train a Chinese satellite AI used against U.S. forces (he did not know); Cramer asked whether China sales help or harm the U.S. in the military race. Both in the Senate hearing; one is about a reported incident, the other about net effect."
+ },
+ {
+  "n": 122,
+  "verdict": "different_question",
+  "label": "Different questions: 2022 SEC settlement vs federal questioning",
+  "note": "Alsobrooks asked whether he was unfamiliar with a 2022 SEC matter (he said he did not remember it); Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, about different matters."
+ },
+ {
+  "n": 123,
+  "verdict": "different_question",
+  "label": "Different questions: what drives him vs federal questioning",
+  "note": "On Joe Rogan's podcast he was asked whether insecurity fuels him; in the Senate hearing Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Unrelated questions."
+ },
+ {
+  "n": 124,
+  "verdict": "different_question",
+  "label": "Different questions: what drives him vs why trust him",
+  "note": "On Joe Rogan's podcast he was asked whether fear of failure keeps him humble; in the Senate hearing Moreno asked why Americans should have confidence in him and NVIDIA. Different questions."
+ },
+ {
+  "n": 125,
+  "verdict": "different_question",
+  "label": "Different questions: surreal success and origins vs starting NVIDIA knowing the difficulty",
+  "note": "On Joe Rogan's podcast he was asked whether his position feels surreal given his beginnings (he told his immigration story); on Lex Fridman's he was asked about having said he would not have started NVIDIA had he known how hard it would be. Different questions."
+ },
+ {
+  "n": 126,
+  "verdict": "different_question",
+  "label": "Different questions: anticipating AI's direction vs commoditization of NVIDIA",
+  "note": "On Lex Fridman's podcast he was asked how NVIDIA anticipates where AI will go; on Dwarkesh Patel's he was asked whether NVIDIA will be commoditized. Different questions."
+ },
+ {
+  "n": 127,
+  "verdict": "different_question",
+  "label": "Different questions: anticipating AI's direction vs building on 7-nanometer",
+  "note": "On Lex Fridman's podcast he was asked how NVIDIA anticipates where AI will go; on Dwarkesh Patel's he was asked whether NVIDIA could build chips on spare 7-nanometer capacity. Different questions."
+ },
+ {
+  "n": 128,
+  "verdict": "different_question",
+  "label": "Different questions: 7-nanometer competitiveness vs Megaspeed diversion",
+  "note": "On Dwarkesh Patel's podcast he was asked a technical question about 7-nanometer versus 1.6-nanometer chips; in the Senate hearing Crapo asked whether he believes Megaspeed smuggled chips. Unrelated questions."
+ },
+ {
+  "n": 129,
+  "verdict": "different_question",
+  "label": "Different questions: protecting sensitive information vs 2022 SEC settlement",
+  "note": "Lummis asked how he can assure the public that NVIDIA protects sensitive information; Alsobrooks asked him to confirm a 2022 SEC settlement. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 130,
+  "verdict": "different_question",
+  "label": "Different questions: Chinese military use vs his reaction to CNBC report",
+  "note": "Kim asked how likely it is that China's government or military has used NVIDIA chips; Banks asked how a report of such use against U.S. troops made him feel ('Terrible'). Both in the Senate hearing; a question of fact versus a question about his reaction."
+ },
+ {
+  "n": 131,
+  "verdict": "different_question",
+  "label": "Different questions: more compute for China vs Chinese military use",
+  "note": "On Dwarkesh Patel's podcast he was asked whether every additional chip sold gives China more compute (he said the U.S. is and should stay far ahead); in the Senate hearing Kim asked how likely it is that China's government or military has used NVIDIA chips. One is about the effect of sales, the other about actual military use."
+ },
+ {
+  "n": 132,
+  "verdict": "consistent",
+  "label": "What did NVIDIA and Commerce tell each other about halting Megaspeed sales?",
+  "note": "Both in the Senate hearing: Rounds asked when NVIDIA told Commerce about the concerns behind its Megaspeed cut-off ('I don't know the details'); Blunt Rochester asked whether Commerce ever advised NVIDIA to suspend those sales ('I don't recall. I don't know'). The questions run in opposite directions, and he professed no knowledge to either senator."
+ },
+ {
+  "n": 133,
+  "verdict": "different_question",
+  "label": "Different questions: vetting Alice Huang vs Justice Department contact",
+  "note": "Kennedy asked whether NVIDIA's security staff vetted Alice Huang; Warren asked whether the Justice Department had contacted him or NVIDIA. Both in the Senate hearing, on unrelated facts."
+ },
+ {
+  "n": 134,
+  "verdict": "different_question",
+  "label": "Different questions: security controls vs federal questioning",
+  "note": "Lummis asked whether NVIDIA and he have CIA- or NSA-grade security controls; Warren asked whether anyone at NVIDIA had been questioned by federal authorities. Both in the Senate hearing, on unrelated subjects."
+ },
+ {
+  "n": 135,
+  "verdict": "different_question",
+  "label": "Different questions: open-source AI vision vs DeepSeek's use of NVIDIA chips",
+  "note": "On Lex Fridman's podcast he was asked for his vision of open-source AI; in the Senate hearing Kim asked whether NVIDIA chips were used by Chinese developers such as DeepSeek for distillation. Both questions mention DeepSeek, but they are different questions."
+ },
+ {
+  "n": 136,
+  "verdict": "different_question",
+  "label": "Different questions: CUDA moat with AI factories vs CUDA's value to labs",
+  "note": "On Lex Fridman's podcast he was asked how the CUDA moat evolves with AI factories and answered about the AI factory as the product; on Dwarkesh Patel's he was asked whether CUDA's advantages matter to large customers with their own software stacks and said yes. The first answer does not address the moat, so there is no answer to compare."
+ },
+ {
+  "n": 137,
+  "verdict": "different_question",
+  "label": "Different questions: complying with end-user rule vs prior duty of care",
+  "note": "Kim asked whether NVIDIA can comply with the new end-user rule if knowing end users is nearly impossible (difficult; more tools are needed); McCormick asked whether a due-care duty toward customers' customers existed even before that rule (he agreed it did). Both in the Senate hearing; one is about ability to comply, the other about whether the duty already existed."
+ },
+ {
+  "n": 138,
+  "verdict": "different_question",
+  "label": "Different questions: view on China sales vs Pentagon export review",
+  "note": "Britt asked what he personally believes about selling to China (he was cut off after 'America should have the most advanced first'); Moreno asked whether he would accept Pentagon review of advanced-chip exports (he would comply with whatever policy is set). Both in the Senate hearing; different policy questions."
+ },
+ {
+  "n": 139,
+  "verdict": "different_question",
+  "label": "Different questions: CUDA moat with AI factories vs optimizing Chinese models",
+  "note": "On Lex Fridman's podcast he was asked how the CUDA moat evolves with AI factories; on Dwarkesh Patel's he was asked whether NVIDIA's engineers could optimize Chinese open models for its hardware. Different questions."
+ }
+]

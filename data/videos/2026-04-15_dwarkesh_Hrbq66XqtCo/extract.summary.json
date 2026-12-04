@@ -1,0 +1,529 @@
+{
+ "one_line": "Huang defends NVIDIA's moat and, under sustained pushback, argues that selling AI chips to China strengthens America rather than endangers it.",
+ "abstract": "In a 103-minute interview, Dwarkesh Patel presses Jensen Huang on NVIDIA's moat and, for about 37 minutes, on selling AI chips to China. Huang says NVIDIA will not be commoditized: supply commitments, the CUDA installed base, presence in every cloud and performance per watt keep it ahead of Google's TPU and Amazon's Trainium, whose growth he attributes entirely to Anthropic. He calls not funding Anthropic early 'my miss', defends a $30 billion-scale investment in OpenAI, says neoclouds such as CoreWeave would not exist without NVIDIA, and says NVIDIA is no hyperscaler because it does 'as much as needed, as little as possible'. He says GPUs are allocated first in, first out, never to the highest bidder, and that NVIDIA has no legal contract with TSMC. On China he argues that China already has enormous compute, energy and half the world's AI researchers; that Huawei shipped millions of chips; that 7-nanometer chips are 'plenty good'; and that export controls are a policy mistake that accelerated China's chip industry. He rejects nuclear analogies as 'lunacy', proposes dialogue as the safeguard against cyber misuse, and wants the world's developers on the 'American tech stack'. Pressed, he concedes that sales would send China compute ('So what?') and that the tech-stack argument offers 'no guarantee either way'. Smuggling and diversion are never discussed.",
+ "setting": "One-on-one long-form podcast interview with no audience; three host-read sponsor segments (Crusoe, Cursor, Jane Street) are embedded in the recording. Patel is technically well prepared and says he is deliberately playing devil's advocate, having put the opposite case to Anthropic's Dario Amodei, who supports export controls. The first 57 minutes on business strategy are brisk and cordial; the China section that follows is heated, with both men interrupting and Huang calling opposing arguments 'lunacy', 'childish' and a 'loser premise'; the last eight minutes return to technical questions and end amicably. Huang needed to answer the investor narrative that TPUs and custom ASICs are eroding NVIDIA's position, and to make the public case for selling chips to China against the security argument for export controls.",
+ "categories": [
+  {
+   "name": "China: chip sales, export controls, Chinese capability and security risk",
+   "share_pct": 34,
+   "what": "Why the United States should not concede the Chinese market, how much compute China already has, and why he rejects weapons analogies."
+  },
+  {
+   "name": "Competition and moat: TPUs, ASICs, CUDA and cost of ownership",
+   "share_pct": 18,
+   "what": "Why programmable accelerated computing, the CUDA installed base and performance per watt beat Google's TPU, Amazon's Trainium and custom ASICs."
+  },
+  {
+   "name": "Customers, investments and why NVIDIA is not a hyperscaler",
+   "share_pct": 15,
+   "what": "Anthropic as a missed investment, the OpenAI stake, support for neoclouds, not picking winners and not wanting to be a financier."
+  },
+  {
+   "name": "Supply chain, bottlenecks and energy",
+   "share_pct": 13,
+   "what": "Purchase commitments, persuading suppliers to invest, CoWoS, memory and EUV capacity, and energy as the real long-lead constraint."
+  },
+  {
+   "name": "Company identity, architecture and roadmap",
+   "share_pct": 13,
+   "what": "NVIDIA as the converter of electrons to tokens, why it runs one architecture, the Groq addition, and what NVIDIA would be without AI."
+  },
+  {
+   "name": "Allocation, pricing and dependability",
+   "share_pct": 7,
+   "what": "First-in-first-out GPU allocation, refusal to sell to the highest bidder, the no-contract relationship with TSMC and the annual product cadence."
+  }
+ ],
+ "marketing_pct": 25,
+ "reference_for": [
+  "Best pre-hearing source for his full, unscripted argument for selling AI chips to China under sustained challenge: the 'American tech stack', the 'five-layer cake', the developer ecosystem and 'the second largest market in the world'.",
+  "His specific factual claims about Chinese capability: Huawei shipped 'millions' of chips and had a record year, 7-nanometer chips are 'essentially Hopper' and 'plenty good', China has plenty of logic and HBM2, empty powered data centers, 60% of mainstream chips and 50% of AI researchers, and will not stay at 7 nanometers.",
+  "His verdict on export controls: a 'policy mistake' that 'turned out badly for the United States' and accelerated China's chip industry; his call for 'a regulation that's more balanced'; the telecom-industry precedent he invokes.",
+  "How he handles the security case: Mythos was trained on 'mundane' compute, nuclear and uranium analogies are 'lunacy', the remedy is dialogue with China; and his concessions ('It's not good', 'There's no guarantee either way', 'of course, we're going to send them compute. So what?').",
+  "His claim that the United States has 'a hundred times more' compute than anywhere else and that NVIDIA gives U.S. labs the first chance to buy its newest technology.",
+  "Competition: Anthropic as 'a unique instance and not a trend', ASIC margins of about 65% against NVIDIA's roughly 70%, best performance per TCO 'bar none', and the challenge to TPU and Trainium to appear on InferenceMAX and MLPerf.",
+  "Customers and investments: the admission that not investing early in Anthropic was 'my miss', the $30 billion-scale OpenAI investment, 'we don't pick winners', neoclouds that 'would not exist' without NVIDIA, and why NVIDIA does not become a hyperscaler or a financier.",
+  "Supply chain and allocation: no legal contract with TSMC, no bottleneck lasting more than two or three years, energy policy as the real constraint, first-in-first-out allocation, never selling to the highest bidder, and the denial that Ellison and Musk begged for GPUs. Not a source on smuggling, diversion, licensing terms or the Trump administration, none of which come up."
+ ],
+ "chapters": [
+  {
+   "title": "Will NVIDIA be commoditized?",
+   "start_pid": "dwarkesh-0000",
+   "summary": "Huang says turning electrons into valuable tokens is hard to commoditize and predicts AI agents will multiply demand for software tools."
+  },
+  {
+   "title": "Supply commitments as the moat",
+   "start_pid": "dwarkesh-0005",
+   "summary": "He says suppliers invest for NVIDIA because he personally convinces their CEOs of the scale of demand and NVIDIA can sell everything through."
+  },
+  {
+   "title": "Upstream bottlenecks: TSMC, packaging, EUV and energy",
+   "start_pid": "dwarkesh-0009",
+   "summary": "Demand exceeds supply; he says no chip bottleneck lasts more than two or three years, that the hardest shortage is skilled trades, and that energy policy is the real worry."
+  },
+  {
+   "title": "TPUs versus accelerated computing",
+   "start_pid": "dwarkesh-0026",
+   "summary": "Asked about Claude and Gemini being trained on TPUs, he argues NVIDIA's reach and programmability matter more than a chip optimized for matrix multiplication."
+  },
+  {
+   "title": "Does CUDA matter to hyperscalers? Margins and cost of ownership",
+   "start_pid": "dwarkesh-0034",
+   "summary": "He cites ecosystem, installed base and embedded engineers, claims the best performance per TCO 'bar none', and dares TPU and Trainium to show up on public benchmarks."
+  },
+  {
+   "title": "Anthropic, ASICs and 'my miss'",
+   "start_pid": "dwarkesh-0046",
+   "summary": "He rejects Patel's market-structure premise, calls Anthropic a one-off, says ASIC margins are nearly as high as NVIDIA's, and admits he failed to see that labs needed supplier investment."
+  },
+  {
+   "title": "Why NVIDIA invested late and is not a hyperscaler",
+   "start_pid": "dwarkesh-0057",
+   "summary": "He says NVIDIA invested as soon as it could, does 'as much as needed, as little as possible', and that the neoclouds would not exist without its support."
+  },
+  {
+   "title": "Not picking winners; neoclouds and financing",
+   "start_pid": "dwarkesh-0065",
+   "summary": "He says NVIDIA invests in all foundation-model companies, does not want to be a financier, yet backs OpenAI at a $30 billion scale."
+  },
+  {
+   "title": "GPU allocation, pricing and trust with TSMC",
+   "start_pid": "dwarkesh-0072",
+   "summary": "Allocation is first in, first out and never by highest bid; he denies the Ellison-Musk 'begging' story and says NVIDIA and TSMC have no legal contract."
+  },
+  {
+   "title": "China: Mythos and whether China already has the compute",
+   "start_pid": "dwarkesh-0081",
+   "summary": "Patel raises the cyber-capable Mythos model; Huang says it was trained on mundane compute abundant in China and that the answer is dialogue and an open-source ecosystem on the American stack."
+  },
+  {
+   "title": "How much compute does China have?",
+   "start_pid": "dwarkesh-0087",
+   "summary": "Patel cites a tenfold U.S. advantage; Huang says China's compute is enormous, energy makes up for 7-nanometer chips, and Huawei shipped millions of chips."
+  },
+  {
+   "title": "DeepSeek on Huawei and the American tech stack",
+   "start_pid": "dwarkesh-0103",
+   "summary": "Huang says DeepSeek launching first on Huawei would be a horrible outcome; Patel doubts lock-in; Huang concedes a Chinese Mythos built on NVIDIA hardware would 'not be good'."
+  },
+  {
+   "title": "Critical years, five layers and 'a more balanced regulation'",
+   "start_pid": "dwarkesh-0116",
+   "summary": "Patel stresses the next few years; Huang concedes 'no guarantee either way', asks why the chip layer should lose a market for the model layer, and says the U.S. has 100 times more compute."
+  },
+  {
+   "title": "Nuclear analogies: 'lunacy'",
+   "start_pid": "dwarkesh-0133",
+   "summary": "Huang rejects the Amodei nuclear comparison and the enriched-uranium analogy and says dialogue, staying ahead and winning every layer are the answer."
+  },
+  {
+   "title": "Lock-in, the 'loser premise' and marginal compute",
+   "start_pid": "dwarkesh-0139",
+   "summary": "Patel cites Tesla and the iPhone; Huang says computing ecosystems are sticky, refuses the premise that NVIDIA would lose China anyway, and counters marginal compute with marginal sales."
+  },
+  {
+   "title": "'So what?' and the question of cost",
+   "start_pid": "dwarkesh-0160",
+   "summary": "Patel says Huang is making two incompatible claims and asks him to acknowledge a potential cost; Huang says sales would send compute, 'so what', and names the cost of conceding the market instead."
+  },
+  {
+   "title": "Open source, scaremongering and 'nobody is advocating all or nothing'",
+   "start_pid": "dwarkesh-0166",
+   "summary": "Huang says China leads open-source AI built on NVIDIA today, attacks nuclear-style alarmism, and says the U.S. should keep the best technology while competing worldwide."
+  },
+  {
+   "title": "7 nanometers versus 1.6 and the effect of export controls",
+   "start_pid": "dwarkesh-0172",
+   "summary": "Huang says architecture matters more than process node, that forcing NVIDIA out was a policy mistake that accelerated China's chip industry, and that China will advance beyond 7 nanometers."
+  },
+  {
+   "title": "Older nodes, alternative architectures and Groq",
+   "start_pid": "dwarkesh-0176",
+   "summary": "He would not go back to 7 nanometers unless capacity could never grow, says alternative designs are provably worse in simulation, and explains adding Groq for premium low-latency tokens."
+  },
+  {
+   "title": "NVIDIA without deep learning",
+   "start_pid": "dwarkesh-0184",
+   "summary": "He says NVIDIA would still be very large on accelerated computing and credits itself with democratizing deep learning."
+  }
+ ],
+ "internal_tensions": [
+  {
+   "a_pid": "dwarkesh-0089",
+   "a_quote": "The amount of compute they have in China is enormous.",
+   "b_pid": "dwarkesh-0130",
+   "b_quote": "the amount of compute in united states is a hundred times more than anywhere else in the world.",
+   "explanation": "To argue that chip controls are futile he says China's compute is 'enormous' and already past the threshold of concern; to argue that the U.S. lead is safe he says the U.S. has a hundred times more compute than anywhere else, which would make China's compute about 1% of America's. He does not reconcile the two.",
+   "severity": "major"
+  },
+  {
+   "a_pid": "dwarkesh-0157",
+   "a_quote": "It's a chip and it's a chip that they can make themselves.",
+   "b_pid": "dwarkesh-0159",
+   "b_quote": "Because our chips are better. On balance, our chips are better. There's just no question about it.",
+   "explanation": "He says withholding NVIDIA chips changes nothing because China can make AI chips itself, and in the next answer that China buys NVIDIA's because they are better. Patel names this directly (dwarkesh-0160: 'you're making two different statements'); Huang's reply that buyers take the only choice they have does not address whether better chips mean more capability for China.",
+   "severity": "major"
+  },
+  {
+   "a_pid": "dwarkesh-0111",
+   "a_quote": "It's not good. Right. It's not good. So let's not let it happen.",
+   "b_pid": "dwarkesh-0163",
+   "b_quote": "And of course, we're going to send them compute. So what? So what?",
+   "explanation": "He concedes it would not be good for Chinese firms to reach Mythos-class cyber capability first on NVIDIA hardware and says it should not be allowed to happen, but later accepts that selling chips sends China compute and dismisses the consequence. He never says what would prevent the outcome he calls not good.",
+   "severity": "major"
+  },
+  {
+   "a_pid": "dwarkesh-0121",
+   "a_quote": "we have to make sure that all of the world's AI models are built on American tech stack.",
+   "b_pid": "dwarkesh-0123",
+   "b_quote": "There's no guarantee either way.",
+   "explanation": "He presents building the world's models on the American tech stack as the response to the 'critical years' of cyber-capable AI, and when asked how that would stop China using such models against the U.S. first, concedes it offers no guarantee.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0093",
+   "a_quote": "They have plenty of compute they need for the concern you're worried about, they've already reached that threshold and beyond.",
+   "b_pid": "dwarkesh-0102",
+   "b_quote": "And the best AI researchers in the world, because they are limited in compute, they also come up with extremely smart algorithms.",
+   "explanation": "He says China already has all the compute it needs for the capability at issue, then explains Chinese algorithmic ingenuity by saying its researchers are limited in compute, which is the constraint Patel says export controls impose.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0094",
+   "a_quote": "today's models are largely trained on hopper. Yeah, hopper generation. And so hopper, seven nanometer chips are plenty good.",
+   "b_pid": "dwarkesh-0173",
+   "b_quote": "Blackwell is 50 times Hopper. My point is, architecture matters.",
+   "explanation": "When arguing that controls cannot hold China back he treats Hopper-class 7-nanometer chips as 'plenty good'; when promoting NVIDIA he stresses that the current generation is 50 times Hopper. If both are true, access to current NVIDIA chips is a very large advantage, which is the premise of the controls he opposes.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0147",
+   "a_quote": "And I just want you to acknowledge that any marginal sales for American technology industry is beneficial.",
+   "b_pid": "dwarkesh-0171",
+   "b_quote": "Nobody is advocating an all or nothing. all or nothing, meaning we ship everything to China at all times. Nobody's advocating that.",
+   "explanation": "He repeatedly accuses Patel of arguing in absolutes and says nobody advocates shipping everything to China, yet his own stated principle is absolute: any marginal sale is beneficial. He never says which sales should not be made.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0169",
+   "a_quote": "Today, it's built on the American tech stack, NVIDIA's. Fact.",
+   "b_pid": "dwarkesh-0175",
+   "b_quote": "It forced all of their AI ecosystem to focus on their internal architectures. It's not too late, but nonetheless, it has already happened.",
+   "explanation": "He says China's open models are today built on NVIDIA's stack, and minutes later that export controls have already forced China's whole AI ecosystem onto domestic architectures. The first supports 'we must not lose them', the second 'the controls have already failed'.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0075",
+   "a_quote": "Aside from that, the prioritization is first in, first out.",
+   "b_pid": "dwarkesh-0130",
+   "b_quote": "We make sure that the US labs are the first to hear about it and the first chance to buy it.",
+   "explanation": "On allocation he says NVIDIA has no favourites and serves orders first in, first out; in the China debate he says NVIDIA makes sure U.S. labs get the first chance to buy its most advanced technology.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0069",
+   "a_quote": "your question was do we want to be in the financing business the answer is no",
+   "b_pid": "dwarkesh-0130",
+   "b_quote": "And if they don't have enough money, we even invest in them.",
+   "explanation": "He says NVIDIA does not want to be a financier and that supporting neoclouds is not a business model, while describing a $30 billion-scale investment in OpenAI, neoclouds that exist only because of NVIDIA's support, and investing in U.S. labs that cannot afford its chips. Patel raises the inconsistency at dwarkesh-0068.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0056",
+   "a_quote": "when Anthropik came to us, I'm delighted to be an investor, delighted to help them scale.",
+   "b_pid": "dwarkesh-0159",
+   "b_quote": "It is a disservice to our technology leadership, all for the benefit of one company.",
+   "explanation": "He praises Anthropic as extraordinary, says its existence is great for the world and that NVIDIA is now an investor, yet frames the case for restricting chip sales to China as serving 'one company' and asks why Patel is 'fixated' on it (dwarkesh-0126).",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0012",
+   "a_quote": "Yeah, at some level, the instantaneous demand is greater than the supply upstream and downstream in the world.",
+   "b_pid": "dwarkesh-0138",
+   "b_quote": "Everything that Rubin, Vera Rubin, Blackwell is available in United States in abundance.",
+   "explanation": "Early on he says demand exceeds supply everywhere and agrees there is a GPU shortage; in the China debate he says NVIDIA's latest systems are available in the United States in abundance, which is his basis for saying sales to China cost the U.S. nothing.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "dwarkesh-0083",
+   "a_quote": "They are an adversary. We want the United States to win.",
+   "b_pid": "dwarkesh-0083",
+   "b_quote": "This is an area that is glaringly missing because of our current attitude about China as an adversary.",
+   "explanation": "In consecutive sentences he affirms that China is an adversary and blames the 'current attitude about China as an adversary' for the absence of the dialogue he says is essential.",
+   "severity": "minor"
+  },
+  {
+   "a_pid": "dwarkesh-0059",
+   "a_quote": "At the time that Anthropic needed us to do it, we just weren't in a position to do it.",
+   "b_pid": "dwarkesh-0055",
+   "b_quote": "And so that was my miss. But even if I understood it, I don't think we would have been in a position to do that at the time. But I'm not going to make that same mistake again.",
+   "explanation": "He describes not funding Anthropic both as something NVIDIA could not have done at the time and as his personal mistake that he will not repeat; Patel's premise, which he does not rebut, is that NVIDIA had the cash.",
+   "severity": "minor"
+  }
+ ],
+ "character_notes": [
+  {
+   "observation": "When a question rests on a premise he dislikes he attacks the premise instead of answering, often before the question is finished ('your premise is just wrong', 'Come back and make me correct your premise'). The promised correction of the market-structure premise is never delivered.",
+   "pids": [
+    "dwarkesh-0046",
+    "dwarkesh-0047",
+    "dwarkesh-0049",
+    "dwarkesh-0074",
+    "dwarkesh-0102"
+   ]
+  },
+  {
+   "observation": "Under pressure he answers with counter-questions or demands for acknowledgment rather than answers: 'What is the critical year you're talking about?', 'Why are you so fixated on that AI model?', 'Do you consider me part of the United States?', 'I just want you to acknowledge...', 'can you acknowledge...'.",
+   "pids": [
+    "dwarkesh-0119",
+    "dwarkesh-0126",
+    "dwarkesh-0132",
+    "dwarkesh-0147",
+    "dwarkesh-0159"
+   ]
+  },
+  {
+   "observation": "He repeatedly accuses Patel of extremes and absolutes ('you speak in absolutes', 'childish', 'everything goes from zero or infinity') while using absolute language himself ('Fact.', 'That is just a fact', 'completely nonsense', 'bar none', 'any marginal sales').",
+   "pids": [
+    "dwarkesh-0130",
+    "dwarkesh-0145",
+    "dwarkesh-0146",
+    "dwarkesh-0170",
+    "dwarkesh-0169",
+    "dwarkesh-0138",
+    "dwarkesh-0092",
+    "dwarkesh-0043",
+    "dwarkesh-0147"
+   ]
+  },
+  {
+   "observation": "His irritation rises through the China debate and is expressed as characterizations of the argument or the interviewer: 'ridiculous claim', 'lunacy', 'lousy analogy', 'loser attitude', 'childish', 'narrow-minded', 'a very hard time understanding', 'simplistic'. He nonetheless tells Patel not to move on, says he is enjoying it, and ends warmly.",
+   "pids": [
+    "dwarkesh-0109",
+    "dwarkesh-0134",
+    "dwarkesh-0136",
+    "dwarkesh-0142",
+    "dwarkesh-0146",
+    "dwarkesh-0163",
+    "dwarkesh-0175",
+    "dwarkesh-0143",
+    "dwarkesh-0144",
+    "dwarkesh-0188"
+   ]
+  },
+  {
+   "observation": "Faced with specific technical objections (HBM2 bandwidth, the 910C against the H200, EUV for advanced memory) he replies with short assertions and no figures: 'Huawei is a networking company', 'They use twice as many', 'I'm telling you what it is'.",
+   "pids": [
+    "dwarkesh-0098",
+    "dwarkesh-0100",
+    "dwarkesh-0102",
+    "dwarkesh-0113",
+    "dwarkesh-0115"
+   ]
+  },
+  {
+   "observation": "He returns unprompted to a small set of frames: the 'five-layer cake', the 'American tech stack', 'as much as needed, as little as possible', and China as 'the second largest market in the world'.",
+   "pids": [
+    "dwarkesh-0002",
+    "dwarkesh-0063",
+    "dwarkesh-0064",
+    "dwarkesh-0065",
+    "dwarkesh-0086",
+    "dwarkesh-0093",
+    "dwarkesh-0125",
+    "dwarkesh-0138",
+    "dwarkesh-0165",
+    "dwarkesh-0169",
+    "dwarkesh-0171"
+   ]
+  },
+  {
+   "observation": "Twice, in unrelated contexts (a supply-chain question and the China debate), he digresses to attack 'doomers' and uses the same radiologist and software-engineer examples to argue that alarm about AI harms the country.",
+   "pids": [
+    "dwarkesh-0018",
+    "dwarkesh-0169",
+    "dwarkesh-0170"
+   ]
+  },
+  {
+   "observation": "He is openly self-critical about a commercial misjudgment, calling the failure to fund Anthropic 'my mistake' and 'my miss', but makes almost no concessions on policy; the few he makes are brief and immediately followed by a pivot.",
+   "pids": [
+    "dwarkesh-0054",
+    "dwarkesh-0055",
+    "dwarkesh-0061",
+    "dwarkesh-0111",
+    "dwarkesh-0123",
+    "dwarkesh-0163"
+   ]
+  },
+  {
+   "observation": "He identifies NVIDIA's commercial interest with the national interest: NVIDIA is 'part of the United States', leaving the Chinese market is 'a disservice to our national security', and doubting NVIDIA in China is treating the United States as 'a loser'.",
+   "pids": [
+    "dwarkesh-0132",
+    "dwarkesh-0142",
+    "dwarkesh-0159"
+   ]
+  },
+  {
+   "observation": "He invokes his own authority as evidence ('you're talking to the expert', 'I'm about to tell you', 'I'm telling you what it is') and recounts telling supplier CEOs what the future will be.",
+   "pids": [
+    "dwarkesh-0006",
+    "dwarkesh-0015",
+    "dwarkesh-0025",
+    "dwarkesh-0092",
+    "dwarkesh-0098"
+   ]
+  },
+  {
+   "observation": "Toward competitors and customers who use rival chips he combines professed equanimity ('I'm not offended') with public dares to prove their claims ('Nobody wants to show up') and an explanation of Anthropic's choice of TPUs that involves financing rather than technology.",
+   "pids": [
+    "dwarkesh-0043",
+    "dwarkesh-0044",
+    "dwarkesh-0051",
+    "dwarkesh-0053",
+    "dwarkesh-0054"
+   ]
+  },
+  {
+   "observation": "He personalizes the motive behind the export-control argument as benefiting 'one company' (Anthropic) while elsewhere praising that company and noting NVIDIA has invested in it.",
+   "pids": [
+    "dwarkesh-0056",
+    "dwarkesh-0062",
+    "dwarkesh-0082",
+    "dwarkesh-0126",
+    "dwarkesh-0159"
+   ]
+  }
+ ],
+ "notable_quotes": [
+  {
+   "pid": "dwarkesh-0134",
+   "quote": "Comparing AI to anything that you just mentioned is lunacy.",
+   "why": "His response to the Amodei comparison of chip sales to China with selling nuclear weapons to North Korea."
+  },
+  {
+   "pid": "dwarkesh-0163",
+   "quote": "And of course, we're going to send them compute. So what? So what?",
+   "why": "Concedes that selling chips gives China more compute and dismisses the concern."
+  },
+  {
+   "pid": "dwarkesh-0157",
+   "quote": "It's a chip and it's a chip that they can make themselves.",
+   "why": "His core rebuttal of the enriched-uranium analogy and a compact statement of his view of Chinese capability."
+  },
+  {
+   "pid": "dwarkesh-0123",
+   "quote": "There's no guarantee either way.",
+   "why": "Concession that the 'American tech stack' argument does not prevent misuse of chips sold to China."
+  },
+  {
+   "pid": "dwarkesh-0111",
+   "quote": "It's not good. Right. It's not good. So let's not let it happen.",
+   "why": "Concession that a Chinese Mythos-class model built first on NVIDIA hardware would be a bad outcome."
+  },
+  {
+   "pid": "dwarkesh-0159",
+   "quote": "It is a disservice to our national security. It is a disservice to our technology leadership, all for the benefit of one company.",
+   "why": "Frames conceding the Chinese market as harming national security and attributes the opposing policy to one company's interest."
+  },
+  {
+   "pid": "dwarkesh-0092",
+   "quote": "And so the idea that China won't be able to have AI chips is completely nonsense.",
+   "why": "Categorical claim about the futility of chip controls."
+  },
+  {
+   "pid": "dwarkesh-0096",
+   "quote": "A ton. Millions. Millions is way more, way more than Anthropic has.",
+   "why": "Checkable figure for Huawei's chip shipments."
+  },
+  {
+   "pid": "dwarkesh-0174",
+   "quote": "it's a policy mistake, obviously has backlash.",
+   "why": "His verdict on forcing NVIDIA out of China."
+  },
+  {
+   "pid": "dwarkesh-0171",
+   "quote": "Nobody is advocating an all or nothing.",
+   "why": "States the limit of his position: the U.S. keeps the best and the most, NVIDIA still competes abroad."
+  },
+  {
+   "pid": "dwarkesh-0147",
+   "quote": "And I just want you to acknowledge that any marginal sales for American technology industry is beneficial.",
+   "why": "His answer to the marginal-compute argument, stated as an absolute."
+  },
+  {
+   "pid": "dwarkesh-0142",
+   "quote": "You're not talking to somebody who woke up a loser.",
+   "why": "Shows how personally he takes the suggestion that NVIDIA would lose China anyway."
+  },
+  {
+   "pid": "dwarkesh-0146",
+   "quote": "Those extremes, they're childish.",
+   "why": "Huang's interjection about Patel's argument; it sits in a paragraph labelled Dwarkesh Patel."
+  },
+  {
+   "pid": "dwarkesh-0083",
+   "quote": "They are an adversary. We want the United States to win.",
+   "why": "Explicitly calls China an adversary while arguing against treating it as an enemy."
+  },
+  {
+   "pid": "dwarkesh-0051",
+   "quote": "Anthropic is a unique instance and not a trend.",
+   "why": "His explanation for all TPU and Trainium growth."
+  },
+  {
+   "pid": "dwarkesh-0055",
+   "quote": "And so that was my miss.",
+   "why": "Admission of a strategic error over Anthropic."
+  },
+  {
+   "pid": "dwarkesh-0064",
+   "quote": "If we didn't help CoreWeave exist, they would not exist.",
+   "why": "Direct statement that NVIDIA created one of its own largest customers."
+  },
+  {
+   "pid": "dwarkesh-0079",
+   "quote": "And NVIDIA and TSMC don't have a legal contract.",
+   "why": "Striking claim about NVIDIA's most important supplier relationship."
+  },
+  {
+   "pid": "dwarkesh-0025",
+   "quote": "Well, the beautiful thing is you're talking to the expert.",
+   "why": "Appeal to authority when told other guests disagree about how fast chip capacity can scale."
+  }
+ ],
+ "attribution_issues": [
+  "dwarkesh-0005",
+  "dwarkesh-0013",
+  "dwarkesh-0018",
+  "dwarkesh-0021",
+  "dwarkesh-0024",
+  "dwarkesh-0030",
+  "dwarkesh-0046",
+  "dwarkesh-0053",
+  "dwarkesh-0057",
+  "dwarkesh-0062",
+  "dwarkesh-0066",
+  "dwarkesh-0070",
+  "dwarkesh-0072",
+  "dwarkesh-0076",
+  "dwarkesh-0078",
+  "dwarkesh-0095",
+  "dwarkesh-0096",
+  "dwarkesh-0106",
+  "dwarkesh-0107",
+  "dwarkesh-0110",
+  "dwarkesh-0124",
+  "dwarkesh-0130",
+  "dwarkesh-0132",
+  "dwarkesh-0136",
+  "dwarkesh-0143",
+  "dwarkesh-0144",
+  "dwarkesh-0146",
+  "dwarkesh-0156",
+  "dwarkesh-0163",
+  "dwarkesh-0168",
+  "dwarkesh-0184",
+  "dwarkesh-0188"
+ ]
+}

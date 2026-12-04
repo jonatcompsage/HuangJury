@@ -1,0 +1,1815 @@
+{
+ "name": "huang-record",
+ "title": "HuangJury dataset: Jensen Under Oath",
+ "version": "2026-12-03 19:29",
+ "created": "2026-12-03 19:29",
+ "description": "Statements, question-and-answer exchanges, labelled statement pairs and speaker-labelled transcripts from five public appearances by Jensen Huang, anchored on his sworn Senate testimony.",
+ "resources": [
+  {
+   "name": "appearances",
+   "path": "appearances.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "The five appearances",
+   "description": "One row per recording: date, venue, weights, counts, summaries and the grades for its questions and answers.",
+   "schema": {
+    "fields": [
+     {
+      "name": "key",
+      "type": "string",
+      "description": "Short id of the appearance; joins to every other table's `video` column."
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "description": "Display name."
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Title of the video on YouTube."
+     },
+     {
+      "name": "channel",
+      "type": "string",
+      "description": "Publishing channel."
+     },
+     {
+      "name": "host",
+      "type": "string",
+      "description": "Interviewer or chair."
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "description": "Date of the appearance."
+     },
+     {
+      "name": "venue",
+      "type": "string",
+      "description": "Kind of venue."
+     },
+     {
+      "name": "sworn",
+      "type": "boolean",
+      "description": "True for the Senate hearing, the only appearance under oath and the anchor of the analysis."
+     },
+     {
+      "name": "youtube_id",
+      "type": "string",
+      "description": "YouTube video id."
+     },
+     {
+      "name": "youtube_url",
+      "type": "string",
+      "description": "Link to the video."
+     },
+     {
+      "name": "duration_seconds",
+      "type": "number",
+      "description": "Length of the recording."
+     },
+     {
+      "name": "recency_weight",
+      "type": "number",
+      "description": "0.5 ^ (days before the hearing / 270)."
+     },
+     {
+      "name": "venue_weight",
+      "type": "number",
+      "description": "Weight for how considered the setting is (sworn testimony 1.0)."
+     },
+     {
+      "name": "weight",
+      "type": "number",
+      "description": "recency_weight × venue_weight: how much a statement from this appearance counts when others are scored against it."
+     },
+     {
+      "name": "n_statements",
+      "type": "integer",
+      "description": "Statements catalogued from this appearance."
+     },
+     {
+      "name": "n_questions",
+      "type": "integer",
+      "description": "Question-and-answer exchanges catalogued."
+     },
+     {
+      "name": "statements_grade_A",
+      "type": "integer",
+      "description": "Statements graded A (Corroborated)."
+     },
+     {
+      "name": "statements_grade_B",
+      "type": "integer",
+      "description": "Statements graded B (Consistent)."
+     },
+     {
+      "name": "statements_grade_C",
+      "type": "integer",
+      "description": "Statements graded C (In tension)."
+     },
+     {
+      "name": "statements_grade_D",
+      "type": "integer",
+      "description": "Statements graded D (Heavily contested)."
+     },
+     {
+      "name": "statements_grade_F",
+      "type": "integer",
+      "description": "Statements graded F (Contradicted)."
+     },
+     {
+      "name": "one_line",
+      "type": "string",
+      "description": "One-sentence summary."
+     },
+     {
+      "name": "abstract",
+      "type": "string",
+      "description": "Paragraph summary."
+     },
+     {
+      "name": "setting",
+      "type": "string",
+      "description": "Background to the appearance."
+     },
+     {
+      "name": "marketing_pct",
+      "type": "number",
+      "description": "Reviewer's estimate of the share of the talk that is product marketing."
+     },
+     {
+      "name": "reference_for",
+      "type": "string",
+      "description": "What this appearance is a good source for."
+     },
+     {
+      "name": "huang_words",
+      "type": "integer",
+      "description": "Words spoken by Huang."
+     },
+     {
+      "name": "huang_words_per_minute",
+      "type": "number",
+      "description": "His speaking rate."
+     },
+     {
+      "name": "hedges_per_1k_words",
+      "type": "number",
+      "description": "Hedging phrases per 1,000 of his words."
+     },
+     {
+      "name": "absolutes_per_1k_words",
+      "type": "number",
+      "description": "Absolute words (never, always, every…) per 1,000."
+     },
+     {
+      "name": "norecall_per_1k_words",
+      "type": "number",
+      "description": "“Don't recall / don't know” phrases per 1,000."
+     },
+     {
+      "name": "i_we_ratio",
+      "type": "number",
+      "description": "“I” divided by “we”."
+     },
+     {
+      "name": "direct_answer_rate",
+      "type": "number",
+      "description": "Share of exchanges answered directly."
+     },
+     {
+      "name": "norecall_answer_rate",
+      "type": "number",
+      "description": "Share of exchanges answered “don't recall / don't know”."
+     },
+     {
+      "name": "mean_question_tone",
+      "type": "number",
+      "description": "Mean q_tone_score (−2 hostile … +2 admiring)."
+     },
+     {
+      "name": "mean_question_difficulty",
+      "type": "number",
+      "description": "Mean q_challenge (1–5)."
+     },
+     {
+      "name": "mean_question_quality",
+      "type": "number",
+      "description": "Mean q_quality (1–5)."
+     },
+     {
+      "name": "questions_grade",
+      "type": "string",
+      "description": "Letter grade for the questions he was asked (see labels.csv: letter_grade)."
+     },
+     {
+      "name": "questions_score",
+      "type": "number",
+      "description": "Mean question insight, 1–5."
+     },
+     {
+      "name": "answers_grade",
+      "type": "string",
+      "description": "Letter grade for how he answered."
+     },
+     {
+      "name": "answers_score",
+      "type": "number",
+      "description": "Difficulty-weighted mean answer score, 0–1."
+     },
+     {
+      "name": "interaction_grade",
+      "type": "string",
+      "description": "Letter grade for what the exchanges produced."
+     },
+     {
+      "name": "interaction_score",
+      "type": "number",
+      "description": "Mean exchange score, 0–1."
+     },
+     {
+      "name": "questions_answered",
+      "type": "integer",
+      "description": "Exchanges answered directly or partially."
+     },
+     {
+      "name": "questions_answerable",
+      "type": "integer",
+      "description": "Exchanges where he had a chance to answer."
+     },
+     {
+      "name": "speaker_units",
+      "type": "integer",
+      "description": "Sentence-level units the recording was cut into for speaker labelling."
+     },
+     {
+      "name": "speaker_labels_changed_by_review",
+      "type": "integer",
+      "description": "Units whose speaker label was changed by the line-by-line review."
+     },
+     {
+      "name": "speaker_units_split_by_review",
+      "type": "integer",
+      "description": "Units the review split because two people spoke in them."
+     },
+     {
+      "name": "statements_extracted",
+      "type": "integer",
+      "description": "Statements proposed by the extraction pass."
+     },
+     {
+      "name": "statements_verified",
+      "type": "integer",
+      "description": "Statements whose quote was found verbatim in the transcript and kept."
+     }
+    ],
+    "primaryKey": "key"
+   }
+  },
+  {
+   "name": "statements",
+   "path": "statements.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Every statement",
+   "description": "Every major statement Huang made, with its verbatim quote, the second it starts, and every label: kind, topic, certainty, consistency score and grade, and for sworn statements how it stands against the rest of the record.",
+   "schema": {
+    "fields": [
+     {
+      "name": "sid",
+      "type": "string",
+      "description": "Statement id (appearance key + running number)."
+     },
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance it was made in; joins to appearances.key."
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "description": "Date of the appearance."
+     },
+     {
+      "name": "venue",
+      "type": "string",
+      "description": "Kind of venue."
+     },
+     {
+      "name": "sworn",
+      "type": "boolean",
+      "description": "True if made under oath in the Senate hearing."
+     },
+     {
+      "name": "speaker",
+      "type": "string",
+      "description": "Always Jensen Huang: only his own statements are catalogued."
+     },
+     {
+      "name": "start_seconds",
+      "type": "number",
+      "description": "Where the quoted words begin in the recording."
+     },
+     {
+      "name": "end_seconds",
+      "type": "number",
+      "description": "Where they end."
+     },
+     {
+      "name": "timecode",
+      "type": "string",
+      "description": "start_seconds as h:mm:ss."
+     },
+     {
+      "name": "youtube_url",
+      "type": "string",
+      "description": "Link that opens the video at that second."
+     },
+     {
+      "name": "pid",
+      "type": "string",
+      "description": "Transcript paragraph the quote is in; joins to transcript_paragraphs.pid."
+     },
+     {
+      "name": "quote",
+      "type": "string",
+      "description": "His words, verbatim from the transcript (machine-checked)."
+     },
+     {
+      "name": "claim",
+      "type": "string",
+      "description": "The statement restated as one self-contained sentence."
+     },
+     {
+      "name": "context",
+      "type": "string",
+      "description": "What prompted it."
+     },
+     {
+      "name": "domain",
+      "type": "string",
+      "description": "Broad area (see labels.csv)."
+     },
+     {
+      "name": "topic",
+      "type": "string",
+      "description": "Topic slug; joins to topics.slug."
+     },
+     {
+      "name": "topic_label",
+      "type": "string",
+      "description": "Topic name."
+     },
+     {
+      "name": "theme",
+      "type": "string",
+      "description": "One of eight broad themes."
+     },
+     {
+      "name": "theme_label",
+      "type": "string",
+      "description": "Theme name."
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "Kind of statement (see labels.csv)."
+     },
+     {
+      "name": "importance",
+      "type": "integer",
+      "description": "1–5. 5 = a defining position or sworn claim with legal, policy or investment consequences; 3 = substantive; 1 = colour."
+     },
+     {
+      "name": "certainty",
+      "type": "string",
+      "description": "How firmly he said it (see labels.csv)."
+     },
+     {
+      "name": "self_interest",
+      "type": "string",
+      "description": "Whether the position serves his or NVIDIA's interest (see labels.csv)."
+     },
+     {
+      "name": "checkable",
+      "type": "boolean",
+      "description": "True if an outsider could verify it against records."
+     },
+     {
+      "name": "consistency_score",
+      "type": "integer",
+      "description": "0–100: how well the statement holds up against everything else he said. Starts at 72, rises with independent support, falls with conflicts; other statements count by their appearance weight. It measures consistency, not truth."
+     },
+     {
+      "name": "grade",
+      "type": "string",
+      "description": "Letter for consistency_score (see labels.csv)."
+     },
+     {
+      "name": "grade_label",
+      "type": "string",
+      "description": "The grade in words."
+     },
+     {
+      "name": "grade_reason",
+      "type": "string",
+      "description": "One line on why it got that score."
+     },
+     {
+      "name": "n_supporting",
+      "type": "integer",
+      "description": "Related statements that support it."
+     },
+     {
+      "name": "n_conflicting",
+      "type": "integer",
+      "description": "Related statements in conflict with it (contradiction, reversal, shift or tension)."
+     },
+     {
+      "name": "sworn_ledger",
+      "type": "string",
+      "description": "Sworn statements only: how it stands against the rest of the record (see labels.csv)."
+     },
+     {
+      "name": "sworn_ledger_label",
+      "type": "string",
+      "description": "The ledger category in words."
+     },
+     {
+      "name": "appearance_weight",
+      "type": "number",
+      "description": "Weight of the appearance it comes from."
+     },
+     {
+      "name": "answers_qid",
+      "type": "string",
+      "description": "The exchange it was said in; joins to questions_answers.qid. Empty for prepared remarks and keynotes."
+     },
+     {
+      "name": "questioner",
+      "type": "string",
+      "description": "Who asked the question it answers."
+     },
+     {
+      "name": "thread_id",
+      "type": "string",
+      "description": "Recurring line of thought it belongs to; joins to threads.tid."
+     },
+     {
+      "name": "sentiment",
+      "type": "number",
+      "description": "−1 negative … +1 positive, from a sentiment model run on the quote."
+     },
+     {
+      "name": "voice_match",
+      "type": "number",
+      "description": "0–1: how closely the audio of the quote matches Huang's voiceprint."
+     },
+     {
+      "name": "quote_match_pct",
+      "type": "number",
+      "description": "How exactly the quote matched the transcript (100 = character for character)."
+     },
+     {
+      "name": "map_x",
+      "type": "number",
+      "description": "Position on the topic map (t-SNE of the claim's embedding)."
+     },
+     {
+      "name": "map_y",
+      "type": "number",
+      "description": "Position on the topic map."
+     }
+    ],
+    "primaryKey": "sid"
+   }
+  },
+  {
+   "name": "statement_pairs",
+   "path": "statement_pairs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Reviewed statement pairs",
+   "description": "Pairs of statements that were read side by side and labelled contradiction, reversal, shift, tension, refinement, consistent or unrelated, with the reviewer's reasoning and the machine scores for the same pair.",
+   "schema": {
+    "fields": [
+     {
+      "name": "pair_id",
+      "type": "string",
+      "description": "Id of the reviewed pair."
+     },
+     {
+      "name": "a_sid",
+      "type": "string",
+      "description": "First statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement."
+     },
+     {
+      "name": "a_video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "a_date",
+      "type": "date",
+      "description": "Its date."
+     },
+     {
+      "name": "a_claim",
+      "type": "string",
+      "description": "Its claim."
+     },
+     {
+      "name": "a_quote",
+      "type": "string",
+      "description": "Its verbatim quote."
+     },
+     {
+      "name": "a_youtube_url",
+      "type": "string",
+      "description": "Link to the second."
+     },
+     {
+      "name": "b_sid",
+      "type": "string",
+      "description": "Second statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement."
+     },
+     {
+      "name": "b_video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "b_date",
+      "type": "date",
+      "description": "Its date."
+     },
+     {
+      "name": "b_claim",
+      "type": "string",
+      "description": "Its claim."
+     },
+     {
+      "name": "b_quote",
+      "type": "string",
+      "description": "Its verbatim quote."
+     },
+     {
+      "name": "b_youtube_url",
+      "type": "string",
+      "description": "Link to the second."
+     },
+     {
+      "name": "same_appearance",
+      "type": "boolean",
+      "description": "True if both statements come from the same appearance."
+     },
+     {
+      "name": "involves_sworn",
+      "type": "boolean",
+      "description": "True if at least one was made under oath."
+     },
+     {
+      "name": "relation",
+      "type": "string",
+      "description": "The reviewer's label for how the two statements relate (see labels.csv)."
+     },
+     {
+      "name": "relation_group",
+      "type": "string",
+      "description": "support, conflict or unrelated."
+     },
+     {
+      "name": "severity",
+      "type": "integer",
+      "description": "1–3, conflicts only (see labels.csv)."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "The reviewer's reasoning: what each statement asserts and where they diverge."
+     },
+     {
+      "name": "origin",
+      "type": "string",
+      "description": "How the pair came to be reviewed: proposed by embedding similarity, or found by close reading."
+     },
+     {
+      "name": "similarity",
+      "type": "number",
+      "description": "Cosine similarity of the two claims' embeddings (BGE base)."
+     },
+     {
+      "name": "nli_contradiction",
+      "type": "number",
+      "description": "Contradiction probability from a cross-encoder NLI model (max of both directions). Noisy: do not use it as a label."
+     },
+     {
+      "name": "nli_entailment",
+      "type": "number",
+      "description": "Entailment probability from the same model."
+     }
+    ],
+    "primaryKey": "pair_id"
+   }
+  },
+  {
+   "name": "statement_relations",
+   "path": "statement_relations.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Relations used in scoring",
+   "description": "For each statement, every other statement that supports it or conflicts with it. This is what the consistency score is computed from.",
+   "schema": {
+    "fields": [
+     {
+      "name": "sid",
+      "type": "string",
+      "description": "The statement being scored; joins to statements.sid."
+     },
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "related_sid",
+      "type": "string",
+      "description": "The other statement."
+     },
+     {
+      "name": "related_video",
+      "type": "string",
+      "description": "The other statement's appearance."
+     },
+     {
+      "name": "relation",
+      "type": "string",
+      "description": "How the other statement relates to this one (see labels.csv)."
+     },
+     {
+      "name": "relation_group",
+      "type": "string",
+      "description": "support or conflict."
+     },
+     {
+      "name": "severity",
+      "type": "integer",
+      "description": "1–3, conflicts only."
+     },
+     {
+      "name": "related_weight",
+      "type": "number",
+      "description": "How much the other statement counts toward this one's score (its appearance weight)."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Reviewer's reasoning."
+     },
+     {
+      "name": "claim",
+      "type": "string",
+      "description": "This statement's claim."
+     },
+     {
+      "name": "related_claim",
+      "type": "string",
+      "description": "The other statement's claim."
+     }
+    ]
+   }
+  },
+  {
+   "name": "conflicts",
+   "path": "conflicts.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Conflicts",
+   "description": "The contradictions, reversals, shifts and tensions shown in the app, with both statements and the explanation.",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "Conflict id."
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "contradiction, reversal, shift or tension (see labels.csv: relation)."
+     },
+     {
+      "name": "severity",
+      "type": "integer",
+      "description": "1–3 (see labels.csv)."
+     },
+     {
+      "name": "scope",
+      "type": "string",
+      "description": "Where the two statements were made (see labels.csv)."
+     },
+     {
+      "name": "topic",
+      "type": "string",
+      "description": "Topic slug."
+     },
+     {
+      "name": "topic_label",
+      "type": "string",
+      "description": "Topic name."
+     },
+     {
+      "name": "a_sid",
+      "type": "string",
+      "description": "First statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement."
+     },
+     {
+      "name": "a_video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "a_date",
+      "type": "date",
+      "description": "Its date."
+     },
+     {
+      "name": "a_claim",
+      "type": "string",
+      "description": "Its claim."
+     },
+     {
+      "name": "a_quote",
+      "type": "string",
+      "description": "Its verbatim quote."
+     },
+     {
+      "name": "a_youtube_url",
+      "type": "string",
+      "description": "Link to the second."
+     },
+     {
+      "name": "b_sid",
+      "type": "string",
+      "description": "Second statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement."
+     },
+     {
+      "name": "b_video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "b_date",
+      "type": "date",
+      "description": "Its date."
+     },
+     {
+      "name": "b_claim",
+      "type": "string",
+      "description": "Its claim."
+     },
+     {
+      "name": "b_quote",
+      "type": "string",
+      "description": "Its verbatim quote."
+     },
+     {
+      "name": "b_youtube_url",
+      "type": "string",
+      "description": "Link to the second."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "What each statement asserts and why they conflict."
+     },
+     {
+      "name": "source",
+      "type": "string",
+      "description": "Whether the conflict came from the semantic comparison or from close reading of one transcript."
+     }
+    ],
+    "primaryKey": "id"
+   }
+  },
+  {
+   "name": "questions_answers",
+   "path": "questions_answers.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Every question and answer",
+   "description": "Every exchange: who asked, the question and answer with verbatim quotes and timecodes, tone, difficulty, quality, how Huang answered, and the grades.",
+   "schema": {
+    "fields": [
+     {
+      "name": "qid",
+      "type": "string",
+      "description": "Exchange id."
+     },
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance; joins to appearances.key."
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "description": "Date."
+     },
+     {
+      "name": "venue",
+      "type": "string",
+      "description": "Kind of venue."
+     },
+     {
+      "name": "sworn",
+      "type": "boolean",
+      "description": "True if in the Senate hearing."
+     },
+     {
+      "name": "questioner",
+      "type": "string",
+      "description": "Who asked."
+     },
+     {
+      "name": "questioner_affiliation",
+      "type": "string",
+      "description": "Party and state, or outlet."
+     },
+     {
+      "name": "questioner_role",
+      "type": "string",
+      "description": "Their role."
+     },
+     {
+      "name": "question",
+      "type": "string",
+      "description": "The question, summarised."
+     },
+     {
+      "name": "question_quote",
+      "type": "string",
+      "description": "The questioner's words, verbatim."
+     },
+     {
+      "name": "q_start_seconds",
+      "type": "number",
+      "description": "Where the question starts."
+     },
+     {
+      "name": "q_end_seconds",
+      "type": "number",
+      "description": "Where it ends."
+     },
+     {
+      "name": "q_timecode",
+      "type": "string",
+      "description": "q_start_seconds as h:mm:ss."
+     },
+     {
+      "name": "q_youtube_url",
+      "type": "string",
+      "description": "Link to the question."
+     },
+     {
+      "name": "q_pid",
+      "type": "string",
+      "description": "Transcript paragraph of the question."
+     },
+     {
+      "name": "answer",
+      "type": "string",
+      "description": "His answer, summarised."
+     },
+     {
+      "name": "answer_quote",
+      "type": "string",
+      "description": "His words, verbatim."
+     },
+     {
+      "name": "a_start_seconds",
+      "type": "number",
+      "description": "Where the answer starts."
+     },
+     {
+      "name": "a_end_seconds",
+      "type": "number",
+      "description": "Where it ends."
+     },
+     {
+      "name": "a_youtube_url",
+      "type": "string",
+      "description": "Link to the answer."
+     },
+     {
+      "name": "a_pid",
+      "type": "string",
+      "description": "Transcript paragraph of the answer."
+     },
+     {
+      "name": "topic",
+      "type": "string",
+      "description": "Topic slug."
+     },
+     {
+      "name": "topic_label",
+      "type": "string",
+      "description": "Topic name."
+     },
+     {
+      "name": "q_type",
+      "type": "string",
+      "description": "Form of the question (see labels.csv)."
+     },
+     {
+      "name": "q_tone",
+      "type": "string",
+      "description": "Tone of the question (see labels.csv)."
+     },
+     {
+      "name": "q_tone_score",
+      "type": "integer",
+      "description": "−2 hostile … +2 admiring."
+     },
+     {
+      "name": "q_challenge",
+      "type": "integer",
+      "description": "Difficulty, 1–5 (see labels.csv)."
+     },
+     {
+      "name": "q_quality",
+      "type": "integer",
+      "description": "Quality, 1–5 (see labels.csv)."
+     },
+     {
+      "name": "question_insight",
+      "type": "number",
+      "description": "0.65 × q_quality + 0.35 × q_challenge."
+     },
+     {
+      "name": "question_grade",
+      "type": "string",
+      "description": "Letter for question_insight."
+     },
+     {
+      "name": "a_responsiveness",
+      "type": "string",
+      "description": "Whether and how he answered (see labels.csv)."
+     },
+     {
+      "name": "answer_score",
+      "type": "number",
+      "description": "1.0 direct, 0.6 partial, 0.2 deflected or don't recall, 0 declined; empty if he had no chance to answer."
+     },
+     {
+      "name": "exchange_score",
+      "type": "number",
+      "description": "sqrt(question_insight / 5 × answer_score): what the exchange produced. 0 when he had no chance to answer."
+     },
+     {
+      "name": "a_tone",
+      "type": "string",
+      "description": "Tone of his answer."
+     },
+     {
+      "name": "a_tone_score",
+      "type": "integer",
+      "description": "−2 combative … +2 effusive."
+     },
+     {
+      "name": "answer_latency_seconds",
+      "type": "number",
+      "description": "Pause between the end of the question and the start of his answer."
+     },
+     {
+      "name": "question_sentiment",
+      "type": "number",
+      "description": "Sentiment model score of the question, −1 … +1."
+     },
+     {
+      "name": "question_anger",
+      "type": "number",
+      "description": "Emotion model's anger probability for the question."
+     },
+     {
+      "name": "answer_sentiment",
+      "type": "number",
+      "description": "Sentiment model score of the answer."
+     },
+     {
+      "name": "answer_voice_match",
+      "type": "number",
+      "description": "How closely the answer's audio matches Huang's voiceprint."
+     },
+     {
+      "name": "notable",
+      "type": "string",
+      "description": "Why the exchange matters, where the reviewer noted it."
+     }
+    ],
+    "primaryKey": "qid"
+   }
+  },
+  {
+   "name": "question_pairs",
+   "path": "question_pairs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Reviewed question pairs",
+   "description": "Pairs of exchanges that ask the same thing, labelled for whether Huang's answers agree.",
+   "schema": {
+    "fields": [
+     {
+      "name": "a_qid",
+      "type": "string",
+      "description": "First exchange; joins to questions_answers.qid."
+     },
+     {
+      "name": "b_qid",
+      "type": "string",
+      "description": "Second exchange."
+     },
+     {
+      "name": "a_video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "b_video",
+      "type": "string",
+      "description": "Its appearance."
+     },
+     {
+      "name": "shared_question",
+      "type": "string",
+      "description": "The question both exchanges ask, in plain words."
+     },
+     {
+      "name": "verdict",
+      "type": "string",
+      "description": "Whether his two answers agree (see labels.csv)."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Reviewer's comparison of the two answers."
+     },
+     {
+      "name": "a_questioner",
+      "type": "string",
+      "description": "Who asked the first."
+     },
+     {
+      "name": "a_question",
+      "type": "string",
+      "description": "First question."
+     },
+     {
+      "name": "a_answer",
+      "type": "string",
+      "description": "His first answer."
+     },
+     {
+      "name": "b_questioner",
+      "type": "string",
+      "description": "Who asked the second."
+     },
+     {
+      "name": "b_question",
+      "type": "string",
+      "description": "Second question."
+     },
+     {
+      "name": "b_answer",
+      "type": "string",
+      "description": "His second answer."
+     },
+     {
+      "name": "question_similarity",
+      "type": "number",
+      "description": "Cosine similarity of the two questions' embeddings."
+     }
+    ]
+   }
+  },
+  {
+   "name": "question_groups",
+   "path": "question_groups.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Repeated questions",
+   "description": "Questions Huang was asked more than once, with the verdict on whether the answers agree.",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "Group id."
+     },
+     {
+      "name": "shared_question",
+      "type": "string",
+      "description": "A question he was asked more than once."
+     },
+     {
+      "name": "verdict",
+      "type": "string",
+      "description": "Whether his answers agree (see labels.csv)."
+     },
+     {
+      "name": "across_appearances",
+      "type": "boolean",
+      "description": "True if the question came up in more than one appearance."
+     },
+     {
+      "name": "n_exchanges",
+      "type": "integer",
+      "description": "Exchanges in the group."
+     },
+     {
+      "name": "qids",
+      "type": "string",
+      "description": "Their ids, separated by “; ”."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "How the answers compare."
+     }
+    ],
+    "primaryKey": "id"
+   }
+  },
+  {
+   "name": "questioners",
+   "path": "questioners.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Questioners",
+   "description": "One row per questioner per appearance: tone, difficulty, quality, and the three interaction grades.",
+   "schema": {
+    "fields": [
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance."
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "The questioner."
+     },
+     {
+      "name": "role",
+      "type": "string",
+      "description": "Their role."
+     },
+     {
+      "name": "affiliation",
+      "type": "string",
+      "description": "Party and state, or outlet."
+     },
+     {
+      "name": "n_exchanges",
+      "type": "integer",
+      "description": "Exchanges with Huang."
+     },
+     {
+      "name": "overall_tone",
+      "type": "string",
+      "description": "Tone across their questions."
+     },
+     {
+      "name": "tone_score",
+      "type": "number",
+      "description": "−2 hostile … +2 admiring."
+     },
+     {
+      "name": "difficulty",
+      "type": "number",
+      "description": "How hard their questions were, 1–5."
+     },
+     {
+      "name": "quality",
+      "type": "number",
+      "description": "How good their questions were, 1–5."
+     },
+     {
+      "name": "questions_grade",
+      "type": "string",
+      "description": "Letter grade for the insight of their questions."
+     },
+     {
+      "name": "questions_score",
+      "type": "number",
+      "description": "Mean question insight, 1–5."
+     },
+     {
+      "name": "answers_grade",
+      "type": "string",
+      "description": "Letter grade for how he answered them."
+     },
+     {
+      "name": "answers_score",
+      "type": "number",
+      "description": "Difficulty-weighted mean answer score, 0–1."
+     },
+     {
+      "name": "interaction_grade",
+      "type": "string",
+      "description": "Letter grade for what the interaction produced."
+     },
+     {
+      "name": "interaction_score",
+      "type": "number",
+      "description": "Mean exchange score, 0–1."
+     },
+     {
+      "name": "turns",
+      "type": "integer",
+      "description": "Their turns."
+     },
+     {
+      "name": "real_questions",
+      "type": "integer",
+      "description": "Turns that were questions, not accusations put as statements."
+     },
+     {
+      "name": "answerable",
+      "type": "integer",
+      "description": "Turns he had a chance to answer."
+     },
+     {
+      "name": "answered",
+      "type": "integer",
+      "description": "Answered directly or partially."
+     },
+     {
+      "name": "answered_directly",
+      "type": "integer",
+      "description": "Answered directly."
+     },
+     {
+      "name": "dont_recall",
+      "type": "integer",
+      "description": "“Don't recall / don't know”."
+     },
+     {
+      "name": "deflected",
+      "type": "integer",
+      "description": "Deflected."
+     },
+     {
+      "name": "declined",
+      "type": "integer",
+      "description": "Declined."
+     },
+     {
+      "name": "no_chance_to_answer",
+      "type": "integer",
+      "description": "Turns where he was cut off or asked nothing."
+     },
+     {
+      "name": "style",
+      "type": "string",
+      "description": "How they questioned."
+     },
+     {
+      "name": "focus",
+      "type": "string",
+      "description": "What they asked about."
+     },
+     {
+      "name": "what_they_got",
+      "type": "string",
+      "description": "What their questioning produced."
+     },
+     {
+      "name": "huang_demeanor",
+      "type": "string",
+      "description": "How he behaved with them."
+     },
+     {
+      "name": "best_question",
+      "type": "string",
+      "description": "Their best question."
+     }
+    ]
+   }
+  },
+  {
+   "name": "topics",
+   "path": "topics.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Topics",
+   "description": "The topic vocabulary, with Huang's position on each and how it moved.",
+   "schema": {
+    "fields": [
+     {
+      "name": "slug",
+      "type": "string",
+      "description": "Topic id."
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "description": "Topic name."
+     },
+     {
+      "name": "theme",
+      "type": "string",
+      "description": "Broad theme."
+     },
+     {
+      "name": "theme_label",
+      "type": "string",
+      "description": "Theme name."
+     },
+     {
+      "name": "n_statements",
+      "type": "integer",
+      "description": "Statements on the topic."
+     },
+     {
+      "name": "n_jre",
+      "type": "integer",
+      "description": "Statements on the topic in the Joe Rogan Experience #2422 appearance."
+     },
+     {
+      "name": "n_gtc",
+      "type": "integer",
+      "description": "Statements on the topic in the GTC 2026 keynote appearance."
+     },
+     {
+      "name": "n_lex",
+      "type": "integer",
+      "description": "Statements on the topic in the Lex Fridman Podcast #494 appearance."
+     },
+     {
+      "name": "n_dwarkesh",
+      "type": "integer",
+      "description": "Statements on the topic in the Dwarkesh Patel interview appearance."
+     },
+     {
+      "name": "n_senate",
+      "type": "integer",
+      "description": "Statements on the topic in the U.S. Senate hearing testimony appearance."
+     },
+     {
+      "name": "headline",
+      "type": "string",
+      "description": "His position in a sentence."
+     },
+     {
+      "name": "drift",
+      "type": "string",
+      "description": "How the position moved across appearances, in a word or two."
+     },
+     {
+      "name": "current_position",
+      "type": "string",
+      "description": "Where he stands now, weighting the sworn testimony most."
+     }
+    ],
+    "primaryKey": "slug"
+   }
+  },
+  {
+   "name": "topic_positions",
+   "path": "topic_positions.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Positions over time",
+   "description": "For each topic in each appearance: what Huang said, how many statements, and the range of sentiment.",
+   "schema": {
+    "fields": [
+     {
+      "name": "topic",
+      "type": "string",
+      "description": "Topic slug; joins to topics.slug."
+     },
+     {
+      "name": "topic_label",
+      "type": "string",
+      "description": "Topic name."
+     },
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance."
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "description": "Date."
+     },
+     {
+      "name": "stance",
+      "type": "string",
+      "description": "What he said on the topic in that appearance."
+     },
+     {
+      "name": "n_statements",
+      "type": "integer",
+      "description": "Statements on the topic in that appearance."
+     },
+     {
+      "name": "sentiment_open",
+      "type": "number",
+      "description": "Sentiment of his first statement on the topic there (−1 … +1)."
+     },
+     {
+      "name": "sentiment_close",
+      "type": "number",
+      "description": "Sentiment of his last."
+     },
+     {
+      "name": "sentiment_high",
+      "type": "number",
+      "description": "Most positive."
+     },
+     {
+      "name": "sentiment_low",
+      "type": "number",
+      "description": "Most negative."
+     },
+     {
+      "name": "sentiment_mean",
+      "type": "number",
+      "description": "Mean."
+     },
+     {
+      "name": "n_absolute",
+      "type": "integer",
+      "description": "Statements made with absolute certainty."
+     },
+     {
+      "name": "n_confident",
+      "type": "integer",
+      "description": "Statements made with confident certainty."
+     },
+     {
+      "name": "n_hedged",
+      "type": "integer",
+      "description": "Statements made with hedged certainty."
+     },
+     {
+      "name": "n_uncertain",
+      "type": "integer",
+      "description": "Statements made with uncertain certainty."
+     },
+     {
+      "name": "sids",
+      "type": "string",
+      "description": "The statements, separated by “; ”."
+     }
+    ]
+   }
+  },
+  {
+   "name": "threads",
+   "path": "threads.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Recurring threads",
+   "description": "Lines of thought Huang repeats across appearances.",
+   "schema": {
+    "fields": [
+     {
+      "name": "tid",
+      "type": "string",
+      "description": "Thread id."
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "The recurring line of thought."
+     },
+     {
+      "name": "topic",
+      "type": "string",
+      "description": "Topic slug."
+     },
+     {
+      "name": "topic_label",
+      "type": "string",
+      "description": "Topic name."
+     },
+     {
+      "name": "consistent",
+      "type": "boolean",
+      "description": "True if no statement in the thread conflicts with another."
+     },
+     {
+      "name": "includes_sworn",
+      "type": "boolean",
+      "description": "True if he also said it under oath."
+     },
+     {
+      "name": "n_statements",
+      "type": "integer",
+      "description": "Statements in the thread."
+     },
+     {
+      "name": "videos",
+      "type": "string",
+      "description": "Appearances it shows up in."
+     },
+     {
+      "name": "sids",
+      "type": "string",
+      "description": "The statements, separated by “; ”."
+     }
+    ],
+    "primaryKey": "tid"
+   }
+  },
+  {
+   "name": "profile_findings",
+   "path": "profile_findings.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Character, beliefs and philosophies",
+   "description": "The findings of the profile, each with the statements it cites.",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "Finding id."
+     },
+     {
+      "name": "section",
+      "type": "string",
+      "description": "Part of the profile."
+     },
+     {
+      "name": "section_title",
+      "type": "string",
+      "description": "Its name."
+     },
+     {
+      "name": "heading",
+      "type": "string",
+      "description": "The question, trait, policy area or title."
+     },
+     {
+      "name": "finding",
+      "type": "string",
+      "description": "What the record shows."
+     },
+     {
+      "name": "rating",
+      "type": "string",
+      "description": "The reviewer's rating, where one was given."
+     },
+     {
+      "name": "basis",
+      "type": "string",
+      "description": "What the finding rests on."
+     },
+     {
+      "name": "points_for",
+      "type": "string",
+      "description": "Evidence for."
+     },
+     {
+      "name": "points_against",
+      "type": "string",
+      "description": "Evidence against."
+     },
+     {
+      "name": "self_interest",
+      "type": "string",
+      "description": "Policy beliefs: whether the belief serves NVIDIA's interest."
+     },
+     {
+      "name": "in_his_words_sid",
+      "type": "string",
+      "description": "A statement that puts it in his own words."
+     },
+     {
+      "name": "evidence_ids",
+      "type": "string",
+      "description": "Statement and exchange ids the finding cites, separated by “; ”."
+     }
+    ],
+    "primaryKey": "id"
+   }
+  },
+  {
+   "name": "transcript_paragraphs",
+   "path": "transcript_paragraphs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Hearing transcript with speakers",
+   "description": "Every paragraph of the sworn Senate hearing with its speaker and timecode. Full transcripts of the other four recordings are not published; their statements carry verbatim quotes and links to the second.",
+   "schema": {
+    "fields": [
+     {
+      "name": "pid",
+      "type": "string",
+      "description": "Paragraph id."
+     },
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance."
+     },
+     {
+      "name": "start_seconds",
+      "type": "number",
+      "description": "Where the paragraph starts."
+     },
+     {
+      "name": "end_seconds",
+      "type": "number",
+      "description": "Where it ends."
+     },
+     {
+      "name": "timecode",
+      "type": "string",
+      "description": "start_seconds as h:mm:ss."
+     },
+     {
+      "name": "speaker",
+      "type": "string",
+      "description": "Who is speaking: voiceprint clustering, then a line-by-line review of the language that has the final say."
+     },
+     {
+      "name": "is_huang",
+      "type": "boolean",
+      "description": "True if the speaker is Jensen Huang."
+     },
+     {
+      "name": "voice_match",
+      "type": "number",
+      "description": "0–1: how closely the audio matches Huang's voiceprint."
+     },
+     {
+      "name": "text",
+      "type": "string",
+      "description": "Automatic transcription (Whisper large-v3-turbo). Expect misheard names and rough punctuation."
+     },
+     {
+      "name": "youtube_url",
+      "type": "string",
+      "description": "Link to the second."
+     }
+    ],
+    "primaryKey": "pid"
+   }
+  },
+  {
+   "name": "speakers",
+   "path": "speakers.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Speaking time",
+   "description": "How long each person spoke in each recording.",
+   "schema": {
+    "fields": [
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance."
+     },
+     {
+      "name": "speaker",
+      "type": "string",
+      "description": "Speaker."
+     },
+     {
+      "name": "seconds",
+      "type": "number",
+      "description": "Time they spoke."
+     },
+     {
+      "name": "share_of_speech",
+      "type": "number",
+      "description": "Their share of all speech in the recording."
+     },
+     {
+      "name": "units",
+      "type": "integer",
+      "description": "Sentence-level units attributed to them."
+     }
+    ]
+   }
+  },
+  {
+   "name": "machine_pairs",
+   "path": "machine_pairs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Machine-compared pairs",
+   "description": "Every pair of statements the similarity and NLI models scored, before any review.",
+   "schema": {
+    "fields": [
+     {
+      "name": "a_sid",
+      "type": "string",
+      "description": "First statement."
+     },
+     {
+      "name": "b_sid",
+      "type": "string",
+      "description": "Second statement."
+     },
+     {
+      "name": "similarity",
+      "type": "number",
+      "description": "Cosine similarity of the claims' embeddings."
+     },
+     {
+      "name": "nli_contradiction",
+      "type": "number",
+      "description": "Cross-encoder NLI contradiction probability (max of both directions)."
+     },
+     {
+      "name": "nli_entailment",
+      "type": "number",
+      "description": "NLI entailment probability."
+     },
+     {
+      "name": "across_appearances",
+      "type": "boolean",
+      "description": "True if the statements come from different appearances."
+     },
+     {
+      "name": "involves_sworn",
+      "type": "boolean",
+      "description": "True if one is sworn."
+     },
+     {
+      "name": "proposed",
+      "type": "string",
+      "description": "What the machine signals suggested before review. Unreviewed: a signal, not a label."
+     }
+    ]
+   }
+  },
+  {
+   "name": "word_timings",
+   "path": "word_timings.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "title": "Word-level timings",
+   "description": "Every transcribed word of the sworn Senate hearing with start and end time.",
+   "schema": {
+    "fields": [
+     {
+      "name": "video",
+      "type": "string",
+      "description": "Appearance."
+     },
+     {
+      "name": "n",
+      "type": "integer",
+      "description": "Position of the word in the recording."
+     },
+     {
+      "name": "start_seconds",
+      "type": "number",
+      "description": "Where the word starts."
+     },
+     {
+      "name": "end_seconds",
+      "type": "number",
+      "description": "Where it ends."
+     },
+     {
+      "name": "word",
+      "type": "string",
+      "description": "The word as transcribed."
+     },
+     {
+      "name": "confidence",
+      "type": "number",
+      "description": "The transcription model's probability for the word."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,419 @@
+{
+  "notes": "Two-person interview, host Dwarkesh Patel and guest Jensen Huang; units 0-5 are Patel's first question (no separate intro). Three host-read sponsor segments: Crusoe (289-300), Cursor (631-643), Jane Street (985-996); inside the Jane Street read, 988-990 appear to be a clip of a third person ('Rickson') and are marked 'Other voice'. The China export-control debate runs 751-1294 (0:57:37-1:35:06), with the densest cross-talk at 883-984, 1000-1041, 1090-1127 and 1151-1191. Other rapid exchanges: 429-441 ('your premise is wrong'), 474-477 (ASIC margins), 646-648, 691-693. Typical label errors fixed: the last sentence of a Huang answer labelled o just before Patel resumes (48, 206, 246, 501, 533-535, 621-623, 630), and short Huang interjections after a Patel turn labelled o (429, 537, 884, 949, 974, 1119, 1125, 1189). Nine units contain a speaker change and are split; 933 and 934 each contain three turns and use the multi-part form (see uncertain). Bare one-word reactions with no usable voiceprint were left at the voice label unless they sit between two sentences of the other speaker.",
+  "roster": [
+    {
+      "name": "Jensen Huang",
+      "role": "guest"
+    },
+    {
+      "name": "Dwarkesh Patel",
+      "role": "host"
+    },
+    {
+      "name": "Other voice",
+      "role": "third person in a clip inside the Jane Street sponsor read"
+    }
+  ],
+  "blocks": [
+    {
+      "u0": 0,
+      "u1": 288,
+      "speaker": "Dwarkesh Patel",
+      "kind": "interview"
+    },
+    {
+      "u0": 289,
+      "u1": 300,
+      "speaker": "Dwarkesh Patel",
+      "kind": "sponsor"
+    },
+    {
+      "u0": 301,
+      "u1": 630,
+      "speaker": "Dwarkesh Patel",
+      "kind": "interview"
+    },
+    {
+      "u0": 631,
+      "u1": 643,
+      "speaker": "Dwarkesh Patel",
+      "kind": "sponsor"
+    },
+    {
+      "u0": 644,
+      "u1": 984,
+      "speaker": "Dwarkesh Patel",
+      "kind": "interview"
+    },
+    {
+      "u0": 985,
+      "u1": 996,
+      "speaker": "Dwarkesh Patel",
+      "kind": "sponsor"
+    },
+    {
+      "u0": 997,
+      "u1": 1390,
+      "speaker": "Dwarkesh Patel",
+      "kind": "interview"
+    }
+  ],
+  "overrides": [
+    {
+      "u": 48,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 111,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 154,
+      "speaker": "Dwarkesh Patel"
+    },
+    {
+      "u": 206,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 213,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 246,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 429,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 439,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 441,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 477,
+      "speaker": "Dwarkesh Patel"
+    },
+    {
+      "u": 501,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 533,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 534,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 535,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 537,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 610,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 621,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 622,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 623,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 630,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 646,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 691,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 693,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 707,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 708,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 752,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 884,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 887,
+      "speaker": "Dwarkesh Patel"
+    },
+    {
+      "u": 949,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 974,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 988,
+      "speaker": "Other voice"
+    },
+    {
+      "u": 989,
+      "speaker": "Other voice"
+    },
+    {
+      "u": 990,
+      "speaker": "Other voice"
+    },
+    {
+      "u": 1018,
+      "speaker": "Dwarkesh Patel"
+    },
+    {
+      "u": 1038,
+      "speaker": "Dwarkesh Patel"
+    },
+    {
+      "u": 1091,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 1119,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 1125,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 1189,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 1387,
+      "speaker": "Jensen Huang"
+    },
+    {
+      "u": 1388,
+      "speaker": "Jensen Huang"
+    }
+  ],
+  "splits": [
+    {
+      "u": 186,
+      "second_speaker_starts_with": "and some of them i have to directly",
+      "first": "Dwarkesh Patel",
+      "second": "Jensen Huang"
+    },
+    {
+      "u": 474,
+      "second_speaker_starts_with": "i guess their logic is that",
+      "first": "Jensen Huang",
+      "second": "Dwarkesh Patel"
+    },
+    {
+      "u": 475,
+      "second_speaker_starts_with": "no no no don't forget",
+      "first": "Dwarkesh Patel",
+      "second": "Jensen Huang"
+    },
+    {
+      "u": 933,
+      "parts": [
+        {
+          "speaker": "Jensen Huang"
+        },
+        {
+          "starts_with": "i guess i just don't see",
+          "speaker": "Dwarkesh Patel"
+        },
+        {
+          "starts_with": "evidence you take",
+          "speaker": "Jensen Huang"
+        }
+      ]
+    },
+    {
+      "u": 934,
+      "parts": [
+        {
+          "speaker": "Jensen Huang"
+        },
+        {
+          "starts_with": "but the american labs do that",
+          "speaker": "Dwarkesh Patel"
+        },
+        {
+          "starts_with": "and they don't run better",
+          "speaker": "Jensen Huang"
+        }
+      ]
+    },
+    {
+      "u": 1000,
+      "second_speaker_starts_with": "i i just think you you speak",
+      "first": "Dwarkesh Patel",
+      "second": "Jensen Huang"
+    },
+    {
+      "u": 1090,
+      "second_speaker_starts_with": "You don't have to move on",
+      "first": "Dwarkesh Patel",
+      "second": "Jensen Huang"
+    },
+    {
+      "u": 1100,
+      "second_speaker_starts_with": "Those extremes, they're childish",
+      "first": "Dwarkesh Patel",
+      "second": "Jensen Huang"
+    },
+    {
+      "u": 1171,
+      "second_speaker_starts_with": "okay let's just step back it",
+      "first": "Jensen Huang",
+      "second": "Dwarkesh Patel"
+    }
+  ],
+  "uncertain": [
+    {
+      "u": 155,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "'Which is?' (154, Patel) is followed by 'Plumbers.' / 'Yeah.' / 'It's true.' / 'Yeah, yeah.' (155-158, all label J with p 0.20-0.33). Read as Huang answering the question; Patel may instead have supplied 'Plumbers.' himself, or some of the bare 'Yeah.'s (156, 158, 160) may be his. Voice labels kept."
+    },
+    {
+      "u": 213,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "Bare 'Yeah.' (p 0.50) between two Patel sentences ('I want to ask about your competitors.' / 'So if you look at TPU'); read as Huang's acknowledgement. Same pattern and same call at 441, 610 and 752 ('Yep.')."
+    },
+    {
+      "u": 439,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "'the premise, look.' continues Huang's 'That premise,' (438), but the trailing 'look.' may already be Patel starting 'Let me just finish the question' (440). Too short to split."
+    },
+    {
+      "u": 587,
+      "chosen": "Dwarkesh Patel",
+      "alternative": "Jensen Huang",
+      "why": "Fragment 'in all of them.' between Huang's 'not to pick winners.' and Patel's 'Why do you go out of your way not to pick winners?'. Could be the tail of Huang's sentence ('we invest in all of them'). Voice label kept (p 0.43)."
+    },
+    {
+      "u": 646,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "'We have a shortage of GPUs.' (p 0.66) interjected into Patel's question; read as Huang, with 'Yes.' (647) Patel. The following bare 'Yeah.' (648, p 0.50) is left at the voice label (Patel) but may be Huang."
+    },
+    {
+      "u": 889,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "'Millions.' (p 0.48) after Huang's 'A ton.'; kept as Huang, could be Patel echoing before Huang's 'Millions is way more ... than Anthropic has.' (890, certainly Huang)."
+    },
+    {
+      "u": 933,
+      "chosen": "three parts: Jensen Huang / Dwarkesh Patel / Jensen Huang",
+      "alternative": "third part could start one word earlier, at 'the evidence you take'",
+      "why": "Three turns, now encoded exactly. Huang: 'that is bad news for us' (finishing 932). Patel: 'i guess i just don't see the evidence ... across all the clouds across all the'. Huang: 'evidence you take' (continues into 934). Only the boundary word is open: the 'the' before 'evidence' is read as the end of Patel's cut-off 'across all the', but may be Huang's 'the evidence'."
+    },
+    {
+      "u": 934,
+      "chosen": "three parts: Jensen Huang / Dwarkesh Patel / Jensen Huang",
+      "alternative": "Patel's interjection could extend through 'and they don't run better'",
+      "why": "Three turns, now encoded exactly. Huang: 'a model that's optimized for nvidia and you try to run on something else'. Patel cuts in: 'but the american labs do that'. Huang: 'and they don't run better nvidia success is perfect evidence the fact that ai models'. 'and they don't run better' is read as Huang finishing his own sentence (it supports his claim); it could instead be the end of Patel's interjection."
+    },
+    {
+      "u": 949,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "First 'It's not good.' (label o, p 0.33) directly after Patel's 'How is that good? I mean, I just, okay.' Read as Huang answering the question (short Huang interjections right after a Patel turn are repeatedly mislabelled o at p ~0.3 in this debate: 884, 1119, 1125). Alternative: Patel answers his own rhetorical question and Huang echoes. Worth an audio check at 1:12:34."
+    },
+    {
+      "u": 950,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "Second 'It's not good.' (label J, p 0.61). Kept as Huang repeating himself (his habit); could be Patel echoing Huang's 949 before Huang's third 'It's not good. So let's not let it happen.' (952-953, certainly Huang)."
+    },
+    {
+      "u": 951,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "Bare 'Right.' (p 0.50) between the second and third 'It's not good.'; voice label kept, may be Patel's acknowledgement."
+    },
+    {
+      "u": 988,
+      "chosen": "Other voice",
+      "alternative": "Dwarkesh Patel",
+      "why": "Units 988-990 inside the Jane Street sponsor read look like a clip of 'Rickson' (the puzzle designer Patel says he 'caught up with') explaining the solution in the first person; their voice probabilities (0.16-0.21) also differ from Patel's read (0.01-0.07). If it is Patel paraphrasing, all three should be Dwarkesh Patel."
+    },
+    {
+      "u": 1003,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "Bare 'Okay.' (p 0.36) inside Huang's 'The United States ought to be ahead. / The United States is ahead.'; voice label kept. Same for the bare 'Okay.' at 1021 and 1251 and 'Right?' at 1194."
+    },
+    {
+      "u": 1018,
+      "chosen": "Dwarkesh Patel",
+      "alternative": "Jensen Huang",
+      "why": "'Yes.' (label J, p 0.36) answers Huang's 'Do you consider me part of the United States?', so given to Patel. The next unit 'NVIDIA.' (1019, p 0.19) is kept as Huang clarifying ('NVIDIA. You consider NVIDIA a United States company.') but could be Patel ('Yes, NVIDIA.')."
+    },
+    {
+      "u": 1038,
+      "chosen": "Dwarkesh Patel",
+      "alternative": "Jensen Huang",
+      "why": "'The analogy is enriched uranium.' (label J, p 0.25) read as Patel clarifying his analogy after Huang's 'Who's sending enriched uranium?', with Huang replying 'Because it's a lousy analogy.' Alternative: Huang saying it incredulously as part of his own run."
+    },
+    {
+      "u": 1093,
+      "chosen": "Dwarkesh Patel",
+      "alternative": "Jensen Huang",
+      "why": "'Yeah, yeah.' (p 0.35) between Patel's 'Okay, great.' and 'Then I will.'; voice label kept, may be Huang."
+    },
+    {
+      "u": 1101,
+      "chosen": "Dwarkesh Patel",
+      "alternative": "Jensen Huang",
+      "why": "'Childish, yeah.' (label o, p 0.33) right after Huang's 'Those extremes, they're childish.' (second half of 1100). Kept at the voice label as Patel echoing before resuming his point; could equally be Huang repeating his own word."
+    },
+    {
+      "u": 1158,
+      "chosen": "Jensen Huang",
+      "alternative": "Dwarkesh Patel",
+      "why": "'And of course, we're going to send them compute.' has no usable voiceprint (p 0.50). Read as Huang conceding the point before his own 'So what? So what?' (1159-1160); alternative is Patel interjecting it and Huang answering 'So what?'. Worth an audio check at 1:24:51."
+    },
+    {
+      "u": 1349,
+      "chosen": "Dwarkesh Patel",
+      "alternative": "Jensen Huang",
+      "why": "'The segmentation.' (p 0.22) after Patel's 'disaggregation of the inference market'; may be Huang supplying his own term. The two bare 'Yeah.' that follow (1350-1351, p 0.50) are left at the voice label; one is probably Huang."
+    }
+  ]
+}

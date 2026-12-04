@@ -1,0 +1,3224 @@
+{
+ "qa_pairs": [
+  {
+   "n": 0,
+   "q_similarity": 0.917,
+   "nli_contradiction": 0.071,
+   "a": {
+    "qid": "senate-q043",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "NVIDIA put Megaspeed on its no-sell list in June 2025; is that correct?",
+    "answer": "He says the no-sell decision came 'quite some time later' and begins describing frequent site visits, without confirming the date.",
+    "a_quote": "That's quite some time later, sir. In my recollection, that was quite some time later, because at this point, we were doing frequent site visits.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q113",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Commerce asked NVIDIA for Megaspeed sales records in May 2025; isn't it true that, because of that, NVIDIA put Megaspeed on its no-sell list in June 2025?",
+    "answer": "He does not believe the sequence she described is correct; he was interrupted before explaining.",
+    "a_quote": "the sequence of descriptions you made i don't believe is correct ma'am",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 1,
+   "q_similarity": 0.897,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q088",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Statement: NVIDIA has an obligation to examine the affiliates of a company it put on its own no-sell list.",
+    "answer": "No opportunity to respond; his time had expired.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   },
+   "b": {
+    "qid": "senate-q122",
+    "video": "senate",
+    "questioner": "Sen. Bill Hagerty",
+    "question": "Statement: NVIDIA has significant key-man risk, the board owes shareholders a coherent succession plan, and there is a real governance issue.",
+    "answer": "No substantive response; he said only 'yes' to continuing the conversation later.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   }
+  },
+  {
+   "n": 2,
+   "q_similarity": 0.858,
+   "nli_contradiction": 0.991,
+   "a": {
+    "qid": "senate-q047",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Why was Megaspeed put on NVIDIA's no-sell list?",
+    "answer": "In one case Megaspeed would not let NVIDIA's visitors inspect boxed systems at a data center; NVIDIA still does not know why, and Teeter put the company on no-sell.",
+    "a_quote": "It was my understanding that we sent people to their data centers and in one particular case, they did not want us to investigate the boxes. We don't really know still why the reason, but whatever the reason, Tim put them on no-sell.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q189",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "After export controls were expanded to cover all China-headquartered companies, wasn't Megaspeed put on NVIDIA's own no-sell list?",
+    "answer": "Does not address the no-sell list; says his recollection is that Megaspeed is a Singaporean company with Singaporean ownership.",
+    "a_quote": "My recollection of Megaspeed is that Megaspeed is a Singaporean company with Singaporean ownership with a Singaporean owner.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 3,
+   "q_similarity": 0.853,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q215",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "How did NVIDIA chips come to train a Chinese satellite AI used against U.S. forces?",
+    "answer": "Says he does not know; it depends which chips were used, older chips are available worldwide, and he will look into it and report back.",
+    "a_quote": "I don't know. It just depends on what chips are used. NVIDIA has been shipping chips for a very long time. It is possible that old chips are used in certain circumstances.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 4,
+   "q_similarity": 0.85,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q099",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have NVIDIA's security staff vet Alice Huang?",
+    "answer": "He does not know whether anybody vetted her.",
+    "a_quote": "I don't know if anybody vetted her, sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q271",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Did Alice Huang seek a job at NVIDIA, and did Huang know about it?",
+    "answer": "Confirms it in substance: after resigning from Megaspeed she asked his team to host a meeting about her plans, including her view that NVIDIA's position in China needed strengthening.",
+    "a_quote": "she had resigned from Megaspeed and she was thinking about what else to do and she asked my team to host a meeting where where she could talk about the type of things she's interested in",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 5,
+   "q_similarity": 0.849,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "senate-q002",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "NVIDIA changed how it reported Singapore revenue in June 2025; doesn't that suggest Southeast Asia was where the most chip smuggling was happening?",
+    "answer": "The change was made because showing where chips are shipped is more informative to shareholders than Singapore's historical role as a billing and procurement hub.",
+    "a_quote": "we changed the reporting of Singapore billing and procurement entity because it was more helpful to the shareholders to understand where our chips were being shipped to rather than where the entity of the central entity of billing and procurement was done historically.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q237",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Was it a coincidence that NVIDIA stopped reporting Singapore revenue just as regulators and investors began worrying about chip smuggling through Singapore intermediaries like Megaspeed?",
+    "answer": "Calls the characterization wrong; says the change gave investors better disclosure by showing where chips are actually destined, and that much of the 22% billed through Singapore ends up in America.",
+    "a_quote": "I believe your characterization is just wrong. We did it so that we could provide for better disclosure to investors, and the investors appreciated that. Singapore is a billing and procurement entity. It is not a region where we ship much product for destination.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 6,
+   "q_similarity": 0.847,
+   "nli_contradiction": 0.885,
+   "a": {
+    "qid": "senate-q047",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Why was Megaspeed put on NVIDIA's no-sell list?",
+    "answer": "In one case Megaspeed would not let NVIDIA's visitors inspect boxed systems at a data center; NVIDIA still does not know why, and Teeter put the company on no-sell.",
+    "a_quote": "It was my understanding that we sent people to their data centers and in one particular case, they did not want us to investigate the boxes. We don't really know still why the reason, but whatever the reason, Tim put them on no-sell.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q113",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Commerce asked NVIDIA for Megaspeed sales records in May 2025; isn't it true that, because of that, NVIDIA put Megaspeed on its no-sell list in June 2025?",
+    "answer": "He does not believe the sequence she described is correct; he was interrupted before explaining.",
+    "a_quote": "the sequence of descriptions you made i don't believe is correct ma'am",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 7,
+   "q_similarity": 0.847,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q159",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Does Huang believe NVIDIA should be permitted to sell its products to China?",
+    "answer": "Gives no personal view; says only if the U.S. government determines that is the policy.",
+    "a_quote": "Only if the U.S. government determines that it is policy to do so.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q216",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "Having lectured and attacked senators over chip restrictions, is it Huang's position that there should be no restrictions on selling NVIDIA's best chips to China?",
+    "answer": "Disagrees; says America should get the most advanced chips first and in the greatest quantity, while older generations should be allowed to compete around the world.",
+    "a_quote": "I disagree sir I I believe the policy should be America should have the most advanced first and most",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 8,
+   "q_similarity": 0.841,
+   "nli_contradiction": 0.013,
+   "a": {
+    "qid": "senate-q079",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Are you aware that Alice Huang reportedly told colleagues and customers she could always get NVIDIA chips because of her close relationships at NVIDIA?",
+    "answer": "He has heard of it; he calls it boasting and says it is not true.",
+    "a_quote": "I've heard of it, but obviously it's her boasting, and it's just not true.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q270",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Alice Huang reportedly approached NVIDIA about employment; was that before, during or after her relationship with Huang?",
+    "answer": "After the relationship; says he himself told general counsel Tim Teeter about it.",
+    "a_quote": "It was after. In fact, I told Tim Teeter about that.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 9,
+   "q_similarity": 0.838,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q192",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "When did Huang talk to Alice Huang about why NVIDIA had banned her company?",
+    "answer": "Answers a different question: he does not recall when he was told Megaspeed had been put on stop-ship. Whether he discussed it with her is left unanswered.",
+    "a_quote": "I don't recall when I was told that the company was put on stock ship.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q271",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Did Alice Huang seek a job at NVIDIA, and did Huang know about it?",
+    "answer": "Confirms it in substance: after resigning from Megaspeed she asked his team to host a meeting about her plans, including her view that NVIDIA's position in China needed strengthening.",
+    "a_quote": "she had resigned from Megaspeed and she was thinking about what else to do and she asked my team to host a meeting where where she could talk about the type of things she's interested in",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 10,
+   "q_similarity": 0.837,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q048",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Was NVIDIA's investigation of Megaspeed an attempt to comply with BIS's Know Your Customer guidance?",
+    "answer": "It may be. Teeter helps supervise a large compliance team and is his direct contact on export control; his only recollection is that Megaspeed would not allow the boxes to be inspected.",
+    "a_quote": "It may be, sir. First of all, I just want to clarify that Tim supervises, along with other leaders in the company, a fairly large team in compliance.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q147",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Was NVIDIA concerned that Alibaba was a customer of Megaspeed?",
+    "answer": "No; NVIDIA was delighted that Megaspeed had a substantial customer able to support its offtake.",
+    "a_quote": "No we were actually delighted that they had a substantial customer that could support their offtake.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 11,
+   "q_similarity": 0.836,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q076",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Did NVIDIA give a million dollars to the President's inaugural fund?",
+    "answer": "He believes NVIDIA did, and repeats that he did not pay a million dollars for the dinner.",
+    "a_quote": "I believe we did, but I didn't pay a million dollars for dinner, sir.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q127",
+    "video": "senate",
+    "questioner": "Sen. Raphael Warnock",
+    "question": "Did NVIDIA donate $25 million toward the White House ballroom?",
+    "answer": "Confirms the donation but says it was for the United States' ballroom, not President Trump's, and that it was an honor to help upgrade the White House for the American people.",
+    "a_quote": "million dollars not for president trump's ballroom for united states ballroom because we believe is such a beautiful symbol the white house is such a beautiful symbol",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 12,
+   "q_similarity": 0.835,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q086",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Is it your testimony that you do not believe Megaspeed or any of its affiliates transferred any chips, including Blackwell chips, to companies in China?",
+    "answer": "NVIDIA's site visits compare data-center inventory with what was shipped, and its investigation found no evidence that the claims were substantiated.",
+    "a_quote": "In our investigation through site visits, we correlate the inventory of what is in the data center versus what we shipped. Based on our investigation, we have found no evidence that the claims were substantiated.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 13,
+   "q_similarity": 0.835,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q044",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "To be clear, your company put Megaspeed on the no-sell list in June 2025?",
+    "answer": "Yes. During site visits Megaspeed seemed unwilling to let NVIDIA look at some boxed systems, so general counsel Tim Teeter put it on the no-ship list; Huang learned of that later.",
+    "a_quote": "we got the impression they did not want us to look at some of the boxes for whatever reason. So when Tim Teeter learned about that, he put them on no ship list. And I learned about that later.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q113",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Commerce asked NVIDIA for Megaspeed sales records in May 2025; isn't it true that, because of that, NVIDIA put Megaspeed on its no-sell list in June 2025?",
+    "answer": "He does not believe the sequence she described is correct; he was interrupted before explaining.",
+    "a_quote": "the sequence of descriptions you made i don't believe is correct ma'am",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 14,
+   "q_similarity": 0.835,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q079",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Are you aware that Alice Huang reportedly told colleagues and customers she could always get NVIDIA chips because of her close relationships at NVIDIA?",
+    "answer": "He has heard of it; he calls it boasting and says it is not true.",
+    "a_quote": "I've heard of it, but obviously it's her boasting, and it's just not true.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q271",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Did Alice Huang seek a job at NVIDIA, and did Huang know about it?",
+    "answer": "Confirms it in substance: after resigning from Megaspeed she asked his team to host a meeting about her plans, including her view that NVIDIA's position in China needed strengthening.",
+    "a_quote": "she had resigned from Megaspeed and she was thinking about what else to do and she asked my team to host a meeting where where she could talk about the type of things she's interested in",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 15,
+   "q_similarity": 0.834,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q009",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Was your Bloomberg claim that you studied all Megaspeed deployments and counted every chip a lie? If true, how many chips did Megaspeed get and which went to China?",
+    "answer": "It was not a lie; it is his belief that Megaspeed had not diverted chips to China. He gives no chip numbers.",
+    "a_quote": "It was not a lie. it is my belief that Megaspeed had not diverted chips to China.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q086",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Is it your testimony that you do not believe Megaspeed or any of its affiliates transferred any chips, including Blackwell chips, to companies in China?",
+    "answer": "NVIDIA's site visits compare data-center inventory with what was shipped, and its investigation found no evidence that the claims were substantiated.",
+    "a_quote": "In our investigation through site visits, we correlate the inventory of what is in the data center versus what we shipped. Based on our investigation, we have found no evidence that the claims were substantiated.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 16,
+   "q_similarity": 0.833,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "senate-q001",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "Do you believe chip smuggling to China is taking place, whether by Megaspeed or someone else?",
+    "answer": "Yes. He regretfully believes computers containing NVIDIA chips are being smuggled, blames leakage in a vast supply chain, and says NVIDIA must partner with the government.",
+    "a_quote": "regretfully i do believe that computers are being smuggled with our chips in it the important thing is to realize that the supply chain is very complicated",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q042",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "When were you first aware that Megaspeed may have been diverting advanced chips to China?",
+    "answer": "He would be guessing, but around 2025, during the investigations.",
+    "a_quote": "I would be guessing, sir, but it would be around 2025 timeframe during all of those investigations.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 17,
+   "q_similarity": 0.833,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q192",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "When did Huang talk to Alice Huang about why NVIDIA had banned her company?",
+    "answer": "Answers a different question: he does not recall when he was told Megaspeed had been put on stop-ship. Whether he discussed it with her is left unanswered.",
+    "a_quote": "I don't recall when I was told that the company was put on stock ship.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q270",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Alice Huang reportedly approached NVIDIA about employment; was that before, during or after her relationship with Huang?",
+    "answer": "After the relationship; says he himself told general counsel Tim Teeter about it.",
+    "a_quote": "It was after. In fact, I told Tim Teeter about that.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 18,
+   "q_similarity": 0.827,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q160",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Setting policy aside, what does Huang himself believe, and has he been advocating to sell NVIDIA products to China?",
+    "answer": "Begins to restate that America should get the most advanced chips first; is cut off before reaching China.",
+    "a_quote": "I've been very clear about what I've been advocating, and I advocated it again today, that first of all, America should have the most advanced first...",
+    "a_responsiveness": "cut_off"
+   },
+   "b": {
+    "qid": "senate-q216",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "Having lectured and attacked senators over chip restrictions, is it Huang's position that there should be no restrictions on selling NVIDIA's best chips to China?",
+    "answer": "Disagrees; says America should get the most advanced chips first and in the greatest quantity, while older generations should be allowed to compete around the world.",
+    "a_quote": "I disagree sir I I believe the policy should be America should have the most advanced first and most",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 19,
+   "q_similarity": 0.827,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q191",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "While in an intimate relationship with her, did Huang ever discuss with Alice Huang the fact that NVIDIA had banned her company from buying chips?",
+    "answer": "Does not say whether they discussed it; says he was not made aware Megaspeed was on stop-ship until some time later, and is cut off.",
+    "a_quote": "I wasn't made aware of them being on the stop ship until sometime later.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q270",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Alice Huang reportedly approached NVIDIA about employment; was that before, during or after her relationship with Huang?",
+    "answer": "After the relationship; says he himself told general counsel Tim Teeter about it.",
+    "a_quote": "It was after. In fact, I told Tim Teeter about that.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 20,
+   "q_similarity": 0.826,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "senate-q002",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "NVIDIA changed how it reported Singapore revenue in June 2025; doesn't that suggest Southeast Asia was where the most chip smuggling was happening?",
+    "answer": "The change was made because showing where chips are shipped is more informative to shareholders than Singapore's historical role as a billing and procurement hub.",
+    "a_quote": "we changed the reporting of Singapore billing and procurement entity because it was more helpful to the shareholders to understand where our chips were being shipped to rather than where the entity of the central entity of billing and procurement was done historically.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q234",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "NVIDIA reported Singapore as 22% of revenue in July 2025, then stopped disclosing it in October 2025; isn't that material information investors should have?",
+    "answer": "Says the disclosure was changed precisely to correct that misunderstanding: Singapore is a small city-state and could not be 20% of NVIDIA's business.",
+    "a_quote": "Senator, we changed our disclosure to address precisely your misunderstanding. Singapore, Singapore is a small city state. It is impossible that Singapore is 20% of our company's business.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 21,
+   "q_similarity": 0.825,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q001",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "Do you believe chip smuggling to China is taking place, whether by Megaspeed or someone else?",
+    "answer": "Yes. He regretfully believes computers containing NVIDIA chips are being smuggled, blames leakage in a vast supply chain, and says NVIDIA must partner with the government.",
+    "a_quote": "regretfully i do believe that computers are being smuggled with our chips in it the important thing is to realize that the supply chain is very complicated",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 22,
+   "q_similarity": 0.824,
+   "nli_contradiction": 0.617,
+   "a": {
+    "qid": "senate-q041",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "What did you understand in May 2025 to be the reason Commerce investigators wanted NVIDIA's Megaspeed sales records?",
+    "answer": "He recalls it concerned the same question as NVIDIA's own investigation, whether Megaspeed diverted chips; NVIDIA's site visits in Malaysia found no evidence substantiating the claims.",
+    "a_quote": "My recollection would be that the investigation would be related to our own investigation, which is whether Megaspeed conducted chip diversion.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q113",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Commerce asked NVIDIA for Megaspeed sales records in May 2025; isn't it true that, because of that, NVIDIA put Megaspeed on its no-sell list in June 2025?",
+    "answer": "He does not believe the sequence she described is correct; he was interrupted before explaining.",
+    "a_quote": "the sequence of descriptions you made i don't believe is correct ma'am",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 23,
+   "q_similarity": 0.823,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q099",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have NVIDIA's security staff vet Alice Huang?",
+    "answer": "He does not know whether anybody vetted her.",
+    "a_quote": "I don't know if anybody vetted her, sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q270",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Alice Huang reportedly approached NVIDIA about employment; was that before, during or after her relationship with Huang?",
+    "answer": "After the relationship; says he himself told general counsel Tim Teeter about it.",
+    "a_quote": "It was after. In fact, I told Tim Teeter about that.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 24,
+   "q_similarity": 0.823,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "senate-q104",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Do you believe the Chinese Communist Party and the Chinese government pose a threat to U.S. national security?",
+    "answer": "Yes.",
+    "a_quote": "Yes, ma'am, I do.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q156",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Does Huang believe the Chinese Communist Party and China pose a national security risk to the United States?",
+    "answer": "Yes.",
+    "a_quote": "Yes, I do.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 25,
+   "q_similarity": 0.821,
+   "nli_contradiction": 0.989,
+   "a": {
+    "qid": "senate-q075",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "You attended a reported $1-million-a-plate fundraising dinner at Mar-a-Lago and NVIDIA gave $25 million to the President's ballroom project; do you deny any of that?",
+    "answer": "He was in Florida to receive the Edison award, was invited to dinner because the President heard he was there, and did not pay a million dollars; he does not address the ballroom donation.",
+    "a_quote": "I was invited to dinner because he heard I was in Florida, and I did not pay a million dollars for dinner, sir.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q127",
+    "video": "senate",
+    "questioner": "Sen. Raphael Warnock",
+    "question": "Did NVIDIA donate $25 million toward the White House ballroom?",
+    "answer": "Confirms the donation but says it was for the United States' ballroom, not President Trump's, and that it was an honor to help upgrade the White House for the American people.",
+    "a_quote": "million dollars not for president trump's ballroom for united states ballroom because we believe is such a beautiful symbol the white house is such a beautiful symbol",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 26,
+   "q_similarity": 0.821,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q079",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Are you aware that Alice Huang reportedly told colleagues and customers she could always get NVIDIA chips because of her close relationships at NVIDIA?",
+    "answer": "He has heard of it; he calls it boasting and says it is not true.",
+    "a_quote": "I've heard of it, but obviously it's her boasting, and it's just not true.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q191",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "While in an intimate relationship with her, did Huang ever discuss with Alice Huang the fact that NVIDIA had banned her company from buying chips?",
+    "answer": "Does not say whether they discussed it; says he was not made aware Megaspeed was on stop-ship until some time later, and is cut off.",
+    "a_quote": "I wasn't made aware of them being on the stop ship until sometime later.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 27,
+   "q_similarity": 0.82,
+   "nli_contradiction": 0.003,
+   "a": {
+    "qid": "senate-q007",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "When you said in 2025 that there was no evidence of chip diversion and that you had chased down every concern, were NVIDIA chips in fact being diverted to China?",
+    "answer": "The investigations he knew of then mostly concerned Megaspeed, and NVIDIA's own investigation did not lead it to believe Megaspeed diverted chips; he was cut off before going further.",
+    "a_quote": "And as I've said before, and I still believe now, the investigations we did at the time, we did not believe Megaspeed diverted chips to China.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 28,
+   "q_similarity": 0.817,
+   "nli_contradiction": 0.007,
+   "a": {
+    "qid": "senate-q139",
+    "video": "senate",
+    "questioner": "Sen. Cynthia Lummis",
+    "question": "How can Huang assure shareholders and the public that NVIDIA is protecting information whose escape would harm U.S. interests?",
+    "answer": "Offers no specific assurance; says his perception of NVIDIA as a startup has had to evolve and that he would welcome returning to report on the changes made.",
+    "a_quote": "My own perception of myself and NVIDIA as a startup company has needed to evolve. In the last several years, I've come to deeply internalize our position in geopolitics.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q252",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "Speaking plainly to the American people, what will Huang do differently so that he and NVIDIA never again put U.S. security in jeopardy?",
+    "answer": "Says he made deep personal mistakes and must be more careful; cites three changes: a chief compliance officer, a chief security officer reporting to him, and an intelligence organization to partner with the government.",
+    "a_quote": "We've elevated three functionalities inside our company that's unique. a chief compliance officer well beyond export control but across the whole thing a chief security officer so that our physical security our cyber security could be enhanced and directly reporting to me and also building a intelligence organization",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 29,
+   "q_similarity": 0.816,
+   "nli_contradiction": 0.923,
+   "a": {
+    "qid": "senate-q084",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Why did NVIDIA sell scarce chips to Megaspeed and its affiliates when American companies wanted the same chips?",
+    "answer": "America is a very large part of the world's computing market but not all of it; he was interrupted before saying more.",
+    "a_quote": "America represents a large, large part of the world's computing market it doesn't represent a hundred percent of the world's computing market",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q166",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "After NVIDIA stopped selling to Megaspeed, what steps did it take to ensure companies affiliated with Megaspeed could not get chips either?",
+    "answer": "Names no steps; says NVIDIA did not believe there were affiliates at the time and has only learned of them in the last several weeks, and is now investigating.",
+    "a_quote": "At the time that we learned of Megaspeed, we don't believe there were affiliates. In the last several weeks, just as you're learning, we're learning about these affiliates, and we are chasing it to the ground.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 30,
+   "q_similarity": 0.816,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q196",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did NVIDIA's board ask for Huang's resignation?",
+    "answer": "No; says he resigned on his own, before the board meeting had even begun.",
+    "a_quote": "the board the board meeting hadn't had not even initiated before I resigned",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 31,
+   "q_similarity": 0.815,
+   "nli_contradiction": 0.002,
+   "a": {
+    "qid": "lex-q014",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does NVIDIA anticipate where AI innovation will go, given hardware cannot pivot quickly?",
+    "answer": "Through its own basic and applied research and models, by working with every AI company to sense their challenges, and by keeping CUDA flexible enough to adapt.",
+    "a_quote": "We're also the only AI company in the world that works with literally every AI company in the world. And to the extent that we can, we try to get a sense of what are the challenges that people are experiencing.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q009",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "NVIDIA's revenue comes from AI, and AI is mostly predictable matrix multiplication that TPUs are optimized for; how does he respond?",
+    "answer": "AI is more than matrix multiplies; programmability lets researchers invent new algorithms, which with full-stack co-design yields gains far beyond Moore's Law, such as Blackwell's 50x.",
+    "a_quote": "Matrix multiplies is an important part of AI, but it's not the only part of AI.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 32,
+   "q_similarity": 0.815,
+   "nli_contradiction": 0.979,
+   "a": {
+    "qid": "senate-q017",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Repeated: did NVIDIA's applications to sell chips to China tell Commerce that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "He said he did not understand the question and was interrupted while starting to say why.",
+    "a_quote": "I don't understand the question and the reason for that",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 33,
+   "q_similarity": 0.813,
+   "nli_contradiction": 0.963,
+   "a": {
+    "qid": "senate-q082",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Would you agree that a sexual relationship with a major buyer of NVIDIA chips is not normal?",
+    "answer": "He does not say; he asserts that the business relationship was managed by his business team the entire time.",
+    "a_quote": "The business relationship was managed by my business team. I can assure you that was clearly the case the entire time.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q090",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have a sexual affair with a senior employee of NVIDIA?",
+    "answer": "Yes.",
+    "a_quote": "yes sir I did",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 34,
+   "q_similarity": 0.812,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q023",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Do you acknowledge that NVIDIA chips have been located illegally in China?",
+    "answer": "He knows of one instance, in which a system maker's employees diverted systems and were indicted, then lays out four pillars: chip-maker compliance, customer compliance, fleet-intelligence tracking and a global intelligence team.",
+    "a_quote": "The instance that I know of is related to a system maker who had employees that worked to divert some computer systems with our chips in it to China. And we've worked with law enforcement, and we helped law enforcement ultimately come to an indictment.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 35,
+   "q_similarity": 0.812,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q105",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Do you believe American AI technology needs to be kept out of China for national security reasons?",
+    "answer": "He holds different views on that policy, but NVIDIA will comply fully with whatever policy the United States decides.",
+    "a_quote": "I have different views on that policy, ma'am, Senator. But whatever policy the United States decides, we will comply with it fully.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q239",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Is the United States in an AI war with China?",
+    "answer": "Softens 'war' to a race or competition, and says 'United States' should mean all American companies.",
+    "a_quote": "are we in an AI race with China maybe like I think we're an AI competition",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 36,
+   "q_similarity": 0.81,
+   "nli_contradiction": 0.993,
+   "a": {
+    "qid": "senate-q007",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "When you said in 2025 that there was no evidence of chip diversion and that you had chased down every concern, were NVIDIA chips in fact being diverted to China?",
+    "answer": "The investigations he knew of then mostly concerned Megaspeed, and NVIDIA's own investigation did not lead it to believe Megaspeed diverted chips; he was cut off before going further.",
+    "a_quote": "And as I've said before, and I still believe now, the investigations we did at the time, we did not believe Megaspeed diverted chips to China.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q023",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Do you acknowledge that NVIDIA chips have been located illegally in China?",
+    "answer": "He knows of one instance, in which a system maker's employees diverted systems and were indicted, then lays out four pillars: chip-maker compliance, customer compliance, fleet-intelligence tracking and a global intelligence team.",
+    "a_quote": "The instance that I know of is related to a system maker who had employees that worked to divert some computer systems with our chips in it to China. And we've worked with law enforcement, and we helped law enforcement ultimately come to an indictment.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 37,
+   "q_similarity": 0.81,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q049",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "When did NVIDIA tell BIS or Commerce about the concerns that made it stop selling to Megaspeed, given Commerce did not list the company for about 18 months?",
+    "answer": "He does not know the details.",
+    "a_quote": "I don't know the details of that sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q113",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Commerce asked NVIDIA for Megaspeed sales records in May 2025; isn't it true that, because of that, NVIDIA put Megaspeed on its no-sell list in June 2025?",
+    "answer": "He does not believe the sequence she described is correct; he was interrupted before explaining.",
+    "a_quote": "the sequence of descriptions you made i don't believe is correct ma'am",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 38,
+   "q_similarity": 0.809,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "senate-q045",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Were you told around June 2025 that Megaspeed would no longer be receiving NVIDIA chips?",
+    "answer": "He learned sometime afterwards and does not recall when.",
+    "a_quote": "I learned sometimes after. I don't remember. I don't recall when I learned.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q166",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "After NVIDIA stopped selling to Megaspeed, what steps did it take to ensure companies affiliated with Megaspeed could not get chips either?",
+    "answer": "Names no steps; says NVIDIA did not believe there were affiliates at the time and has only learned of them in the last several weeks, and is now investigating.",
+    "a_quote": "At the time that we learned of Megaspeed, we don't believe there were affiliates. In the last several weeks, just as you're learning, we're learning about these affiliates, and we are chasing it to the ground.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 39,
+   "q_similarity": 0.808,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q043",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "NVIDIA put Megaspeed on its no-sell list in June 2025; is that correct?",
+    "answer": "He says the no-sell decision came 'quite some time later' and begins describing frequent site visits, without confirming the date.",
+    "a_quote": "That's quite some time later, sir. In my recollection, that was quite some time later, because at this point, we were doing frequent site visits.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q189",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "After export controls were expanded to cover all China-headquartered companies, wasn't Megaspeed put on NVIDIA's own no-sell list?",
+    "answer": "Does not address the no-sell list; says his recollection is that Megaspeed is a Singaporean company with Singaporean ownership.",
+    "a_quote": "My recollection of Megaspeed is that Megaspeed is a Singaporean company with Singaporean ownership with a Singaporean owner.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 40,
+   "q_similarity": 0.806,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q197",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "On Monday he could not recall why NVIDIA stopped selling to Megaspeed, but today he says it was because Megaspeed would not open a box for inspection; is that accurate?",
+    "answer": "Confirms it, saying he learned the reason recently.",
+    "a_quote": "I learned that recently, sir.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q210",
+    "video": "senate",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "So he does not know whether Commerce ever advised NVIDIA to suspend Megaspeed sales or raised concerns about diversion?",
+    "answer": "After objecting to assumptions in the question, says he does not recall and does not know whether Commerce asked NVIDIA to stop.",
+    "a_quote": "I don't recall. I don't know whether or not commerce had asked us to shut.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 41,
+   "q_similarity": 0.805,
+   "nli_contradiction": 0.721,
+   "a": {
+    "qid": "lex-q007",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "Why did NVIDIA boldly choose to put CUDA on GeForce?",
+    "answer": "Install base defines an architecture, so NVIDIA put CUDA on every GeForce to seed one, even though it consumed the company's gross profit and its market value fell to about $1.5 billion.",
+    "a_quote": "we ought to put CUDA on GeForce and put it into every single PC, whether customers use it or not. and use it as a starting point of cultivating our install base.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q070",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Why doesn't NVIDIA hedge by running several chip projects with completely different architectures in parallel, such as wafer-scale or non-CUDA designs?",
+    "answer": "It could, but those designs are provably worse in NVIDIA's simulations; it adds accelerators only when workloads change, as with Groq for premium low-latency tokens.",
+    "a_quote": "Oh, we could. It's just that we don't have a better idea. Yeah, yeah, we could do all of those things. It's just not better. And we simulate it all. They're in our simulator provably worse.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 42,
+   "q_similarity": 0.805,
+   "nli_contradiction": 0.007,
+   "a": {
+    "qid": "senate-q017",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Repeated: did NVIDIA's applications to sell chips to China tell Commerce that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "He said he did not understand the question and was interrupted while starting to say why.",
+    "a_quote": "I don't understand the question and the reason for that",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 43,
+   "q_similarity": 0.805,
+   "nli_contradiction": 0.05,
+   "a": {
+    "qid": "senate-q047",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Why was Megaspeed put on NVIDIA's no-sell list?",
+    "answer": "In one case Megaspeed would not let NVIDIA's visitors inspect boxed systems at a data center; NVIDIA still does not know why, and Teeter put the company on no-sell.",
+    "a_quote": "It was my understanding that we sent people to their data centers and in one particular case, they did not want us to investigate the boxes. We don't really know still why the reason, but whatever the reason, Tim put them on no-sell.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q166",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "After NVIDIA stopped selling to Megaspeed, what steps did it take to ensure companies affiliated with Megaspeed could not get chips either?",
+    "answer": "Names no steps; says NVIDIA did not believe there were affiliates at the time and has only learned of them in the last several weeks, and is now investigating.",
+    "a_quote": "At the time that we learned of Megaspeed, we don't believe there were affiliates. In the last several weeks, just as you're learning, we're learning about these affiliates, and we are chasing it to the ground.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 44,
+   "q_similarity": 0.805,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q078",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "When did your sexual relationship with Alice Huang begin and when did it end?",
+    "answer": "It began in late 2024 and ended around late 2025 or early 2026.",
+    "a_quote": "In late second half of 24, late 24, and I believe late 25 or early 25. Excuse me, early 26, something like that.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q176",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "How and when did Huang first meet Alice Huang?",
+    "answer": "They met at the end of 2023 at an NVIDIA-hosted dinner in Southeast Asia for new cloud customers, attended by many salespeople and customers.",
+    "a_quote": "We met at the end of 2023 at a dinner event that we were hosting in Southeast Asia for the new cloud customers that we were working with. And so it was a dinner event with many salespeople and many customers.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 45,
+   "q_similarity": 0.805,
+   "nli_contradiction": 0.006,
+   "a": {
+    "qid": "senate-q231",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can Huang confirm that NVIDIA settled with the SEC in 2022 over inadequate disclosures?",
+    "answer": "Says he does not recall.",
+    "a_quote": "I don't recall.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 46,
+   "q_similarity": 0.804,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q009",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Was your Bloomberg claim that you studied all Megaspeed deployments and counted every chip a lie? If true, how many chips did Megaspeed get and which went to China?",
+    "answer": "It was not a lie; it is his belief that Megaspeed had not diverted chips to China. He gives no chip numbers.",
+    "a_quote": "It was not a lie. it is my belief that Megaspeed had not diverted chips to China.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 47,
+   "q_similarity": 0.804,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q170",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Is there a meaningful capability difference between a Chinese company remotely accessing advanced NVIDIA chips in Singapore and physically possessing them?",
+    "answer": "Says there is largely no difference; remote access was a deliberate feature of the previous policy, not a loophole, and NVIDIA complied with that policy fully.",
+    "a_quote": "There's largely no difference. Remote access is not a loophole of the last policy, it's a feature of the last policy.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q264",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Does NVIDIA have compliance controls that make him confident Chinese entities using cloud capacity in Singapore and Malaysia are not on the entity list?",
+    "answer": "No; says knowing end users is a very complicated problem and NVIDIA has no system that enables it.",
+    "a_quote": "knowing the end users is a very complicated problem. We don't have a system that enables that to happen.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 48,
+   "q_similarity": 0.803,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q001",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "Do you believe chip smuggling to China is taking place, whether by Megaspeed or someone else?",
+    "answer": "Yes. He regretfully believes computers containing NVIDIA chips are being smuggled, blames leakage in a vast supply chain, and says NVIDIA must partner with the government.",
+    "a_quote": "regretfully i do believe that computers are being smuggled with our chips in it the important thing is to realize that the supply chain is very complicated",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q086",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Is it your testimony that you do not believe Megaspeed or any of its affiliates transferred any chips, including Blackwell chips, to companies in China?",
+    "answer": "NVIDIA's site visits compare data-center inventory with what was shipped, and its investigation found no evidence that the claims were substantiated.",
+    "a_quote": "In our investigation through site visits, we correlate the inventory of what is in the data center versus what we shipped. Based on our investigation, we have found no evidence that the claims were substantiated.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 49,
+   "q_similarity": 0.803,
+   "nli_contradiction": 0.005,
+   "a": {
+    "qid": "senate-q159",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Does Huang believe NVIDIA should be permitted to sell its products to China?",
+    "answer": "Gives no personal view; says only if the U.S. government determines that is the policy.",
+    "a_quote": "Only if the U.S. government determines that it is policy to do so.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q254",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "Would Huang accept having NVIDIA's most advanced chips reviewed by the Department of War, not Commerce, before any sale abroad, treating NVIDIA like a defense contractor?",
+    "answer": "Gives no view; says he would support and fully comply with whatever policy is set.",
+    "a_quote": "Sir, I would support and fully comply with whatever policy...",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 50,
+   "q_similarity": 0.802,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q107",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "As NVIDIA's CEO, did you receive a security clearance from the U.S. government?",
+    "answer": "Yes, he has received a security clearance in the past.",
+    "a_quote": "Yes, I have received security clearance in the past",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q277",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Has anyone else at NVIDIA been questioned by the Justice Department, FBI or other federal officials?",
+    "answer": "Says he does not know.",
+    "a_quote": "I don't know the answer to that.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 51,
+   "q_similarity": 0.802,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q196",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did NVIDIA's board ask for Huang's resignation?",
+    "answer": "No; says he resigned on his own, before the board meeting had even begun.",
+    "a_quote": "the board the board meeting hadn't had not even initiated before I resigned",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q231",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can Huang confirm that NVIDIA settled with the SEC in 2022 over inadequate disclosures?",
+    "answer": "Says he does not recall.",
+    "a_quote": "I don't recall.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 52,
+   "q_similarity": 0.802,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q196",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did NVIDIA's board ask for Huang's resignation?",
+    "answer": "No; says he resigned on his own, before the board meeting had even begun.",
+    "a_quote": "the board the board meeting hadn't had not even initiated before I resigned",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q279",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Has the Justice Department contacted Huang or NVIDIA?",
+    "answer": "Says NVIDIA is in communications with the Justice Department; he does not know what preservation requirements it has made of the company and knows of none made of him personally.",
+    "a_quote": "No, we're in communications with the DOJ. I don't know what requirements they have made to us about preservation. They've not made any that I know of to me.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 53,
+   "q_similarity": 0.801,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "lex-q040",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does the CUDA install-base moat evolve with AI factories, and will NVIDIA's future be all about the AI factory?",
+    "answer": "The unit of computing went from GPU to computer to cluster to whole AI factory; his mental model of the product is now a gigawatt-scale facility. He does not address how the moat evolves.",
+    "a_quote": "my mental model is this giant gigawatt thing that has power generations connected to the grid it's got cooling systems and networking of incredible monstrosity",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "dwarkesh-q011",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If hyperscalers and labs such as OpenAI write their own kernels and stacks, how much does CUDA really matter for frontier AI?",
+    "answer": "CUDA remains invaluable, he says, because of its rich ecosystem, an installed base of several hundred million GPUs, and its presence in every cloud and on premises.",
+    "a_quote": "CUDA is a rich ecosystem, and so if you want to build on any computer first, building on CUDA first is incredibly smart.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 54,
+   "q_similarity": 0.801,
+   "nli_contradiction": 0.949,
+   "a": {
+    "qid": "senate-q073",
+    "video": "senate",
+    "questioner": "Sen. Thom Tillis",
+    "question": "For the record: what made NVIDIA's board have you step down and then bring you back; were the reasons for your removal somehow reversed?",
+    "answer": "No response; Tillis said there was no time to answer and that the question would be submitted for the record.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   },
+   "b": {
+    "qid": "senate-q196",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did NVIDIA's board ask for Huang's resignation?",
+    "answer": "No; says he resigned on his own, before the board meeting had even begun.",
+    "a_quote": "the board the board meeting hadn't had not even initiated before I resigned",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 55,
+   "q_similarity": 0.8,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q040",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Is it fair to assume you would have been promptly told about a Commerce Department investigatory records request to NVIDIA?",
+    "answer": "He would think so.",
+    "a_quote": "I would think so, sir.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q277",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Has anyone else at NVIDIA been questioned by the Justice Department, FBI or other federal officials?",
+    "answer": "Says he does not know.",
+    "a_quote": "I don't know the answer to that.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 56,
+   "q_similarity": 0.8,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q079",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Are you aware that Alice Huang reportedly told colleagues and customers she could always get NVIDIA chips because of her close relationships at NVIDIA?",
+    "answer": "He has heard of it; he calls it boasting and says it is not true.",
+    "a_quote": "I've heard of it, but obviously it's her boasting, and it's just not true.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q099",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have NVIDIA's security staff vet Alice Huang?",
+    "answer": "He does not know whether anybody vetted her.",
+    "a_quote": "I don't know if anybody vetted her, sir.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 57,
+   "q_similarity": 0.8,
+   "nli_contradiction": 0.012,
+   "a": {
+    "qid": "senate-q139",
+    "video": "senate",
+    "questioner": "Sen. Cynthia Lummis",
+    "question": "How can Huang assure shareholders and the public that NVIDIA is protecting information whose escape would harm U.S. interests?",
+    "answer": "Offers no specific assurance; says his perception of NVIDIA as a startup has had to evolve and that he would welcome returning to report on the changes made.",
+    "a_quote": "My own perception of myself and NVIDIA as a startup company has needed to evolve. In the last several years, I've come to deeply internalize our position in geopolitics.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 58,
+   "q_similarity": 0.799,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "lex-q014",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does NVIDIA anticipate where AI innovation will go, given hardware cannot pivot quickly?",
+    "answer": "Through its own basic and applied research and models, by working with every AI company to sense their challenges, and by keeping CUDA flexible enough to adapt.",
+    "a_quote": "We're also the only AI company in the world that works with literally every AI company in the world. And to the extent that we can, we try to get a sense of what are the challenges that people are experiencing.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q071",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If the deep learning revolution had never happened, what would NVIDIA be doing?",
+    "answer": "Accelerated computing, as always: general-purpose computing has run its course, and NVIDIA would still be very large serving science, engineering, graphics and data processing.",
+    "a_quote": "Accelerated computing. Accelerated computing. The same thing we've been doing all along.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 59,
+   "q_similarity": 0.799,
+   "nli_contradiction": 0.005,
+   "a": {
+    "qid": "senate-q231",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can Huang confirm that NVIDIA settled with the SEC in 2022 over inadequate disclosures?",
+    "answer": "Says he does not recall.",
+    "a_quote": "I don't recall.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q279",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Has the Justice Department contacted Huang or NVIDIA?",
+    "answer": "Says NVIDIA is in communications with the Justice Department; he does not know what preservation requirements it has made of the company and knows of none made of him personally.",
+    "a_quote": "No, we're in communications with the DOJ. I don't know what requirements they have made to us about preservation. They've not made any that I know of to me.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 60,
+   "q_similarity": 0.799,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q233",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can he confirm that the SEC has an active investigation into NVIDIA's accounting practices?",
+    "answer": "Confirms only that he is aware of 'SEC discussions' and says he does not know the details.",
+    "a_quote": "I'm aware that there's SEC discussions. I don't know the details of it.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q284",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "So NVIDIA is part of an ongoing investigation?",
+    "answer": "Pulls back: says no, NVIDIA is the one conducting an investigation.",
+    "a_quote": "No, NVIDIA is conducting. NVIDIA is conducting.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 61,
+   "q_similarity": 0.798,
+   "nli_contradiction": 0.092,
+   "a": {
+    "qid": "senate-q230",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Did the president, the vice president or any White House official promise to protect Huang or NVIDIA from an SEC investigation?",
+    "answer": "No.",
+    "a_quote": "No, ma'am.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 62,
+   "q_similarity": 0.796,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "lex-q014",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does NVIDIA anticipate where AI innovation will go, given hardware cannot pivot quickly?",
+    "answer": "Through its own basic and applied research and models, by working with every AI company to sense their challenges, and by keeping CUDA flexible enough to adapt.",
+    "a_quote": "We're also the only AI company in the world that works with literally every AI company in the world. And to the extent that we can, we try to get a sense of what are the challenges that people are experiencing.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q021",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Why does NVIDIA go out of its way not to pick winners among AI companies?",
+    "answer": "It is not NVIDIA's job, and NVIDIA itself was the least likely of 60 early graphics companies to survive, which taught him humility about predicting winners.",
+    "a_quote": "And so I have enough humility recognize that, you know, don't, don't pick winners. Yeah. Either let them all take care of themselves or take care of all of them.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 63,
+   "q_similarity": 0.796,
+   "nli_contradiction": 0.995,
+   "a": {
+    "qid": "dwarkesh-q065",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Couldn't NVIDIA's own CUDA and kernel engineers optimize Chinese open models for NVIDIA hardware anyway?",
+    "answer": "He says AI is more than kernel optimization.",
+    "a_quote": "AI is more than kernel optimization, as you know.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 64,
+   "q_similarity": 0.796,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q191",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "While in an intimate relationship with her, did Huang ever discuss with Alice Huang the fact that NVIDIA had banned her company from buying chips?",
+    "answer": "Does not say whether they discussed it; says he was not made aware Megaspeed was on stop-ship until some time later, and is cut off.",
+    "a_quote": "I wasn't made aware of them being on the stop ship until sometime later.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q271",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Did Alice Huang seek a job at NVIDIA, and did Huang know about it?",
+    "answer": "Confirms it in substance: after resigning from Megaspeed she asked his team to host a meeting about her plans, including her view that NVIDIA's position in China needed strengthening.",
+    "a_quote": "she had resigned from Megaspeed and she was thinking about what else to do and she asked my team to host a meeting where where she could talk about the type of things she's interested in",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 65,
+   "q_similarity": 0.795,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "dwarkesh-q061",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If China can make the chips itself, why do Chinese firms buy NVIDIA's and say they are bottlenecked on compute?",
+    "answer": "Because NVIDIA's chips are better; but without them Huawei had a record year, and conceding 40% of the world's tech industry harms U.S. security 'for the benefit of one company'.",
+    "a_quote": "Because our chips are better. On balance, our chips are better. There's just no question about it.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 66,
+   "q_similarity": 0.795,
+   "nli_contradiction": 0.993,
+   "a": {
+    "qid": "senate-q017",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Repeated: did NVIDIA's applications to sell chips to China tell Commerce that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "He said he did not understand the question and was interrupted while starting to say why.",
+    "a_quote": "I don't understand the question and the reason for that",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 67,
+   "q_similarity": 0.794,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "dwarkesh-q063",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If NVIDIA chips are better, doesn't that mean more compute for China and therefore better Chinese models?",
+    "answer": "Yes, NVIDIA would send them compute, 'so what?': the U.S. gains technology leadership and developers on its stack, and restrictive policy already cost America its telecom industry.",
+    "a_quote": "And of course, we're going to send them compute. So what? So what? The fact of the matter is, we get the benefit.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 68,
+   "q_similarity": 0.794,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 69,
+   "q_similarity": 0.793,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "jre-q057",
+    "video": "jre",
+    "questioner": "Joe Rogan",
+    "question": "Does that constant insecurity fuel Huang and explain NVIDIA's success?",
+    "answer": "Huang says his drive not to fail is greater than his drive to succeed.",
+    "a_quote": "I have a greater drive from not wanting to fail than the drive of wanting to succeed.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q253",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "Why should the American people have confidence in Huang and in NVIDIA?",
+    "answer": "Says the painful lessons have made him a better CEO who will take NVIDIA to new heights, and a better partner to the U.S. government on national security.",
+    "a_quote": "I'm a better CEO going forward than I was before. I will take the company to new heights.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 70,
+   "q_similarity": 0.793,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "dwarkesh-q049",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Dario Amodei likened this to Boeing selling North Korea nuclear weapons and boasting the casings are American-made; isn't NVIDIA handing China a capability?",
+    "answer": "He calls comparing AI to nuclear weapons lunacy.",
+    "a_quote": "Comparing AI to anything that you just mentioned is lunacy.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 71,
+   "q_similarity": 0.793,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q017",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Repeated: did NVIDIA's applications to sell chips to China tell Commerce that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "He said he did not understand the question and was interrupted while starting to say why.",
+    "a_quote": "I don't understand the question and the reason for that",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q023",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Do you acknowledge that NVIDIA chips have been located illegally in China?",
+    "answer": "He knows of one instance, in which a system maker's employees diverted systems and were indicted, then lays out four pillars: chip-maker compliance, customer compliance, fleet-intelligence tracking and a global intelligence team.",
+    "a_quote": "The instance that I know of is related to a system maker who had employees that worked to divert some computer systems with our chips in it to China. And we've worked with law enforcement, and we helped law enforcement ultimately come to an indictment.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 72,
+   "q_similarity": 0.793,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 73,
+   "q_similarity": 0.792,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "dwarkesh-q061",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If China can make the chips itself, why do Chinese firms buy NVIDIA's and say they are bottlenecked on compute?",
+    "answer": "Because NVIDIA's chips are better; but without them Huawei had a record year, and conceding 40% of the world's tech industry harms U.S. security 'for the benefit of one company'.",
+    "a_quote": "Because our chips are better. On balance, our chips are better. There's just no question about it.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q017",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Repeated: did NVIDIA's applications to sell chips to China tell Commerce that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "He said he did not understand the question and was interrupted while starting to say why.",
+    "a_quote": "I don't understand the question and the reason for that",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 74,
+   "q_similarity": 0.792,
+   "nli_contradiction": 0.002,
+   "a": {
+    "qid": "senate-q002",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "NVIDIA changed how it reported Singapore revenue in June 2025; doesn't that suggest Southeast Asia was where the most chip smuggling was happening?",
+    "answer": "The change was made because showing where chips are shipped is more informative to shareholders than Singapore's historical role as a billing and procurement hub.",
+    "a_quote": "we changed the reporting of Singapore billing and procurement entity because it was more helpful to the shareholders to understand where our chips were being shipped to rather than where the entity of the central entity of billing and procurement was done historically.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q235",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "NVIDIA's own July 2025 filing called Singapore one of its largest markets at 22% of revenue; how is that her misunderstanding?",
+    "answer": "Says Singapore is a billing and procurement hub where many companies locate their purchasing entities for trade reasons.",
+    "a_quote": "Singapore is a billing and procurement entities hub where many companies locate their billings and procurement entities hub because they have such wonderful, such beneficial trade.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 75,
+   "q_similarity": 0.792,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "senate-q043",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "NVIDIA put Megaspeed on its no-sell list in June 2025; is that correct?",
+    "answer": "He says the no-sell decision came 'quite some time later' and begins describing frequent site visits, without confirming the date.",
+    "a_quote": "That's quite some time later, sir. In my recollection, that was quite some time later, because at this point, we were doing frequent site visits.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q145",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "What vetting did NVIDIA do before making Megaspeed a cloud partner in November 2023?",
+    "answer": "Reframes Megaspeed as a customer of NVIDIA's customers (the computer makers), and says NVIDIA is increasingly vetting its customers' customers.",
+    "a_quote": "Well, first of all, Megaspeed is a customer of a customer of ours. We know our customers, which are computer makers. Increasingly, we are vetting also our customers' customers.",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 76,
+   "q_similarity": 0.791,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q192",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "When did Huang talk to Alice Huang about why NVIDIA had banned her company?",
+    "answer": "Answers a different question: he does not recall when he was told Megaspeed had been put on stop-ship. Whether he discussed it with her is left unanswered.",
+    "a_quote": "I don't recall when I was told that the company was put on stock ship.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q196",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did NVIDIA's board ask for Huang's resignation?",
+    "answer": "No; says he resigned on his own, before the board meeting had even begun.",
+    "a_quote": "the board the board meeting hadn't had not even initiated before I resigned",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 77,
+   "q_similarity": 0.79,
+   "nli_contradiction": 0.993,
+   "a": {
+    "qid": "lex-q040",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does the CUDA install-base moat evolve with AI factories, and will NVIDIA's future be all about the AI factory?",
+    "answer": "The unit of computing went from GPU to computer to cluster to whole AI factory; his mental model of the product is now a gigawatt-scale facility. He does not address how the moat evolves.",
+    "a_quote": "my mental model is this giant gigawatt thing that has power generations connected to the grid it's got cooling systems and networking of incredible monstrosity",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "dwarkesh-q070",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Why doesn't NVIDIA hedge by running several chip projects with completely different architectures in parallel, such as wafer-scale or non-CUDA designs?",
+    "answer": "It could, but those designs are provably worse in NVIDIA's simulations; it adds accelerators only when workloads change, as with Groq for premium low-latency tokens.",
+    "a_quote": "Oh, we could. It's just that we don't have a better idea. Yeah, yeah, we could do all of those things. It's just not better. And we simulate it all. They're in our simulator provably worse.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 78,
+   "q_similarity": 0.79,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q094",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Accusation: she is no longer with the company, that is not fair, and NVIDIA should not be known as 'Me Too for everybody except for NVIDIA'.",
+    "answer": "He violated the code of conduct, took it seriously and submitted his resignation; the board did not ask him to leave.",
+    "a_quote": "I violated the code of conduct. I took it very seriously. I submitted my resignation. The board did not ask me to leave.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q106",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Accusation: you say you will comply now, but NVIDIA did not comply before.",
+    "answer": "NVIDIA has complied fully at all times with U.S. export control rules on its chips and technology; he adds that the government itself does not agree on AI policy.",
+    "a_quote": "We've complied with the U.S. export control rules associated with NVIDIA chips or technology fully at all times.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 79,
+   "q_similarity": 0.79,
+   "nli_contradiction": 0.067,
+   "a": {
+    "qid": "senate-q099",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have NVIDIA's security staff vet Alice Huang?",
+    "answer": "He does not know whether anybody vetted her.",
+    "a_quote": "I don't know if anybody vetted her, sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 80,
+   "q_similarity": 0.79,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q113",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Commerce asked NVIDIA for Megaspeed sales records in May 2025; isn't it true that, because of that, NVIDIA put Megaspeed on its no-sell list in June 2025?",
+    "answer": "He does not believe the sequence she described is correct; he was interrupted before explaining.",
+    "a_quote": "the sequence of descriptions you made i don't believe is correct ma'am",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q209",
+    "video": "senate",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "While Commerce was investigating Megaspeed in 2025, did any government official tell NVIDIA it could keep selling chips to Megaspeed or its affiliates?",
+    "answer": "Does not recall any conversation either way.",
+    "a_quote": "I'm not, I don't recall any conversation either way.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 81,
+   "q_similarity": 0.789,
+   "nli_contradiction": 0.007,
+   "a": {
+    "qid": "dwarkesh-q038",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If Chinese companies build the next Mythos first and find the vulnerabilities in American software, how is it good that they did so on NVIDIA hardware?",
+    "answer": "He concedes it is not good and says it should not be allowed to happen, without saying how selling chips to China prevents it.",
+    "a_quote": "It's not good. Right. It's not good. So let's not let it happen.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 82,
+   "q_similarity": 0.788,
+   "nli_contradiction": 0.528,
+   "a": {
+    "qid": "lex-q007",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "Why did NVIDIA boldly choose to put CUDA on GeForce?",
+    "answer": "Install base defines an architecture, so NVIDIA put CUDA on every GeForce to seed one, even though it consumed the company's gross profit and its market value fell to about $1.5 billion.",
+    "a_quote": "we ought to put CUDA on GeForce and put it into every single PC, whether customers use it or not. and use it as a starting point of cultivating our install base.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q065",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Couldn't NVIDIA's own CUDA and kernel engineers optimize Chinese open models for NVIDIA hardware anyway?",
+    "answer": "He says AI is more than kernel optimization.",
+    "a_quote": "AI is more than kernel optimization, as you know.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 83,
+   "q_similarity": 0.788,
+   "nli_contradiction": 0.027,
+   "a": {
+    "qid": "senate-q017",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Repeated: did NVIDIA's applications to sell chips to China tell Commerce that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "He said he did not understand the question and was interrupted while starting to say why.",
+    "a_quote": "I don't understand the question and the reason for that",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 84,
+   "q_similarity": 0.788,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q088",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Statement: NVIDIA has an obligation to examine the affiliates of a company it put on its own no-sell list.",
+    "answer": "No opportunity to respond; his time had expired.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   },
+   "b": {
+    "qid": "senate-q106",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Accusation: you say you will comply now, but NVIDIA did not comply before.",
+    "answer": "NVIDIA has complied fully at all times with U.S. export control rules on its chips and technology; he adds that the government itself does not agree on AI policy.",
+    "a_quote": "We've complied with the U.S. export control rules associated with NVIDIA chips or technology fully at all times.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 85,
+   "q_similarity": 0.788,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q214",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "A CNBC report says NVIDIA chips helped train a Chinese satellite's AI that Iran then used to attack U.S. troops; how does that make him feel?",
+    "answer": "Terrible.",
+    "a_quote": "Terrible, sir.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 86,
+   "q_similarity": 0.787,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "dwarkesh-q053",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "U.S. labs use NVIDIA yet also adopt other accelerators; why would selling chips to China stop Chinese labs from switching to domestic chips too?",
+    "answer": "He rejects the 'loser premise' that NVIDIA would lose China anyway: its share is growing, and computing ecosystems such as x86 and ARM are sticky, unlike cars.",
+    "a_quote": "You're not talking to somebody who woke up a loser. And that loser attitude, that loser premise makes no sense to me.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q084",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Why did NVIDIA sell scarce chips to Megaspeed and its affiliates when American companies wanted the same chips?",
+    "answer": "America is a very large part of the world's computing market but not all of it; he was interrupted before saying more.",
+    "a_quote": "America represents a large, large part of the world's computing market it doesn't represent a hundred percent of the world's computing market",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 87,
+   "q_similarity": 0.787,
+   "nli_contradiction": 0.008,
+   "a": {
+    "qid": "dwarkesh-q053",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "U.S. labs use NVIDIA yet also adopt other accelerators; why would selling chips to China stop Chinese labs from switching to domestic chips too?",
+    "answer": "He rejects the 'loser premise' that NVIDIA would lose China anyway: its share is growing, and computing ecosystems such as x86 and ARM are sticky, unlike cars.",
+    "a_quote": "You're not talking to somebody who woke up a loser. And that loser attitude, that loser premise makes no sense to me.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 88,
+   "q_similarity": 0.787,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "dwarkesh-q063",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If NVIDIA chips are better, doesn't that mean more compute for China and therefore better Chinese models?",
+    "answer": "Yes, NVIDIA would send them compute, 'so what?': the U.S. gains technology leadership and developers on its stack, and restrictive policy already cost America its telecom industry.",
+    "a_quote": "And of course, we're going to send them compute. So what? So what? The fact of the matter is, we get the benefit.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q170",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Is there a meaningful capability difference between a Chinese company remotely accessing advanced NVIDIA chips in Singapore and physically possessing them?",
+    "answer": "Says there is largely no difference; remote access was a deliberate feature of the previous policy, not a loophole, and NVIDIA complied with that policy fully.",
+    "a_quote": "There's largely no difference. Remote access is not a loophole of the last policy, it's a feature of the last policy.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 89,
+   "q_similarity": 0.787,
+   "nli_contradiction": 0.012,
+   "a": {
+    "qid": "senate-q006",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "Statement: China lets you in, copies your technology, then replaces you, so giving it the most advanced chips is a colossal mistake.",
+    "answer": "No opportunity to respond; the chairman recognized the ranking member.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   },
+   "b": {
+    "qid": "senate-q122",
+    "video": "senate",
+    "questioner": "Sen. Bill Hagerty",
+    "question": "Statement: NVIDIA has significant key-man risk, the board owes shareholders a coherent succession plan, and there is a real governance issue.",
+    "answer": "No substantive response; he said only 'yes' to continuing the conversation later.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   }
+  },
+  {
+   "n": 90,
+   "q_similarity": 0.787,
+   "nli_contradiction": 0.197,
+   "a": {
+    "qid": "senate-q047",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Why was Megaspeed put on NVIDIA's no-sell list?",
+    "answer": "In one case Megaspeed would not let NVIDIA's visitors inspect boxed systems at a data center; NVIDIA still does not know why, and Teeter put the company on no-sell.",
+    "a_quote": "It was my understanding that we sent people to their data centers and in one particular case, they did not want us to investigate the boxes. We don't really know still why the reason, but whatever the reason, Tim put them on no-sell.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q084",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Why did NVIDIA sell scarce chips to Megaspeed and its affiliates when American companies wanted the same chips?",
+    "answer": "America is a very large part of the world's computing market but not all of it; he was interrupted before saying more.",
+    "a_quote": "America represents a large, large part of the world's computing market it doesn't represent a hundred percent of the world's computing market",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 91,
+   "q_similarity": 0.787,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q120",
+    "video": "senate",
+    "questioner": "Sen. Bill Hagerty",
+    "question": "What succession plan did NVIDIA's board have in place? I would give the board an F on corporate governance.",
+    "answer": "He would grade the board as recognizing that NVIDIA was built differently, which is why it achieves extraordinary results; he describes no succession plan.",
+    "a_quote": "I would give them a grade that is simply recognizing NVIDIA was built differently.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q196",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did NVIDIA's board ask for Huang's resignation?",
+    "answer": "No; says he resigned on his own, before the board meeting had even begun.",
+    "a_quote": "the board the board meeting hadn't had not even initiated before I resigned",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 92,
+   "q_similarity": 0.787,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q190",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "Was Huang at some point made aware that his own company had barred Megaspeed from buying chips?",
+    "answer": "Says it was not because of ownership; as far as he recalls Megaspeed was a Singaporean company with Singaporean owners.",
+    "a_quote": "Not because of ownership. They were, as far as I recall, Megaspeed was a Singaporean company with Singaporean owners.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q199",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Before sales stopped in June 2025, was Huang aware that Megaspeed was suspected of chip diversion?",
+    "answer": "Says he believes so; adds that when the issues were raised NVIDIA did site visits and that to this day it has no evidence of diversion.",
+    "a_quote": "I believe so I to this day I believe that when the issues were brought to our attention we did site visits and and I believe that even to this day we have no evidence what",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 93,
+   "q_similarity": 0.787,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q216",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "Having lectured and attacked senators over chip restrictions, is it Huang's position that there should be no restrictions on selling NVIDIA's best chips to China?",
+    "answer": "Disagrees; says America should get the most advanced chips first and in the greatest quantity, while older generations should be allowed to compete around the world.",
+    "a_quote": "I disagree sir I I believe the policy should be America should have the most advanced first and most",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q254",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "Would Huang accept having NVIDIA's most advanced chips reviewed by the Department of War, not Commerce, before any sale abroad, treating NVIDIA like a defense contractor?",
+    "answer": "Gives no view; says he would support and fully comply with whatever policy is set.",
+    "a_quote": "Sir, I would support and fully comply with whatever policy...",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 94,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.071,
+   "a": {
+    "qid": "dwarkesh-q020",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "With all its cash, why doesn't NVIDIA become a cloud or hyperscaler itself and rent out compute?",
+    "answer": "NVIDIA's philosophy is to do as much as needed and as little as possible: it builds what nobody else would, and the world already has plenty of clouds.",
+    "a_quote": "However, the world has lots of clouds. If I didn't do it, somebody show up. And so following the recipe, the philosophy of doing as much as needed, but as little as possible, as little as possible, that philosophy exists in our company today.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q258",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "NVIDIA's customers build the data centers; can't NVIDIA hold them to a no-tax-incentive condition?",
+    "answer": "Says he is not in a position to dictate terms to companies two layers down; the senator counters that NVIDIA can simply decline to sell to them.",
+    "a_quote": "I'm not in a place to tell somebody",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 95,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "dwarkesh-q026",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If China had the AI chips to train and mass-deploy a model like Claude Mythos, with its cyber-offensive capabilities, wouldn't that threaten American companies and national security?",
+    "answer": "He says Mythos was trained on mundane compute already abundant in China, which has chips, energy and researchers; the safer path is dialogue and keeping open-source developers on the American stack.",
+    "a_quote": "mythos was was uh trained on fairly mundane capacity and a fairly mundane amount of it um by an extraordinary company and so the amount of capacity and the type of compute that's it was trained on is abundantly available in china",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q105",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Do you believe American AI technology needs to be kept out of China for national security reasons?",
+    "answer": "He holds different views on that policy, but NVIDIA will comply fully with whatever policy the United States decides.",
+    "a_quote": "I have different views on that policy, ma'am, Senator. But whatever policy the United States decides, we will comply with it fully.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 96,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "senate-q004",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "Did you direct NVIDIA's general counsel to call the Commerce undersecretary about Singapore's detention of Alice Huang, or know of the call beforehand?",
+    "answer": "Alice Huang called him when she was detained; he called his general counsel to ask what he knew, believes the counsel then contacted Commerce, and does not recall what followed.",
+    "a_quote": "She called me to ask me whether I knew anything about it. I called my GC to ask him whether he knew anything about it. I believe that he did contact Commerce Department and asked them, but after that, I don't recall exactly what happened.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q279",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Has the Justice Department contacted Huang or NVIDIA?",
+    "answer": "Says NVIDIA is in communications with the Justice Department; he does not know what preservation requirements it has made of the company and knows of none made of him personally.",
+    "a_quote": "No, we're in communications with the DOJ. I don't know what requirements they have made to us about preservation. They've not made any that I know of to me.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 97,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.003,
+   "a": {
+    "qid": "senate-q009",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Was your Bloomberg claim that you studied all Megaspeed deployments and counted every chip a lie? If true, how many chips did Megaspeed get and which went to China?",
+    "answer": "It was not a lie; it is his belief that Megaspeed had not diverted chips to China. He gives no chip numbers.",
+    "a_quote": "It was not a lie. it is my belief that Megaspeed had not diverted chips to China.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q042",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "When were you first aware that Megaspeed may have been diverting advanced chips to China?",
+    "answer": "He would be guessing, but around 2025, during the investigations.",
+    "a_quote": "I would be guessing, sir, but it would be around 2025 timeframe during all of those investigations.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 98,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.983,
+   "a": {
+    "qid": "senate-q015",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "On its export license applications, did NVIDIA tell the Commerce Department that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "NVIDIA said it is unlikely the Chinese military would depend on American technology, just as the American military would not rely on Chinese technology.",
+    "a_quote": "We said that it is unlikely that the Chinese military would depend on American technology, just as American military would not rely on Chinese technology.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 99,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.997,
+   "a": {
+    "qid": "senate-q026",
+    "video": "senate",
+    "questioner": "Sen. Jack Reed",
+    "question": "Accusation: you certified NVIDIA's annual report as free of material misstatements or omissions although it said nothing about your ongoing affairs, which were material to shareholders.",
+    "answer": "No opportunity to respond; this was part of Reed's opening list of charges.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   },
+   "b": {
+    "qid": "senate-q112",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Accusation: you were cleared so NVIDIA chips would not reach the wrong hands, yet you do not take that risk or your clearance obligations seriously.",
+    "answer": "No opportunity to respond; she continued into the Megaspeed timeline.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   }
+  },
+  {
+   "n": 100,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.99,
+   "a": {
+    "qid": "senate-q028",
+    "video": "senate",
+    "questioner": "Sen. Jack Reed",
+    "question": "NVIDIA's spokesman told the New York Times on October 29 that your interactions with Alice Huang were 'not unusual or unexpected'; was that true?",
+    "answer": "He says he did not tell the spokesman that he had sex with Alice Huang.",
+    "a_quote": "I did not share that I had sex with Alice.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q270",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Alice Huang reportedly approached NVIDIA about employment; was that before, during or after her relationship with Huang?",
+    "answer": "After the relationship; says he himself told general counsel Tim Teeter about it.",
+    "a_quote": "It was after. In fact, I told Tim Teeter about that.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 101,
+   "q_similarity": 0.786,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q041",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "What did you understand in May 2025 to be the reason Commerce investigators wanted NVIDIA's Megaspeed sales records?",
+    "answer": "He recalls it concerned the same question as NVIDIA's own investigation, whether Megaspeed diverted chips; NVIDIA's site visits in Malaysia found no evidence substantiating the claims.",
+    "a_quote": "My recollection would be that the investigation would be related to our own investigation, which is whether Megaspeed conducted chip diversion.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q115",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Accusation: NVIDIA knew of the Commerce investigation and blocked Megaspeed in 2025, yet your relationship with its CEO ran from late 2024 into early 2026.",
+    "answer": "No opportunity to respond; she continued her statement.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   }
+  },
+  {
+   "n": 102,
+   "q_similarity": 0.786,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q183",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "Did the lawyers who advised him on government disclosure also tell him not to disclose the affair to NVIDIA's board?",
+    "answer": "Says they did not tell him not to disclose; they advised disclosure was unnecessary, and that the clearance forms, which he does not recall filling out himself, were completed appropriately.",
+    "a_quote": "They did not advise that. They advised that it was unnecessary for me to do so.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q232",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Is he saying he is unfamiliar with a publicly known SEC matter over disclosure of NVIDIA's business?",
+    "answer": "Says he is not claiming to be unfamiliar with it; he simply does not remember at this moment, because a lot has happened at NVIDIA.",
+    "a_quote": "I just don't recall. A lot of things have happened at NVIDIA over the... I just don't remember at this moment.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 103,
+   "q_similarity": 0.785,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q004",
+    "video": "senate",
+    "questioner": "Sen. Tim Scott",
+    "question": "Did you direct NVIDIA's general counsel to call the Commerce undersecretary about Singapore's detention of Alice Huang, or know of the call beforehand?",
+    "answer": "Alice Huang called him when she was detained; he called his general counsel to ask what he knew, believes the counsel then contacted Commerce, and does not recall what followed.",
+    "a_quote": "She called me to ask me whether I knew anything about it. I called my GC to ask him whether he knew anything about it. I believe that he did contact Commerce Department and asked them, but after that, I don't recall exactly what happened.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 104,
+   "q_similarity": 0.785,
+   "nli_contradiction": 0.093,
+   "a": {
+    "qid": "senate-q015",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "On its export license applications, did NVIDIA tell the Commerce Department that China's military has no motive or reason to rely on diverted chips?",
+    "answer": "NVIDIA said it is unlikely the Chinese military would depend on American technology, just as the American military would not rely on Chinese technology.",
+    "a_quote": "We said that it is unlikely that the Chinese military would depend on American technology, just as American military would not rely on Chinese technology.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 105,
+   "q_similarity": 0.785,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q047",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Why was Megaspeed put on NVIDIA's no-sell list?",
+    "answer": "In one case Megaspeed would not let NVIDIA's visitors inspect boxed systems at a data center; NVIDIA still does not know why, and Teeter put the company on no-sell.",
+    "a_quote": "It was my understanding that we sent people to their data centers and in one particular case, they did not want us to investigate the boxes. We don't really know still why the reason, but whatever the reason, Tim put them on no-sell.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q197",
+    "video": "senate",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "On Monday he could not recall why NVIDIA stopped selling to Megaspeed, but today he says it was because Megaspeed would not open a box for inspection; is that accurate?",
+    "answer": "Confirms it, saying he learned the reason recently.",
+    "a_quote": "I learned that recently, sir.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 106,
+   "q_similarity": 0.785,
+   "nli_contradiction": 0.014,
+   "a": {
+    "qid": "senate-q099",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have NVIDIA's security staff vet Alice Huang?",
+    "answer": "He does not know whether anybody vetted her.",
+    "a_quote": "I don't know if anybody vetted her, sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q192",
+    "video": "senate",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "When did Huang talk to Alice Huang about why NVIDIA had banned her company?",
+    "answer": "Answers a different question: he does not recall when he was told Megaspeed had been put on stop-ship. Whether he discussed it with her is left unanswered.",
+    "a_quote": "I don't recall when I was told that the company was put on stock ship.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 107,
+   "q_similarity": 0.784,
+   "nli_contradiction": 0.01,
+   "a": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q147",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Was NVIDIA concerned that Alibaba was a customer of Megaspeed?",
+    "answer": "No; NVIDIA was delighted that Megaspeed had a substantial customer able to support its offtake.",
+    "a_quote": "No we were actually delighted that they had a substantial customer that could support their offtake.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 108,
+   "q_similarity": 0.784,
+   "nli_contradiction": 0.004,
+   "a": {
+    "qid": "senate-q045",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "Were you told around June 2025 that Megaspeed would no longer be receiving NVIDIA chips?",
+    "answer": "He learned sometime afterwards and does not recall when.",
+    "a_quote": "I learned sometimes after. I don't remember. I don't recall when I learned.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q145",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "What vetting did NVIDIA do before making Megaspeed a cloud partner in November 2023?",
+    "answer": "Reframes Megaspeed as a customer of NVIDIA's customers (the computer makers), and says NVIDIA is increasingly vetting its customers' customers.",
+    "a_quote": "Well, first of all, Megaspeed is a customer of a customer of ours. We know our customers, which are computer makers. Increasingly, we are vetting also our customers' customers.",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 109,
+   "q_similarity": 0.784,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q250",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Could NVIDIA be selling abroad to create scarcity in the United States and so charge higher prices at home?",
+    "answer": "Says no, the reverse: U.S. customers are served first, and selling surplus supply abroad raises volume and lowers amortized cost for American buyers, while creating jobs and manufacturing.",
+    "a_quote": "It's not plausible, sir. It's actually the backwards.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 110,
+   "q_similarity": 0.784,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q210",
+    "video": "senate",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "So he does not know whether Commerce ever advised NVIDIA to suspend Megaspeed sales or raised concerns about diversion?",
+    "answer": "After objecting to assumptions in the question, says he does not recall and does not know whether Commerce asked NVIDIA to stop.",
+    "a_quote": "I don't recall. I don't know whether or not commerce had asked us to shut.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q232",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Is he saying he is unfamiliar with a publicly known SEC matter over disclosure of NVIDIA's business?",
+    "answer": "Says he is not claiming to be unfamiliar with it; he simply does not remember at this moment, because a lot has happened at NVIDIA.",
+    "a_quote": "I just don't recall. A lot of things have happened at NVIDIA over the... I just don't remember at this moment.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 111,
+   "q_similarity": 0.784,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q231",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can Huang confirm that NVIDIA settled with the SEC in 2022 over inadequate disclosures?",
+    "answer": "Says he does not recall.",
+    "a_quote": "I don't recall.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q280",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "So the Justice Department has not questioned Huang personally, but has asked NVIDIA for information?",
+    "answer": "Neither confirms nor denies a request for information; says NVIDIA has conversations with the Justice Department and with the SEC.",
+    "a_quote": "We have conversations with the DOJ. We have conversations with the SEC.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 112,
+   "q_similarity": 0.783,
+   "nli_contradiction": 0.586,
+   "a": {
+    "qid": "lex-q049",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "Given all the suffering involved in building NVIDIA, has he hit psychological low points?",
+    "answer": "Yes, 'all the time'. He copes by decomposing the problem, sharing the worry with others quickly, deliberately forgetting, being tough on himself and moving to the next opportunity.",
+    "a_quote": "But part of it is just forgetting. A lot of it is you've got to be tough on yourself. Come on, stop crying about it.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q266",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "With hindsight, were NVIDIA's systems adequate, or was his confidence badly overstated given the holes now visible?",
+    "answer": "Does not say whether his confidence was overstated; says a chip company can know its direct customers very well, while knowing customers' customers is harder.",
+    "a_quote": "I believe knowing our customers for a chip company is something we can do very well.",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 113,
+   "q_similarity": 0.783,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "dwarkesh-q063",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If NVIDIA chips are better, doesn't that mean more compute for China and therefore better Chinese models?",
+    "answer": "Yes, NVIDIA would send them compute, 'so what?': the U.S. gains technology leadership and developers on its stack, and restrictive policy already cost America its telecom industry.",
+    "a_quote": "And of course, we're going to send them compute. So what? So what? The fact of the matter is, we get the benefit.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 114,
+   "q_similarity": 0.783,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "dwarkesh-q063",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If NVIDIA chips are better, doesn't that mean more compute for China and therefore better Chinese models?",
+    "answer": "Yes, NVIDIA would send them compute, 'so what?': the U.S. gains technology leadership and developers on its stack, and restrictive policy already cost America its telecom industry.",
+    "a_quote": "And of course, we're going to send them compute. So what? So what? The fact of the matter is, we get the benefit.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 115,
+   "q_similarity": 0.783,
+   "nli_contradiction": 0.084,
+   "a": {
+    "qid": "dwarkesh-q068",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "For China's stack to become the export standard, wouldn't its 7-nanometer chips have to beat NVIDIA's 1.6-nanometer chips even on Chinese models?",
+    "answer": "Process node is a small part of performance, he says: Blackwell's 50x over Hopper came mostly from architecture, and networking and energy matter too.",
+    "a_quote": "Between Hopper and Blackwell, from the transistors themselves, call it 75%. It was three years apart. 75%. Blackwell is 50 times Hopper. My point is, architecture matters.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 116,
+   "q_similarity": 0.783,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q161",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Yes or no: should NVIDIA's products be able to be sold to China or China-affiliated entities?",
+    "answer": "Says previous-generation technologies should be able to compete around the world; does not say yes or no.",
+    "a_quote": "i believe that previous generation technologies previous generation technologies should be able to compete around the world so that american technology",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 117,
+   "q_similarity": 0.783,
+   "nli_contradiction": 0.488,
+   "a": {
+    "qid": "senate-q052",
+    "video": "senate",
+    "questioner": "Sen. Mark Warner",
+    "question": "Today's statement drops the House-testimony line that NVIDIA complied with all U.S. export controls; do you now acknowledge that NVIDIA violated those laws?",
+    "answer": "No.",
+    "a_quote": "No, sir.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q088",
+    "video": "senate",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Statement: NVIDIA has an obligation to examine the affiliates of a company it put on its own no-sell list.",
+    "answer": "No opportunity to respond; his time had expired.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   }
+  },
+  {
+   "n": 118,
+   "q_similarity": 0.783,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q115",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Accusation: NVIDIA knew of the Commerce investigation and blocked Megaspeed in 2025, yet your relationship with its CEO ran from late 2024 into early 2026.",
+    "answer": "No opportunity to respond; she continued her statement.",
+    "a_quote": "",
+    "a_responsiveness": "none"
+   },
+   "b": {
+    "qid": "senate-q284",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "So NVIDIA is part of an ongoing investigation?",
+    "answer": "Pulls back: says no, NVIDIA is the one conducting an investigation.",
+    "a_quote": "No, NVIDIA is conducting. NVIDIA is conducting.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 119,
+   "q_similarity": 0.782,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "dwarkesh-q038",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If Chinese companies build the next Mythos first and find the vulnerabilities in American software, how is it good that they did so on NVIDIA hardware?",
+    "answer": "He concedes it is not good and says it should not be allowed to happen, without saying how selling chips to China prevents it.",
+    "a_quote": "It's not good. Right. It's not good. So let's not let it happen.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 120,
+   "q_similarity": 0.782,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q052",
+    "video": "senate",
+    "questioner": "Sen. Mark Warner",
+    "question": "Today's statement drops the House-testimony line that NVIDIA complied with all U.S. export controls; do you now acknowledge that NVIDIA violated those laws?",
+    "answer": "No.",
+    "a_quote": "No, sir.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q106",
+    "video": "senate",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "Accusation: you say you will comply now, but NVIDIA did not comply before.",
+    "answer": "NVIDIA has complied fully at all times with U.S. export control rules on its chips and technology; he adds that the government itself does not agree on AI policy.",
+    "a_quote": "We've complied with the U.S. export control rules associated with NVIDIA chips or technology fully at all times.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 121,
+   "q_similarity": 0.782,
+   "nli_contradiction": 0.996,
+   "a": {
+    "qid": "senate-q215",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "How did NVIDIA chips come to train a Chinese satellite AI used against U.S. forces?",
+    "answer": "Says he does not know; it depends which chips were used, older chips are available worldwide, and he will look into it and report back.",
+    "a_quote": "I don't know. It just depends on what chips are used. NVIDIA has been shipping chips for a very long time. It is possible that old chips are used in certain circumstances.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q243",
+    "video": "senate",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Do NVIDIA chip sales to China help or harm the United States in winning the military race?",
+    "answer": "Implies helpful: more worldwide sales generate more tax revenue, which funds the U.S. military.",
+    "a_quote": "The more sales we have around the world, the more tax revenues we will generate, which will fund more military, which will create more funding to advance our military race.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 122,
+   "q_similarity": 0.782,
+   "nli_contradiction": 0.924,
+   "a": {
+    "qid": "senate-q232",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Is he saying he is unfamiliar with a publicly known SEC matter over disclosure of NVIDIA's business?",
+    "answer": "Says he is not claiming to be unfamiliar with it; he simply does not remember at this moment, because a lot has happened at NVIDIA.",
+    "a_quote": "I just don't recall. A lot of things have happened at NVIDIA over the... I just don't remember at this moment.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 123,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.009,
+   "a": {
+    "qid": "jre-q057",
+    "video": "jre",
+    "questioner": "Joe Rogan",
+    "question": "Does that constant insecurity fuel Huang and explain NVIDIA's success?",
+    "answer": "Huang says his drive not to fail is greater than his drive to succeed.",
+    "a_quote": "I have a greater drive from not wanting to fail than the drive of wanting to succeed.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 124,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "jre-q059",
+    "video": "jre",
+    "questioner": "Joe Rogan",
+    "question": "Is fear of failure why Huang stays humble despite NVIDIA's spectacular success?",
+    "answer": "Huang agrees he wakes every morning afraid of failing and says that is why he works seven days a week, every waking moment.",
+    "a_quote": "That's what I work. That's why I work seven days a week. Every moment I'm awake.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q253",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "Why should the American people have confidence in Huang and in NVIDIA?",
+    "answer": "Says the painful lessons have made him a better CEO who will take NVIDIA to new heights, and a better partner to the U.S. government on national security.",
+    "a_quote": "I'm a better CEO going forward than I was before. I will take the company to new heights.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 125,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.991,
+   "a": {
+    "qid": "jre-q073",
+    "video": "jre",
+    "questioner": "Joe Rogan",
+    "question": "Is it surreal to be where he is now, given how often NVIDIA could have fallen apart and his humble beginnings?",
+    "answer": "Huang says this is a great country and he is an immigrant, and tells how his parents sent him and his brother from Thailand to the United States after a coup.",
+    "a_quote": "And all of a sudden, one day, there were tanks and soldiers in the streets. And my parents thought, you know, probably isn't safe for the kids to be here.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "lex-q050",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "He once said he would not have started NVIDIA had he known how hard it would be - isn't that true of everything worth doing?",
+    "answer": "Exactly: a child's mindset - 'how hard can it be?' - is a superpower. Do not simulate the setbacks in advance; then rely on grit and forgetting when they come.",
+    "a_quote": "there's a incredible superpower of being, being, being a, have the mind of a child.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 126,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.05,
+   "a": {
+    "qid": "lex-q014",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does NVIDIA anticipate where AI innovation will go, given hardware cannot pivot quickly?",
+    "answer": "Through its own basic and applied research and models, by working with every AI company to sense their challenges, and by keeping CUDA flexible enough to adapt.",
+    "a_quote": "We're also the only AI company in the world that works with literally every AI company in the world. And to the extent that we can, we try to get a sense of what are the challenges that people are experiencing.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q001",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If NVIDIA only designs chips that others manufacture, and AI is commoditizing software, will NVIDIA itself be commoditized?",
+    "answer": "No. Turning electrons into ever more valuable tokens takes science and engineering that are far from fully understood, so he doubts it can be commoditized.",
+    "a_quote": "the transformation of electrons to tokens and making those tokens more valuable over time, I think that that's hard to completely commoditize.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 127,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.999,
+   "a": {
+    "qid": "lex-q014",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does NVIDIA anticipate where AI innovation will go, given hardware cannot pivot quickly?",
+    "answer": "Through its own basic and applied research and models, by working with every AI company to sense their challenges, and by keeping CUDA flexible enough to adapt.",
+    "a_quote": "We're also the only AI company in the world that works with literally every AI company in the world. And to the extent that we can, we try to get a sense of what are the challenges that people are experiencing.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "dwarkesh-q069",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "With leading-edge capacity constrained, could NVIDIA build chips on spare 7-nanometer capacity using today's architectural know-how before 2030?",
+    "answer": "Not necessary, and going backward would cost unaffordable R&D; but if capacity could never grow again he would use 7 nanometer in a heartbeat.",
+    "a_quote": "When you run out of capacity to easily go back to another node, that's a level of R&D that no one could afford. We could afford to lean forward. I don't think we could afford to go back.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 128,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.003,
+   "a": {
+    "qid": "dwarkesh-q068",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "For China's stack to become the export standard, wouldn't its 7-nanometer chips have to beat NVIDIA's 1.6-nanometer chips even on Chinese models?",
+    "answer": "Process node is a small part of performance, he says: Blackwell's 50x over Hopper came mostly from architecture, and networking and energy matter too.",
+    "a_quote": "Between Hopper and Blackwell, from the transistors themselves, call it 75%. It was three years apart. 75%. Blackwell is 50 times Hopper. My point is, architecture matters.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q021",
+    "video": "senate",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred NVIDIA chips into China?",
+    "answer": "NVIDIA did site visits and an investigation and found no evidence that the concerns were substantiated.",
+    "a_quote": "We have done site visits and we did investigation and we have found no evidence that the concerns were substantiated.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 129,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.062,
+   "a": {
+    "qid": "senate-q139",
+    "video": "senate",
+    "questioner": "Sen. Cynthia Lummis",
+    "question": "How can Huang assure shareholders and the public that NVIDIA is protecting information whose escape would harm U.S. interests?",
+    "answer": "Offers no specific assurance; says his perception of NVIDIA as a startup has had to evolve and that he would welcome returning to report on the changes made.",
+    "a_quote": "My own perception of myself and NVIDIA as a startup company has needed to evolve. In the last several years, I've come to deeply internalize our position in geopolitics.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q231",
+    "video": "senate",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can Huang confirm that NVIDIA settled with the SEC in 2022 over inadequate disclosures?",
+    "answer": "Says he does not recall.",
+    "a_quote": "I don't recall.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 130,
+   "q_similarity": 0.781,
+   "nli_contradiction": 0.037,
+   "a": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q214",
+    "video": "senate",
+    "questioner": "Sen. Jim Banks",
+    "question": "A CNBC report says NVIDIA chips helped train a Chinese satellite's AI that Iran then used to attack U.S. troops; how does that make him feel?",
+    "answer": "Terrible.",
+    "a_quote": "Terrible, sir.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 131,
+   "q_similarity": 0.78,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "dwarkesh-q047",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "If China is stuck at 7 nanometers but has abundant energy, doesn't every additional chip NVIDIA sells give it more compute for training and inference?",
+    "answer": "He says Patel speaks in absolutes; the U.S. has a hundred times more compute than anywhere else, and NVIDIA gives U.S. labs first access and even invests in them.",
+    "a_quote": "i i just think you you speak in absolutes um i think the united states ought to be ahead the amount of compute in united states is a hundred times more than anywhere else in the world.",
+    "a_responsiveness": "deflect"
+   },
+   "b": {
+    "qid": "senate-q150",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely that NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "answer": "Does not give a likelihood; says it is nearly impossible for a chip company to know several layers down the supply chain, but any instance found would be reported.",
+    "a_quote": "It is nearly impossible for a chip company several several layers down the supply chain however if we were to find of some instance we would report it to",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 132,
+   "q_similarity": 0.78,
+   "nli_contradiction": 0.0,
+   "a": {
+    "qid": "senate-q049",
+    "video": "senate",
+    "questioner": "Sen. Mike Rounds",
+    "question": "When did NVIDIA tell BIS or Commerce about the concerns that made it stop selling to Megaspeed, given Commerce did not list the company for about 18 months?",
+    "answer": "He does not know the details.",
+    "a_quote": "I don't know the details of that sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q210",
+    "video": "senate",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "So he does not know whether Commerce ever advised NVIDIA to suspend Megaspeed sales or raised concerns about diversion?",
+    "answer": "After objecting to assumptions in the question, says he does not recall and does not know whether Commerce asked NVIDIA to stop.",
+    "a_quote": "I don't recall. I don't know whether or not commerce had asked us to shut.",
+    "a_responsiveness": "no_recall"
+   }
+  },
+  {
+   "n": 133,
+   "q_similarity": 0.78,
+   "nli_contradiction": 0.008,
+   "a": {
+    "qid": "senate-q099",
+    "video": "senate",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you have NVIDIA's security staff vet Alice Huang?",
+    "answer": "He does not know whether anybody vetted her.",
+    "a_quote": "I don't know if anybody vetted her, sir.",
+    "a_responsiveness": "no_recall"
+   },
+   "b": {
+    "qid": "senate-q279",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Has the Justice Department contacted Huang or NVIDIA?",
+    "answer": "Says NVIDIA is in communications with the Justice Department; he does not know what preservation requirements it has made of the company and knows of none made of him personally.",
+    "a_quote": "No, we're in communications with the DOJ. I don't know what requirements they have made to us about preservation. They've not made any that I know of to me.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 134,
+   "q_similarity": 0.78,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q135",
+    "video": "senate",
+    "questioner": "Sen. Cynthia Lummis",
+    "question": "Do NVIDIA and Huang personally have CIA- or NSA-grade security controls to protect proprietary data that the Chinese Communist Party wants?",
+    "answer": "Does not claim that level of security; says he should have been more careful as NVIDIA moved from a video-game chip company to the center of geopolitics, and has elevated the chief security officer to report to him.",
+    "a_quote": "I have to take it more seriously and I should have been more careful. It is the reason why I have elevated the chief security officer to report directly to me.",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "senate-q278",
+    "video": "senate",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Is Huang aware of anyone at NVIDIA being questioned by federal authorities?",
+    "answer": "Says he does not believe so, then seconds later volunteers that NVIDIA has had questions from the Justice Department.",
+    "a_quote": "I don't believe so.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 135,
+   "q_similarity": 0.778,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "lex-q034",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "What is his vision for open-source AI, given Chinese companies like DeepSeek are pushing it and NVIDIA released Nemotron 3?",
+    "answer": "Three reasons: building models informs NVIDIA's co-design; proprietary products are right, but open models are necessary for AI to reach every industry and country; and non-language AI (biology, physics) needs someone to advance it.",
+    "a_quote": "Second, I think we rightfully recognize that on the one hand, we want world-class models as products, and they should be proprietary. On the other hand, we also want AI to diffuse into every industry and every country, every researcher, every student.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q144",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "Can Huang say for certain whether NVIDIA chips were used by Chinese developers such as DeepSeek for distillation and model training?",
+    "answer": "Does not address DeepSeek or distillation; says NVIDIA chips are used worldwide, including by Chinese companies.",
+    "a_quote": "NVIDIA's chips are used across the world, and some of it is used by Chinese companies as well.",
+    "a_responsiveness": "partial"
+   }
+  },
+  {
+   "n": 136,
+   "q_similarity": 0.778,
+   "nli_contradiction": 0.998,
+   "a": {
+    "qid": "lex-q040",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does the CUDA install-base moat evolve with AI factories, and will NVIDIA's future be all about the AI factory?",
+    "answer": "The unit of computing went from GPU to computer to cluster to whole AI factory; his mental model of the product is now a gigawatt-scale facility. He does not address how the moat evolves.",
+    "a_quote": "my mental model is this giant gigawatt thing that has power generations connected to the grid it's got cooling systems and networking of incredible monstrosity",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "dwarkesh-q012",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Do CUDA's ecosystem advantages matter to the big customers who can build their own software stack and who make up most of NVIDIA's revenue?",
+    "answer": "Yes: NVIDIA assigns many engineers to AI labs because its accelerators are hard to push to the limit, and its tuning often speeds their models by 50% to 3x.",
+    "a_quote": "The number of engineers we have assigned to these AI labs is insane. Working with them, optimizing their stack. And the reason for that is because nobody knows our architecture better than we do.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 137,
+   "q_similarity": 0.778,
+   "nli_contradiction": 0.001,
+   "a": {
+    "qid": "senate-q152",
+    "video": "senate",
+    "questioner": "Sen. Andy Kim",
+    "question": "If knowing end users is nearly impossible, can NVIDIA actually comply with the new rule?",
+    "answer": "Says identifying end users several layers down remains difficult; the new rule is a good step but not sufficient, and chip location monitoring plus two-way information sharing with government are needed.",
+    "a_quote": "However, knowing the end users of an end user of an end user, it continues to be difficult. This new policy is a step in the right direction, but we're going to need more than that. We're going to need new technologies to monitor the location of the chips.",
+    "a_responsiveness": "direct"
+   },
+   "b": {
+    "qid": "senate-q265",
+    "video": "senate",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Doesn't NVIDIA have a due-care obligation, even before the new rule, to ensure its customers' customers are not on the entity list?",
+    "answer": "Agrees that the responsibility existed, and points out that Alibaba is not on the entity list.",
+    "a_quote": "That's correct. And, for example, Alibaba is not on the entity list.",
+    "a_responsiveness": "direct"
+   }
+  },
+  {
+   "n": 138,
+   "q_similarity": 0.778,
+   "nli_contradiction": 1.0,
+   "a": {
+    "qid": "senate-q160",
+    "video": "senate",
+    "questioner": "Sen. Katie Britt",
+    "question": "Setting policy aside, what does Huang himself believe, and has he been advocating to sell NVIDIA products to China?",
+    "answer": "Begins to restate that America should get the most advanced chips first; is cut off before reaching China.",
+    "a_quote": "I've been very clear about what I've been advocating, and I advocated it again today, that first of all, America should have the most advanced first...",
+    "a_responsiveness": "cut_off"
+   },
+   "b": {
+    "qid": "senate-q254",
+    "video": "senate",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "Would Huang accept having NVIDIA's most advanced chips reviewed by the Department of War, not Commerce, before any sale abroad, treating NVIDIA like a defense contractor?",
+    "answer": "Gives no view; says he would support and fully comply with whatever policy is set.",
+    "a_quote": "Sir, I would support and fully comply with whatever policy...",
+    "a_responsiveness": "deflect"
+   }
+  },
+  {
+   "n": 139,
+   "q_similarity": 0.777,
+   "nli_contradiction": 0.923,
+   "a": {
+    "qid": "lex-q040",
+    "video": "lex",
+    "questioner": "Lex Fridman",
+    "question": "How does the CUDA install-base moat evolve with AI factories, and will NVIDIA's future be all about the AI factory?",
+    "answer": "The unit of computing went from GPU to computer to cluster to whole AI factory; his mental model of the product is now a gigawatt-scale facility. He does not address how the moat evolves.",
+    "a_quote": "my mental model is this giant gigawatt thing that has power generations connected to the grid it's got cooling systems and networking of incredible monstrosity",
+    "a_responsiveness": "partial"
+   },
+   "b": {
+    "qid": "dwarkesh-q065",
+    "video": "dwarkesh",
+    "questioner": "Dwarkesh Patel",
+    "question": "Couldn't NVIDIA's own CUDA and kernel engineers optimize Chinese open models for NVIDIA hardware anyway?",
+    "answer": "He says AI is more than kernel optimization.",
+    "a_quote": "AI is more than kernel optimization, as you know.",
+    "a_responsiveness": "partial"
+   }
+  }
+ ]
+}

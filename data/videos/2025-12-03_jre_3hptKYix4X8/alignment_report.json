@@ -1,0 +1,22 @@
+{
+ "statements": {
+  "extracted": 130,
+  "verified": 130,
+  "dropped": []
+ },
+ "qa": {
+  "extracted": 81,
+  "q_verified": 81,
+  "a_verified": 81,
+  "issues": [
+   {
+    "q_pid": "jre-0092",
+    "why": "question span is attributed to Jensen Huang by the voice labels"
+   },
+   {
+    "q_pid": "jre-0135",
+    "why": "question span is attributed to Jensen Huang by the voice labels"
+   }
+  ]
+ }
+}

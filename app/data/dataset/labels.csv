@@ -1,0 +1,91 @@
+field,used_in,value,definition,rows_with_this_value
+statement.type,statements.type,position,"A stance on what should be done, or on what is right for a company, a market or a policy.",191
+statement.type,statements.type,factual_claim,"An assertion of fact about events, the company or the world.",186
+statement.type,statements.type,prediction,A claim about what will happen.,48
+statement.type,statements.type,commitment,A promise or undertaking about future conduct.,19
+statement.type,statements.type,value,A moral or values claim.,21
+statement.type,statements.type,denial,He denies an allegation or a premise put to him.,43
+statement.type,statements.type,admission,He concedes something that cuts against him or NVIDIA.,71
+statement.type,statements.type,non_answer,"A substantive non-answer, such as “I don’t recall”.",38
+statement.type,statements.type,self_description,"A statement about himself: habits, motives, history.",64
+statement.type,statements.type,promotion,"Product or sales talk that carries a strategic, market-size, competitive or policy claim.",23
+statement.domain,statements.domain,policy,Government policy and regulation.,68
+statement.domain,statements.domain,company,"NVIDIA as a business: strategy, customers, operations.",282
+statement.domain,statements.domain,moral,"Right and wrong, duty, values.",14
+statement.domain,statements.domain,personal,"His own life, habits and history.",55
+statement.domain,statements.domain,technology,How the technology works and where it is going.,92
+statement.domain,statements.domain,economy,"Markets, jobs, growth.",58
+statement.domain,statements.domain,geopolitics,"Relations between countries, above all the U.S. and China.",51
+statement.domain,statements.domain,conduct,"His or NVIDIA’s conduct under scrutiny: compliance, disclosure, relationships.",84
+statement.certainty,statements.certainty,absolute,"Stated flatly, with no qualification.",278
+statement.certainty,statements.certainty,confident,"Stated firmly, with ordinary qualification.",329
+statement.certainty,statements.certainty,hedged,"Qualified: “I think”, “to my knowledge”, “probably”.",72
+statement.certainty,statements.certainty,uncertain,He says he is not sure or does not know.,25
+statement.self_interest,statements.self_interest,aligned,The position serves NVIDIA’s commercial interest or his own.,410
+statement.self_interest,statements.self_interest,neutral,Unrelated to those interests.,239
+statement.self_interest,statements.self_interest,against,The position cuts against NVIDIA’s interest or his own.,55
+statement.grade,statements.grade,A,Corroborated: consistency score 86–100. Independently repeated elsewhere and not contradicted.,98
+statement.grade,statements.grade,B,Consistent: 66–85. Nothing in the record contradicts it.,540
+statement.grade,statements.grade,C,In tension: 48–65. Pulls against something else he said.,61
+statement.grade,statements.grade,D,Heavily contested: 30–47. Several or serious conflicts with other statements.,4
+statement.grade,statements.grade,F,Contradicted: below 30. Cannot stand alongside another statement of his.,1
+statement.sworn_ledger,statements.sworn_ledger,contradicts_prior,Contradicts or reverses something he said earlier,
+statement.sworn_ledger,statements.sworn_ledger,conflict_within,Contradicts or reverses other testimony the same day,2
+statement.sworn_ledger,statements.sworn_ledger,shifted_prior,"Shifted from, or in tension with, an earlier statement",19
+statement.sworn_ledger,statements.sworn_ledger,tension_within,In tension with other testimony the same day,47
+statement.sworn_ledger,statements.sworn_ledger,matches_prior,Matches what he said before,19
+statement.sworn_ledger,statements.sworn_ledger,no_prior,Nothing earlier to compare it with,124
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",contradiction,"Both cannot be true, or cannot both be sincerely held, and timing does not explain it.",
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",reversal,The later statement takes the opposite position to the earlier one.,
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",shift,"Not opposite, but materially different over time or between audiences.",3
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",tension,They pull against each other but can be reconciled on a charitable reading.,36
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",refinement,The later statement narrows or clarifies the earlier one consistently.,17
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",consistent,"The same position restated, or mutually supporting.",209
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",support,An independent restatement that corroborates (used in scoring).,
+relation,"statement_pairs.relation, statement_relations.relation, conflicts.kind",unrelated,Different subjects that only look similar. The pair is noise.,523
+severity,"statement_pairs.severity, statement_relations.severity, conflicts.severity",3,"Material to a policy, legal or investment judgment and hard to reconcile.",
+severity,"statement_pairs.severity, statement_relations.severity, conflicts.severity",2,"Clear, but narrower or partly explicable.",
+severity,"statement_pairs.severity, statement_relations.severity, conflicts.severity",1,Minor or mostly rhetorical.,
+conflict.scope,conflicts.scope,hearing,Both statements were made in the sworn hearing.,
+conflict.scope,conflicts.scope,within,Both statements were made in the same earlier appearance.,
+conflict.scope,conflicts.scope,cross,The statements come from different appearances.,
+question.q_type,questions_answers.q_type,open,Open question.,130
+question.q_type,questions_answers.q_type,yes_no,Asks for yes or no.,132
+question.q_type,questions_answers.q_type,leading,Suggests its own answer.,123
+question.q_type,questions_answers.q_type,accusation,A charge put as a statement.,37
+question.q_type,questions_answers.q_type,hypothetical,Asks about an imagined case.,13
+question.q_type,questions_answers.q_type,clarification,Follows up to pin down an earlier answer.,49
+question.q_type,questions_answers.q_type,invitation,An invitation to talk.,23
+question.q_tone,questions_answers.q_tone (q_tone_score is the same scale as a number),hostile,"−2: accuses, belittles, interrupts to score points.",32
+question.q_tone,questions_answers.q_tone (q_tone_score is the same scale as a number),adversarial,−1: presses against him.,115
+question.q_tone,questions_answers.q_tone (q_tone_score is the same scale as a number),skeptical,−1: doubts him.,151
+question.q_tone,questions_answers.q_tone (q_tone_score is the same scale as a number),neutral,0: businesslike.,111
+question.q_tone,questions_answers.q_tone (q_tone_score is the same scale as a number),friendly,+1.,60
+question.q_tone,questions_answers.q_tone (q_tone_score is the same scale as a number),admiring,+2: deferential.,38
+question.q_challenge,questions_answers.q_challenge,1,"Softball, or an invitation to talk.",69
+question.q_challenge,questions_answers.q_challenge,3,A real question with some pushback.,109
+question.q_challenge,questions_answers.q_challenge,5,"Specific, evidence-based, hard to answer without conceding something.",99
+question.q_quality,questions_answers.q_quality,1,"A speech with no real question, or uninformed.",6
+question.q_quality,questions_answers.q_quality,3,A fair question.,129
+question.q_quality,questions_answers.q_quality,5,"Sharp, fair and well researched, whatever its tone.",107
+answer.a_responsiveness,questions_answers.a_responsiveness,direct,Answers the question asked. Scores 1.0.,244
+answer.a_responsiveness,questions_answers.a_responsiveness,partial,"Answers part of it, or a narrower version. Scores 0.6.",141
+answer.a_responsiveness,questions_answers.a_responsiveness,deflect,"Reframes, answers a different question, or runs the clock. Scores 0.2.",53
+answer.a_responsiveness,questions_answers.a_responsiveness,no_recall,"Does not recall, does not know, or defers to staff. Scores 0.2.",27
+answer.a_responsiveness,questions_answers.a_responsiveness,refusal,Declines to answer. Scores 0.,
+answer.a_responsiveness,questions_answers.a_responsiveness,cut_off,Interrupted before he could answer. Not scored.,10
+answer.a_responsiveness,questions_answers.a_responsiveness,none,No opportunity to respond. Not scored.,32
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),calm,,320
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),contrite,,17
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),defensive,,74
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),combative,,29
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),evasive,,11
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),enthusiastic,,28
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),humorous,,16
+answer.a_tone,questions_answers.a_tone (a_tone_score: −2 combative to +2 effusive),emotional,,12
+letter_grade,"questions_answers.question_grade, questioners.*_grade, appearances.*_grade",A … F,"Question insight (0.65 × quality + 0.35 × difficulty, 1–5): 4.5 A, 4.2 A−, 3.7 B+, 3.4 B, 3.1 B−, 2.8 C+, 2.5 C, 2.2 C−, 1.8 D. Answers and interactions (0–1): 0.85 A, 0.78 B+, 0.70 B, 0.62 B−, 0.55 C+, 0.48 C, 0.40 C−, 0.30 D.",
+question_pair.verdict,"question_pairs.verdict, question_groups.verdict",consistent,The same substantive answer both times.,
+question_pair.verdict,"question_pairs.verdict, question_groups.verdict",evolved,"The answer changed in emphasis, candour or detail.",
+question_pair.verdict,"question_pairs.verdict, question_groups.verdict",inconsistent,The answers conflict.,
+question_pair.verdict,"question_pairs.verdict, question_groups.verdict",different_question,Not really the same question. Noise.,
+topic.drift,topics.drift,,"How his position on the topic moved across the five appearances, in a word or two (free text written by the reviewer).",

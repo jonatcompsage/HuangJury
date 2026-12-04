@@ -1,0 +1,90 @@
+{
+ "method": "Jensen voice detector (seed: sworn opening statement) + logistic regression + Viterbi; others named from registry / speakers.manual.json",
+ "detector": {
+  "voices_found": 6,
+  "voice_clusters": [
+   {
+    "seconds": 1300,
+    "jensen_vote": 0.24,
+    "cohort_z": 1.43,
+    "decision": "jensen (by content hints)",
+    "hint_units": 30,
+    "hint_jensen_share": 0.9
+   },
+   {
+    "seconds": 1166,
+    "jensen_vote": 0.96,
+    "cohort_z": 2.79,
+    "decision": "jensen (by content hints)",
+    "hint_units": 69,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 1074,
+    "jensen_vote": 0.22,
+    "cohort_z": 1.44,
+    "decision": "other (by content hints)",
+    "hint_units": 53,
+    "hint_jensen_share": 0.0
+   },
+   {
+    "seconds": 964,
+    "jensen_vote": 0.83,
+    "cohort_z": 2.46,
+    "decision": "jensen (by content hints)",
+    "hint_units": 47,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 654,
+    "jensen_vote": 0.86,
+    "cohort_z": 2.26,
+    "decision": "jensen (by content hints)",
+    "hint_units": 34,
+    "hint_jensen_share": 1.0
+   },
+   {
+    "seconds": 531,
+    "jensen_vote": 0.67,
+    "cohort_z": 2.0,
+    "decision": "jensen (by content hints)",
+    "hint_units": 27,
+    "hint_jensen_share": 0.81
+   }
+  ],
+  "train_units": {
+   "jensen": 846,
+   "other": 195,
+   "undecided": 0,
+   "from_content_hints": 260
+  }
+ },
+ "manual_review": {
+  "blocks": 4,
+  "overrides": 269,
+  "voice_label_flipped_by_review": 269,
+  "units_split": 16
+ },
+ "speakers": {
+  "Jensen Huang": {
+   "seconds": 5737.2,
+   "share": 0.786,
+   "units": 1801
+  },
+  "Joe Rogan": {
+   "seconds": 1539.9,
+   "share": 0.211,
+   "units": 573
+  },
+  "Other voice": {
+   "seconds": 18.5,
+   "share": 0.003,
+   "units": 8
+  },
+  "Show intro": {
+   "seconds": 7.0,
+   "share": 0.001,
+   "units": 3
+  }
+ }
+}

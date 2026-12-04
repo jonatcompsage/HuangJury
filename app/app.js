@@ -1,0 +1,1283 @@
+/* HuangJury (Jensen Under Oath) — single-page app. No build step, no framework.
+   Data: data/data.json (statements, Q&A, conflicts, topics, profile) + data/transcripts/<key>.json */
+"use strict";
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ts = (sec) => {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+};
+const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+const monthYear = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short" });
+const pct = (x) => `${Math.round((x || 0) * 100)}%`;
+const titleCase = (s) => String(s || "").replace(/[-_]/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+const by = (k, dir = 1) => (a, b) => (a[k] > b[k] ? dir : a[k] < b[k] ? -dir : 0);
+
+const S = { d: null, V: {}, ST: {}, QA: {}, T: {}, clips: [], f: {}, lim: {}, tr: {}, route: ["overview"] };
+
+// Three doors: watch the hearing, analyze the evidence, put a claim to the Judge.
+const MODES = [
+  ["mobile", "Hearing", "the video, the timeline and every statement", [["mobile", "The hearing"]]],
+  ["analyze", "Analyze", "the evidence behind what Huang said", [
+    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["positions", "Positions over time"], ["map", "Topic map"],
+    ["statements", "All statements"], ["qa", "Questions & answers"], ["interactions", "Interactions"], ["talks", "The five talks"], ["profile", "What makes Huang tick"], ["method", "Method"]]],
+  ["judge", "Judge", "different claims put to the test", [["judge", "The Judge"]]],
+];
+const TABS = MODES.flatMap((m) => m[3]);
+const modeOf = (name) => (MODES.find((m) => m[3].some(([k]) => k === name)) || MODES[1])[0];
+const GRADE_WORD = { A: "Corroborated", B: "Consistent", C: "In tension", D: "Heavily contested", F: "Contradicted" };
+const REL_WORD = {
+  contradiction: "Contradicts", reversal: "Reversed", shift: "Shifted", tension: "In tension",
+  consistent: "Consistent", support: "Corroborates", refinement: "Refines",
+};
+const LEDGER_COLOR = {
+  contradicts_prior: "var(--gF)", conflict_within: "var(--gD)", shifted_prior: "var(--gC)",
+  tension_within: "color-mix(in srgb, var(--gC) 50%, var(--surface-2))", matches_prior: "var(--gA)", no_prior: "var(--s8)",
+};
+const RESP = {
+  direct: ["Direct answer", "var(--gA)"], partial: ["Partial", "var(--gB)"], deflect: ["Deflected", "var(--gC)"],
+  no_recall: ["No recall / don’t know", "var(--gD)"], refusal: ["Declined", "var(--gF)"],
+  cut_off: ["Cut off", "var(--ink-3)"], none: ["No chance to answer", "var(--line)"],
+};
+
+/* ------------------------------------------------------------------ player */
+const Player = {
+  yt: null, api: false, failed: false, pending: null, clip: null, watch: null,
+  init() {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.onerror = () => { this.failed = true; renderNow(); };
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = () => { this.api = true; if (this.pending) this.play(this.pending); else if (this.pendingCue) { const c = this.pendingCue; this.pendingCue = null; this.cue(c[0], c[1]); } };
+  },
+  play(clip) {
+    this.clip = { ...clip };
+    this.failed = false;
+    $("#dock").classList.remove("idle");
+    $("#player-empty").hidden = true;
+    renderNow();
+    if (!this.api) { this.pending = clip; return; }
+    this.pending = null;
+    const id = S.V[clip.video].id;
+    const opts = { videoId: id, startSeconds: Math.max(0, clip.start) };
+    if (!this.yt) {
+      this.loadedId = id;
+      this.yt = new YT.Player("yt", {
+        videoId: id,
+        playerVars: { autoplay: 1, start: Math.floor(Math.max(0, clip.start)), rel: 0, playsinline: 1, modestbranding: 1 },
+        events: { onReady: (e) => { e.target.loadVideoById(opts); this.arm(); }, onError: () => { this.failed = true; renderNow(); } },
+      });
+    } else if (typeof this.yt.seekTo !== "function") {
+      this.pending = clip;  // the player exists but is not ready yet: its onReady picks this up
+    } else if (this.loadedId === id) {
+      // same video. Once it has been started, a jump is a seek with no reload. A player that has never been started
+      // (only cued, as on a phone before the first tap on play) ignores seeks, so load it at the new point instead:
+      // it then starts there, or, where the phone will not start it without a tap on the video, waits there.
+      let st = null; try { st = this.yt.getPlayerState(); } catch (e) { /* not ready */ }
+      if (st === 1 || st === 2 || st === 3) { this.yt.seekTo(opts.startSeconds, true); this.yt.playVideo(); } else this.yt.loadVideoById(opts);
+      this.arm();
+    } else {
+      this.loadedId = id;
+      this.yt.loadVideoById(opts);
+      this.arm();
+    }
+  },
+  // Load a video paused at a moment, without autoplay (phones only start playback from a tap).
+  cue(video, start) {
+    const id = S.V[video].id;
+    this.clip = { video, start, end: null, baseStart: start, baseEnd: null, who: S.V[video].label, quote: "" };
+    this.failed = false;
+    $("#dock").classList.remove("idle");
+    $("#player-empty").hidden = true;
+    renderNow();
+    if (!this.api) { this.pendingCue = [video, start]; return; }
+    if (!this.yt) {
+      this.loadedId = id;
+      this.yt = new YT.Player("yt", {
+        videoId: id,
+        playerVars: { start: Math.floor(Math.max(0, start)), rel: 0, playsinline: 1, modestbranding: 1 },
+        events: { onReady: () => { if (this.pending) { const c = this.pending; this.pending = null; this.play(c); } }, onError: () => { this.failed = true; renderNow(); } },
+      });
+    } else if (this.loadedId !== id && typeof this.yt.cueVideoById === "function") {
+      this.loadedId = id;
+      this.yt.cueVideoById({ videoId: id, startSeconds: Math.max(0, start) });
+    }
+  },
+  arm() {
+    clearInterval(this.watch);
+    if (!this.clip || !this.clip.end) return;
+    const end = this.clip.end;
+    let started = false;
+    this.watch = setInterval(() => {
+      try {
+        const t = this.yt.getCurrentTime();
+        if (t >= this.clip.start - 1 && t < end) started = true;
+        if (started && t >= end) { this.yt.pauseVideo(); clearInterval(this.watch); }
+      } catch (e) { /* player not ready yet */ }
+    }, 120);
+  },
+  context() { if (this.clip) this.play({ ...this.clip, start: Math.max(0, this.clip.baseStart - 20), end: this.clip.baseEnd + 15 }); },
+  replay() { if (this.clip) this.play({ ...this.clip, start: this.clip.baseStart, end: this.clip.baseEnd }); },
+  keep() { clearInterval(this.watch); if (this.clip) this.clip.end = null; try { this.yt.playVideo(); } catch (e) {} },
+};
+
+function clipBtn(c, label) {
+  if (c.start == null) return "";
+  const clip = { ...c, baseStart: c.start, baseEnd: c.end };
+  S.clips.push(clip);
+  const range = label || (c.end ? `${ts(c.start)}–${ts(c.end).slice(-5)}` : ts(c.start));
+  return `<button class="play" data-clip="${S.clips.length - 1}" title="Play these seconds from the source video">${range}</button>`;
+}
+const ytLink = (video, start) => `https://www.youtube.com/watch?v=${S.V[video].id}&t=${Math.floor(start)}s`;
+
+function renderNow() {
+  if (document.body.classList.contains("mview") && typeof mRenderNow === "function") return mRenderNow();
+  const c = Player.clip;
+  const el = $("#now");
+  if (!c) return;
+  const v = S.V[c.video];
+  const vm = c.vm != null ? `<div title="How closely the voice in this clip matches Jensen Huang's voiceprint"><div class="spread small muted"><span>Voice match to Huang</span><span class="mono">${pct(c.vm)}</span></div><div class="meter"><i style="width:${Math.round(c.vm * 100)}%"></i></div></div>` : "";
+  el.innerHTML = `
+    <div class="now-label"><span>${c.end ? "Now playing" : "Playing on"}</span><span>${ts(c.baseStart)}${c.baseEnd ? "–" + ts(c.baseEnd) : ""}</span></div>
+    <div class="now-src">${c.who === v.label ? "" : esc(c.who || "Jensen Huang") + " · "}${esc(v.label)} <span class="muted">· ${fmtDate(v.date)}</span></div>
+    ${c.quote ? `<div class="now-quote">${esc(c.quote)}</div>` : ""}
+    ${vm}
+    ${Player.failed ? `<div class="caveat">The embedded player could not load. Use “Open on YouTube” to hear this clip.</div>` : ""}
+    <div class="now-actions">
+      <button class="btn" data-act="replay">Replay</button>
+      <button class="btn" data-act="context">Wider context</button>
+      <button class="btn opt" data-act="keep">Keep playing</button>
+      <a class="btn" href="${ytLink(c.video, c.baseStart)}" target="_blank" rel="noopener">Open on YouTube ↗</a>
+      ${c.pid ? `<a class="btn opt" href="#talks/${c.video}/${c.pid}">In transcript</a>` : ""}
+    </div>`;
+}
+
+/* ------------------------------------------------------------------ shared pieces */
+function srcChips(video) {
+  const v = S.V[video];
+  return `<a class="chip src" href="#talks/${video}">${esc(v.short || v.label)} · ${monthYear(v.date)}</a>${video === S.d.meta.anchor ? `<span class="chip oath">under oath</span>` : ""}`;
+}
+const gradeBox = (g, sm) => `<span class="grade ${g || ""} ${sm ? "sm" : ""}" title="${esc(GRADE_WORD[g] || "Not graded")} — consistency with Huang’s own record">${g || "–"}</span>`;
+const letterBox = (g, title, sm) => `<span class="grade ${g ? g[0] : ""} ${sm ? "sm" : ""}" title="${esc(title || "")}">${g || "–"}</span>`;
+const dots = (n, max = 5) => `<span class="dots" aria-label="${n} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < Math.round(n) ? "f" : ""}"></i>`).join("")}</span>`;
+const stmtClip = (s) => ({ video: s.video, start: s.start, end: s.end, quote: s.quote, who: "Jensen Huang", vm: s.vm, pid: s.pid });
+
+function relItems(s, max = 6) {
+  const rel = (s.rel || []).slice().sort((a, b) => (b.sev || 0) - (a.sev || 0) || (b.w || 0) - (a.w || 0));
+  if (!rel.length) return "";
+  const shown = rel.slice(0, max);
+  return `<div class="rel">${shown.map((r) => {
+    const o = S.ST[r.sid];
+    if (!o) return "";
+    return `<div class="rel-item"><span class="rel-kind ${r.kind}">${esc(REL_WORD[r.kind] || r.kind)}</span>
+      <div class="stack" style="gap:6px">
+        <div class="quote">${esc(o.quote)}</div>
+        ${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
+        <div class="metaline">${clipBtn(stmtClip(o))}${srcChips(o.video)}<a class="sid" href="#s/${o.sid}">${o.sid}</a></div>
+      </div></div>`;
+  }).join("")}${rel.length > max ? `<div class="small muted">+ ${rel.length - max} more related statements — <a href="#s/${s.sid}">open ${s.sid}</a></div>` : ""}</div>`;
+}
+
+function stmtCard(s, o = {}) {
+  const nConf = (s.rel || []).filter((r) => ["contradiction", "reversal", "shift", "tension"].includes(r.kind)).length;
+  const nSup = (s.rel || []).filter((r) => ["consistent", "support", "refinement"].includes(r.kind)).length;
+  return `<article class="card ${o.hl ? "hl" : ""}" id="c-${s.sid}">
+    <div class="card-top">
+      ${gradeBox(s.grade)}
+      <div class="card-body">
+        <div class="quote">${esc(s.quote)}</div>
+        <div class="claim"><b>In plain terms:</b> ${esc(s.claim)}</div>
+        <div class="metaline">
+          ${clipBtn(stmtClip(s))}
+          ${srcChips(s.video)}
+          <a class="chip" href="#positions/${s.topic}">${esc(S.T[s.topic]?.label || titleCase(s.topic))}</a>
+          <span class="chip">${esc(titleCase(s.type))}</span>
+          ${s.ledger && s.ledger !== "no_prior" ? `<span class="chip" style="background:color-mix(in srgb, ${LEDGER_COLOR[s.ledger]} 26%, transparent);color:var(--ink)">${esc((S.d.meta.ledger || []).find((x) => x.key === s.ledger)?.label || "")}</span>` : ""}
+          ${s.certainty === "hedged" || s.certainty === "uncertain" ? `<span class="chip warn">${esc(s.certainty)}</span>` : ""}
+          ${s.self_interest === "against" ? `<span class="chip pos" title="This position cuts against NVIDIA's or Huang’s own interest">against interest</span>` : ""}
+          ${nConf ? `<span class="chip neg">${nConf} conflict${nConf > 1 ? "s" : ""}</span>` : ""}
+          ${nSup ? `<span class="chip pos">${nSup} corroborating</span>` : ""}
+          <a class="sid" href="#s/${s.sid}">${s.sid}</a>
+        </div>
+        ${s.context ? `<div class="small muted">Context: ${esc(s.context)}</div>` : ""}
+      </div>
+    </div>
+    ${o.rel === false ? "" : relItems(s, o.maxRel || 3)}
+  </article>`;
+}
+
+function more(key, total, shown) {
+  return shown < total ? `<button class="btn loadmore" data-more="${key}">Show more (${total - shown} left)</button>` : "";
+}
+function limit(key, base = 30) { return S.lim[key] || (S.lim[key] = base); }
+function selectF(key, label, options, cur) {
+  return `<select data-f="${key}" id="f-${key}" aria-label="${esc(label)}"><option value="">${esc(label)}: all</option>${options.map(([v, t]) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+}
+// Every chart segment is a link: it sets the matching filters and opens the list behind the number.
+const setf = (reset, obj) => `data-setf='${esc(JSON.stringify({ _reset: reset, ...obj }))}'`;
+function gradeBar(counts, video) {
+  const tot = "ABCDF".split("").reduce((n, g) => n + (counts[g] || 0), 0) || 1;
+  return `<div class="bar" aria-label="Consistency grades">${"ABCDF".split("").map((g) => counts[g] ? `<a href="#statements" ${setf("s", { s_video: video || "", s_grade: g })} style="width:${(counts[g] / tot) * 100}%;background:var(--g${g})" title="${g} ${GRADE_WORD[g]}: ${counts[g]} statements — click to list them"></a>` : "").join("")}</div>`;
+}
+const gradeLegend = () => `<div class="legend">${"ABCDF".split("").map((g) => `<span><i style="background:var(--g${g})"></i>${g} ${GRADE_WORD[g]}</span>`).join("")}</div>`;
+
+function matches(text, q) {
+  if (!q) return true;
+  const t = text.toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => t.includes(w));
+}
+
+/* ------------------------------------------------------------------ views */
+const Views = {};
+
+Views.overview = () => {
+  const d = S.d, m = d.meta, P = d.profile || {};
+  const anchor = S.V[m.anchor];
+  const top = d.conflicts.filter((c) => c.sev >= 2).slice(0, 4);
+  pageSet("The five appearances, and every conflict found between Huang’s statements.", [["appearances"], ["conflicts"]]);
+  const resp = anchor.metrics?.responsiveness || {};
+  const respTot = Object.values(resp).reduce((a, b) => a + b, 0) || 1;
+  return `
+  <div class="page-h">
+    <span class="eyebrow">${m.hours} hours of video · ${d.videos.length} appearances · ${fmtDate(d.videos[0].date)} – ${fmtDate(anchor.date)}</span>
+    <h1>What Jensen Huang said, when it was said, and whether it holds up against Huang’s own record</h1>
+    <p>${esc(P.headline || "")}</p>
+  </div>
+  <div class="grid g3">
+    <a class="door" href="#mobile"><span class="eyebrow">Hearing</span><b>The video, the timeline and every statement</b><span>Watch the hearing with a timeline of who is asking, progress bars for Huang’s answers, statements and record, and every statement as a card that follows the video.</span></a>
+    <a class="door" href="#hearing"><span class="eyebrow">Analyze</span><b>The evidence behind what Huang said</b><span>Every sworn statement set against Huang’s earlier record, contradictions, positions over time, the full Q&amp;A catalog, and how it was all built.</span></a>
+    <a class="door" href="#judge"><span class="eyebrow">Judge</span><b>Different claims put to the test</b><span>Write a claim about Huang and get a ruling from Huang's own recorded statements, element by element, with the clips.</span></a>
+  </div>
+  <div class="grid g4">
+    <a class="stat" href="#statements" ${setf("s", {})}><b>${m.counts.statements}</b><span>statements, each verified against the audio to the second</span></a>
+    <a class="stat" href="#qa" ${setf("q", {})}><b>${m.counts.qa}</b><span>questions put to Huang, with the answers and how responsive they were</span></a>
+    <a class="stat" href="#conflicts"><b>${m.counts.conflicts}</b><span>places where Huang’s own statements conflict or shift</span></a>
+    <a class="stat" href="#qa" ${setf("q", { q_video: m.anchor, q_resp: "no_recall" })}><b>${pct(anchor.metrics?.direct_rate)}</b><span>of Huang’s answers to senators were direct; ${pct(anchor.metrics?.norecall_rate)} were “don’t recall / don’t know” (${resp.no_recall || 0} answers — click to read them)</span></a>
+  </div>
+  <section class="panel stack">
+    <div class="spread"><h2>The sworn ledger</h2><a class="linkbtn" href="#hearing">Open the hearing →</a></div>
+    <p class="lede">Each of Huang’s ${anchor.n_statements} statements under oath, set against everything said in the four earlier appearances and against the rest of the testimony. Where a sworn statement conflicts with an earlier one, both cannot stand: either the testimony is accurate and the earlier statement was not, or the reverse. Where it matches, the account has been the same all along. Click a segment to read those statements.</p>
+    <div class="bar tall">${(m.ledger || []).map((x) => x.n ? `<a href="#hearing" ${setf("h", { h_ledger: x.key })} style="width:${(x.n / anchor.n_statements) * 100}%;background:${LEDGER_COLOR[x.key]}" title="${esc(x.label)}: ${x.n} statements — click to read them">${x.n / anchor.n_statements > 0.05 ? `<span>${x.n}</span>` : ""}</a>` : "").join("")}</div>
+    <div class="legend">${(m.ledger || []).map((x) => `<a href="#hearing" ${setf("h", { h_ledger: x.key })} style="color:inherit;text-decoration:none"><i style="background:${LEDGER_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></a>`).join("")}</div>
+  </section>
+  <section class="panel stack">
+    <div class="spread"><h2>The short version</h2><a class="linkbtn" href="#profile">Full profile and evidence →</a></div>
+    <div class="grid g2">${(P.verdicts || []).map((v) => `
+      <div class="panel verdict stack" style="gap:8px">
+        <h3>${esc(v.q)}</h3>
+        <div class="answer">${esc(v.a)}</div>
+        <p class="note">${esc(v.basis)}</p>
+        <div class="metaline">${(v.evidence || []).slice(0, 4).map((sid) => S.ST[sid] ? clipBtn(stmtClip(S.ST[sid])) : "").join("")}</div>
+      </div>`).join("")}</div>
+    <div class="caveat"><b>Read this first.</b> Grades measure whether a statement is consistent with <em>Huang’s own</em> other statements, weighted toward recent and sworn ones. They are not a finding that something is true or false, and nothing here is a clinical or legal judgment. Every item links to the seconds of video it came from so you can check it yourself.</div>
+  </section>
+  <section class="panel stack">
+    <div class="spread"><h2>The record: five appearances, one anchor</h2><span class="small muted">Weight = recency (half-life ${m.half_life_days} days before the hearing) × venue</span></div>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>Date</th><th>Appearance</th><th>Venue</th><th class="num">Weight</th><th class="num">Statements</th><th>Consistency grades</th></tr></thead>
+      <tbody>${d.videos.map((v) => `<tr>
+        <td class="mono">${fmtDate(v.date)}</td>
+        <td><a href="#talks/${v.key}"><b>${esc(v.label)}</b></a>${v.key === m.anchor ? ` <span class="chip oath">anchor · under oath</span>` : ""}<div class="small muted">${esc(v.summary?.one_line || "")}</div></td>
+        <td class="small">${esc(v.venue)}</td>
+        <td class="num">${v.weight.toFixed(2)}</td>
+        <td class="num">${v.n_statements}</td>
+        <td style="min-width:140px">${gradeBar(v.grades || {}, v.key)}</td></tr>`).join("")}</tbody></table></div>
+    ${gradeLegend()}
+  </section>
+  <section class="panel stack">
+    <div class="spread"><h2>Where Huang’s own words collide</h2><a class="linkbtn" href="#conflicts">All ${d.conflicts.length} →</a></div>
+    ${top.map(conflictCard).join("") || `<div class="empty">No conflicts recorded.</div>`}
+  </section>
+  <section class="panel stack">
+    <h2>Use it for the decision in front of you</h2>
+    <div class="grid g3">${Object.entries(P.lenses || {}).map(([k, l]) => `
+      <div class="stack" style="gap:8px"><span class="eyebrow">${esc(l.audience || k)}</span><p><b>${esc(l.summary)}</b></p>
+      <ul class="clean small">${(l.points || []).slice(0, 3).map((p) => `<li>${esc(p.text)}</li>`).join("")}</ul>
+      <a class="linkbtn" href="#profile">See the evidence →</a></div>`).join("")}</div>
+  </section>`;
+};
+
+/* ---- topic map: every statement is a point; nearby points mean similar things ---- */
+const SRC_GROUP = (video) => (video === S.d.meta.anchor ? 0 : video === "gtc" ? 2 : 1);
+const SRC_LABEL = ["Senate hearing (sworn)", "Interviews (Rogan, Fridman, Dwarkesh)", "GTC keynote (scripted)"];
+function mapXY(s) { return [30 + s.x * 940, 26 + s.y * 588]; }
+
+Views.map = () => {
+  const d = S.d, f = S.f;
+  const pts = d.statements.filter((s) => s.x != null);
+  const mode = f.m_color || "source";
+  const on = (s) => (!f.m_video || s.video === f.m_video) && (!f.m_theme || S.T[s.topic]?.theme === f.m_theme) && (!f.m_grade || s.grade === f.m_grade);
+  pageSet("The statements shown on the map, with their map positions (map_x, map_y).", [["statements", { ids: pts.filter(on).map((s) => s.sid) }]]);
+  const fill = (s) => (mode === "grade" ? `var(--g${s.grade})` : `var(--s${SRC_GROUP(s.video) + 1})`);
+  // topic labels at the median position of each topic's points, nudged apart
+  const placed = [];
+  const labels = d.topics.filter((t) => t.n >= 4).map((t) => {
+    const ps = pts.filter((s) => s.topic === t.slug).map(mapXY);
+    if (!ps.length) return null;
+    const med = (i) => ps.map((p) => p[i]).sort((a, b) => a - b)[Math.floor(ps.length / 2)];
+    let x = med(0), y = med(1);
+    const w = t.label.length * 6.4 + 12;
+    x = Math.max(w / 2 + 4, Math.min(1000 - w / 2 - 4, x));
+    for (let k = 0; k < 12 && placed.some((b) => Math.abs(b.x - x) < (b.w + w) / 2 && Math.abs(b.y - y) < 20); k++) y += 20;
+    placed.push({ x, y, w });
+    return { t, x, y, w };
+  }).filter(Boolean);
+  const themeCounts = (key) => (d.themes || []).map((th) => [th, d.statements.filter((s) => (!key || s.video === key) && (S.T[s.topic]?.theme || "other") === th.key).length]);
+  const sel = f.m_sel && S.ST[f.m_sel];
+  return `
+  <div class="page-h"><span class="eyebrow">What Huang talks about</span><h1>Topic map</h1>
+    <p>Each point is one verified statement. Points that sit close together mean similar things (sentence-embedding similarity, pulled gently into topic regions). Hover for the quote; click a point to see the statement with its source and play it.</p></div>
+  <section class="panel stack">
+    <div class="filters">
+      <select data-f="m_color" id="f-m_color" aria-label="Colour points by"><option value="source" ${mode === "source" ? "selected" : ""}>Colour: where Huang said it</option><option value="grade" ${mode === "grade" ? "selected" : ""}>Colour: consistency grade</option></select>
+      ${selectF("m_video", "Appearance", d.videos.map((v) => [v.key, v.label]), f.m_video)}
+      ${selectF("m_theme", "Theme", (d.themes || []).map((x) => [x.key, x.label]), f.m_theme)}
+      ${selectF("m_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.m_grade)}
+      <span class="count">${pts.filter(on).length} of ${pts.length} statements shown</span>
+    </div>
+    <div class="legend">${mode === "grade" ? "ABCDF".split("").map((g) => `<span><i style="background:var(--g${g})"></i>${g} ${GRADE_WORD[g]}</span>`).join("") : SRC_LABEL.map((l, i) => `<span><i style="background:var(--s${i + 1})"></i>${l}</span>`).join("")}<span class="muted">Larger point = more important statement</span></div>
+    <div class="mapwrap" id="mapwrap">
+      <svg viewBox="0 0 1000 640" class="map" role="img" aria-label="Map of ${pts.length} statements arranged by meaning. The same statements are listed under All statements.">
+        ${pts.map((s) => { const [x, y] = mapXY(s); return `<circle data-dot="${s.sid}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3.6 + (s.importance || 3) * 0.75).toFixed(1)}" fill="${fill(s)}" class="dot ${on(s) ? "" : "dim"} ${f.m_sel === s.sid ? "sel" : ""}"></circle>`; }).join("")}
+        ${labels.map((l) => `<a href="#positions/${l.t.slug}"><rect class="maplabel-bg" x="${(l.x - l.w / 2).toFixed(1)}" y="${(l.y - 11).toFixed(1)}" width="${l.w.toFixed(1)}" height="18" rx="4"></rect><text class="maplabel" x="${l.x.toFixed(1)}" y="${(l.y + 2).toFixed(1)}" text-anchor="middle">${esc(l.t.label)}</text></a>`).join("")}
+      </svg>
+    </div>
+    <div id="map-sel">${sel ? stmtCard(sel, { hl: true, maxRel: 3 }) : `<div class="empty">Click a point to see the statement, its source and its clip here. Click a topic name to open that position over time.</div>`}</div>
+  </section>
+  <section class="panel stack"><h2>What each appearance was about</h2>
+    <p class="lede">Share of Huang’s statements by theme. Click any segment to list those statements.</p>
+    ${[{ key: "", label: "All five appearances" }, ...d.videos].map((v) => { const tc = themeCounts(v.key); const tot = tc.reduce((n, x) => n + x[1], 0); if (!tot) return ""; return `
+      <div class="stack" style="gap:4px"><div class="spread small"><b>${esc(v.label)}</b><span class="mono muted">${tot} statements</span></div>
+      <div class="bar tall">${tc.map(([th, n], i) => n ? `<a href="#statements" ${setf("s", { s_video: v.key, s_theme: th.key })} style="width:${(n / tot) * 100}%;background:var(--s${i + 1})" title="${esc(th.label)}: ${n} statements (${Math.round((n / tot) * 100)}%) — click to list them">${n / tot > 0.07 ? `<span>${Math.round((n / tot) * 100)}%</span>` : ""}</a>` : "").join("")}</div></div>`; }).join("")}
+    <div class="legend">${(d.themes || []).map((th, i) => `<span><i style="background:var(--s${i + 1})"></i>${esc(th.label)}</span>`).join("")}</div>
+  </section>`;
+};
+
+function selectDot(sid, boxId) {
+  if (boxId === "map-sel") S.f.m_sel = sid;
+  document.querySelectorAll(".dot.sel").forEach((x) => x.classList.remove("sel"));
+  document.querySelectorAll(`[data-dot="${sid}"]`).forEach((c) => c.classList.add("sel"));
+  const box = document.getElementById(boxId);
+  if (box && S.ST[sid]) { box.innerHTML = stmtCard(S.ST[sid], { hl: true, maxRel: 3 }); box.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+}
+// one tooltip for every chart: statement dots, candles, bar segments with data-tip
+const TIP = document.createElement("div");
+TIP.className = "maptip"; TIP.hidden = true; TIP.style.position = "fixed";
+document.body.appendChild(TIP);
+document.addEventListener("pointermove", (e) => {
+  const el = e.target.closest && e.target.closest("[data-dot],[data-tip]");
+  if (!el) { TIP.hidden = true; return; }
+  if (el.dataset.dot) {
+    const s = S.ST[el.dataset.dot];
+    TIP.innerHTML = `<b>${esc(S.V[s.video].short)} · ${monthYear(S.V[s.video].date)} · grade ${s.grade}</b><div>“${esc(s.quote.length > 190 ? s.quote.slice(0, 190) + "…" : s.quote)}”</div><span>${esc(S.T[s.topic]?.label || "")} · ${ts(s.start)}${s.sent != null ? ` · tone ${s.sent > 0 ? "+" : ""}${s.sent.toFixed(2)}` : ""} · click to open</span>`;
+  } else TIP.innerHTML = el.dataset.tip;
+  TIP.hidden = false;
+  const w = TIP.offsetWidth, h = TIP.offsetHeight;
+  TIP.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX + 14)) + "px";
+  TIP.style.top = (e.clientY + h + 24 > innerHeight ? e.clientY - h - 12 : e.clientY + 16) + "px";
+});
+document.addEventListener("scroll", () => { TIP.hidden = true; }, true);
+
+/* ---- tone candles: one candle per appearance for a topic ---- */
+function candleChart(t, o = {}) {
+  const mini = o.mini, W = mini ? 260 : 760, H = mini ? 120 : 300;
+  const padL = mini ? 8 : 98, padR = mini ? 8 : 16, padT = mini ? 8 : 16, padB = mini ? 22 : 54;
+  const vids = S.d.videos, slot = (W - padL - padR) / vids.length;
+  const y = (v) => padT + ((1 - v) / 2) * (H - padT - padB);
+  const cx = (i) => padL + slot * (i + 0.5);
+  const bw = mini ? 14 : 30;
+  const by = Object.fromEntries((t.candles || []).map((c) => [c.video, c]));
+  const grid = [1, 0.5, 0, -0.5, -1].map((g) => `<line x1="${padL}" x2="${W - padR}" y1="${y(g)}" y2="${y(g)}" class="cgrid ${g === 0 ? "zero" : ""}"></line>${mini ? "" : `<text x="${padL - 8}" y="${y(g) + 4}" text-anchor="end" class="caxis">${g === 1 ? "positive +1" : g === -1 ? "negative −1" : g === 0 ? "neutral 0" : g > 0 ? "+0.5" : "−0.5"}</text>`}`).join("");
+  const candles = vids.map((v, i) => {
+    const c = by[v.key], x = cx(i);
+    const label = mini ? `<text x="${x}" y="${H - 7}" text-anchor="middle" class="caxis">${esc(v.short.slice(0, 3))}</text>` : `<text x="${x}" y="${H - 34}" text-anchor="middle" class="clabel">${esc(v.short)}</text><text x="${x}" y="${H - 19}" text-anchor="middle" class="caxis">${monthYear(v.date)}${v.key === S.d.meta.anchor ? " · sworn" : ""}</text><text x="${x}" y="${H - 5}" text-anchor="middle" class="caxis">${c ? c.n + (c.n === 1 ? " statement" : " statements") : "not discussed"}</text>`;
+    if (!c) return label + (mini ? "" : `<line x1="${x - 10}" x2="${x + 10}" y1="${y(0)}" y2="${y(0)}" class="cnone"></line>`);
+    const up = c.close >= c.open, top = y(Math.max(c.open, c.close)), bot = y(Math.min(c.open, c.close));
+    const tip = `<b>${esc(t.label)} · ${esc(v.short)}, ${monthYear(v.date)}</b><span>${c.n} statement${c.n > 1 ? "s" : ""}. Opened ${c.open.toFixed(2)}, closed ${c.close.toFixed(2)} (${up ? "ended more positive" : "ended more negative"}); range ${c.low.toFixed(2)} to ${c.high.toFixed(2)}; average ${c.mean.toFixed(2)}. Click to list them.</span>`;
+    const dots = mini ? "" : c.sids.map((sid, k) => { const s = S.ST[sid]; if (!s || s.sent == null) return ""; const off = (k % 2 ? 1 : -1) * (bw / 2 + 9 + (Math.floor(k / 2) % 3) * 7); return `<circle data-dot="${sid}" data-box="pick-box" class="dot cdot" cx="${(x + off).toFixed(1)}" cy="${y(s.sent).toFixed(1)}" r="4"></circle>`; }).join("");
+    return `${label}<a href="#statements" ${setf("s", { s_video: v.key, s_topic: t.slug })} data-tip="${esc(tip)}">
+      <line x1="${x}" x2="${x}" y1="${y(c.high)}" y2="${y(c.low)}" class="cwick ${up ? "up" : "down"}"></line>
+      <rect x="${x - bw / 2}" y="${top}" width="${bw}" height="${Math.max(3, bot - top)}" rx="2" class="cbody ${up ? "up" : "down"}"></rect>
+      <line x1="${x - bw / 2 - 4}" x2="${x + bw / 2 + 4}" y1="${y(c.mean)}" y2="${y(c.mean)}" class="cmean"></line></a>${dots}`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="candles ${mini ? "mini" : ""}" role="img" aria-label="Tone of Huang’s statements on ${esc(t.label)} in each appearance">${grid}${candles}</svg>`;
+}
+const CERT = [["absolute", "Absolute"], ["confident", "Confident"], ["hedged", "Hedged"], ["uncertain", "Uncertain"]];
+const certColor = (i) => `color-mix(in srgb, var(--accent) ${[100, 66, 36, 16][i]}%, var(--surface-2))`;
+function certBars(t) {
+  return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px">${S.d.videos.map((v) => { const c = (t.candles || []).find((x) => x.video === v.key); if (!c) return `<div class="stack" style="gap:3px"><span class="small muted">${esc(v.short)}</span><div class="bar"></div><span class="small muted">not discussed</span></div>`; const tot = CERT.reduce((n, [k]) => n + (c.certainty[k] || 0), 0) || 1; return `<div class="stack" style="gap:3px"><span class="small"><b>${esc(v.short)}</b></span><div class="bar">${CERT.map(([k, l], i) => c.certainty[k] ? `<a href="#statements" ${setf("s", { s_video: v.key, s_topic: t.slug, s_cert: k })} style="width:${(c.certainty[k] / tot) * 100}%;background:${certColor(i)}" data-tip="<b>${l}: ${c.certainty[k]} of ${tot}</b><span>${esc(v.short)} — click to list them</span>"></a>` : "").join("")}</div><span class="small muted">${Math.round((((c.certainty.hedged || 0) + (c.certainty.uncertain || 0)) / tot) * 100)}% hedged or uncertain</span></div>`; }).join("")}</div>
+  <div class="legend">${CERT.map(([k, l], i) => `<span><i style="background:${certColor(i)}"></i>${l}</span>`).join("")}</div>`;
+}
+function threadCard(th) {
+  return `<div class="card"><div class="spread"><div class="metaline"><span class="rel-kind ${th.consistent ? "consistent" : "tension"}">${th.consistent ? "Consistent" : "Contested"}</span><a class="chip" href="#positions/${th.topic}">${esc(S.T[th.topic]?.label || titleCase(th.topic))}</a><span class="small muted">${th.members.length} statements · ${th.videos.length} appearances</span></div></div>
+    <p style="font-weight:600">${esc(th.title)}</p>
+    <div class="stack" style="gap:6px">${th.videos.map((vk) => { const ms = th.members.filter((m) => S.ST[m]?.video === vk); const s = S.ST[ms[0]]; return s ? `<div class="rel-item"><div class="stack" style="gap:4px;min-width:104px;align-items:flex-start">${srcChips(vk)}</div><div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote.length > 230 ? s.quote.slice(0, 230) + "…" : s.quote)}</div><div class="metaline">${ms.slice(0, 4).map((m) => clipBtn(stmtClip(S.ST[m]))).join("")}${ms.length > 4 ? `<span class="small muted">+${ms.length - 4} more</span>` : ""}</div></div></div>` : ""; }).join("")}</div></div>`;
+}
+
+function sideHtml(x) {
+  const s = typeof x === "string" ? S.ST[x] : x;
+  if (!s) return "";
+  return `<div class="side"><div class="metaline">${srcChips(s.video)}${s.sid ? gradeBox(s.grade, true) : ""}</div>
+    <div class="quote">${esc(s.quote)}</div>
+    ${s.claim ? `<div class="claim">${esc(s.claim)}</div>` : ""}
+    <div class="metaline">${clipBtn(s.sid ? stmtClip(s) : { video: s.video, start: s.start, end: s.end, quote: s.quote, pid: s.pid })}${s.sid ? `<a class="sid" href="#s/${s.sid}">${s.sid}</a>` : ""}</div></div>`;
+}
+function eitherOr(c) {
+  const va = typeof c.a === "string" ? S.ST[c.a]?.video : c.a.video, vb = typeof c.b === "string" ? S.ST[c.b]?.video : c.b.video;
+  const anchor = S.d.meta.anchor, hard = c.kind === "contradiction" || c.kind === "reversal";
+  if (!hard || !va || !vb) return "";
+  if (va === anchor && vb === anchor) return `<div class="caveat"><b>Both under oath, the same day.</b> These two answers cannot both be accurate as given; which one stands is not something Huang’s own words settle.</div>`;
+  if (va === anchor || vb === anchor) { const other = S.V[va === anchor ? vb : va]; return `<div class="caveat"><b>Both cannot stand.</b> If the sworn testimony is accurate, what Huang said on ${esc(other.short)} in ${monthYear(other.date)} was not; if that earlier statement was accurate, the sworn testimony is not.</div>`; }
+  return "";
+}
+function conflictCard(c) {
+  return `<article class="card">
+    <div class="spread"><div class="row"><span class="rel-kind ${c.kind}">${esc(REL_WORD[c.kind] || c.kind)}</span>
+      <span class="chip">${c.scope === "cross" ? "across appearances" : c.scope === "hearing" ? "within the hearing" : "within one talk"}</span>
+      ${c.topic ? `<a class="chip" href="#positions/${c.topic}">${esc(S.T[c.topic]?.label || titleCase(c.topic))}</a>` : ""}</div>
+      <span class="small muted">Severity ${dots(c.sev, 3)}</span></div>
+    <p>${esc(c.note)}</p>
+    ${eitherOr(c)}
+    <div class="pair">${sideHtml(c.a)}${sideHtml(c.b)}</div>
+  </article>`;
+}
+
+Views.hearing = () => {
+  const a = S.d.meta.anchor, v = S.V[a];
+  const f = S.f;
+  const all = S.d.statements.filter((s) => s.video === a);
+  const topics = [...new Set(all.map((s) => s.topic))].map((t) => [t, S.T[t]?.label || titleCase(t)]).sort(by(1));
+  const types = [...new Set(all.map((s) => s.type))].map((t) => [t, titleCase(t)]);
+  let list = all.filter((s) => (!f.h_topic || s.topic === f.h_topic) && (!f.h_type || s.type === f.h_type) && (!f.h_grade || s.grade === f.h_grade) && (!f.h_ledger || s.ledger === f.h_ledger)
+    && (!f.h_rel || (f.h_rel === "conflict" ? (s.rel || []).some((r) => ["contradiction", "reversal", "shift", "tension"].includes(r.kind)) : (s.rel || []).some((r) => S.ST[r.sid]?.video !== a))));
+  if (f.h_sort === "importance") list = list.slice().sort((x, y) => (y.importance || 0) - (x.importance || 0) || x.start - y.start);
+  const n = limit("hearing", 25);
+  pageSet("The sworn statements listed on this page, with the filters you have set.", [["statements", { ids: list.map((s) => s.sid) }]]);
+  return `
+  <div class="page-h"><span class="eyebrow">${fmtDate(v.date)} · ${esc(v.venue)} · the anchor of this record</span>
+    <h1>The Senate hearing, statement by statement</h1>
+    <p>${esc(v.summary?.abstract || "")}</p></div>
+  <section class="panel stack">
+    <div class="spread"><h2>Every sworn statement, with what Huang said before</h2><span class="count">${list.length} of ${all.length}</span></div>
+    <p class="lede">Under each statement are Huang’s closest earlier (and same-day) statements on the same point: green corroborates, amber is in tension, red contradicts. Press a timecode to hear either side.</p>
+    <div class="filters">
+      ${selectF("h_ledger", "Against Huang’s record", (S.d.meta.ledger || []).map((x) => [x.key, `${x.label} (${x.n})`]), f.h_ledger)}
+      ${selectF("h_topic", "Topic", topics, f.h_topic)}
+      ${selectF("h_type", "Kind", types, f.h_type)}
+      ${selectF("h_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.h_grade)}
+      ${selectF("h_rel", "Show", [["conflict", "Only statements with a conflict"], ["prior", "Only statements with earlier receipts"]], f.h_rel)}
+      ${selectF("h_sort", "Order", [["importance", "Most important first"]], f.h_sort)}
+    </div>
+    <div class="stack">${list.slice(0, n).map((s) => stmtCard(s, { maxRel: 4 })).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
+    ${more("hearing", list.length, n)}
+  </section>`;
+};
+
+Views.positions = (slug) => {
+  const d = S.d;
+  if (slug && S.T[slug]) return topicDetail(S.T[slug]);
+  pageSet("Huang’s position on every topic, and how it moved across the five appearances.", [["topics"], ["topic_positions"]]);
+  const driftChip = (t) => t.drift ? `<span class="chip ${/revers|contradict/.test(t.drift) ? "neg" : /shift|soften|harden|mixed/.test(t.drift) ? "warn" : "pos"}">${esc(titleCase(t.drift))}</span>` : "";
+  return `
+  <div class="page-h"><span class="eyebrow">Policy, company, moral and personal positions</span>
+    <h1>Huang’s positions, and how they moved between December 2025 and the hearing</h1>
+    <p>Each topic collects everything Huang said on it across the five appearances, in date order, with the most recent and sworn statement treated as the current position.</p></div>
+  ${trendChart()}
+  <section class="panel stack"><h2>Where Huang spent the most words</h2>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Topic</th>${d.videos.map((v) => `<th class="num" title="${esc(v.label)}">${esc(v.short || v.key)}</th>`).join("")}<th>Movement</th></tr></thead>
+    <tbody>${d.topics.map((t) => `<tr><td><a href="#positions/${t.slug}"><b>${esc(t.label)}</b></a></td>
+      ${d.videos.map((v) => { const n = t.by_video?.[v.key] || 0; return `<td>${n ? `<a class="heat" href="#statements" ${setf("s", { s_video: v.key, s_topic: t.slug })} title="${n} statements on ${esc(t.label)} in ${esc(v.label)} — click to list them" style="background:color-mix(in srgb, var(--accent) ${Math.min(70, 8 + n * 5)}%, transparent)">${n}</a>` : `<span class="heat muted">·</span>`}</td>`; }).join("")}
+      <td>${driftChip(t)}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="panel stack"><h2>Tone on each topic, appearance by appearance</h2>
+    <p class="lede">Each small chart is one topic; each candle one appearance (Rogan, GTC, Fridman, Dwarkesh, Senate, left to right). A gap means Huang did not address the topic there. Click a chart to open the topic with every statement behind it.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">${d.topics.filter((t) => (t.candles || []).length >= 2).map((t) => `<a class="card" href="#positions/${t.slug}" style="text-decoration:none;color:inherit;padding:12px;gap:4px"><div class="spread"><b class="small">${esc(t.label)}</b><span class="small muted mono">${t.n}</span></div>${candleChart(t, { mini: true })}</a>`).join("")}</div>
+    <div class="legend"><span><i style="border:2px solid var(--gA);background:transparent"></i>Ended more positive than it began</span><span><i style="background:var(--gF)"></i>Ended more negative</span></div>
+  </section>
+  ${(d.threads || []).length ? `<section class="panel stack"><div class="spread"><h2>The lines Huang repeats in every room</h2><span class="small muted">${d.threads.length} recurring threads, matched by meaning</span></div>
+    <p class="lede">The same proposition restated in different appearances. “Consistent” means none of the versions conflict with each other; “contested” means a reviewer found a conflict between two of them.</p>
+    <div class="stack">${d.threads.slice(0, limit("threads", 8)).map(threadCard).join("")}</div>${more("threads", d.threads.length, limit("threads", 8))}</section>` : ""}
+  <div class="grid g2">${d.topics.filter((t) => t.headline).map((t) => `
+    <a class="card" href="#positions/${t.slug}" style="text-decoration:none;color:inherit">
+      <div class="spread"><h3 style="font-size:16px">${esc(t.label)}</h3>${driftChip(t)}</div>
+      <p class="note">${esc(t.headline)}</p>
+      <div class="small muted">${t.n} statements · ${Object.keys(t.by_video || {}).length} appearances</div></a>`).join("")}</div>`;
+};
+
+function topicDetail(t) {
+  const list = S.d.statements.filter((s) => s.topic === t.slug).sort((a, b) => (S.V[a.video].date > S.V[b.video].date ? 1 : S.V[a.video].date < S.V[b.video].date ? -1 : a.start - b.start));
+  const n = limit("topic-" + t.slug, 30);
+  pageSet(`Everything Huang said on “${t.label}”, and the position taken in each appearance.`, [["statements", { ids: list.map((s) => s.sid) }], ["topic_positions", { where: { topic: t.slug } }]]);
+  return `
+  <div class="page-h"><a class="linkbtn" href="#positions">← All positions</a>
+    <h1>${esc(t.label)}</h1><p>${esc(t.headline || "")}</p></div>
+  ${t.timeline?.length ? `<section class="panel stack"><div class="spread"><h2>How it moved</h2>${t.drift ? `<span class="chip warn">${esc(titleCase(t.drift))}</span>` : ""}</div>
+    <div class="tl">${t.timeline.map((r) => { const v = S.V[r.video]; return `<div class="tl-row ${r.video === S.d.meta.anchor ? "oath" : ""}">
+      <div class="tl-date"><b>${esc(v.short || v.label)}</b>${fmtDate(v.date)}</div><div class="tl-dot"></div>
+      <div class="tl-body"><p>${esc(r.stance)}</p><div class="metaline">${(r.sids || []).slice(0, 4).map((sid) => S.ST[sid] ? clipBtn(stmtClip(S.ST[sid])) : "").join("")}</div></div></div>`; }).join("")}</div>
+    ${t.current ? `<div class="caveat"><b>Current position (most recent, most weight):</b> ${esc(t.current)}</div>` : ""}</section>` : ""}
+  ${(t.candles || []).length ? `<section class="panel stack"><h2>How Huang sounds on this topic, room by room</h2>
+    <p class="lede">One candle per appearance, as on a price chart. The body runs from the tone of the first statement on this topic in that room to the last; the wick is the full range; the tick is the average. Hollow green means the tone ended more positive than it began, solid red more negative. Each dot is one statement: hover to read it, click to open it. Tone is a sentiment model's score of Huang’s words (−1 negative to +1 positive). It shows whether Huang is expansive or guarded, not whether Huang is right.</p>
+    <div class="tablewrap">${candleChart(t)}</div>
+    <div id="pick-box"></div>
+    <div class="stack" style="gap:6px"><span class="eyebrow">How sure Huang sounds: share of statements that are absolute, confident, hedged or uncertain</span>${certBars(t)}</div></section>` : ""}
+  ${(S.d.threads || []).filter((th) => th.topic === t.slug).length ? `<section class="panel stack"><h2>Lines Huang repeats on this topic</h2><div class="stack">${(S.d.threads || []).filter((th) => th.topic === t.slug).slice(0, 6).map(threadCard).join("")}</div></section>` : ""}
+  <section class="panel stack"><div class="spread"><h2>Every statement on this topic, in date order</h2><span class="count">${list.length}</span></div>
+    <div class="stack">${list.slice(0, n).map((s) => stmtCard(s, { maxRel: 2 })).join("")}</div>${more("topic-" + t.slug, list.length, n)}</section>`;
+}
+
+Views.conflicts = () => {
+  const f = S.f;
+  const all = S.d.conflicts;
+  const list = all.filter((c) => (!f.c_scope || c.scope === f.c_scope) && (!f.c_kind || c.kind === f.c_kind) && (!f.c_topic || c.topic === f.c_topic));
+  const topics = [...new Set(all.map((c) => c.topic).filter(Boolean))].map((t) => [t, S.T[t]?.label || titleCase(t)]);
+  const n = limit("conflicts", 20);
+  pageSet("The conflicts listed on this page, with the filters you have set.", [["conflicts", { ids: list.map((c) => c.id) }]]);
+  return `
+  <div class="page-h"><span class="eyebrow">Self-consistency</span><h1>Where Huang contradicts himself</h1>
+    <p>Pairs of Huang’s own statements that cannot both stand, that reverse over time, or that pull against each other. Candidates were found by semantic similarity and a contradiction-detection model, then each was reviewed in context; the explanation says why it was kept. Ordered by severity.</p></div>
+  <section class="panel stack">
+    <div class="filters">
+      ${selectF("c_scope", "Where", [["cross", "Across appearances"], ["hearing", "Within the hearing"], ["within", "Within another talk"]], f.c_scope)}
+      ${selectF("c_kind", "Kind", [["contradiction", "Contradiction"], ["reversal", "Reversal over time"], ["shift", "Shift in position"], ["tension", "Tension"]], f.c_kind)}
+      ${selectF("c_topic", "Topic", topics, f.c_topic)}
+      <span class="count">${list.length} of ${all.length}</span>
+    </div>
+    <div class="stack">${list.slice(0, n).map(conflictCard).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
+    ${more("conflicts", list.length, n)}
+  </section>`;
+};
+
+Views.statements = () => {
+  const f = S.f, d = S.d;
+  const q = f.q || "";
+  let list = d.statements.filter((s) => (!f.s_video || s.video === f.s_video) && (!f.s_topic || s.topic === f.s_topic) && (!f.s_domain || s.domain === f.s_domain)
+    && (!f.s_type || s.type === f.s_type) && (!f.s_grade || s.grade === f.s_grade) && (!f.s_int || s.self_interest === f.s_int) && (!f.s_theme || S.T[s.topic]?.theme === f.s_theme) && (!f.s_cert || s.certainty === f.s_cert) && matches(s.quote + " " + s.claim + " " + (s.context || ""), q));
+  const sort = f.s_sort || "importance";
+  if (sort === "importance") list = list.slice().sort((a, b) => (b.importance || 0) - (a.importance || 0) || (S.V[b.video].weight - S.V[a.video].weight));
+  if (sort === "worst") list = list.slice().sort((a, b) => (a.score ?? 99) - (b.score ?? 99));
+  if (sort === "recent") list = list.slice().sort((a, b) => (S.V[b.video].date > S.V[a.video].date ? 1 : -1) || a.start - b.start);
+  const n = limit("statements", 30);
+  pageSet("The statements listed on this page, with the filters and search you have set.", [["statements", { ids: list.map((s) => s.sid) }]]);
+  const uniq = (k) => [...new Set(d.statements.map((s) => s[k]).filter(Boolean))];
+  return `
+  <div class="page-h"><span class="eyebrow">The full index</span><h1>All ${d.statements.length} statements</h1>
+    <p>Filter by appearance, topic, kind of claim or consistency grade. Search looks at the quote, the plain-terms restatement and the context.</p></div>
+  <section class="panel stack">
+    <div class="filters">
+      <input type="search" data-f="q" id="f-q" placeholder="Search…" value="${esc(q)}" aria-label="Search statements">
+      ${selectF("s_video", "Appearance", d.videos.map((v) => [v.key, v.label]), f.s_video)}
+      ${selectF("s_theme", "Theme", (d.themes || []).map((x) => [x.key, x.label]), f.s_theme)}
+      ${selectF("s_topic", "Topic", d.topics.map((t) => [t.slug, t.label]), f.s_topic)}
+      ${selectF("s_domain", "Domain", uniq("domain").map((x) => [x, titleCase(x)]), f.s_domain)}
+      ${selectF("s_type", "Kind", uniq("type").map((x) => [x, titleCase(x)]), f.s_type)}
+      ${selectF("s_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.s_grade)}
+      ${selectF("s_cert", "Certainty", CERT.map(([k, l]) => [k, l]), f.s_cert)}
+      ${selectF("s_int", "Interest", [["aligned", "Aligned with NVIDIA / self"], ["neutral", "Neutral"], ["against", "Against interest"]], f.s_int)}
+      <select data-f="s_sort" id="f-s_sort" aria-label="Sort"><option value="importance" ${sort === "importance" ? "selected" : ""}>Most important first</option><option value="worst" ${sort === "worst" ? "selected" : ""}>Lowest consistency first</option><option value="recent" ${sort === "recent" ? "selected" : ""}>Most recent first</option></select>
+      <span class="count" id="s-count">${list.length} shown</span>
+    </div>
+    <div class="stack" id="list">${list.slice(0, n).map((s) => stmtCard(s, { maxRel: 2 })).join("") || `<div class="empty">Nothing matches. Try fewer filters.</div>`}</div>
+    ${more("statements", list.length, n)}
+  </section>`;
+};
+
+function qaCard(x) {
+  const r = RESP[x.a_responsiveness] || [titleCase(x.a_responsiveness), "var(--ink-3)"];
+  const toneCls = x.q_tone_score <= -1.5 ? "neg" : x.q_tone_score < 0 ? "warn" : x.q_tone_score > 0 ? "pos" : "";
+  return `<article class="card" id="c-${x.qid}">
+    <div class="metaline"><b>${esc(x.questioner)}</b>${srcChips(x.video)}<span class="chip ${toneCls}">${esc(titleCase(x.q_tone))}</span>
+      ${x.q_grade ? `<span class="row" style="gap:5px">${letterBox(x.q_grade, "Insight of this question: 65% quality, 35% difficulty", true)}<span class="small muted">question</span></span>` : ""}
+      <span class="small muted">challenge ${dots(x.q_challenge)}</span><span class="small muted">quality ${dots(x.q_quality)}</span><span class="sid">${x.qid}</span></div>
+    <div><span class="eyebrow">Question</span><p style="font-weight:600;margin-top:3px">${esc(x.question)}</p>
+      <div class="metaline" style="margin-top:6px">${clipBtn({ video: x.video, start: x.q_start, end: x.q_end, quote: x.q_quote, who: x.questioner, pid: x.q_pid })}<span class="small muted">“${esc((x.q_quote || "").slice(0, 150))}${(x.q_quote || "").length > 150 ? "…" : ""}”</span></div></div>
+    <div><span class="eyebrow">Huang’s answer</span> <span class="chip" style="background:color-mix(in srgb, ${r[1]} 22%, transparent);color:var(--ink)">${esc(r[0])}</span> <span class="chip">${esc(titleCase(x.a_tone))}</span>
+      <p style="margin-top:4px">${esc(x.answer || "No answer given.")}</p>
+      ${x.a_quote ? `<div class="quote" style="font-size:15.5px;margin-top:6px">${esc(x.a_quote)}</div><div class="metaline" style="margin-top:6px">${clipBtn({ video: x.video, start: x.a_start, end: x.a_end, quote: x.a_quote, who: "Jensen Huang", vm: x.a_vm, pid: x.a_pid })}</div>` : ""}</div>
+    ${x.notable ? `<div class="note"><b>Why it matters:</b> ${esc(x.notable)}</div>` : ""}
+  </article>`;
+}
+
+Views.qa = () => {
+  const f = S.f, d = S.d;
+  const q = f.qq || "";
+  const pool = d.qa.filter((x) => !f.q_video || x.video === f.q_video);
+  const who = [...new Set(pool.map((x) => x.questioner))].sort();
+  const list = pool.filter((x) => (!f.q_who || x.questioner === f.q_who) && (!f.q_topic || x.topic === f.q_topic) && (!f.q_resp || x.a_responsiveness === f.q_resp)
+    && (!f.q_tone || x.q_tone === f.q_tone) && (!f.q_hard || x.q_challenge >= +f.q_hard) && matches(x.question + " " + x.answer + " " + (x.q_quote || "") + " " + (x.a_quote || ""), q));
+  const n = limit("qa", 25);
+  pageSet("The exchanges listed on this page, with the filters you have set, and the questions Huang was asked more than once.", [["questions_answers", { ids: list.map((x) => x.qid) }], ["question_groups"]]);
+  const groups = d.qa_groups || [];
+  return `
+  <div class="page-h"><span class="eyebrow">Catalog</span><h1>Every question put to Huang, and what Huang did with it</h1>
+    <p>${d.qa.length} exchanges across four appearances (the keynote has no questions). Each answer is rated for responsiveness; each question for tone, difficulty and quality, on the same scale in every room.</p></div>
+  ${groups.length ? `<section class="panel stack"><h2>Same question, different rooms</h2>
+    <p class="lede">Questions that were asked more than once — by different hosts, or by different senators — matched by meaning. Does the answer survive the change of audience?</p>
+    <div class="stack">${groups.slice(0, limit("qag", 6)).map((g) => `<div class="card"><div class="spread"><h3 style="font-size:15.5px">${esc(g.label)}</h3><span class="rel-kind ${g.verdict === "consistent" ? "consistent" : g.verdict === "inconsistent" ? "contradiction" : "tension"}">${esc(titleCase(g.verdict))}</span></div>
+      <p class="note">${esc(g.note)}</p>
+      ${g.members.map((id) => { const x = S.QA[id]; return x ? `<div class="rel-item"><div class="stack" style="gap:4px;min-width:96px;align-items:flex-start">${srcChips(x.video)}<span class="small muted">${esc(x.questioner)}</span></div>
+        <div class="stack" style="gap:5px"><p class="small"><b>Q.</b> ${esc(x.question)}</p><p class="small"><b>A.</b> ${esc(x.answer)}</p><div class="metaline">${clipBtn({ video: x.video, start: x.a_start ?? x.q_start, end: x.a_end ?? x.q_end, quote: x.a_quote || x.q_quote, who: x.a_start != null ? "Jensen Huang" : x.questioner, pid: x.a_pid || x.q_pid })}<a class="sid" href="#qa/${x.qid}">${x.qid}</a></div></div></div>` : ""; }).join("")}</div>`).join("")}</div>
+    ${more("qag", groups.length, limit("qag", 6))}</section>` : ""}
+  <section class="panel stack"><div class="spread"><h2>The catalog</h2><span class="count">${list.length} of ${d.qa.length}</span></div>
+    <div class="filters">
+      <input type="search" data-f="qq" id="f-qq" placeholder="Search questions and answers…" value="${esc(q)}" aria-label="Search questions and answers">
+      ${selectF("q_video", "Appearance", d.videos.filter((v) => v.n_qa).map((v) => [v.key, v.label]), f.q_video)}
+      ${selectF("q_who", "Asked by", who.map((w) => [w, w]), f.q_who)}
+      ${selectF("q_topic", "Topic", d.topics.map((t) => [t.slug, t.label]), f.q_topic)}
+      ${selectF("q_resp", "Answer", Object.entries(RESP).map(([k, v]) => [k, v[0]]), f.q_resp)}
+      ${selectF("q_tone", "Question tone", ["hostile", "adversarial", "skeptical", "neutral", "friendly", "admiring"].map((x) => [x, titleCase(x)]), f.q_tone)}
+      ${selectF("q_hard", "Difficulty", [["4", "Hard questions only (4–5)"], ["5", "Hardest only (5)"]], f.q_hard)}
+    </div>
+    <div class="stack" id="list">${list.slice(0, n).map(qaCard).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
+    ${more("qa", list.length, n)}</section>`;
+};
+
+function respBar(counts, video, who) {
+  const tot = Object.values(counts || {}).reduce((a, b) => a + b, 0) || 1;
+  return `<div class="bar" aria-label="How Huang answered">${Object.keys(RESP).map((k) => counts?.[k] ? `<a href="#qa" ${setf("q", { q_video: video || "", q_who: who || "", q_resp: k })} style="width:${(counts[k] / tot) * 100}%;background:${RESP[k][1]}" title="${RESP[k][0]}: ${counts[k]} answers — click to read them"></a>` : "").join("")}</div>`;
+}
+const respLegend = () => `<div class="legend">${Object.entries(RESP).map(([, v]) => `<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join("")}</div>`;
+const tonePos = (score) => `${Math.max(2, Math.min(98, ((score + 2) / 4) * 100))}%`;
+
+Views.interactions = (key) => {
+  const d = S.d;
+  const withQa = d.videos.filter((v) => v.n_qa);
+  const v = S.V[key] || S.V[d.meta.anchor];
+  const I = v.interactions || {}, O = I.overall || {};
+  pageSet(`${v.label}: every questioner with their grades, and every exchange.`, [["questioners", { where: { video: v.key } }], ["questions_answers", { where: { video: v.key } }]]);
+  const BQ = v.metrics?.by_questioner || {}, VG = v.metrics?.grades || {};
+  const sortKey = S.f.i_sort || "interaction";
+  const sorters = { interaction: (q) => -(BQ[q.name]?.grades?.interaction_score ?? -1), questions: (q) => -(BQ[q.name]?.grades?.questions_score ?? -1), answers: (q) => -(BQ[q.name]?.grades?.answers_score ?? -1), dodged: (q) => (BQ[q.name]?.grades?.answers_score ?? 2), tone: (q) => q.tone_score ?? 0, order: (q) => d.qa.find((x) => x.video === v.key && x.questioner === q.name)?.q_start ?? 0 };
+  const qs = (I.questioners || []).slice().sort((a, b) => sorters[sortKey](a) - sorters[sortKey](b));
+  const ansLine = (g) => !g || !g.answerable ? "Never put a question Huang could answer" : `answered ${g.answered} of ${g.answerable} (${g.direct} directly)${g.no_recall ? `, ${g.no_recall} “don’t recall”` : ""}${g.deflected ? `, ${g.deflected} deflected` : ""}${g.declined ? `, ${g.declined} declined` : ""}`;
+  const gradeTrio = (g, big) => g && g.turns ? `<div class="trio ${big ? "big" : ""}">
+      <div>${letterBox(g.questions, "Insight of the questions")}<span><b>Their questions</b><i>insight ${g.questions_score.toFixed(1)} of 5 · ${g.real_questions} of ${g.turns} turns were questions</i></span></div>
+      <div>${letterBox(g.answers, "How Huang answered")}<span><b>Huang’s answers</b><i>${ansLine(g)}${g.no_chance ? ` · ${g.no_chance} turn${g.no_chance > 1 ? "s" : ""} gave Huang no chance` : ""}</i></span></div>
+      <div>${letterBox(g.interaction, "What the exchange produced")}<span><b>The interaction</b><i>${g.interaction_score >= 0.7 ? "real questions, real answers" : g.interaction_score >= 0.55 ? "some of what was asked got answered" : g.answerable ? "little came out of it" : "statements, not questions"}</i></span></div></div>` : "";
+  const qRow = (b) => { const x = S.QA[b.qid] || d.qa.find((y) => y.video === v.key && y.q_pid === b.q_pid); return `<li><b>${esc(b.questioner || "")}</b>${b.questioner ? ": " : ""}${esc(b.question || x?.question || "")} ${x ? clipBtn({ video: x.video, start: x.q_start, end: x.q_end, quote: x.q_quote, who: x.questioner, pid: x.q_pid }) : ""}${b.why ? `<div class="small muted">${esc(b.why)}</div>` : ""}${b.how_avoided ? `<div class="small muted">How it was avoided: ${esc(b.how_avoided)}</div>` : ""}</li>`; };
+  return `
+  <div class="page-h"><span class="eyebrow">Who pressed Huang, how hard, and how Huang took it</span><h1>Interaction ratings</h1>
+    <p>Tone runs from −2 (hostile) to +2 (admiring). Difficulty and quality run 1–5 and are separate: a hostile speech with no real question scores low on quality; a sharp, fair, well-researched question scores high whatever its tone. A sentiment model scored the same quotes independently as a cross-check.</p></div>
+  <div class="row">${withQa.map((x) => `<a class="chip ${x.key === v.key ? "on" : ""}" href="#interactions/${x.key}">${esc(x.label)}</a>`).join("")}</div>
+  <section class="panel stack"><h2>${esc(v.label)}: the temperature in the room</h2>
+    <p>${esc(O.temperature || "")}</p>
+    <div class="grid g3">
+      <a class="stat" href="#qa" ${setf("q", { q_video: v.key })}><b>${(v.metrics?.mean_tone ?? 0).toFixed(2)}</b><span>average question tone (−2 hostile … +2 admiring)</span></a>
+      <a class="stat" href="#qa" ${setf("q", { q_video: v.key, q_hard: "4" })}><b>${(v.metrics?.mean_challenge ?? 0).toFixed(1)}</b><span>average difficulty of questions (1–5) — click for the hard ones</span></a>
+      <a class="stat" href="#qa" ${setf("q", { q_video: v.key, q_resp: "direct" })}><b>${pct(v.metrics?.direct_rate)}</b><span>of Huang’s answers were direct</span></a>
+    </div>
+    <div class="stack" style="gap:6px"><span class="eyebrow">How Huang answered (${v.n_qa} exchanges) — click a segment to read those answers</span>${respBar(v.metrics?.responsiveness, v.key)}${respLegend()}</div>
+  </section>
+  ${VG.turns ? `<section class="panel stack"><div class="spread"><h2>The interactions, graded</h2>
+      <div class="filters"><select data-f="i_sort" id="f-i_sort" aria-label="Order">${[["interaction", "Best interaction first"], ["questions", "Most insightful questions first"], ["answers", "Best-answered first"], ["dodged", "Least-answered first"], ["tone", "Most hostile first"], ["order", "Order they spoke"]].map(([k, l]) => `<option value="${k}" ${sortKey === k ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
+    <p class="lede">Three grades for every interaction. <b>Their questions</b>: how insightful they were (quality and difficulty). <b>Huang’s answers</b>: whether Huang answered at all and how directly, with hard questions counting more; turns where Huang was cut off or given no opening are not counted. <b>The interaction</b>: what it produced, which takes an insightful question <em>and</em> a real answer; speeches, cut-offs and dodges produce nothing.</p>
+    <div class="stack" style="gap:6px"><span class="eyebrow">${esc(v.label)} as a whole</span>${gradeTrio(VG, true)}</div>
+    ${qs.length > 1 ? `<div class="tablewrap"><table class="t t-grades"><thead><tr><th>Questioner</th><th>Their questions</th><th>Huang’s answers</th><th>Interaction</th><th class="num">Tone</th></tr></thead><tbody>${qs.map((q) => { const g = BQ[q.name]?.grades || {}; return `<tr><td><a href="#qa" ${setf("q", { q_video: v.key, q_who: q.name })}><b>${esc(q.name)}</b></a>${q.affiliation ? ` <span class="small muted">${esc(q.affiliation)}</span>` : ""}</td>
+        <td><div class="row">${letterBox(g.questions, "", true)}<span class="small muted mono">${g.questions_score != null ? g.questions_score.toFixed(1) : "–"}</span></div></td>
+        <td><div class="row">${letterBox(g.answers, "", true)}${g.answerable ? `<a class="small mono" href="#qa" ${setf("q", { q_video: v.key, q_who: q.name })} title="Huang answered ${g.answered} of the ${g.answerable} questions there was a chance to answer">${g.answered}/${g.answerable}</a>` : `<span class="small muted">no questions</span>`}</div></td>
+        <td>${letterBox(g.interaction, "", true)}</td>
+        <td class="num">${(q.tone_score ?? 0).toFixed(1)}</td></tr>`; }).join("")}</tbody></table></div>
+    <p class="small muted">Beside each grade: the insight score out of 5, and how many questions Huang answered of those there was a chance to answer. Tone runs from −2 (hostile) to +2 (friendly). Tap a name for every exchange.</p>` : ""}
+  </section>` : ""}
+  <section class="panel stack"><div class="spread"><h2>Questioner by questioner</h2><span class="small muted">${{ interaction: "best interaction first", questions: "most insightful questions first", answers: "best-answered first", dodged: "least-answered first", tone: "most hostile first", order: "in the order they spoke" }[sortKey]}</span></div>
+    <div class="stack">${qs.map((qr) => { const m = v.metrics?.by_questioner?.[qr.name] || {}; return `
+      <div class="card"><div class="spread"><div class="row"><h3 style="font-size:16px">${esc(qr.name)}</h3>${qr.affiliation ? `<span class="chip">${esc(qr.affiliation)}</span>` : ""}<span class="chip">${esc(qr.role || "")}</span><span class="chip">${esc(qr.style || "")}</span></div>
+        <span class="small muted mono">${m.n ?? qr.n_exchanges ?? 0} exchanges</span></div>
+        ${gradeTrio(m.grades)}
+        <div class="grid g3" style="align-items:end">
+          <div class="stack" style="gap:5px"><div class="spread small"><span>Tone toward Huang</span><b class="mono">${(qr.tone_score ?? 0).toFixed(1)}</b></div><a class="tone" href="#qa" ${setf("q", { q_video: v.key, q_who: qr.name })} title="Click to read ${esc(qr.name)}'s questions"><i style="left:${tonePos(qr.tone_score ?? 0)}"></i></a><div class="scale-ends"><span>hostile</span><span>admiring</span></div></div>
+          <div class="stack" style="gap:5px"><div class="small">Difficulty ${dots(qr.challenge)} <b class="mono">${(qr.challenge ?? 0).toFixed(1)}</b></div><div class="small">Question quality ${dots(qr.quality)} <b class="mono">${(qr.quality ?? 0).toFixed(1)}</b></div>${m.sent != null ? `<div class="small muted">Sentiment model on their words: ${m.sent > 0.25 ? "positive" : m.sent < -0.25 ? "negative" : m.sent < -0.1 ? "leans negative" : m.sent > 0.1 ? "leans positive" : "neutral"} (${m.sent.toFixed(2)})${m.anger != null ? ` · anger ${pct(m.anger)}` : ""}</div>` : ""}</div>
+          <div class="stack" style="gap:5px"><span class="small">How Huang answered them</span>${respBar(m.responsiveness, v.key, qr.name)}${m.latency != null ? `<span class="small muted">Median pause before answering: ${m.latency.toFixed(1)} s</span>` : ""}</div>
+        </div>
+        <p class="note"><b>Pressed on:</b> ${esc(qr.focus || "")}</p>
+        <p class="note"><b>What they got:</b> ${esc(qr.what_they_got || "")}</p>
+        <p class="note"><b>Huang’s demeanor:</b> ${esc(qr.huang_demeanor || "")}</p>
+        <div class="metaline"><a class="linkbtn" href="#qa" ${setf("q", { q_video: v.key, q_who: qr.name })}>See their ${m.n ?? ""} questions →</a></div>
+      </div>`; }).join("")}</div></section>
+  <div class="grid g2">
+    <section class="panel stack"><h2>The best questions</h2><ol class="clean">${(O.best_questions || []).map(qRow).join("")}</ol></section>
+    <section class="panel stack"><h2>The questions Huang did not answer</h2><ul class="clean">${(O.unanswered || []).map(qRow).join("") || "<li class='muted'>None recorded.</li>"}</ul>
+      <h2 style="margin-top:8px">The softest questions</h2><ul class="clean">${(O.softest_questions || []).map(qRow).join("") || "<li class='muted'>None recorded.</li>"}</ul></section>
+  </div>
+  ${(O.patterns || []).length ? `<section class="panel stack"><h2>Patterns</h2><ul class="clean">${O.patterns.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></section>` : ""}`;
+};
+
+Views.talks = (key, pid) => {
+  const d = S.d;
+  if (key && S.V[key]) return talkDetail(S.V[key], pid);
+  pageSet("The five appearances, and how long each person spoke.", [["appearances"], ["speakers"]]);
+  return `
+  <div class="page-h"><span class="eyebrow">Sources</span><h1>The five talks: what each one is good for</h1>
+    <p>Summaries by broad category, how much of each is marketing, and what a researcher can cite it for. Open a talk for chapters and the full speaker-labelled transcript.</p></div>
+  <div class="stack">${d.videos.slice().reverse().map((v) => { const s = v.summary || {}; return `
+    <a class="card" href="#talks/${v.key}" style="text-decoration:none;color:inherit">
+      <div class="spread"><div class="row"><h3 style="font-size:18px">${esc(v.label)}</h3>${v.key === d.meta.anchor ? `<span class="chip oath">anchor · under oath</span>` : ""}</div><span class="mono small muted">${fmtDate(v.date)} · ${ts(v.duration)}</span></div>
+      <p>${esc(s.one_line || "")}</p>
+      <div class="stack" style="gap:5px"><div class="bar">${(s.categories || []).map((c, i) => `<i style="width:${c.share_pct}%;background:color-mix(in srgb, var(--accent) ${90 - i * 13}%, var(--surface-2))" title="${esc(c.name)} ${c.share_pct}%"></i>`).join("")}</div>
+      <div class="legend">${(s.categories || []).map((c, i) => `<span><i style="background:color-mix(in srgb, var(--accent) ${90 - i * 13}%, var(--surface-2))"></i>${esc(c.name)} ${c.share_pct}%</span>`).join("")}</div></div>
+      <div class="metaline"><span class="chip ${s.marketing_pct >= 50 ? "warn" : ""}">${s.marketing_pct ?? "–"}% marketing</span><span class="chip">${v.n_statements} statements</span>${v.n_qa ? `<span class="chip">${v.n_qa} questions</span>` : ""}<span class="chip">weight ${v.weight.toFixed(2)}</span></div>
+    </a>`; }).join("")}</div>`;
+};
+
+function talkDetail(v, pid) {
+  const s = v.summary || {}, m = v.metrics || {};
+  loadTranscript(v.key, pid);
+  pageSet(`Everything from ${v.label}: its summary row, statements, exchanges and the transcript with speakers.`, [["appearances", { where: { key: v.key } }], ["statements", { where: { video: v.key } }], ["questions_answers", { where: { video: v.key } }], ["transcript_paragraphs", { where: { video: v.key } }], ["speakers", { where: { video: v.key } }]]);
+  return `
+  <div class="page-h"><a class="linkbtn" href="#talks">← All talks</a><span class="eyebrow">${fmtDate(v.date)} · ${esc(v.venue)} · ${ts(v.duration)} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">source video ↗</a></span>
+    <h1>${esc(v.label)}</h1><p>${esc(s.abstract || "")}</p></div>
+  <div class="grid g2">
+    <section class="panel stack"><h2>What it covers</h2>
+      ${(s.categories || []).map((c) => `<details class="cat"><summary><div class="spread small"><b>${esc(c.name)}</b><span class="mono">${c.share_pct}%</span></div><div class="meter"><i style="width:${c.share_pct}%;background:var(--accent)"></i></div><span class="small muted">${esc(c.what || "")} <u>Show the statements behind this</u></span></summary>
+        <div class="stack" style="gap:8px;margin-top:8px">${(c.sids || []).map((sid) => S.ST[sid] ? `<div class="rel-item">${clipBtn(stmtClip(S.ST[sid]))}<div><div class="quote" style="font-size:15px">${esc(S.ST[sid].quote)}</div><a class="sid" href="#s/${sid}">${sid}</a></div></div>` : "").join("") || `<span class="small muted">No statements matched closely.</span>`}</div></details>`).join("")}
+      <div class="caveat"><b>${s.marketing_pct ?? "–"}% marketing.</b> ${esc(s.setting || "")}</div></section>
+    <section class="panel stack"><h2>What you can cite it for</h2><ul class="clean">${(s.reference_for || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      <h2 style="margin-top:6px">Who spoke</h2>${(v.speakers || []).slice(0, 8).map((p) => `<div class="spread small"><span>${esc(p.name)}</span><span class="mono">${Math.round(p.seconds / 60)} min · ${pct(p.share)}</span></div>`).join("")}
+      ${m.words ? `<div class="small muted">Huang: ${m.words.toLocaleString()} words at ${Math.round(m.wpm)} words/min · ${m.hedges_per_1k?.toFixed(1)} hedges and ${m.absolutes_per_1k?.toFixed(1)} absolutes per 1,000 words</div>` : ""}</section>
+  </div>
+  <section class="panel stack"><h2>Chapters</h2><div class="stack" style="gap:8px">${(s.chapters || []).map((c) => `<div class="rel-item">${c.start != null ? clipBtn({ video: v.key, start: c.start, end: null, quote: c.title, who: v.label, pid: c.start_pid }, ts(c.start)) : "<span></span>"}<div><b>${esc(c.title)}</b><div class="note">${esc(c.summary || "")}</div></div></div>`).join("")}</div></section>
+  ${(s.internal_tensions || []).length ? `<section class="panel stack"><h2>Where Huang pulls against himself in this talk</h2>${s.internal_tensions.map((t) => `<div class="card"><div class="row"><span class="rel-kind ${t.severity === "major" ? "contradiction" : "tension"}">${esc(titleCase(t.severity))}</span></div><p>${esc(t.explanation)}</p>
+    <div class="pair">${sideHtml({ video: v.key, quote: t.a_quote, start: t.a_start, end: t.a_end, pid: t.a_pid })}${sideHtml({ video: v.key, quote: t.b_quote, start: t.b_start, end: t.b_end, pid: t.b_pid })}</div></div>`).join("")}</section>` : ""}
+  ${(s.notable_quotes || []).length ? `<section class="panel stack"><h2>Lines worth knowing</h2>${s.notable_quotes.map((q) => `<div class="rel-item">${clipBtn({ video: v.key, start: q.start, end: q.end, quote: q.quote, pid: q.pid }) || "<span></span>"}<div><div class="quote" style="font-size:15.5px">${esc(q.quote)}</div><div class="note">${esc(q.why || "")}</div></div></div>`).join("")}</section>` : ""}
+  <section class="panel stack"><div class="spread"><h2>Transcript with speakers</h2>
+      <div class="filters"><input type="search" id="trq" placeholder="Find in transcript…" aria-label="Find in transcript"><label class="small"><input type="checkbox" id="trj"> Huang only</label></div></div>
+    <p class="small muted">Speaker names come from voiceprint matching${v.key === S.d.meta.anchor ? " plus a review that used the hearing’s formal recognition of each senator" : ""}. Click any paragraph to play it.</p>
+    <div id="transcript" class="stack" style="gap:0"><div class="empty">Loading transcript…</div></div></section>`;
+}
+
+async function loadTranscript(key, pid) {
+  if (!S.tr[key]) {
+    try { S.tr[key] = await (await fetch(`data/transcripts/${key}.json`)).json(); } catch (e) { S.tr[key] = { paragraphs: [], error: true }; }
+  }
+  renderTranscript(key, pid);
+  const q = $("#trq"), j = $("#trj");
+  if (q) q.oninput = () => renderTranscript(key);
+  if (j) j.onchange = () => renderTranscript(key);
+}
+function renderTranscript(key, pid) {
+  const box = $("#transcript");
+  if (!box || S.route[1] !== key) return;
+  const tr = S.tr[key];
+  if (tr.error) { box.innerHTML = `<div class="empty">The full transcript of this recording is not published here. Every statement and exchange from it above carries the verbatim quote and a link to the exact second of the video. The full transcript of the sworn Senate hearing is on its own page.</div>`; return; }
+  const q = ($("#trq")?.value || "").trim().toLowerCase(), jOnly = $("#trj")?.checked;
+  let ps = tr.paragraphs.filter((p) => (!jOnly || p.name === "Jensen Huang") && (!q || p.text.toLowerCase().includes(q)));
+  const total = ps.length;
+  let cap = limit("tr-" + key, 120);
+  if (pid) { const i = ps.findIndex((p) => p.pid === pid); if (i >= cap) cap = S.lim["tr-" + key] = i + 40; }
+  ps = ps.slice(0, cap);
+  const hl = (t) => q ? esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`) : esc(t);
+  box.innerHTML = ps.map((p) => `<div class="tr-para ${p.name === "Jensen Huang" ? "j" : ""} ${p.pid === pid ? "active" : ""}" id="p-${p.pid}" data-para="${key}|${p.s}|${p.e}|${p.pid}" tabindex="0" role="button">
+      <div><div class="tr-time">${ts(p.s)}</div></div><div><div class="tr-name">${esc(p.name)}</div><div class="tr-text">${hl(p.text)}</div></div></div>`).join("") + more("tr-" + key, total, cap);
+  if (pid) { const el = $("#p-" + pid); if (el) el.scrollIntoView({ block: "center" }); }
+}
+
+Views.profile = () => {
+  const P = S.d.profile || {}, d = S.d;
+  pageSet("The findings on this page, each with the statements it cites.", [["profile_findings"]]);
+  const ev = (sids) => (sids || []).map((sid) => S.ST[sid] ? clipBtn(stmtClip(S.ST[sid])) : S.QA[sid] ? clipBtn({ video: S.QA[sid].video, start: S.QA[sid].a_start ?? S.QA[sid].q_start, end: S.QA[sid].a_end ?? S.QA[sid].q_end, quote: S.QA[sid].a_quote || S.QA[sid].q_quote, pid: S.QA[sid].a_pid || S.QA[sid].q_pid }) : "").join("");
+  const block = (title, items, lede) => items?.length ? `<section class="panel stack"><h2>${esc(title)}</h2>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}<div class="grid g2">${items.map((x) => `<div class="card"><h3 style="font-size:15.5px">${esc(x.title)}</h3><p class="note">${esc(x.text)}</p><div class="metaline">${ev(x.evidence)}</div></div>`).join("")}</div></section>` : "";
+  const R = d.rhetoric || {};
+  const cols = [["words", "Words (Huang)", 0], ["wpm", "Words / min", 0], ["hedges_per_1k", "Hedges / 1k", 1], ["absolutes_per_1k", "Absolutes / 1k", 1], ["i_we_ratio", "“I” : “we”", 2], ["norecall_per_1k", "“Don’t recall” / 1k", 2], ["direct_rate", "Direct answers", "p"], ["marketing_pct", "Marketing", "m"]];
+  return `
+  <div class="page-h"><span class="eyebrow">A behavioural profile built only from what Huang says on tape</span><h1>What makes Huang tick</h1><p>${esc(P.headline || "")}</p></div>
+  <div class="caveat"><b>What this is and is not.</b> ${esc(P.caveat || "This is an analysis of public statements: patterns of consistency, emphasis and evasion that anyone can verify by playing the clips. It is not a psychological diagnosis and it does not establish whether any individual claim is true.")}</div>
+  <section class="panel stack"><h2>The questions people actually ask</h2><div class="stack">${(P.verdicts || []).map((v) => `<div class="panel verdict stack" style="gap:8px"><h3>${esc(v.q)}</h3><div class="answer">${esc(v.a)}</div><p class="note">${esc(v.basis)}</p>${(v.for || []).length ? `<div class="grid g2"><div><span class="eyebrow">Evidence for</span><ul class="clean small">${v.for.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div><div><span class="eyebrow">Evidence against</span><ul class="clean small">${(v.against || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : ""}<div class="metaline">${ev(v.evidence)}</div></div>`).join("")}</div></section>
+  ${(P.character || []).length ? `<section class="panel stack"><h2>Character evaluation</h2><p class="lede">Traits as Huang’s own statements show them, with the evidence on both sides. A rating describes Huang’s conduct in speech across these five recordings.</p><div class="grid g2">${P.character.map((c) => `<div class="card"><div class="spread"><h3 style="font-size:15.5px">${esc(c.trait)}</h3><span class="chip ${c.rating === "strong" ? "pos" : c.rating === "weak" ? "neg" : c.rating === "mixed" ? "warn" : ""}">${esc(titleCase(c.rating))}</span></div><p class="note">${esc(c.assessment)}</p>
+      ${(c.for || []).length ? `<div><span class="eyebrow">Shows it</span><ul class="clean small">${c.for.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${(c.against || []).length ? `<div><span class="eyebrow">Cuts against it</span><ul class="clean small">${c.against.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      <div class="metaline">${ev(c.evidence)}</div></div>`).join("")}</div></section>` : ""}
+  ${(P.policy_beliefs || []).length ? `<section class="panel stack"><h2>What Huang believes about policy</h2><p class="lede">Policy positions, stated as Huang states them, with how firmly each has held across the five appearances and whether it serves NVIDIA commercially.</p><div class="stack">${P.policy_beliefs.map((b) => `<div class="card"><div class="metaline"><span class="eyebrow">${esc(b.area)}</span><span class="chip ${/revers/.test(b.held) ? "neg" : /shift|condition/.test(b.held) ? "warn" : /firm/.test(b.held) ? "pos" : ""}">${esc(titleCase(b.held))}</span><span class="chip ${b.interest === "against" ? "pos" : ""}">${b.interest === "aligned" ? "serves NVIDIA's interest" : b.interest === "against" ? "against NVIDIA's interest" : "interest-neutral"}</span></div>
+      <p style="font:500 16.5px/1.45 var(--serif)">${esc(b.belief)}</p><p class="note">${esc(b.consistency)}</p><div class="metaline">${ev(b.evidence)}</div></div>`).join("")}</div></section>` : ""}
+  ${(P.philosophies || []).length ? `<section class="panel stack"><h2>The philosophies Huang lives by</h2><div class="grid g2">${P.philosophies.map((x) => { const q = S.ST[x.in_his_words]; return `<div class="card"><h3 style="font-size:15.5px">${esc(x.title)}</h3><p class="note">${esc(x.text)}</p>${q ? `<div class="quote" style="font-size:15.5px">${esc(q.quote)}</div><div class="metaline">${clipBtn(stmtClip(q))}${srcChips(q.video)}</div>` : ""}<div class="metaline">${ev((x.evidence || []).filter((id) => id !== x.in_his_words))}</div></div>`; }).join("")}</div></section>` : ""}
+  ${block("What drives Huang", P.drives, "Themes Huang returns to unprompted, in every room.")}
+  ${block("How Huang argues", P.patterns, "Recurring moves in how Huang persuades, reframes and defends.")}
+  ${block("How Huang behaves under pressure", P.pressure, "What changes when the questions turn hostile and the answers are sworn.")}
+  ${Object.keys(R).length ? `<section class="panel stack"><h2>The same man in five rooms, by the numbers</h2>
+    <p class="lede">Computed from Huang’s own words in each transcript. Hedges are words like “I think”, “probably”, “to my knowledge”; absolutes are “never”, “always”, “every”, “no evidence”. Shifts between rooms are signals of register, not proof of anything.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Appearance</th>${cols.map((c) => `<th class="num">${c[1]}</th>`).join("")}</tr></thead>
+    <tbody>${d.videos.map((v) => { const r = R[v.key] || {}; return `<tr><td><b>${esc(v.short || v.label)}</b><div class="small muted">${monthYear(v.date)}</div></td>${cols.map(([k, , f]) => { const x = k === "marketing_pct" ? v.summary?.marketing_pct : r[k]; const txt = x == null ? "–" : f === "p" ? pct(x) : f === "m" ? x + "%" : Number(x).toLocaleString(undefined, { maximumFractionDigits: f, minimumFractionDigits: f });
+      const link = x == null ? "" : k === "norecall_per_1k" ? `href="#statements" ${setf("s", { s_video: v.key, s_type: "non_answer" })}` : k === "direct_rate" ? `href="#qa" ${setf("q", { q_video: v.key, q_resp: "direct" })}` : k === "marketing_pct" ? `href="#statements" ${setf("s", { s_video: v.key, s_type: "promotion" })}` : k === "words" || k === "wpm" ? `href="#talks/${v.key}"` : "";
+      return `<td class="num">${link ? `<a ${link}>${txt}</a>` : txt}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table></div></section>` : ""}
+  <section class="panel stack"><h2>If you have a decision to make</h2><div class="grid g3">${Object.entries(P.lenses || {}).map(([k, l]) => `<div class="card"><span class="eyebrow">${esc(l.audience || k)}</span><p><b>${esc(l.summary)}</b></p><ul class="clean small">${(l.points || []).map((p) => `<li>${esc(p.text)} <span class="metaline" style="display:inline-flex">${ev(p.evidence)}</span></li>`).join("")}</ul></div>`).join("")}</div></section>`;
+};
+
+
+/* ---- trends: one line per theme (or per topic within a theme) across the five appearances ---- */
+const CERT_SCORE = { absolute: 1, confident: 0.75, hedged: 0.4, uncertain: 0.15 };
+const isConflict = (r) => ["contradiction", "reversal", "shift", "tension"].includes(r.kind);
+const TREND_METRICS = {
+  strength: { label: "Strength of Huang’s statements", lo: 0, hi: 1, ticks: [[0.15, "uncertain"], [0.4, "hedged"], [0.75, "confident"], [1, "absolute"]], fmt: (v) => v.toFixed(2),
+    note: "Strength is how firmly Huang states things: each statement is scored absolute 1.0, confident 0.75, hedged 0.4 or uncertain 0.15 and averaged, weighting important statements more.",
+    val: (xs) => { const w = xs.reduce((n, s) => n + (s.importance || 3), 0); return w ? xs.reduce((n, s) => n + (s.importance || 3) * (CERT_SCORE[s.certainty] ?? 0.6), 0) / w : null; } },
+  tone: { label: "Tone of Huang’s statements", lo: -1, hi: 1, ticks: [[-1, "negative −1"], [0, "neutral 0"], [1, "positive +1"]], fmt: (v) => (v > 0 ? "+" : "") + v.toFixed(2),
+    note: "Tone is a sentiment model's score of Huang’s words, averaged per appearance (−1 negative to +1 positive).",
+    val: (xs) => { const ys = xs.filter((s) => s.sent != null); return ys.length ? ys.reduce((n, s) => n + s.sent, 0) / ys.length : null; } },
+  conflict: { label: "Share of statements in conflict", lo: 0, hi: 1, ticks: [[0, "0%"], [0.25, "25%"], [0.5, "50%"], [0.75, "75%"], [1, "100%"]], fmt: (v) => Math.round(v * 100) + "%",
+    note: "The share of Huang’s statements on the theme that a reviewer found in conflict with another of Huang’s statements (contradiction, reversal, shift or tension).",
+    val: (xs) => (xs.length ? xs.filter((s) => (s.rel || []).some(isConflict)).length / xs.length : null) },
+};
+function trendChart() {
+  const d = S.d, f = S.f, metric = TREND_METRICS[f.t_metric] || TREND_METRICS.strength, mk = f.t_metric || "strength";
+  const theme = f.t_theme || "";
+  const series = theme
+    ? d.topics.filter((tp) => tp.theme === theme).slice(0, 8).map((tp, i) => ({ key: tp.slug, label: tp.label, color: `var(--s${i + 1})`, pick: (s) => s.topic === tp.slug, link: { s_topic: tp.slug } }))
+    : (d.themes || []).filter((th) => th.key !== "other").map((th, i) => ({ key: th.key, label: th.label, color: `var(--s${i + 1})`, pick: (s) => (S.T[s.topic]?.theme || "other") === th.key, link: { s_theme: th.key } }));
+  const hide = new Set((f.t_hide || "").split(",").filter(Boolean));
+  const W = 900, H = 340, padL = 86, padR = 210, padT = 18, padB = 46;
+  // appearances are evenly spaced in date order: three of the five fall within six weeks, so a true time axis would stack them
+  const xi = Object.fromEntries(d.videos.map((v, i) => [v.date + v.key, padL + 20 + (i / (d.videos.length - 1)) * (W - padL - padR - 40)]));
+  const x = (iso, key) => xi[iso + (key || d.videos.find((v) => v.date === iso).key)];
+  const y = (v) => padT + (1 - (v - metric.lo) / (metric.hi - metric.lo)) * (H - padT - padB);
+  const grid = metric.ticks.map(([v, l]) => `<line class="cgrid ${v === 0 && metric.lo < 0 ? "zero" : ""}" x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}"></line><text class="caxis" x="${padL - 8}" y="${y(v) + 4}" text-anchor="end">${l}</text>`).join("");
+  const xl = d.videos.map((v) => `<line class="cgrid" x1="${x(v.date, v.key)}" x2="${x(v.date, v.key)}" y1="${padT}" y2="${H - padB}"></line><text class="clabel" x="${x(v.date, v.key)}" y="${H - padB + 18}" text-anchor="middle">${esc(v.short)}</text><text class="caxis" x="${x(v.date, v.key)}" y="${H - padB + 33}" text-anchor="middle">${fmtDate(v.date)}${v.key === d.meta.anchor ? " · sworn" : ""}</text>`).join("");
+  const ends = [];
+  const lines = series.map((se) => {
+    if (hide.has(se.key)) return "";
+    const pts = d.videos.map((v, vi) => { const xs = d.statements.filter((s) => s.video === v.key && se.pick(s)); const val = metric.val(xs); return val == null ? null : { v, vi, val, n: xs.length }; }).filter(Boolean);
+    if (!pts.length) return "";
+    const segs = pts.slice(1).map((p, i) => `<line x1="${x(pts[i].v.date, pts[i].v.key)}" y1="${y(pts[i].val)}" x2="${x(p.v.date, p.v.key)}" y2="${y(p.val)}" stroke="${se.color}" stroke-width="2" ${p.vi - pts[i].vi > 1 ? 'stroke-dasharray="5 5"' : ""}></line>`).join("");
+    const dots = pts.map((p) => `<a href="#statements" ${setf("s", { s_video: p.v.key, ...se.link })} data-tip="${esc(`<b>${se.label}</b><span>${p.v.short}, ${monthYear(p.v.date)}: ${metric.label.toLowerCase()} ${metric.fmt(p.val)} across ${p.n} statement${p.n > 1 ? "s" : ""}. Click to read them.</span>`)}"><circle cx="${x(p.v.date, p.v.key)}" cy="${y(p.val)}" r="5.5" fill="${se.color}" stroke="var(--surface)" stroke-width="2"></circle></a>`).join("");
+    const last = pts[pts.length - 1];
+    ends.push({ y: y(last.val), x: x(last.v.date, last.v.key), label: se.label, color: se.color });
+    return segs + dots;
+  }).join("");
+  ends.sort((p, q) => p.y - q.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+  const labels = ends.map((e) => `<line x1="${e.x + 7}" x2="${W - padR + 8}" y1="${e.y}" y2="${e.y}" stroke="${e.color}" stroke-width="1" opacity="0.5"></line><text class="caxis" x="${W - padR + 12}" y="${e.y + 4}" style="fill:var(--ink-2)">${esc(e.label.length > 30 ? e.label.slice(0, 29) + "…" : e.label)}</text>`).join("");
+  return `<section class="panel stack"><h2>${metric.label} over time, theme by theme</h2>
+    <p class="lede">${metric.note} The five appearances are in date order, evenly spaced. A dashed stretch means Huang did not address the theme in an appearance in between. Hover a point for the number; click it to read the statements behind it; click a name in the legend to hide or show its line.</p>
+    <div class="filters">
+      <select data-f="t_metric" id="f-t_metric" aria-label="Measure">${Object.entries(TREND_METRICS).map(([k, m]) => `<option value="${k}" ${mk === k ? "selected" : ""}>Measure: ${m.label.toLowerCase()}</option>`).join("")}</select>
+      <select data-f="t_theme" id="f-t_theme" aria-label="Lines"><option value="">Lines: the seven themes</option>${(d.themes || []).filter((th) => th.key !== "other").map((th) => `<option value="${th.key}" ${theme === th.key ? "selected" : ""}>Lines: topics within ${esc(th.label)}</option>`).join("")}</select>
+    </div>
+    <div class="tablewrap"><svg viewBox="0 0 ${W} ${H}" class="candles" role="img" aria-label="${metric.label} by theme across the five appearances">${grid}${xl}${lines}${labels}</svg></div>
+    <div class="legend">${series.map((se) => `<button class="chip ${hide.has(se.key) ? "" : "on-line"}" data-toggle-line="${se.key}" style="${hide.has(se.key) ? "opacity:.5" : ""}"><i style="background:${se.color}"></i>${esc(se.label)}</button>`).join("")}</div>
+  </section>`;
+}
+
+/* ---- watch live: the video drives a moving tracker ---- */
+S.watch = { key: null, t: 0, speaker: "", topic: "", timer: null, lastPara: null };
+const W_W = 1000;
+function watchData(key) {
+  const v = S.V[key], dur = v.duration || 1;
+  const sts = S.d.statements.filter((s) => s.video === key).sort(by("start"));
+  const qa = S.d.qa.filter((x) => x.video === key).sort(by("q_start"));
+  const blocks = {};
+  qa.forEach((x) => { const b = blocks[x.questioner] || (blocks[x.questioner] = { name: x.questioner, s: x.q_start, e: x.a_end || x.q_end, n: 0 }); b.s = Math.min(b.s, x.q_start); b.e = Math.max(b.e, x.a_end || x.q_end); b.n++; });
+  return { v, dur, sts, qa, blocks: Object.values(blocks).sort(by("s")) };
+}
+const wx = (t, dur) => (t / dur) * W_W;
+Views.watch = (key) => {
+  const d = S.d;
+  key = S.V[key] ? key : d.meta.anchor;
+  const Wd = watchData(key), v = Wd.v, Wt = S.watch;
+  pageSet(`${v.label}: every exchange, every statement and the transcript with speakers.`, [["questions_answers", { where: { video: key } }], ["statements", { where: { video: key } }], ["transcript_paragraphs", { where: { video: key } }]]);
+  if (Wt.key !== key) { Wt.key = key; Wt.t = Wd.sts[0] ? Math.max(0, Wd.sts[0].start - 5) : 0; Wt.speaker = ""; Wt.topic = ""; }
+  if (!S.tr[key]) loadTranscriptFor(key);
+  const paras = S.tr[key]?.paragraphs || [];
+  const topics = [...new Set(Wd.sts.map((s) => s.topic))].map((tp) => [tp, S.T[tp]?.label || titleCase(tp), Wd.sts.filter((s) => s.topic === tp).length]).sort((p, q) => q[2] - p[2]);
+  const lane = paras.map((p) => { const isJ = p.name === "Jensen Huang", sel = Wt.speaker && p.name === Wt.speaker; return `<rect x="${wx(p.s, Wd.dur).toFixed(1)}" y="${isJ ? 46 : 24}" width="${Math.max(0.6, wx(p.e - p.s, Wd.dur)).toFixed(1)}" height="16" fill="${isJ ? "var(--accent)" : sel ? "var(--s2)" : "var(--ink-3)"}" opacity="${isJ || sel ? 0.95 : Wt.speaker ? 0.25 : 0.6}"></rect>`; }).join("");
+  const blockLabels = Wd.blocks.map((b, i) => `<g class="wblock" data-seek="${b.s}" data-tip="${esc(`<b>${b.name}</b><span>${b.n} exchanges, ${ts(b.s)}–${ts(b.e)}. Click to jump there.</span>`)}"><rect x="${wx(b.s, Wd.dur).toFixed(1)}" y="2" width="${Math.max(3, wx(b.e - b.s, Wd.dur)).toFixed(1)}" height="16" rx="3" fill="${Wt.speaker === b.name ? "var(--s2)" : i % 2 ? "var(--surface-2)" : "var(--line)"}"></rect>${wx(b.e - b.s, Wd.dur) > b.name.split(" ").pop().length * 6.6 + 6 ? `<text x="${(wx(b.s, Wd.dur) + 3).toFixed(1)}" y="14" class="caxis" style="fill:var(--ink)">${esc(b.name.split(" ").pop())}</text>` : ""}</g>`).join("");
+  const marks = Wd.sts.map((s) => { const conf = (s.rel || []).some(isConflict), dim = Wt.topic && s.topic !== Wt.topic; return `<circle data-dot="${s.sid}" data-box="watch-pick" class="dot" cx="${wx(s.start, Wd.dur).toFixed(1)}" cy="${conf ? 76 : 90}" r="${conf ? 4.5 : 3.5}" fill="var(--g${s.grade})" opacity="${dim ? 0.12 : 0.95}"></circle>`; }).join("");
+  // cumulative lines: what kinds of statement pile up as the session runs
+  const kinds = [["admission", "Admissions", "var(--s3)"], ["denial", "Denials", "var(--s1)"], ["non_answer", "“Don’t recall / don’t know”", "var(--s2)"], ["conflict", "Statements later found in conflict", "var(--s8)"]];
+  const CH = 150, cmax = Math.max(4, ...kinds.map(([k]) => Wd.sts.filter((s) => (k === "conflict" ? (s.rel || []).some(isConflict) : s.type === k)).length));
+  const cy = (n) => CH - 16 - (n / cmax) * (CH - 30);
+  const cum = kinds.map(([k, label, color]) => { let n = 0; const pts = [`0,${cy(0)}`]; Wd.sts.forEach((s) => { if (k === "conflict" ? (s.rel || []).some(isConflict) : s.type === k) { pts.push(`${wx(s.start, Wd.dur).toFixed(1)},${cy(n).toFixed(1)}`); n++; pts.push(`${wx(s.start, Wd.dur).toFixed(1)},${cy(n).toFixed(1)}`); } }); pts.push(`${W_W},${cy(n).toFixed(1)}`); return { k, label, color, n, path: pts.join(" ") }; });
+  return `
+  <div class="page-h"><span class="eyebrow">${fmtDate(v.date)} · ${esc(v.venue)}</span><h1>Watch ${v.key === d.meta.anchor ? "the hearing" : esc(v.label)} with a live tracker</h1>
+    <p>Press play and everything below follows the video: who is speaking, the exchange in progress, each statement as it is made, with what Huang said before, and the running totals. Click anywhere on the timeline, a senator, a topic or a dot to jump the video there.</p></div>
+  <div class="row">${d.videos.map((x) => `<a class="chip ${x.key === key ? "on" : ""}" href="#watch/${x.key}">${esc(x.short)}</a>`).join("")}<button class="btn primary" data-watch-play>▶ Play from ${ts(Wt.t)}</button><span class="small muted" id="w-clock">${ts(Wt.t)} / ${ts(Wd.dur)}</span></div>
+  <section class="panel stack" style="gap:10px">
+    <div class="spread"><h2>Timeline</h2><div class="legend"><span><i style="background:var(--accent)"></i>Huang speaking</span><span><i style="background:var(--ink-3)"></i>others</span><span>dots = Huang’s statements, coloured by consistency grade; upper row = found in conflict</span></div></div>
+    <div class="tablewrap"><svg viewBox="0 0 ${W_W} 104" class="wtl" id="w-tl" preserveAspectRatio="none" role="img" aria-label="Timeline of speakers and statements; click to seek">
+      <rect x="0" y="0" width="${W_W}" height="104" fill="transparent" data-seekbar="1"></rect>${blockLabels}<g style="pointer-events:none">${lane}</g>${marks}
+      <line id="w-head" x1="${wx(Wt.t, Wd.dur)}" x2="${wx(Wt.t, Wd.dur)}" y1="0" y2="104" stroke="var(--ink)" stroke-width="2" style="pointer-events:none"></line></svg></div>
+    <div class="filters">
+      ${selectF("w_speaker", "Speaker", Wd.blocks.map((b) => [b.name, `${b.name} (${b.n})`]), Wt.speaker)}
+      ${selectF("w_topic", "Topic", topics.map(([k, l, n]) => [k, `${l} (${n})`]), Wt.topic)}
+      <span class="small muted">Choosing a speaker jumps to their first question; choosing a topic highlights its statements.</span></div>
+    <div id="watch-pick"></div>
+  </section>
+  <div class="grid g2" style="align-items:start">
+    <section class="panel stack"><h2>Now</h2><div id="w-now" class="stack"></div></section>
+    <section class="panel stack"><h2>Just said</h2><p class="small muted">Statements as the video passes them, newest first, with what else Huang has said on the point.</p><div id="w-feed" class="stack"></div></section>
+  </div>
+  <section class="panel stack"><h2>Running totals</h2>
+    <div class="tablewrap"><svg viewBox="0 0 ${W_W} ${CH}" class="wtl" preserveAspectRatio="none" style="height:150px" role="img" aria-label="Cumulative counts of admissions, denials, non-answers and conflicted statements">
+      <defs><clipPath id="w-clip"><rect id="w-clip-rect" x="0" y="0" width="${wx(Wt.t, Wd.dur)}" height="${CH}"></rect></clipPath></defs>
+      ${[0, 0.5, 1].map((g) => `<line class="cgrid" x1="0" x2="${W_W}" y1="${cy(cmax * g)}" y2="${cy(cmax * g)}"></line>`).join("")}
+      ${cum.map((c) => `<polyline points="${c.path}" fill="none" stroke="${c.color}" stroke-width="1.5" opacity="0.22" vector-effect="non-scaling-stroke"></polyline><polyline points="${c.path}" fill="none" stroke="${c.color}" stroke-width="2.5" clip-path="url(#w-clip)" vector-effect="non-scaling-stroke"></polyline>`).join("")}
+      <line id="w-head2" x1="${wx(Wt.t, Wd.dur)}" x2="${wx(Wt.t, Wd.dur)}" y1="0" y2="${CH}" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"></line>
+      <rect x="0" y="0" width="${W_W}" height="${CH}" fill="transparent" data-seekbar="1"></rect></svg></div>
+    <div class="grid g4" id="w-counts">${cum.map((c) => `<a class="stat" href="#statements" ${setf("s", c.k === "conflict" ? { s_video: key } : { s_video: key, s_type: c.k })}><b style="color:${c.color}"><span data-count="${c.k}">0</span><span class="muted" style="font-size:14px"> / ${c.n}</span></b><span>${c.label}</span></a>`).join("")}</div>
+    ${Wd.qa.length ? `<div class="stack" style="gap:6px"><span class="eyebrow">How Huang has answered so far</span><div id="w-resp"></div>${respLegend()}</div>` : ""}
+    <div class="stack" style="gap:6px"><span class="eyebrow">What Huang has talked about so far</span><div id="w-topics" class="stack" style="gap:4px"></div></div>
+  </section>`;
+};
+async function loadTranscriptFor(key) {
+  try { S.tr[key] = await (await fetch(`data/transcripts/${key}.json`)).json(); } catch (e) { S.tr[key] = { paragraphs: [], error: true }; }
+  if (S.route[0] === "watch") render();
+}
+function watchSeek(t, play = true) {
+  const Wt = S.watch, v = S.V[Wt.key];
+  Wt.t = Math.max(0, Math.min((v.duration || 1) - 1, t));
+  if (play) Player.play({ video: Wt.key, start: Wt.t, end: null, baseStart: Wt.t, baseEnd: null, quote: "", who: v.label });
+  watchTick(true);
+}
+function watchTick(force) {
+  if (S.route[0] !== "watch" || !S.d) return;
+  const Wt = S.watch, key = Wt.key, Wd = watchData(key);
+  let live = false;
+  try { if (Player.yt && Player.clip && Player.clip.video === key && Player.yt.getPlayerState && [1, 3].includes(Player.yt.getPlayerState())) { const ct = Player.yt.getCurrentTime(); if (ct > 0) { Wt.t = ct; live = true; } } } catch (e) {}
+  if (!live && !force) return;
+  const t = Wt.t, hx = wx(t, Wd.dur);
+  ["w-head", "w-head2"].forEach((id) => { const el = document.getElementById(id); if (el) { el.setAttribute("x1", hx); el.setAttribute("x2", hx); } });
+  const clip = document.getElementById("w-clip-rect"); if (clip) clip.setAttribute("width", hx);
+  const clock = $("#w-clock"); if (clock) clock.textContent = `${ts(t)} / ${ts(Wd.dur)}${live ? " · live" : ""}`;
+  // now speaking + current exchange
+  const paras = S.tr[key]?.paragraphs || [];
+  const p = paras.find((x) => x.s <= t && t < x.e + 1.5) || [...paras].reverse().find((x) => x.s <= t);
+  const ex = [...Wd.qa].reverse().find((x) => x.q_start <= t + 0.5);
+  const qr = ex && (S.V[key].interactions?.questioners || []).find((q) => q.name === ex.questioner);
+  const now = $("#w-now");
+  if (now && (force || Wt.lastPara !== (p && p.pid) + "|" + (ex && ex.qid))) {
+    Wt.lastPara = (p && p.pid) + "|" + (ex && ex.qid);
+    S.clips = S.clips.slice(0, 4000);
+    const r = ex ? RESP[ex.a_responsiveness] || [titleCase(ex.a_responsiveness), "var(--ink-3)"] : null;
+    now.innerHTML = `${p ? `<div class="rel-item" style="grid-template-columns:minmax(0,1fr)"><div><span class="eyebrow">Speaking now · ${ts(p.s)}</span><p style="margin-top:4px"><b style="color:${p.name === "Jensen Huang" ? "var(--accent)" : "var(--ink)"}">${esc(p.name)}</b></p><p class="tr-text" style="font-size:15px;max-height:7.6em;overflow:auto">${esc(p.text)}</p></div></div>` : `<p class="muted">Nothing spoken at this point.</p>`}
+      ${ex ? `<div class="rel-item" style="grid-template-columns:minmax(0,1fr)"><div class="stack" style="gap:6px"><span class="eyebrow">Exchange in progress</span><p><b>${esc(ex.questioner)}</b> asks: ${esc(ex.question)}</p><div class="metaline"><span class="chip ${ex.q_tone_score <= -1.5 ? "neg" : ex.q_tone_score < 0 ? "warn" : ex.q_tone_score > 0 ? "pos" : ""}">${esc(titleCase(ex.q_tone))}</span><span class="small muted">difficulty ${dots(ex.q_challenge)}</span><span class="small muted">quality ${dots(ex.q_quality)}</span></div>
+        ${ex.a_start != null && ex.a_start <= t + 1 ? `<p><b>Huang answers:</b> ${esc(ex.answer || "")} <span class="chip" style="background:color-mix(in srgb, ${r[1]} 22%, transparent);color:var(--ink)">${esc(r[0])}</span></p>` : `<p class="muted">Answer coming…</p>`}
+        ${qr ? `<div class="small muted">${esc(ex.questioner)} overall: tone ${(qr.tone_score ?? 0).toFixed(1)} (−2 hostile … +2 admiring), difficulty ${(qr.challenge ?? 0).toFixed(1)}, ${esc(qr.style || "")}. <a href="#interactions/${key}">All interactions →</a></div>` : ""}</div></div>` : ""}`;
+  }
+  // feed of statements already made
+  const said = Wd.sts.filter((s) => s.start <= t);
+  const feed = $("#w-feed");
+  if (feed && (force || feed.dataset.n !== String(said.length))) {
+    feed.dataset.n = said.length;
+    feed.innerHTML = said.slice(-3).reverse().map((s) => stmtCard(s, { maxRel: 2 })).join("") || `<p class="muted">No statements yet at this point.</p>`;
+  }
+  const cnt = (k) => said.filter((s) => (k === "conflict" ? (s.rel || []).some(isConflict) : s.type === k)).length;
+  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = cnt(el.dataset.count); });
+  const resp = $("#w-resp");
+  if (resp) { const c = {}; Wd.qa.filter((x) => (x.a_start ?? x.q_end) <= t).forEach((x) => { c[x.a_responsiveness || "none"] = (c[x.a_responsiveness || "none"] || 0) + 1; }); resp.innerHTML = Object.keys(c).length ? respBar(c, key) : `<div class="bar"></div>`; }
+  const tp = $("#w-topics");
+  if (tp && (force || tp.dataset.n !== String(said.length))) {
+    tp.dataset.n = said.length;
+    const c = {}; said.forEach((s) => { c[s.topic] = (c[s.topic] || 0) + 1; });
+    const tot = {}; Wd.sts.forEach((s) => { tot[s.topic] = (tot[s.topic] || 0) + 1; });
+    const max = Math.max(1, ...Object.values(tot));
+    tp.innerHTML = Object.entries(tot).sort((p, q) => q[1] - p[1]).slice(0, 10).map(([k, n]) => `<a href="#positions/${k}" class="wbar" title="${c[k] || 0} of ${n} statements so far"><span>${esc(S.T[k]?.label || titleCase(k))}</span><div class="meter"><i style="width:${((c[k] || 0) / max) * 100}%;background:var(--accent)"></i></div><b class="mono">${c[k] || 0}</b></a>`).join("");
+  }
+}
+setInterval(() => watchTick(false), 500);
+document.addEventListener("click", (e) => {
+  const bar = e.target.closest("[data-seekbar]");
+  if (bar) { const svg = bar.ownerSVGElement, r = svg.getBoundingClientRect(); watchSeek(((e.clientX - r.left) / r.width) * (S.V[S.watch.key].duration || 1)); return; }
+  const blk = e.target.closest("[data-seek]");
+  if (blk) { watchSeek(+blk.dataset.seek); return; }
+  if (e.target.closest("[data-watch-play]")) { watchSeek(S.watch.t); return; }
+  const tl = e.target.closest("[data-toggle-line]");
+  if (tl) { const h = new Set((S.f.t_hide || "").split(",").filter(Boolean)); h.has(tl.dataset.toggleLine) ? h.delete(tl.dataset.toggleLine) : h.add(tl.dataset.toggleLine); S.f.t_hide = [...h].join(","); const yy = window.scrollY; render(); window.scrollTo(0, yy); }
+});
+
+/* ---- the Judge: prepared claims tested against Huang’s own recorded statements ---- */
+const VERDICT_STYLE = { sustained: ["Sustained by Huang’s own words", "var(--gA)"], contradicted: ["Contradicted by Huang’s own words", "var(--gF)"], conflicted: ["Huang’s own record conflicts on this", "var(--gC)"], not_established: ["Not established by Huang’s statements", "var(--s8)"] };
+S.judge = { index: null, id: null, cache: {}, loading: false };
+function evClips(ids) {
+  return (ids || []).map((id) => S.ST[id] ? clipBtn(stmtClip(S.ST[id])) + `<a class="sid" href="#s/${id}">${id}</a>` : S.QA[id] ? clipBtn({ video: S.QA[id].video, start: S.QA[id].a_start ?? S.QA[id].q_start, end: S.QA[id].a_end ?? S.QA[id].q_end, quote: S.QA[id].a_quote || S.QA[id].q_quote, who: S.QA[id].a_start != null ? "Jensen Huang" : S.QA[id].questioner, pid: S.QA[id].a_pid || S.QA[id].q_pid }) + `<a class="sid" href="#qa/${id}">${id}</a>` : "").join("");
+}
+const STATUS_STYLE = { admitted: ["Admitted", "pos"], asserted: ["Asserted by Huang", "pos"], denied: ["Denied by Huang", "neg"], conceded_false: ["Huang concedes it is not so", "neg"], conflicting: ["Huang’s statements conflict", "warn"], not_recalled: ["Not recalled", ""], not_addressed: ["Not addressed", ""] };
+function judgeResult(r) {
+  const R = r.ruling, P = r.panel, C = r.checks || {}, sig = r.evidence?.signals || {};
+  const vs = P ? VERDICT_STYLE[P.verdict] || [P.verdict, "var(--s8)"] : null;
+  const pts = (title, list) => `<div class="stack" style="gap:8px"><span class="eyebrow">${title}</span>${list && list.length ? list.map((p) => `<div class="rel-item" style="grid-template-columns:minmax(0,1fr)"><div class="stack" style="gap:6px"><p>${esc(p.point)}</p><div class="metaline">${evClips(p.evidence)}</div></div></div>`).join("") : `<p class="muted">Nothing Huang said.</p>`}</div>`;
+  const sts = (r.evidence?.statements || []).map((id) => S.ST[id]).filter(Boolean);
+  const nliChip = (g) => !g || g.nli_entail == null ? "" : g.nli_entail >= 0.5 ? `<span class="chip pos" title="Cross-encoder NLI model: probability that this statement entails the claim">model: entails ${g.nli_entail.toFixed(2)}</span>` : g.nli_contra >= 0.5 ? `<span class="chip neg" title="Cross-encoder NLI model: probability that this statement contradicts the claim">model: contradicts ${g.nli_contra.toFixed(2)}</span>` : `<span class="chip" title="Cross-encoder NLI model found neither entailment nor contradiction">model: neutral</span>`;
+  const el = R ? R.claim_analysis.elements : [];
+  const q = R ? R.claim_analysis.qualifiers : null;
+  return `<article class="card" style="gap:16px">
+    <div><span class="eyebrow">The claim</span><p style="font:500 19px/1.4 var(--serif);margin-top:4px">${esc(r.claim)}</p></div>
+    ${R ? `<div class="verdict-banner" style="border-color:${vs[1]}"><div class="spread"><b style="font-size:18px">${esc(vs[0])}</b><div class="row"><span class="chip">${P.votes.length > 1 ? `bench: ${esc(P.agreement)} agree` : "single judge"}</span><span class="chip">confidence: ${esc(P.confidence)}</span></div></div><p style="font:500 17px/1.45 var(--serif)">${esc(R.ruling)}</p>${P.split ? `<p class="note"><b>Split bench:</b> the judges did not agree; the full ruling is shown and confidence is low.</p>` : ""}</div>
+      <p>${esc(R.reasoning)}</p>
+      <div class="stack" style="gap:8px"><span class="eyebrow">The claim, element by element</span>
+        <p class="small muted">A claim holds only if each of its parts holds. ${esc(R.claim_analysis.restated)}${q && (q.negation || /\w/.test((q.temporal + q.numeric + q.modal).replace(/none/gi, ""))) ? ` <b>Watch for:</b> ${[q.negation ? "negation" : "", /none|^$/i.test(q.temporal) ? "" : "timing — " + q.temporal, /none|^$/i.test(q.numeric) ? "" : "numbers — " + q.numeric, /^none|^$/i.test(q.modal) ? "" : "wording — " + q.modal].filter(Boolean).map(esc).join("; ")}.` : ""}</p>
+        <div class="tablewrap"><table class="t"><thead><tr><th>Element</th><th>Kind</th><th>What Huang’s words show</th><th>Evidence</th></tr></thead><tbody>${el.map((e) => { const f = R.findings.find((x) => x.element === e.id) || {}; const ss = STATUS_STYLE[f.status] || [f.status || "–", ""]; return `<tr><td><b>${esc(e.id)}</b> ${esc(e.element)}</td><td class="small">${esc(titleCase(e.kind))}</td><td><span class="chip ${ss[1]}">${esc(ss[0])}</span><div class="small" style="margin-top:4px">${esc(f.note || "")}</div></td><td><div class="metaline">${evClips(f.evidence)}</div></td></tr>`; }).join("")}</tbody></table></div></div>
+      ${R.timeline.length ? `<div class="stack" style="gap:8px"><span class="eyebrow">Timeline in the evidence</span><div class="tl">${R.timeline.map((x) => `<div class="tl-row"><div class="tl-date"><b>${esc(x.when)}</b></div><div class="tl-dot"></div><div class="tl-body"><p>${esc(x.what)}</p><div class="metaline">${evClips(x.evidence)}</div></div></div>`).join("")}</div></div>` : ""}
+      <div class="grid g2">${pts("In Huang’s own words: what supports the claim", R.supports)}${pts("In Huang’s own words: what cuts against it", R.undercuts)}</div>
+      <div class="caveat"><b>What Huang’s words cannot settle.</b> ${esc(R.record_gaps)}</div>
+      <div class="stack" style="gap:8px"><span class="eyebrow">How the ruling was checked</span>
+        <div class="grid g2">
+          ${P.votes.length > 1 ? `<div class="rel-item" style="grid-template-columns:minmax(0,1fr)"><div class="stack" style="gap:6px"><b>Three independent rulings</b>${P.votes.map((v) => `<div class="small"><span class="chip" style="background:color-mix(in srgb, ${(VERDICT_STYLE[v.verdict] || [0, "var(--s8)"])[1]} 28%, transparent);color:var(--ink)">${esc((VERDICT_STYLE[v.verdict] || [v.verdict])[0])}</span> <b>${esc(v.judge)}.</b> ${esc(v.ruling)}</div>`).join("")}</div></div>` : ""}
+          <div class="rel-item" style="grid-template-columns:minmax(0,1fr)"><div class="stack" style="gap:6px"><b>Consistency checks</b>
+            <div class="small">${C.rule_agrees ? "✓" : "✗"} <b>Element rule.</b> Applying a fixed rule to the element findings gives “${esc((VERDICT_STYLE[C.rule_verdict] || [C.rule_verdict])[0])}”${C.rule_agrees ? ", the same as the bench." : ", which differs from the bench; confidence is reduced."}</div>
+            ${C.negation ? `<div class="small">${C.negation.consistent ? "✓" : "✗"} <b>Negation test.</b> A separate judge ruled on the opposite claim (“${esc(C.negation.negation)}”) and found it “${esc((VERDICT_STYLE[C.negation.verdict_on_negation] || [C.negation.verdict_on_negation])[0])}”, which ${C.negation.consistent ? "is consistent with" : "does not square with"} the ruling.</div>` : ""}
+            <div class="small">${C.quotes && C.quotes.missing.length ? "✗" : "✓"} <b>Quote check.</b> ${C.quotes ? `${C.quotes.found} of ${C.quotes.quoted} quoted fragments in the ruling were found word for word in the evidence.${C.quotes.missing.length ? " Not found: " + C.quotes.missing.map((x) => "“" + esc(x) + "”").join("; ") : ""}` : ""}</div>
+            <div class="small muted">Evidence was retrieved by BM25 keyword match and sentence-embedding similarity (rank-fused), then every statement was scored against the claim by an entailment model.</div></div></div>
+        </div></div>` : `<div class="caveat"><b>No written ruling.</b> ${esc(r.note || r.error || "")}</div>`}
+    <details><summary>The ${sts.length} statements${(r.evidence?.qa || []).length ? ` and ${r.evidence.qa.length} exchanges` : ""} the judges were shown, with the machine entailment score for each</summary>
+      <div class="stack" style="margin-top:10px">${sts.map((s) => { const g = sig[s.sid] || {}; return `<div class="rel-item">${gradeBox(s.grade, true)}<div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote)}</div><div class="metaline">${clipBtn(stmtClip(s))}${srcChips(s.video)}<a class="sid" href="#s/${s.sid}">${s.sid}</a>${nliChip(g)}${g.expanded ? `<span class="small muted">added because it conflicts with a retrieved statement</span>` : `<span class="small muted mono">embedding #${g.rank_dense} · keyword #${g.rank_bm25}</span>`}</div></div></div>`; }).join("")}
+      ${(r.evidence?.qa || []).map((id) => S.QA[id]).filter(Boolean).map((x) => `<div class="rel-item"><span class="chip">Q&amp;A</span><div class="stack" style="gap:4px"><p class="small"><b>${esc(x.questioner)}:</b> ${esc(x.question)}</p><p class="small"><b>Huang answered:</b> ${esc(x.answer || "")}</p><div class="metaline">${evClips([x.qid])}${srcChips(x.video)}</div></div></div>`).join("")}</div></details>
+    ${r.usage ? `<div class="small muted">${r.usage.calls} ruling${r.usage.calls > 1 ? "s" : ""} by ${esc(r.usage.model)}, from the evidence shown above only (${r.usage.input_tokens.toLocaleString()} tokens read, ${r.usage.output_tokens.toLocaleString()} written).</div>` : ""}
+  </article>`;
+}
+/* The Judge page shows rulings prepared offline (pipeline/12_judge_claims.py): a fixed list of claims, each put to the
+   full bench once and saved to app/data/judge/. Choosing a claim loads its saved ruling. The page makes no API calls. */
+const VERDICT_WORD = { sustained: "Sustained", contradicted: "Contradicted", conflicted: "Conflicted", not_established: "Not established" };
+async function judgeLoad(id) {
+  const J = S.judge;
+  J.id = id;
+  if (!J.cache[id]) { try { J.cache[id] = await (await fetch(`data/judge/${id}.json`)).json(); } catch (e) { J.cache[id] = { claim: (J.index.find((c) => c.id === id) || {}).claim, error: "This ruling could not be loaded." }; } }
+  if (S.route[0] === "judge") render();
+}
+async function judgeInit() {
+  const J = S.judge;
+  J.loading = true;
+  try { J.index = (await (await fetch("data/judge/index.json")).json()).claims || []; } catch (e) { J.index = []; }
+  J.loading = false;
+  if (J.index.length) await judgeLoad(J.id && J.index.some((c) => c.id === J.id) ? J.id : J.index[0].id); else if (S.route[0] === "judge") render();
+}
+Views.judge = (pick) => {
+  const J = S.judge;
+  if (!J.index && !J.loading) judgeInit();
+  if (pick && J.index && J.index.some((c) => c.id === pick) && pick !== J.id) judgeLoad(pick);
+  pageSet("The Judge’s saved rulings on the prepared claims, and the statements they draw on.", () => [{ name: "judge_rulings", title: "The rulings loaded on this page", data: Object.values(J.cache) }, ["statements"], ["statement_pairs"]]);
+  const list = J.index || [], cur = list.find((c) => c.id === J.id), r = cur && J.cache[cur.id];
+  const themes = [...new Set(list.map((c) => c.theme))];
+  return `
+  <div class="page-h"><span class="eyebrow">Claims put to the record</span><h1>The Judge</h1>
+    <p>${list.length || "Ten"} claims about Huang, NVIDIA and China, each tested against Huang’s own recorded statements. For each claim the closest statements were retrieved by keyword and by meaning, the claim was broken into its elements, and a bench of three ruled independently, one of them on the opposite claim: sustained, contradicted, conflicted, or not established. The rulings were prepared in advance; choosing a claim loads its saved ruling.</p></div>
+  <div class="caveat"><b>What a ruling means.</b> The only evidence is what Huang said, and where reviewers found those statements in conflict. A ruling tells you whether those words support a claim. It cannot establish facts Huang disputes, what was in Huang’s mind, or whether anyone broke a law, and it is not a finding of guilt or innocence.</div>
+  ${list.length ? `<section class="panel stack">
+    <label for="jpick" class="sec-h" style="font-size:15px">The claim</label>
+    <select id="jpick" class="jpick" data-jpick>${themes.map((th) => `<optgroup label="${esc(th)}">${list.filter((c) => c.theme === th).map((c) => `<option value="${c.id}" ${c.id === J.id ? "selected" : ""}>${esc(c.title)} — ${VERDICT_WORD[c.verdict] || "no ruling"}</option>`).join("")}</optgroup>`).join("")}</select>
+    ${cur ? `<p class="quote" style="font-size:17px">${esc(cur.claim)}</p><p class="small muted">${esc(cur.theme)} · ruled ${esc(cur.ran || "")} by ${cur.mode === "single" ? "a single judge" : "the full bench of three"}</p>` : ""}
+  </section>
+  <div class="stack" id="judge-results">${r ? judgeResult(r) : `<div class="empty">Loading the ruling…</div>`}</div>`
+  : `<div class="empty">${J.loading || !J.index ? "Loading the rulings…" : `No rulings have been prepared yet. Run <span class="mono">.venv/bin/python pipeline/12_judge_claims.py</span> in the project folder.`}</div>`}`;
+};
+document.addEventListener("change", (e) => { const s = e.target.closest("select[data-jpick]"); if (s) judgeLoad(s.value); });
+
+Views.method = () => {
+  const m = S.d.meta, M = m.method || {};
+  pageSet("The definition of every label and the meaning of every column.", [["labels"], ["data_dictionary"]]);
+  return `
+  <div class="page-h"><span class="eyebrow">How this was built</span><h1>Method, weights and limits</h1><p>Everything here was produced by a reproducible pipeline that is kept alongside this app (see the <span class="mono">pipeline/</span> folder and README). Built ${esc(m.built || "")}.</p></div>
+  <section class="panel stack"><h2>Pipeline</h2><ol class="clean">${(M.steps || []).map((s) => `<li><b>${esc(s.name)}.</b> ${esc(s.what)}</li>`).join("")}</ol></section>
+  <div class="grid g2">
+    <section class="panel stack"><h2>How a statement gets its grade</h2><p class="note">${esc(M.grading || "")}</p>
+      <table class="t"><tbody>${"ABCDF".split("").map((g) => `<tr><td>${gradeBox(g, true)}</td><td><b>${GRADE_WORD[g]}</b><div class="small muted">${esc((M.grades || {})[g] || "")}</div></td></tr>`).join("")}</tbody></table></section>
+    <section class="panel stack"><h2>Weights</h2><p class="note">${esc(M.weights || "")}</p>
+      <table class="t"><thead><tr><th>Appearance</th><th class="num">Recency</th><th class="num">Venue</th><th class="num">Weight</th></tr></thead><tbody>${S.d.videos.map((v) => `<tr><td>${esc(v.label)}</td><td class="num">${v.recency_weight.toFixed(2)}</td><td class="num">${v.venue_weight.toFixed(2)}</td><td class="num">${v.weight.toFixed(2)}</td></tr>`).join("")}</tbody></table></section>
+  </div>
+  ${m.benchmark && m.benchmark.retrieval ? `<section class="panel stack"><h2>How good are the machine signals? A benchmark against the reviewers</h2>
+    <p class="lede">The ${Object.values(m.benchmark.gold_pairs).reduce((a, b) => a + b, 0)} statement pairs that were reviewed in context serve as a gold standard (${m.benchmark.gold_pairs.support} support, ${m.benchmark.gold_pairs.conflict} conflict, ${m.benchmark.gold_pairs.unrelated} unrelated). Retrieval is measured the way legal-entailment benchmarks measure it: given one statement of a related pair, how highly is its partner ranked among all ${m.counts.statements}?</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Retrieval method</th><th class="num">P@1</th><th class="num">Recall@5</th><th class="num">Recall@10</th><th class="num">Recall@26</th><th class="num">MRR</th></tr></thead><tbody>${[["bm25", "Keyword (BM25)"], ["dense", "Sentence embeddings (BGE)"], ["hybrid", "Equal-weight fusion"], ["hybrid_dense_x3", "Embedding-weighted fusion (used by the Judge)"]].filter(([k]) => m.benchmark.retrieval[k]).map(([k, l]) => { const r = m.benchmark.retrieval[k]; return `<tr><td>${l}</td><td class="num">${pct(r.p_at_1)}</td><td class="num">${pct(r.recall_at_5)}</td><td class="num">${pct(r.recall_at_10)}</td><td class="num">${pct(r.recall_at_26)}</td><td class="num">${r.mrr.toFixed(2)}</td></tr>`; }).join("")}</tbody></table></div>
+    <p class="note">The reviewed pairs were first proposed by embedding similarity, so this test favours the embedding ranker; keyword search is kept for exact names and figures typed into the Judge.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Entailment model (DeBERTa NLI) as a classifier</th><th class="num">Flagged</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr></thead><tbody>
+      <tr><td>“Contradiction” flag vs pairs reviewers found in conflict</td><td class="num">${m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.predicted}</td><td class="num">${pct(m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.precision)}</td><td class="num">${pct(m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.recall)}</td><td class="num">${m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.f1.toFixed(2)}</td></tr>
+      <tr><td>“Entailment” flag vs pairs reviewers found supporting</td><td class="num">${m.benchmark.nli.entailment_flag_vs_reviewed_support.predicted}</td><td class="num">${pct(m.benchmark.nli.entailment_flag_vs_reviewed_support.precision)}</td><td class="num">${pct(m.benchmark.nli.entailment_flag_vs_reviewed_support.recall)}</td><td class="num">${m.benchmark.nli.entailment_flag_vs_reviewed_support.f1.toFixed(2)}</td></tr></tbody></table></div>
+    <p class="note">Three-way accuracy of the entailment model is ${pct(m.benchmark.nli.three_way_accuracy)}, below the ${pct(m.benchmark.nli.majority_baseline_accuracy)} you would get by always answering “unrelated”. Its contradiction flag is right about one time in twenty. That is why no conflict in this app rests on the model alone: every one was reviewed in context, and the Judge uses a language model with a three-way vote and a negation test on top of retrieval.</p></section>` : ""}
+  <section class="panel stack"><h2>What to keep in mind</h2><ul class="clean">${(M.limits || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>
+  <section class="panel stack"><h2>Attribution checks, by appearance</h2>
+    <p class="lede">Speakers were assigned in two independent ways — by voiceprint and by a line-by-line reading of who is asking, answering and being addressed — and the reading has the final say. A statement is kept only if its quote is found in the audio transcript and the speaker in that span is Huang.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Appearance</th><th class="num">Sentences</th><th class="num">Corrected by reading</th><th class="num">Split (two speakers)</th><th class="num">Quotes extracted</th><th class="num">Verified</th><th class="num">Dropped</th></tr></thead><tbody>${S.d.videos.map((v) => `<tr><td><a href="#talks/${v.key}">${esc(v.label)}</a></td><td class="num">${v.review?.units ?? "–"}</td><td class="num">${v.review?.overrides ?? "–"}</td><td class="num">${v.review?.units_split ?? "–"}</td><td class="num">${v.align?.extracted ?? "–"}</td><td class="num"><a href="#statements" ${setf("s", { s_video: v.key })}>${v.align?.verified ?? "–"}</a></td><td class="num">${v.align?.dropped ?? "–"}</td></tr>`).join("")}</tbody></table></div></section>`;
+};
+
+Views.s = (sid) => {
+  const s = S.ST[sid];
+  if (!s) return `<div class="empty">No statement ${esc(sid)}.</div>`;
+  const near = (s.near || []).map((x) => S.ST[x]).filter(Boolean);
+  pageSet(`Statement ${sid} and every statement it was compared with.`, [["statements", { ids: [sid, ...(s.rel || []).map((r) => r.sid), ...(s.near || [])] }], ["statement_relations", { where: { sid } }]]);
+  return `
+  <div class="page-h"><a class="linkbtn" href="javascript:history.back()">← Back</a><span class="eyebrow">${s.sid} · ${esc(S.V[s.video].label)} · ${fmtDate(S.V[s.video].date)}</span><h1>${esc(s.claim)}</h1></div>
+  ${stmtCard(s, { hl: true, maxRel: 50 })}
+  <section class="panel stack"><h2>Why this grade</h2><p class="note">${esc(s.why || `Score ${s.score ?? "–"} of 100. ${GRADE_WORD[s.grade] || ""}.`)}</p></section>
+  ${near.length ? `<section class="panel stack"><h2>Closest statements by meaning</h2><div class="stack">${near.map((x) => stmtCard(x, { rel: false })).join("")}</div></section>` : ""}`;
+};
+
+/* ------------------------------------------------------------------ router + events */
+function render() {
+  const [name, a, b] = S.route;
+  S.clips = [];
+  const view = Views[name] || Views.overview;
+  S.page = null;  // the view says what data it shows (pageSet), for the Download dataset sheet
+  $("#view").innerHTML = view(a, b);
+  const tabName = name === "s" ? "statements" : Views[name] ? name : "overview", mode = modeOf(tabName);
+  $("#modes").innerHTML = MODES.map(([k, label, sub, tabs]) => `<a class="mode" href="#${tabs[0][0]}" title="${label}: ${sub}" ${k === mode ? 'aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></a>`).join("");
+  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].map(([k, t]) => `<a class="tab" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  const cur = $('#tabs [aria-current="page"]');
+  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  if (name === "qa" && a) { const el = $("#c-" + a); if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); } }
+  document.body.classList.toggle("watching", name === "watch");
+  const wasM = document.body.classList.contains("mview");
+  document.body.classList.toggle("mview", name === "mobile");
+  if (name === "mobile" && typeof mAfterRender === "function") mAfterRender();
+  else if (wasM && Player.clip) renderNow();
+  if (name === "watch") watchTick(true);
+}
+function go() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")) || "mobile";
+  const prev = S.route.join("/");
+  S.route = h.split("/");
+  if (S.route[0] === "watch") S.route = ["mobile"];  // the Watch view was folded into the hearing view
+  if (S.route[0] === "ask") S.route = ["judge"];  // "Ask the record" was removed; old links land on the Judge
+  render();
+  const withinMobile = S.route[0] === "mobile" && prev.split("/")[0] === "mobile";  // the mobile view places itself (card ↔ its page)
+  if (prev !== S.route.join("/") && !withinMobile && !(S.route[0] === "talks" && S.route[2]) && !(S.route[0] === "qa" && S.route[1])) window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", (e) => {
+  const clip = e.target.closest("[data-clip]");
+  if (clip) {
+    if (document.body.classList.contains("mview") && typeof Popup !== "undefined") { Popup.play(S.clips[+clip.dataset.clip]); return; }
+    Player.play(S.clips[+clip.dataset.clip]); document.querySelectorAll(".play.is-playing").forEach((x) => x.classList.remove("is-playing")); clip.classList.add("is-playing"); return;
+  }
+  const act = e.target.closest("[data-act]");
+  if (act) { Player[act.dataset.act](); return; }
+  const mo = e.target.closest("[data-more]");
+  if (mo) { const k = mo.dataset.more; S.lim[k] = (S.lim[k] || 30) + (k.startsWith("tr-") ? 200 : 30); const y = window.scrollY; if (k.startsWith("tr-")) renderTranscript(S.route[1]); else render(); window.scrollTo(0, y); return; }
+  const sf = e.target.closest("[data-setf]");
+  if (sf) {
+    const o = JSON.parse(sf.dataset.setf);
+    if (o._reset) Object.keys(S.f).forEach((k) => { if (k.startsWith(o._reset + "_") || (o._reset === "s" && k === "q") || (o._reset === "q" && k === "qq")) delete S.f[k]; });
+    delete o._reset;
+    Object.assign(S.f, o);
+    S.lim = {};
+    if (sf.getAttribute("href") === location.hash) { e.preventDefault(); render(); window.scrollTo(0, 0); }
+    return;
+  }
+  const dot = e.target.closest("[data-dot]");
+  if (dot) { selectDot(dot.dataset.dot, dot.dataset.box || "map-sel"); if (dot.dataset.box === "watch-pick" && S.ST[dot.dataset.dot]) watchSeek(S.ST[dot.dataset.dot].start - 1); return; }
+  const para = e.target.closest("[data-para]");
+  if (para) { const [video, s, en, pid] = para.dataset.para.split("|"); Player.play({ video, start: +s, end: +en, baseStart: +s, baseEnd: +en, quote: $(".tr-text", para).textContent, who: $(".tr-name", para).textContent, pid }); document.querySelectorAll(".tr-para.active").forEach((x) => x.classList.remove("active")); para.classList.add("active"); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-para]")) e.target.click(); });
+document.addEventListener("change", (e) => {
+  const el = e.target.closest("select[data-f]");
+  if (!el) return;
+  S.f[el.dataset.f] = el.value;
+  if (el.dataset.f === "q_video") S.f.q_who = "";
+  if (el.dataset.f === "t_theme") S.f.t_hide = "";
+  if (el.dataset.f === "w_speaker") { S.watch.speaker = el.value; const b = watchData(S.watch.key).blocks.find((x) => x.name === el.value); render(); if (b) watchSeek(b.s); else watchTick(true); return; }
+  if (el.dataset.f === "w_topic") { S.watch.topic = el.value; const y0 = window.scrollY; render(); watchTick(true); window.scrollTo(0, y0); return; }
+  Object.keys(S.lim).forEach((k) => { if (!k.startsWith("tr-")) delete S.lim[k]; });
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+});
+let deb;
+document.addEventListener("input", (e) => {
+  const el = e.target.closest('input[data-f]');
+  if (!el) return;
+  clearTimeout(deb);
+  deb = setTimeout(() => { S.f[el.dataset.f] = el.value; const id = el.id, pos = el.selectionStart; render(); const again = document.getElementById(id); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (err) {} } }, 180);
+});
+$("#theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme-v2", root.dataset.theme); } catch (err) {}
+});
+// the starting theme (light unless the reader has chosen dark) is set by a one-line script in index.html, before the page is drawn
+window.addEventListener("hashchange", go);
+
+/* ------------------------------------------------------------------ downloads
+   "Download dataset" in the header opens a sheet with (1) the data behind the page being looked at, as CSV or
+   JSON, and (2) the complete labelled dataset built by pipeline/11_export_dataset.py (app/data/dataset/).
+   The per-page files are cut from the same tables, so their columns and labels match the full dataset exactly.
+   A view says what it shows by calling pageSet(sentence, tables): each table is [name], [name, {ids: [...]}],
+   [name, {where: {column: value}}], or {name, title, data} for something that only exists in this session. */
+const DL = { manifest: null, cache: {}, tables: [], from: null };
+function pageSet(what, tables) { S.page = { what, tables }; }
+const fmtBytes = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
+const csvCell = (x) => { if (x == null) return ""; const s = String(x); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const toCSV = (rows, cols) => [cols.join(","), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\r\n") + "\r\n";
+function saveFile(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function dlTable(f) { if (!DL.cache[f.table]) DL.cache[f.table] = await (await fetch(`data/dataset/${f.json}`)).json(); return DL.cache[f.table]; }
+function dlRows(rows, spec, key) {
+  if (!spec) return rows;
+  if (spec.ids) { const by = new Map(rows.map((r) => [r[key], r])); return [...new Set(spec.ids)].map((id) => by.get(id)).filter(Boolean); }
+  if (spec.where) return rows.filter((r) => Object.entries(spec.where).every(([k, v]) => r[k] === v));
+  return rows;
+}
+document.body.insertAdjacentHTML("beforeend", `<div id="dl" class="popup" hidden role="dialog" aria-modal="true" aria-labelledby="dl-title">
+  <div class="popup-card sheet"><div class="popup-head sheet-head"><b id="dl-title">Download the data</b><button class="btn sheet-x" data-dl-close aria-label="Close" title="Close">✕</button></div>
+  <div class="sheet-body" id="dl-body"></div></div></div>`);
+
+async function dlOpen(from) {
+  DL.from = from || null;
+  $("#dl").hidden = false;
+  document.body.classList.add("sheet-open");
+  $("#dl-body").innerHTML = `<p>Getting the data ready…</p>`;
+  $("#dl [data-dl-close]").focus();
+  try { DL.manifest = DL.manifest || await (await fetch("data/dataset/manifest.json")).json(); }
+  catch (e) { $("#dl-body").innerHTML = `<div class="caveat">The dataset has not been built yet. Run <span class="mono">.venv/bin/python pipeline/11_export_dataset.py</span> and reload.</div>`; return; }
+  const M = DL.manifest, page = S.page || {}, meta = Object.fromEntries(M.files.filter((f) => f.table).map((f) => [f.table, f]));
+  const specs = (typeof page.tables === "function" ? page.tables() : page.tables) || [];
+  DL.tables = [];
+  for (const sp of specs) {
+    if (!Array.isArray(sp)) { if (sp.data && (!Array.isArray(sp.data) || sp.data.length)) DL.tables.push({ name: sp.name, title: sp.title, data: sp.data, n: Array.isArray(sp.data) ? sp.data.length : 1 }); continue; }
+    const [name, spec] = sp, f = meta[name];
+    if (!f || !f.json) continue;
+    const all = await dlTable(f), rows = dlRows(all, spec, f.key);
+    DL.tables.push({ name, title: f.title, desc: f.description, rows, cols: Object.keys(all[0] || {}), total: all.length });
+  }
+  if ($("#dl").hidden) return;
+  const stale = S.d.meta.built && M.built !== S.d.meta.built;  // the app's data was rebuilt after the dataset was exported
+  const tables = M.files.filter((f) => f.table), other = M.files.filter((f) => !f.table);
+  const fileRow = (f) => `<a class="dl-file" href="data/dataset/${f.path}" download><b>${esc(f.path)}</b><span>${f.rows != null ? `${f.rows.toLocaleString()} rows · ` : ""}${fmtBytes(f.bytes)}</span><i>${esc(f.description)}</i></a>`;
+  $("#dl-body").innerHTML = `
+    ${stale ? `<div class="caveat">These files were exported from an earlier build (${esc(M.built)}) than the one on screen (${esc(S.d.meta.built)}). Run <span class="mono">.venv/bin/python pipeline/11_export_dataset.py</span> to bring them up to date.</div>` : ""}
+    ${DL.tables.length ? `<section><h3>This page</h3><p>${esc(page.what || "")}</p>
+      ${DL.tables.map((t, i) => `<div class="dl-row"><div><b>${esc(t.title)}</b><span>${t.rows ? `${t.rows.length.toLocaleString()} ${t.rows.length === 1 ? "row" : "rows"}${t.rows.length < t.total ? ` of ${t.total.toLocaleString()}` : ""} · ${t.cols.length} labelled columns` : `${t.n} ${t.n === 1 ? "item" : "items"} from this session`}</span></div>
+        <div class="row">${t.rows ? `<button class="btn" data-dl="${i}" data-fmt="csv">CSV</button>` : ""}<button class="btn" data-dl="${i}" data-fmt="json">JSON</button></div></div>`).join("")}</section>` : ""}
+    <section><h3>Everything</h3>
+      <p>The complete labelled dataset: ${M.counts.statements} statements, ${M.counts.exchanges} questions and answers, ${M.counts.pairs} reviewed statement pairs, the full transcript of the sworn hearing with speakers, and its word timings. ${M.counts.tables} tables as CSV and JSON, with a codebook of every label and a dictionary of every column.</p>
+      <a class="btn primary dl-all" href="data/dataset/${M.zip.path}" download>Download the complete dataset <span>.zip · ${fmtBytes(M.zip.bytes)}</span></a>
+      ${M.transcripts_zip ? `<a class="btn dl-all" href="data/dataset/${M.transcripts_zip.path}" download>Just the hearing transcript <span>.zip · ${fmtBytes(M.transcripts_zip.bytes)}</span></a>` : ""}
+      <details class="dl-files"><summary>Or take one file (${M.files.length})</summary>${other.filter((f) => /README/.test(f.path)).map(fileRow).join("")}${other.filter((f) => f.group === "transcripts").map(fileRow).join("")}${tables.map(fileRow).join("")}${other.filter((f) => !/README/.test(f.path) && f.group !== "transcripts").map(fileRow).join("")}</details></section>
+    <p class="small muted">Built ${esc(M.built)}. The labels were made by language-model reviewers following written rubrics, with every quote machine-checked against the transcript. Grades measure how consistent a statement is with Huang’s other statements, not whether it is true. The README inside explains how to read it.</p>`;
+}
+function dlClose() {
+  if ($("#dl").hidden) return;
+  $("#dl").hidden = true;
+  document.body.classList.remove("sheet-open");
+  if (DL.from && document.contains(DL.from)) DL.from.focus();
+}
+document.addEventListener("click", (e) => {
+  const open = e.target.closest("[data-dl-open]");
+  if (open) { dlOpen(open); return; }
+  if (e.target.id === "dl" || e.target.closest("[data-dl-close]")) { dlClose(); return; }
+  const b = e.target.closest("[data-dl]");
+  if (!b) return;
+  const t = DL.tables[+b.dataset.dl], base = `huang-record_${S.route.join("-").replace(/[^a-z0-9-]+/gi, "_")}_${t.name}`;
+  if (b.dataset.fmt === "csv") saveFile(`${base}.csv`, toCSV(t.rows, t.cols), "text/csv;charset=utf-8");
+  else saveFile(`${base}.json`, JSON.stringify(t.rows || t.data, null, 1), "application/json");
+  b.textContent = "Saved ✓";
+  setTimeout(() => { b.textContent = b.dataset.fmt.toUpperCase(); }, 1600);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose(); });
+
+(async function boot() {
+  try {
+    const d = await (await fetch("data/data.json")).json();
+    S.d = d;
+    d.videos.forEach((v) => (S.V[v.key] = v));
+    d.statements.forEach((s) => (S.ST[s.sid] = s));
+    d.qa.forEach((x) => (S.QA[x.qid] = x));
+    // topic names are written by reviewers; the app says "Huang", not "he" (the stored data is left as it is)
+    const named = (x) => x.replace(/\bhis\b/g, "Huang’s").replace(/\bHis\b/g, "Huang’s").replace(/\b[Hh]e\b/g, "Huang").replace(/\bhim\b/g, "Huang");
+    d.topics.forEach((t) => { t.label = named(t.label); S.T[t.slug] = t; });
+    (d.themes || []).forEach((th) => { th.label = named(th.label); });
+    Player.init();
+    if (!location.hash) location.hash = "#mobile";  // the hearing view is the front page; it lays itself out for an upright phone, a phone on its side or a laptop
+    go();
+  } catch (err) {
+    $("#view").innerHTML = `<div class="panel"><h2>Could not load the data</h2><p class="lede">This app needs to be served over http so it can read <span class="mono">data/data.json</span>. From the project folder run <span class="mono">./run_app.sh</span> and open the address it prints.</p><p class="small muted">${esc(err.message)}</p></div>`;
+  }
+})();

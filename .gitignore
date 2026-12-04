@@ -1,0 +1,36 @@
+# secrets (keys are read from the environment, or from these files if you create them; never commit them)
+.sd-api
+.ant-api
+.env
+
+# bulky or regenerable
+.venv/
+models/
+__pycache__/
+*.pyc
+.DS_Store
+data/logs/
+
+# audio stays on YouTube
+data/audio/
+data/videos/*/audio.*
+
+# full transcripts are published for the sworn hearing only (FULL_TRANSCRIPTS in pipeline/common.py).
+# For the other recordings the files that hold the whole text are kept out of the repository.
+data/videos/*/transcript*.json
+data/videos/*/transcript.md
+data/videos/*/words.json
+data/videos/*/units.json
+data/videos/*/units.review.txt
+data/videos/*/extraction_view.json
+!data/videos/*_senate_*/transcript*.json
+!data/videos/*_senate_*/transcript.md
+!data/videos/*_senate_*/words.json
+!data/videos/*_senate_*/units.json
+!data/videos/*_senate_*/units.review.txt
+!data/videos/*_senate_*/extraction_view.json
+app/data/transcripts/*.json
+!app/data/transcripts/senate.json
+
+# the full yt-dlp metadata dump holds stream links that embed the downloader's network address; meta.public.json has the fields the pipeline needs
+data/videos/*/meta.youtube.json

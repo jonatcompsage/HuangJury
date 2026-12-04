@@ -1,0 +1,565 @@
+{
+ "claim": "Huang holds that China’s government is a national-security threat to the United States and that NVIDIA’s chips can be put to military use by China, yet that export controls have not slowed China’s AI progress, because China already has the computing power it needs and its real advantage in AI is its researchers, not its access to chips.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s095",
+   "dwarkesh-s134",
+   "senate-s037",
+   "dwarkesh-s119",
+   "senate-s137",
+   "senate-s096",
+   "senate-s179",
+   "senate-s165",
+   "senate-s031",
+   "dwarkesh-s113",
+   "dwarkesh-s101",
+   "senate-s011",
+   "senate-s164",
+   "dwarkesh-s105",
+   "dwarkesh-s100",
+   "senate-s132",
+   "dwarkesh-s088",
+   "senate-s008",
+   "senate-s180",
+   "senate-s030",
+   "dwarkesh-s085",
+   "dwarkesh-s104",
+   "senate-s078",
+   "dwarkesh-s080",
+   "senate-s126",
+   "dwarkesh-s074",
+   "dwarkesh-s125",
+   "senate-s127",
+   "dwarkesh-s092",
+   "senate-s058",
+   "senate-s131",
+   "senate-s168",
+   "dwarkesh-s054",
+   "dwarkesh-s114"
+  ],
+  "qa": [
+   "senate-q216",
+   "senate-q135",
+   "senate-q150",
+   "senate-q243",
+   "senate-q159",
+   "senate-q254",
+   "senate-q160",
+   "dwarkesh-q026"
+  ],
+  "signals": {
+   "senate-s095": {
+    "dense": 0.775,
+    "bm25": 41.83,
+    "rank_dense": 1,
+    "rank_bm25": 5,
+    "nli_contra": 0.011,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s134": {
+    "dense": 0.761,
+    "bm25": 48.85,
+    "rank_dense": 2,
+    "rank_bm25": 1,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s037": {
+    "dense": 0.757,
+    "bm25": 33.05,
+    "rank_dense": 3,
+    "rank_bm25": 23,
+    "nli_contra": 0.993,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s119": {
+    "dense": 0.756,
+    "bm25": 31.6,
+    "rank_dense": 4,
+    "rank_bm25": 29,
+    "nli_contra": 0.018,
+    "nli_entail": 0.0
+   },
+   "senate-s137": {
+    "dense": 0.747,
+    "bm25": 29.41,
+    "rank_dense": 6,
+    "rank_bm25": 37,
+    "nli_contra": 0.003,
+    "nli_entail": 0.0
+   },
+   "senate-s096": {
+    "dense": 0.728,
+    "bm25": 41.8,
+    "rank_dense": 14,
+    "rank_bm25": 6,
+    "nli_contra": 0.967,
+    "nli_entail": 0.0
+   },
+   "senate-s179": {
+    "dense": 0.756,
+    "bm25": 28.48,
+    "rank_dense": 5,
+    "rank_bm25": 46,
+    "nli_contra": 0.978,
+    "nli_entail": 0.0
+   },
+   "senate-s165": {
+    "dense": 0.739,
+    "bm25": 30.01,
+    "rank_dense": 7,
+    "rank_bm25": 35,
+    "nli_contra": 0.967,
+    "nli_entail": 0.0
+   },
+   "senate-s031": {
+    "dense": 0.738,
+    "bm25": 31.07,
+    "rank_dense": 8,
+    "rank_bm25": 32,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s113": {
+    "dense": 0.734,
+    "bm25": 31.69,
+    "rank_dense": 11,
+    "rank_bm25": 26,
+    "nli_contra": 0.013,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s101": {
+    "dense": 0.723,
+    "bm25": 40.52,
+    "rank_dense": 18,
+    "rank_bm25": 7,
+    "nli_contra": 0.991,
+    "nli_entail": 0.0
+   },
+   "senate-s011": {
+    "dense": 0.721,
+    "bm25": 35.34,
+    "rank_dense": 21,
+    "rank_bm25": 18,
+    "nli_contra": 0.005,
+    "nli_entail": 0.0
+   },
+   "senate-s164": {
+    "dense": 0.736,
+    "bm25": 24.49,
+    "rank_dense": 9,
+    "rank_bm25": 94,
+    "nli_contra": 0.036,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s105": {
+    "dense": 0.721,
+    "bm25": 38.45,
+    "rank_dense": 20,
+    "rank_bm25": 12,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s100": {
+    "dense": 0.733,
+    "bm25": 28.38,
+    "rank_dense": 12,
+    "rank_bm25": 48,
+    "nli_contra": 0.884,
+    "nli_entail": 0.0
+   },
+   "senate-s132": {
+    "dense": 0.713,
+    "bm25": 36.31,
+    "rank_dense": 26,
+    "rank_bm25": 14,
+    "nli_contra": 0.991,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s088": {
+    "dense": 0.708,
+    "bm25": 44.82,
+    "rank_dense": 31,
+    "rank_bm25": 2,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s008": {
+    "dense": 0.707,
+    "bm25": 42.07,
+    "rank_dense": 33,
+    "rank_bm25": 4,
+    "nli_contra": 0.743,
+    "nli_entail": 0.0
+   },
+   "senate-s180": {
+    "dense": 0.712,
+    "bm25": 35.16,
+    "rank_dense": 27,
+    "rank_bm25": 19,
+    "nli_contra": 0.126,
+    "nli_entail": 0.0
+   },
+   "senate-s030": {
+    "dense": 0.735,
+    "bm25": 15.93,
+    "rank_dense": 10,
+    "rank_bm25": 288,
+    "nli_contra": 0.916,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s085": {
+    "dense": 0.719,
+    "bm25": 31.87,
+    "rank_dense": 22,
+    "rank_bm25": 24,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s104": {
+    "dense": 0.723,
+    "bm25": 26.67,
+    "rank_dense": 16,
+    "rank_bm25": 66,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s078": {
+    "dense": 0.733,
+    "bm25": 21.0,
+    "rank_dense": 13,
+    "rank_bm25": 140,
+    "nli_contra": 0.239,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s080": {
+    "dense": 0.706,
+    "bm25": 40.16,
+    "rank_dense": 34,
+    "rank_bm25": 8,
+    "nli_contra": 0.01,
+    "nli_entail": 0.0
+   },
+   "senate-s126": {
+    "dense": 0.719,
+    "bm25": 26.5,
+    "rank_dense": 23,
+    "rank_bm25": 68,
+    "nli_contra": 0.343,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s074": {
+    "dense": 0.707,
+    "bm25": 35.91,
+    "rank_dense": 32,
+    "rank_bm25": 16,
+    "nli_contra": 0.008,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s125": {
+    "expanded": true,
+    "nli_contra": 0.043,
+    "nli_entail": 0.0
+   },
+   "senate-s127": {
+    "expanded": true,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s092": {
+    "expanded": true,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "senate-s058": {
+    "expanded": true,
+    "nli_contra": 0.929,
+    "nli_entail": 0.0
+   },
+   "senate-s131": {
+    "expanded": true,
+    "nli_contra": 0.012,
+    "nli_entail": 0.0
+   },
+   "senate-s168": {
+    "expanded": true,
+    "nli_contra": 0.994,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s054": {
+    "expanded": true,
+    "nli_contra": 0.672,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s114": {
+    "expanded": true,
+    "nli_contra": 0.266,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "Huang's position is that (a) China's government is a national-security threat to the United States, (b) NVIDIA chips can be put to military use by China, and yet (c) U.S. export controls have not slowed China's AI progress, because (d) China already has the computing power it needs and (e) China's real AI advantage is its researchers rather than its access to chips.",
+   "negation": "Huang does not hold one or more of these positions: Huang does not regard China's government as a national-security threat, or does not accept that NVIDIA chips can serve China's military, or does not hold that export controls have failed to slow China's AI progress, or does not hold that China already has the compute it needs and that its advantage lies in researchers rather than chip access.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "Huang holds that China's government is a national-security threat to the United States",
+     "kind": "position"
+    },
+    {
+     "id": "E2",
+     "element": "Huang holds that NVIDIA chips can be put to military use by China",
+     "kind": "position"
+    },
+    {
+     "id": "E3",
+     "element": "Huang holds that export controls have not slowed China's AI progress",
+     "kind": "position"
+    },
+    {
+     "id": "E4",
+     "element": "Huang holds that China already has the computing power it needs",
+     "kind": "position"
+    },
+    {
+     "id": "E5",
+     "element": "Huang holds that China's real AI advantage is its researchers, not its access to chips",
+     "kind": "position"
+    }
+   ],
+   "qualifiers": {
+    "negation": true,
+    "temporal": "Present-tense position ('holds'); evidence spans 15 Apr 2026 (unsworn) to 3 Dec 2026 (sworn).",
+    "numeric": "none",
+    "modal": "'can be put to military use' is a capability claim; 'not slowed' and 'already has' are factual characterisations attributed to Huang; 'because' asserts a causal link between the positions."
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "admitted",
+    "note": "A reviewed conflict note records that under oath Huang agreed China is a national-security threat and that the U.S. is in a military arms race with it, though Huang also said Huang holds 'different views' on keeping American AI out of China for national-security reasons.",
+    "evidence": [
+     "senate-s131",
+     "senate-s179",
+     "senate-s095"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "admitted",
+    "note": "Under oath Huang agreed NVIDIA technology can strengthen a military because computing is general purpose, but also said NVIDIA told Commerce the Chinese military is unlikely to depend on American technology and said Huang did not know how NVIDIA chips helped train a Chinese satellite AI.",
+    "evidence": [
+     "senate-s131",
+     "senate-s030",
+     "senate-s164",
+     "senate-s126"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "conflicting",
+    "note": "In April, unsworn, Huang said export controls turned out badly by accelerating China's chip industry and that China has abundant compute, but Huang also said Chinese firms buy NVIDIA chips because they are better and that China reaching Mythos-class capability first on NVIDIA hardware is 'not good'; under oath Huang backed a new anti-diversion rule as a step in the right direction.",
+    "evidence": [
+     "dwarkesh-s134",
+     "dwarkesh-q026",
+     "dwarkesh-s114",
+     "dwarkesh-s092",
+     "senate-s127"
+    ]
+   },
+   {
+    "element": "E4",
+    "status": "conflicting",
+    "note": "In April Huang said Mythos-type compute is 'abundantly available in china', old chips suffice where energy is free, and China can make chips itself, but in the same interview said NVIDIA chips are better, and under oath said China wants the most sophisticated chips and that previous-generation technology is 'far inferior'.",
+    "evidence": [
+     "dwarkesh-q026",
+     "dwarkesh-s080",
+     "dwarkesh-s113",
+     "dwarkesh-s114",
+     "senate-s008",
+     "senate-s180"
+    ]
+   },
+   {
+    "element": "E5",
+    "status": "asserted",
+    "note": "In April, unsworn, Huang called China's 'army of AI researchers' its 'fundamental advantage', though Huang did not say chip access is irrelevant and elsewhere also cited energy and chips as Chinese assets.",
+    "evidence": [
+     "dwarkesh-s088",
+     "dwarkesh-s105",
+     "dwarkesh-q026",
+     "dwarkesh-s080"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2026-04-15",
+    "what": "Dwarkesh Patel interview (unsworn): Huang says export controls turned out badly and accelerated China's chip industry, Mythos-type compute is abundant in China, old chips suffice with free energy, China's researchers are its fundamental advantage; but also that NVIDIA chips are better and that China building Mythos first on NVIDIA hardware is 'not good'.",
+    "evidence": [
+     "dwarkesh-s134",
+     "dwarkesh-q026",
+     "dwarkesh-s080",
+     "dwarkesh-s088",
+     "dwarkesh-s113",
+     "dwarkesh-s114",
+     "dwarkesh-s092",
+     "dwarkesh-s119"
+    ]
+   },
+   {
+    "when": "2026-12-03",
+    "what": "Senate Banking hearing (sworn): Huang agrees chips can strengthen a military; per reviewed note agrees China is a national-security threat; says China wants the most sophisticated chips; calls previous-generation technology 'far inferior'; calls the new anti-diversion rule a step in the right direction; answers the military-race question with tax revenue.",
+    "evidence": [
+     "senate-s131",
+     "senate-s179",
+     "senate-s008",
+     "senate-s180",
+     "senate-s127",
+     "senate-s030",
+     "senate-s164"
+    ]
+   }
+  ],
+  "verdict": "conflicted",
+  "confidence": "medium",
+  "ruling": "Huang's record supports parts of the claim, the security-threat and military-use concessions under oath and the April statements on controls, abundant Chinese compute and researchers, but Huang's own statements on whether better NVIDIA chips add to China's capability go both ways.",
+  "reasoning": "Under oath on 3 Dec 2026 Huang agreed NVIDIA chips are general purpose and can strengthen a military, and a reviewed note records Huang agreeing China is a national-security threat (senate-s131, senate-s179). The claims about controls, compute and researchers rest on the unsworn 15 Apr 2026 Dwarkesh interview (dwarkesh-s134, dwarkesh-q026, dwarkesh-s088). In that same interview Huang said China can make the chips itself and then that China buys NVIDIA chips because they are better, a severity-3 conflict (dwarkesh-s113, dwarkesh-s114), and conceded China training Mythos first on NVIDIA hardware would be 'not good' (dwarkesh-s092). Under oath Huang said China wants the most sophisticated chips and called previous-generation technology 'far inferior' (senate-s008, senate-s180), which cuts against the idea that chip access does not matter, though reviewers note these can be reconciled as wants versus needs. Huang also told Commerce that the Chinese military is unlikely to depend on American technology (senate-s030), sitting uneasily with the military-use concession.",
+  "supports": [
+   {
+    "point": "Under oath Huang agreed NVIDIA technology can strengthen a military and intelligence services because computing is general purpose.",
+    "evidence": [
+     "senate-s131"
+    ]
+   },
+   {
+    "point": "A reviewed note records Huang agreeing under oath that China is a national-security threat and that the U.S. is in a military arms race with it.",
+    "evidence": [
+     "senate-s179",
+     "senate-s131"
+    ]
+   },
+   {
+    "point": "Huang said export controls 'turned out badly for the United States' and accelerated China's chip industry.",
+    "evidence": [
+     "dwarkesh-s134"
+    ]
+   },
+   {
+    "point": "Huang said the compute Mythos was trained on is 'abundantly available in china' and that old chips suffice where energy is free.",
+    "evidence": [
+     "dwarkesh-q026",
+     "dwarkesh-s080",
+     "dwarkesh-s113"
+    ]
+   },
+   {
+    "point": "Huang called China's 'army of AI researchers' its 'fundamental advantage'.",
+    "evidence": [
+     "dwarkesh-s088"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Huang said Chinese firms buy NVIDIA chips because 'our chips are better', in tension with the view that chip access does not matter.",
+    "evidence": [
+     "dwarkesh-s114"
+    ]
+   },
+   {
+    "point": "Huang conceded China building a Mythos-class model first on NVIDIA hardware is 'not good', implying NVIDIA compute could advance China's capability.",
+    "evidence": [
+     "dwarkesh-s092"
+    ]
+   },
+   {
+    "point": "Under oath Huang said China wants the most sophisticated chips and that previous-generation technology is 'far inferior' to what the U.S. has.",
+    "evidence": [
+     "senate-s008",
+     "senate-s180"
+    ]
+   },
+   {
+    "point": "Huang told Commerce it is unlikely the Chinese military would depend on American technology, which cuts against an unqualified military-use position.",
+    "evidence": [
+     "senate-s030"
+    ]
+   },
+   {
+    "point": "Under oath Huang called a new export rule a step in the right direction and said more monitoring is needed, not a blanket view that controls are futile.",
+    "evidence": [
+     "senate-s127"
+    ]
+   },
+   {
+    "point": "Huang said Huang holds 'different views' on keeping American AI out of China for national-security reasons.",
+    "evidence": [
+     "senate-s095"
+    ]
+   }
+  ],
+  "record_gaps": "The evidence contains no verbatim quote of Huang himself calling China's government a national-security threat; that element rests on a reviewer's summary of the hearing. Huang never states in these excerpts that export controls have not slowed China's AI progress in those words, only that they accelerated China's chip industry. Huang's sworn testimony does not address whether China already has the compute it needs or whether researchers outweigh chip access. The full Senate transcript of the Britt and Cramer exchanges, Huang's House testimony, and NVIDIA's export-licence applications would clarify how Huang reconciles these positions."
+ },
+ "panel": {
+  "verdict": "conflicted",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's record supports parts of the claim, the security-threat and military-use concessions under oath and the April statements on controls, abundant Chinese compute and researchers, but Huang's own statements on whether better NVIDIA chips add to China's capability go both ways."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's April statements largely track the claim, including the researcher-advantage point (dwarkesh-s088) and the view that controls backfired (dwarkesh-s134). However, reviewed conflicts and sworn December testimony cut against the claim that China already has the compute it needs and that chip access does not matter (dwarkesh-s114, senate-s180, senate-s008, senate-s030), so Huang's record stands on both sides.",
+    "major_premise": "To sustain the claim, Huang's own statements would need to affirm five things: China's government is a national-security threat; NVIDIA chips can serve China's military; export controls have not slowed China's AI progress; China already has the compute it needs; and China's real advantage is its researchers rather than chip access. Statements denying military usefulness, saying China lacks needed compute, or saying better chips give China more capability would cut against it.",
+    "minor_premise": "Several parts are affirmed. In senate-s131 (sworn), Huang agrees NVIDIA technology can strengthen a military because it is 'general purpose', and the reviewed note with senate-s179 records Huang agreeing that China is a national-security threat. Huang says controls 'turned out badly' and accelerated China's chip industry (dwarkesh-s134). Huang says the compute Mythos was trained on is 'abundantly available in china' (dwarkesh-q026), that China 'can use old chips' (dwarkesh-s080), that China can make AI chips itself (dwarkesh-s113), and that China's 'army of AI researchers' is its 'fundamental advantage' (dwarkesh-s088). Other statements pull the other way. Huang says Chinese firms buy NVIDIA chips because 'our chips are better' (dwarkesh-s114); reviewers mark this as a severity-3 conflict with dwarkesh-s113. Huang concedes selling chips sends China compute (dwarkesh-s119) and that a Mythos-class model built first on NVIDIA hardware in China is 'not good' (dwarkesh-s092). Under oath, Huang calls previous-generation chips 'far inferior' (senate-s180), says China wants 'the most sophisticated AI chips' (senate-s008), and calls a new export rule 'a step in the right direction' (senate-s127). Huang also told Commerce it is 'unlikely' China's military would depend on American technology (senate-s030). Separately, reviewers note that Huang's April remarks stress energy, not researchers, as an advantage (dwarkesh-s081 note)."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang's record supports parts of the claim: sworn agreement that general-purpose chips can strengthen a military (senate-s131), statements that Mythos-class compute is 'abundantly available in china' (dwarkesh-q026, dwarkesh-s080), that controls 'turned out badly' (dwarkesh-s134), and that researchers are China's 'fundamental advantage' (dwarkesh-s088). Other statements cut against it: Huang says China buys NVIDIA chips 'because our chips are better' (dwarkesh-s114), that China wants 'the most sophisticated AI chips' (senate-s008), and that the Chinese military is 'unlikely' to depend on American technology (senate-s030), so the record stands on both sides of the negation."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "conflicted",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "Huang does not hold all of the following together: that China's government is a national-security threat to the United States, that NVIDIA's chips can be put to military use by China, and that export controls have not slowed China's AI progress because China already has the computing power it needs and its real advantage is its researchers rather than chip access.",
+   "verdict_on_negation": "conflicted",
+   "implies": "conflicted",
+   "ruling": "Huang's record supports parts of the claim: sworn agreement that general-purpose chips can strengthen a military (senate-s131), statements that Mythos-class compute is 'abundantly available in china' (dwarkesh-q026, dwarkesh-s080), that controls 'turned out badly' (dwarkesh-s134), and that researchers are China's 'fundamental advantage' (dwarkesh-s088). Other statements cut against it: Huang says China buys NVIDIA chips 'because our chips are better' (dwarkesh-s114), that China wants 'the most sophisticated AI chips' (senate-s008), and that the Chinese military is 'unlikely' to depend on American technology (senate-s030), so the record stands on both sides of the negation.",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 5,
+   "found": 4,
+   "missing": [
+    "can be put to military use"
+   ]
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 51089,
+  "output_tokens": 6688
+ },
+ "id": "c01",
+ "theme": "The China threat",
+ "title": "Huang’s view of the China threat, taken as a whole",
+ "ran": "2026-12-04 00:18"
+}

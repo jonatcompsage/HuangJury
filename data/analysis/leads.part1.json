@@ -1,0 +1,217 @@
+[
+ {
+  "a": "lex-s088",
+  "b": "senate-s152",
+  "relation": "tension",
+  "severity": 2,
+  "note": "In March 2026 he said he can sleep because everything that could put NVIDIA, its partners or its industry in harm's way 'I've told somebody'; under oath in December he said 'I did not volunteer my affairs to the board of directors or the company' (affairs which, in his opening statement, he said 'brought turmoil' to the company). They diverge if the affairs fall within what could harm the company; the March remark was about business pressures and about what he 'feels' could do harm, which is how the two can be reconciled.",
+  "lead": 1
+ },
+ {
+  "a": "lex-s089",
+  "b": "senate-s153",
+  "relation": "tension",
+  "severity": 2,
+  "note": "In March 2026 he said that everything he feels could put anybody in harm's way he has told to 'someone who could do something about it'; under oath in December he said the board did not ask him directly about his relationships until recently and that he did not volunteer the information before then. The two diverge only if the relationships were among the things he felt could cause harm, which the March remark, made about business pressures, leaves open.",
+  "lead": 1
+ },
+ {
+  "a": "lex-s088",
+  "b": "senate-s039",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In March 2026 he said everything that could put NVIDIA in harm's way had been told to somebody; under oath he said that when NVIDIA's spokesman told the New York Times on 29 October that his interactions with Alice Huang were 'not unusual or unexpected', he had not shared that he had had sex with her. The spokesman's statement came seven months after the March remark and concerns a personal matter rather than the business risks he was then discussing, so the two pull against each other only loosely.",
+  "lead": 1
+ },
+ {
+  "a": "lex-s088",
+  "b": "senate-s100",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In March 2026 he said everything that could put NVIDIA, its partners or its industry in harm's way had been told to somebody; under oath he said he did not disclose Alice Huang on his security-clearance form because, on his attorneys' advice, he understood he did not have to. One is a general claim about raising risks and the other says a specific disclosure was not required; they conflict only if he saw the relationship as a risk at the time, and he testified that it raised no red flag for him.",
+  "lead": 1
+ },
+ {
+  "a": "senate-s005",
+  "b": "senate-s078",
+  "relation": "tension",
+  "severity": 1,
+  "note": "Both from the hearing: his opening statement says America should always have access to the most advanced chips first and to more of them than any other country; asked by Sen. Van Hollen why Megaspeed received chips while American companies wanted them, he answered that America is a large part of the computing market but not all of it. The answer does not say American buyers were served first; the two are reconcilable if 'first and more' does not mean every American order is filled before any foreign one.",
+  "lead": 2
+ },
+ {
+  "a": "senate-s078",
+  "b": "senate-s186",
+  "relation": "tension",
+  "severity": 1,
+  "note": "Both from the hearing: asked why Megaspeed received chips while American companies wanted them, he said America is not 100% of the computing market; later, answering Sen. Cramer, he said 'sell to United States American companies first, eventually the supply exceeds the demand in the United States', with sales abroad then lowering costs for American customers. The later answer presents foreign sales as following U.S. demand, which the earlier answer did not claim for Megaspeed; he never accepted the premise that American buyers went short, and the later sentence is a fragment in the transcript.",
+  "lead": 2
+ },
+ {
+  "a": "gtc-s078",
+  "b": "senate-s105",
+  "relation": "tension",
+  "severity": 2,
+  "note": "At GTC in March 2026 he said NVIDIA had 'invested billions of dollars of AI infrastructure' to develop inference software and to create AI models for every industry; under oath in December he said NVIDIA was 'spending tens of billions of dollars ourselves to create Nemotron'. The sworn figure is an order of magnitude larger and is tied to one model family rather than to infrastructure with several uses; nine months of further spending or loose rounding could account for the gap.",
+  "lead": 3
+ },
+ {
+  "a": "senate-s018",
+  "b": "senate-s117",
+  "relation": "tension",
+  "severity": 1,
+  "note": "Both from the hearing: his opening statement says he 'did not see clearly enough until recently' NVIDIA's place in geopolitics; answering Sen. Lummis he said that 'in the last several years' he has 'come to deeply internalize' it. The first dates the realisation to recently and the second to a span of several years; they are reconcilable if 'recently' covers those years, or if seeing it clearly enough came at the end of them.",
+  "lead": 4
+ },
+ {
+  "a": "dwarkesh-s055",
+  "b": "senate-s186",
+  "relation": "tension",
+  "severity": 2,
+  "note": "In April 2026 he said NVIDIA fills orders first in, first out, the only adjustment being to serve another customer first when a buyer's data centre is not ready; under oath in December, rejecting the idea that NVIDIA sells abroad to create scarcity at home, he said 'sell to United States American companies first'. The April account of prioritisation contains no preference by nationality; the two are reconcilable if American companies are simply earlier in the queue, or if the December remark states a principle rather than an allocation rule (in April he also said the U.S. should have the best technology first).",
+  "lead": 5
+ },
+ {
+  "a": "dwarkesh-s054",
+  "b": "senate-s165",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April 2026 he said scarce GPUs go first in, first out to customers who have placed purchase orders; under oath in December he said the policy should be that America has the most advanced chips first and in the greatest number, with each new generation going to U.S. companies. The first describes NVIDIA's order queue and the second what policy should be, so they do not collide directly, but the April description has no America-first step.",
+  "lead": 5
+ },
+ {
+  "a": "dwarkesh-s054",
+  "b": "senate-s078",
+  "relation": "consistent",
+  "note": "In April 2026 he described allocation as first in, first out among customers with purchase orders; under oath, asked why Megaspeed got chips while American companies wanted them, he said America is not the whole computing market. Neither answer claims that American buyers are served ahead of foreign ones, so the sworn reply fits the April account.",
+  "lead": 5
+ },
+ {
+  "a": "senate-s195",
+  "b": "senate-s197",
+  "relation": "tension",
+  "severity": 2,
+  "note": "Both in the same exchange with Sen. McCormick, about a minute apart: asked whether NVIDIA has a system to ensure Chinese entities renting cloud capacity are not on the Entity List, he said 'knowing the end users is a very complicated problem. We don't have a system that enables that'; pressed on whether NVIDIA treated its customers' customers as a responsibility, he said 'I believe we are aware of our customers' customers' customers' and then 'I do believe we knew'. They reconcile only if being 'aware' of downstream customers means something short of being able to identify the end users.",
+  "lead": 6
+ },
+ {
+  "a": "senate-s126",
+  "b": "senate-s197",
+  "relation": "tension",
+  "severity": 2,
+  "note": "Both from the hearing: asked by Sen. Kim whether NVIDIA chips have very likely been used by the Chinese government or military, he said it is 'nearly impossible for a chip company several layers down the supply chain'; he later told Sen. McCormick 'I believe we are aware of our customers' customers' customers'. The first stresses how little NVIDIA can see beyond its direct customers and the second claims awareness three layers down; they reconcile if knowing who the downstream customers are differs from knowing what is done with the chips.",
+  "lead": 6
+ },
+ {
+  "a": "senate-s036",
+  "b": "senate-s195",
+  "relation": "refinement",
+  "note": "Both from the hearing: he told Sen. Crapo that NVIDIA's Fleet Intelligence technology lets it verify the identity and location of its chips at its customers' customers; he later told Sen. McCormick that NVIDIA has no system for knowing the end users of cloud capacity. The first concerns where the hardware is and the second who uses it, so the later answer marks the limit of the earlier one rather than contradicting it.",
+  "lead": 6
+ },
+ {
+  "a": "lex-s005",
+  "b": "senate-s050",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In March 2026 he said 'no conversation is ever one person': he holds no one-on-ones and problems are put to his whole staff to attack together; under oath in December he said general counsel Tim Teeter put Megaspeed on the no-ship list and 'I learned about that later'. The March description was of engineering co-design among his direct reports and does not say every decision passes through that group, so the two pull against each other without contradicting.",
+  "lead": 7
+ },
+ {
+  "a": "jre-s111",
+  "b": "senate-s151",
+  "relation": "tension",
+  "severity": 1,
+  "note": "On Rogan in December 2025 he said the only way to stay alert is to pay attention and that he 'probably read[s] several thousand emails a day'; under oath a year later, told he seemed unable to recall when he learned of the Megaspeed stop-ship, he said 'NVIDIA is a very large company with many things going on'. The first presents close personal attention to what flows through the company and the second explains gaps in recall by its size; the Rogan remark was about spotting where technology is heading, not about compliance decisions.",
+  "lead": 7
+ },
+ {
+  "a": "lex-s126",
+  "b": "senate-s149",
+  "relation": "unrelated",
+  "note": "In March 2026 he said nothing he learns sits on his desk for more than a fraction of a second before he passes it on; under oath he said he was not made aware that Megaspeed was on the stop-ship list until some time after it happened. The first is about how fast he passes information to others and the second about when information reached him, so the two are not comparable.",
+  "lead": 7
+ },
+ {
+  "a": "lex-s003",
+  "b": "senate-s102",
+  "relation": "consistent",
+  "note": "In March 2026 he described a direct staff of 60 with no one-on-one meetings; under oath, when Sen. Hagerty called his 60-plus direct reports a governance risk, he said the company's structure is precisely why it achieves its technological breakthroughs. The same structure is described in March and defended in December.",
+  "lead": 7
+ },
+ {
+  "a": "lex-s091",
+  "b": "senate-s152",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In March 2026, describing how he gets through low points, he said 'Whatever worries me, tell somebody else. Don't just keep it'; under oath in December he said he did not volunteer his affairs to the board or the company. The March remark was about work problems and sets no rule for private conduct, which is how the two can be reconciled.",
+  "lead": 8
+ },
+ {
+  "a": "lex-s099",
+  "b": "senate-s029",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In March 2026 he said most of what he says publicly he is 'fairly certain about', because it affects other people and he wants to be circumspect; under oath in December, asked whether he was testifying that he had counted every Megaspeed chip and knew where they went, as he had said publicly, he answered only 'In the context of your question, statement I'm making is truthful'. The March remark is general and hedged with 'most'; the sworn answer neither withdraws nor repeats the categorical public wording.",
+  "lead": 8
+ },
+ {
+  "a": "jre-s071",
+  "b": "senate-s152",
+  "relation": "unrelated",
+  "note": "On Rogan in December 2025 he recounted telling Sega's chief executive in 1995, 'humbly, honestly', that the technology NVIDIA had promised did not work; under oath he said he did not volunteer his affairs to the board or the company. One is an account of a business disclosure three decades ago and states no general rule, the other concerns his private conduct, so the two are not comparable.",
+  "lead": 8
+ },
+ {
+  "a": "jre-s086",
+  "b": "senate-s153",
+  "relation": "unrelated",
+  "note": "On Rogan in December 2025 he said that when TSMC began producing NVIDIA's chip in the 1990s Morris Chang 'didn't directly ask' whether NVIDIA had the money, and that 'the truth is that we didn't have all the money'; under oath he said the board 'did not ask me directly until recently, and I did not volunteer it before that'. Both turn on not having been asked directly, but they are separate episodes decades apart and neither bears on the truth of the other.",
+  "lead": 8
+ },
+ {
+  "a": "jre-s007",
+  "b": "senate-s066",
+  "relation": "consistent",
+  "note": "On Rogan in December 2025 he said Commerce Secretary Lutnick told him at the start of the administration to call whenever he needed access to the President or the administration; under oath he said Vice President Vance called while he was out as CEO and offered NVIDIA's board access to the administration and assurances that his return would pose no national-security risk. Both describe access offered by the administration, and neither mentions anything asked in return.",
+  "lead": 9
+ },
+ {
+  "a": "jre-s005",
+  "b": "senate-s072",
+  "relation": "consistent",
+  "note": "On Rogan in December 2025 he said he had never known or met Donald Trump before this administration and that contact began with a call from Secretary Lutnick at its start; under oath he said he went to the Mar-a-Lago dinner because the President heard he was in Florida to receive the Edison award and invited him, and that he did not pay a million dollars for it. The dinner falls after the first contact he described, so the accounts are compatible; the Rogan account does not mention the dinner or NVIDIA's donations.",
+  "lead": 9
+ },
+ {
+  "a": "jre-s007",
+  "b": "senate-s070",
+  "relation": "consistent",
+  "note": "On Rogan in December 2025 he said Lutnick opened by calling him and NVIDIA 'a national treasure' and offering access; under oath he said he does not believe the President expects anything in return for backing his reinstatement, and that the President thinks he is good for NVIDIA and NVIDIA is good for the industry. In both he attributes the administration's support to its regard for NVIDIA rather than to any exchange.",
+  "lead": 9
+ },
+ {
+  "a": "gtc-s011",
+  "b": "senate-s195",
+  "relation": "tension",
+  "severity": 1,
+  "note": "At GTC in March 2026 he said NVIDIA's relationship with cloud providers is 'essentially us bringing customers to them' and landing those customers in the clouds; under oath in December he said 'knowing the end users is a very complicated problem' and that NVIDIA has no system that enables it. The first presents NVIDIA as the source of cloud customers and the second as unable to identify cloud users; they are reconcilable because the keynote concerned software companies NVIDIA itself places on major clouds, not every tenant renting capacity from regional providers.",
+  "lead": 10
+ },
+ {
+  "a": "dwarkesh-s081",
+  "b": "senate-s180",
+  "relation": "tension",
+  "severity": 2,
+  "note": "In April 2026 he said Hopper-class, 7-nanometer chips are 'plenty good', that today's models were largely trained on Hopper, and that China's abundant energy is its advantage; under oath in December, arguing that previous-generation technology should be allowed to compete worldwide, he called it 'far inferior' to what the United States has. One stresses that older-generation chips suffice and the other that they lag far behind; both can hold if chips that are far less efficient are still adequate in large numbers with cheap power (in April he also put Blackwell at 50 times Hopper), and the sworn remark names no specific generation.",
+  "lead": 11
+ },
+ {
+  "a": "dwarkesh-s080",
+  "b": "senate-s180",
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April 2026 he said that where energy is abundant performance per watt does not matter, 'you can use old chips', and 7-nanometer chips are 'essentially Hopper'; under oath in December he described previous-generation technology as 'far inferior' to what the United States has. The April remark itself supplies the reconciliation (older chips are less efficient but usable where power is plentiful), so the difference is one of emphasis: adequacy in April, inferiority in December.",
+  "lead": 11
+ }
+]

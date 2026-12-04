@@ -1,0 +1,388 @@
+{
+ "notes": "Stage keynote, no interviewer and no broadcaster commentary in the transcript (no 'News host' units). Huang speaks live for almost all of it; the non-Huang material is: opening film (u0-22), stage announcer (u23), DLSS 5 reel (music only, u139 is a stray ASR 'Thank you.'), IBM watsonx video (u217-231), CUDA-X video (u452-465; u462-465 are ASR artefacts over music), DGX-1-to-Vera-Rubin history video (u778-812), DSX video (u1213-1239), OpenClaw montage of media/social clips with several different voices, no single narrator (u1275-1290; u1279-1280 look like OpenClaw's author Peter Steinberger), open-models video (u1386-1410, with a short speech-demo exchange at u1398-1400), physical-AI video (u1541-1573, with a talking-car demo at u1545-1551; u1572-1573 'Oh,' / 'my God.' are stray units over music), Olaf robot on stage talking in turns with Huang (u1574-1614), closing sung recap video (u1615-1639; u1636 'We'll be right back.' is most likely an ASR artefact over the music, not a broadcaster), then Huang's sign-off (u1640-1643). The voiceprint is reliable through the live talk (only u1187 is mislabelled there) but weak wherever music plays under Huang: his short remarks right after videos and all his short lines in the Olaf exchange are labelled 'o' (prob 0.08-0.75), and Olaf's interjections 'Hooray!' / 'Of course.' are labelled 'J'. u19 mixes narration with a mission-control clip ('Starcloud-1 separation confirmed'); left as narration. Block speaker in the live-keynote blocks is just the nearest non-Huang voice.",
+ "roster": [
+  {
+   "name": "Jensen Huang",
+   "role": "keynote speaker"
+  },
+  {
+   "name": "Video narration",
+   "role": "narrator / voices of pre-produced videos"
+  },
+  {
+   "name": "Announcer",
+   "role": "stage announcer"
+  },
+  {
+   "name": "Robot / demo voice",
+   "role": "Olaf robot on stage; AI/car/agent voices inside demo videos"
+  },
+  {
+   "name": "Guest: Peter Steinberger",
+   "role": "OpenClaw author, heard in a video clip (inferred from content)"
+  },
+  {
+   "name": "Other voice",
+   "role": "unidentified people inside video demos; stray units"
+  }
+ ],
+ "blocks": [
+  {
+   "u0": 0,
+   "u1": 22,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 23,
+   "u1": 23,
+   "speaker": "Announcer",
+   "kind": "announcer"
+  },
+  {
+   "u0": 24,
+   "u1": 138,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 139,
+   "u1": 139,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 140,
+   "u1": 216,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 217,
+   "u1": 231,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 232,
+   "u1": 451,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 452,
+   "u1": 465,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 466,
+   "u1": 777,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 778,
+   "u1": 812,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 813,
+   "u1": 1212,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 1213,
+   "u1": 1239,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 1240,
+   "u1": 1274,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 1275,
+   "u1": 1290,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 1291,
+   "u1": 1385,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 1386,
+   "u1": 1410,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 1411,
+   "u1": 1540,
+   "speaker": "Video narration",
+   "kind": "keynote"
+  },
+  {
+   "u0": 1541,
+   "u1": 1573,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 1574,
+   "u1": 1614,
+   "speaker": "Robot / demo voice",
+   "kind": "robot demo"
+  },
+  {
+   "u0": 1615,
+   "u1": 1639,
+   "speaker": "Video narration",
+   "kind": "video"
+  },
+  {
+   "u0": 1640,
+   "u1": 1644,
+   "speaker": "Other voice",
+   "kind": "keynote"
+  }
+ ],
+ "overrides": [
+  {
+   "u": 23,
+   "speaker": "Announcer"
+  },
+  {
+   "u": 24,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 140,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 216,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1187,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1240,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1241,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1279,
+   "speaker": "Guest: Peter Steinberger"
+  },
+  {
+   "u": 1280,
+   "speaker": "Guest: Peter Steinberger"
+  },
+  {
+   "u": 1398,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 1399,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 1400,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1545,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1547,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1548,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1550,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 1551,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1574,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1577,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1578,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1579,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1580,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1582,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1583,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1585,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1587,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1596,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1597,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1604,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1612,
+   "speaker": "Robot / demo voice"
+  },
+  {
+   "u": 1640,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1641,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1642,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1643,
+   "speaker": "Jensen Huang"
+  }
+ ],
+ "splits": [],
+ "uncertain": [
+  {
+   "u": 24,
+   "chosen": "Jensen Huang",
+   "alternative": "Announcer",
+   "why": "'Welcome to GTC!' shouted over applause 14 s after the announcer line; voice prob 0.03, but it is Huang's standard opening and leads straight into his first sentence."
+  },
+  {
+   "u": 1275,
+   "chosen": "Video narration",
+   "alternative": "Jensen Huang",
+   "why": "Isolated 'Let's go.' 30 s into the OpenClaw install demo/video, over music; voice prob 0.50 is high for a video voice, so it may be Huang ad-libbing. Kept the voice label."
+  },
+  {
+   "u": 1279,
+   "chosen": "Guest: Peter Steinberger",
+   "alternative": "Video narration",
+   "why": "u1279-1280 ('I really love what my stuff enables...', 'he told me like he installed it...') read as OpenClaw's author talking about users; identity inferred from content only, not named in the clip."
+  },
+  {
+   "u": 1281,
+   "chosen": "Video narration",
+   "alternative": "Guest: Peter Steinberger",
+   "why": "'And then we automated everything...' may be the same speaker continuing (Steinberger) or the user's own clip; left as generic video voice."
+  },
+  {
+   "u": 1398,
+   "chosen": "Other voice",
+   "alternative": "Robot / demo voice",
+   "why": "u1398-1400 speech-demo exchange inside the open-models video: took 'Can you hear me now? Hello?' as the human caller and 'Yes, I can hear you now.' as the AI voice; could be the other way round. Not Huang either way."
+  },
+  {
+   "u": 1550,
+   "chosen": "Other voice",
+   "alternative": "Video narration",
+   "why": "'Can you speed up?' is a passenger in the talking-car demo clip, answered by the car at u1551; not Huang."
+  },
+  {
+   "u": 1583,
+   "chosen": "Jensen Huang",
+   "alternative": "Robot / demo voice",
+   "why": "'Jetson.' (prob 0.03) between Huang's 'I gave you your computer.' and Olaf's 'What's that?'. Read as Huang naming the computer, since Olaf would not know the word; could be Olaf asking 'Jetson? What's that?'."
+  },
+  {
+   "u": 1586,
+   "chosen": "Robot / demo voice",
+   "alternative": "Jensen Huang",
+   "why": "'That's going to be amazing.' 4 s after Huang's 'Well, it's in your tummy.'; read as Olaf's reaction (prob 0.05), kept voice label."
+  },
+  {
+   "u": 1592,
+   "chosen": "Robot / demo voice",
+   "alternative": "Jensen Huang",
+   "why": "'Check that out.' (prob 0.08, borderline) right after Huang's Newton explanation and 1 s before Olaf's 'I (was) just about to say that.'; could well be Huang to the audience. Kept the voice label."
+  },
+  {
+   "u": 1601,
+   "chosen": "Jensen Huang",
+   "alternative": "Robot / demo voice",
+   "why": "'Nope.' (labelled J, prob 0.15) after Huang's 'I've never seen such a short snowman, to be honest.'; could be Olaf's retort. Kept the voice label."
+  },
+  {
+   "u": 1612,
+   "chosen": "Robot / demo voice",
+   "alternative": "Jensen Huang",
+   "why": "'Of course.' (labelled J, prob 0.04) answering Huang's 'why don't we get some friends to help us close it out?'; read as Olaf, like 'Hooray!' at u1604."
+  },
+  {
+   "u": 1615,
+   "chosen": "Video narration",
+   "alternative": "Jensen Huang",
+   "why": "u1615-1616 'Hello?' / 'Anybody here?' 10-15 s after Huang's 'play it. Come on.' and 26 s before the song: read as the opening of the closing video (a character voice), but could be Huang joking while waiting for the video (probs 0.04 / 0.22)."
+  },
+  {
+   "u": 1636,
+   "chosen": "Video narration",
+   "alternative": "News host",
+   "why": "'We'll be right back.' in an instrumental gap of the closing song; almost certainly an ASR artefact, not Huang."
+  },
+  {
+   "u": 1643,
+   "chosen": "Jensen Huang",
+   "alternative": "Robot / demo voice",
+   "why": "'See you at the loft.' (prob 0.18) is probably Huang's 'See you, Olaf' in the sign-off; ASR text unreliable."
+  },
+  {
+   "u": 1644,
+   "chosen": "Other voice",
+   "alternative": "Jensen Huang",
+   "why": "Lone 'Thank you.' 30 s after the sign-off over exit music (prob 0.05): either an ASR artefact or Huang's last thank-you. Kept the voice label."
+  }
+ ]
+}

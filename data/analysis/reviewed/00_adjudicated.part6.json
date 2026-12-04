@@ -1,0 +1,627 @@
+[
+ {
+  "n": 635,
+  "relation": "unrelated",
+  "note": "The March statement is a commitment to keep maintaining CUDA; the sworn statement says the previous export policy had wisdom and NVIDIA complied with it. Different subjects."
+ },
+ {
+  "n": 636,
+  "relation": "unrelated",
+  "note": "In April he said NVIDIA no longer has its once-large share of the Chinese market; under oath he explained that the H20 write-off followed an abrupt rule change on a China-only chip. Different points about the China business; neither restates or conflicts with the other."
+ },
+ {
+  "n": 637,
+  "relation": "consistent",
+  "note": "At GTC he credits 'extreme co-design' with a 350-fold rise in token generation over two years; a week later on Lex Fridman he says co-design is how NVIDIA improves tokens per second per watt by orders of magnitude a year. Same claim in both."
+ },
+ {
+  "n": 638,
+  "relation": "consistent",
+  "note": "In April, asked whether China having AI chips threatens U.S. security, he called for dialogue between U.S. and Chinese researchers; under oath, asked whether American AI must be kept out of China for security reasons, he said he holds 'different views on that policy' and will comply with whatever is decided. Both decline to endorse exclusion; the sworn answer adds the compliance pledge."
+ },
+ {
+  "n": 639,
+  "relation": "unrelated",
+  "note": "The April statement is a sales claim that token cost falls tenfold every year; the sworn statement is about how hard it is to see several layers down the supply chain. Different subjects."
+ },
+ {
+  "n": 640,
+  "relation": "unrelated",
+  "note": "The GTC statement is about how much compute inference now requires; the April statement is about what produced AI's advances (algorithms, 'not just the raw hardware'). They answer different questions and do not conflict."
+ },
+ {
+  "n": 641,
+  "relation": "unrelated",
+  "note": "April: NVIDIA added Groq and may add other accelerators; sworn: NVIDIA vetted smaller cloud providers such as Megaspeed. Different subjects."
+ },
+ {
+  "n": 642,
+  "relation": "unrelated",
+  "note": "April: NVIDIA made few outside investments in AI labs in earlier years; sworn: he believes NVIDIA gave a million dollars to the inaugural fund. An investment history and a political donation are different subjects."
+ },
+ {
+  "n": 643,
+  "relation": "consistent",
+  "note": "On Rogan he says every country will benefit from AI even if it is not the frontier generation the U.S. needs; in April he says he wants AI in as many countries as possible, built on the American tech stack. Both describe AI reaching all countries."
+ },
+ {
+  "n": 644,
+  "relation": "unrelated",
+  "note": "One statement is about NVIDIA's software-engineering headcount, the other about its market share; they share only the phrase 'grow/growing, not decline/decreasing'."
+ },
+ {
+  "n": 645,
+  "relation": "unrelated",
+  "note": "Rogan: his 1995 conversation with Sega's chief executive; sworn: he passed Alice Huang's ideas to his team and NVIDIA decided not to proceed. Different events."
+ },
+ {
+  "n": 646,
+  "relation": "unrelated",
+  "note": "Rogan: the 1995 decision to drop NVIDIA's first architecture; sworn: he does not know whether a senior employee has taken leave and says a code-of-conduct violation led to his resignation. Different subjects."
+ },
+ {
+  "n": 647,
+  "relation": "unrelated",
+  "note": "Lex: how he runs staff meetings; sworn: he does not recall any warning or suspicion that Alice Huang might be compromised. Different subjects."
+ },
+ {
+  "n": 648,
+  "relation": "unrelated",
+  "note": "On Rogan (December 2025) he says administration officials were available whenever he called; under oath he describes two calls the President made to him during his weeks out as CEO. Different events a year apart; no conflict."
+ },
+ {
+  "n": 649,
+  "relation": "unrelated",
+  "note": "GTC: open-source models are near the frontier and widely used; April: China is the largest contributor to open models and they are built on NVIDIA's stack. Different points about open models; no conflict."
+ },
+ {
+  "n": 650,
+  "relation": "unrelated",
+  "note": "April: dialogue with China and other countries is the way to address cyber-offensive AI; sworn: open models help researchers improve AI safety. Different subjects; no conflict."
+ },
+ {
+  "n": 651,
+  "relation": "unrelated",
+  "note": "Rogan: a leader can be vulnerable; April: there is nothing illogical in Chinese buyers preferring NVIDIA chips yet managing without them. Both use the language of 'no inconsistency' about different things."
+ },
+ {
+  "n": 652,
+  "relation": "unrelated",
+  "note": "In April he said China already has plenty of compute to aggregate; under oath he said China, like every global power, wants the most sophisticated AI chips. One is about how much compute China has, the other about what it wants; he made both points in the April interview as well (Chinese firms buy NVIDIA chips 'because our chips are better'), so the sworn sentence does not depart from it."
+ },
+ {
+  "n": 653,
+  "relation": "unrelated",
+  "note": "April: how NVIDIA allocates scarce GPUs among customers; sworn: he does not yet know what NVIDIA does about affiliates of no-sell customers. Different subjects."
+ },
+ {
+  "n": 654,
+  "relation": "consistent",
+  "note": "On Lex Fridman he says AI computing scales only through co-design of the whole system rather than chip progress alone; under oath he says AI is effective through large-scale computing, not the mere existence of a chip. Same technical position, used for different arguments."
+ },
+ {
+  "n": 655,
+  "relation": "unrelated",
+  "note": "March: he trusts suppliers' capacity commitments; December: he is confident chips are not being diverted because NVIDIA knows its customers. Both express confidence in counterparties, but on different subjects."
+ },
+ {
+  "n": 656,
+  "relation": "consistent",
+  "note": "At GTC he calls OpenClaw the open-source operating system of agentic computers; on Lex Fridman he says it did for agentic systems what ChatGPT did for generative AI. Same assessment in different words."
+ },
+ {
+  "n": 657,
+  "relation": "unrelated",
+  "note": "Rogan: Americans should want President Trump to succeed; sworn: he first learned from television that the President supported his return. Different subjects."
+ },
+ {
+  "n": 658,
+  "relation": "unrelated",
+  "note": "April: Chinese researchers prefer programming on CUDA; sworn: where and when he first met Alice Huang. Different subjects."
+ },
+ {
+  "n": 659,
+  "relation": "unrelated",
+  "note": "March: NVIDIA is 'not in the market share business'; sworn: NVIDIA had a due-care duty regarding customers' customers and Alibaba is not on the Entity List. Different subjects."
+ },
+ {
+  "n": 660,
+  "relation": "consistent",
+  "note": "In March he calls power 'a concern, but not the only concern' and answers with efficiency gains; in April he says chip-supply bottlenecks do not worry him and energy policy does. Both name energy as a real constraint on AI; in April he gives it more weight relative to other constraints."
+ },
+ {
+  "n": 661,
+  "relation": "unrelated",
+  "note": "March: NVIDIA has done business with TSMC for three decades without a contract; sworn: as far as he knows NVIDIA had no counterintelligence policies or training before his resignation. Different subjects."
+ },
+ {
+  "n": 662,
+  "relation": "consistent",
+  "note": "March: NVIDIA is increasing its share of AI computing; April: NVIDIA's market reach exceeds any TPU or ASIC because it accelerates all kinds of applications. Both assert a strengthening position against alternatives."
+ },
+ {
+  "n": 663,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA will support customers building its infrastructure in any cloud or any country; sworn: NVIDIA had no concerns that Alibaba was a Megaspeed customer. The GTC line is a general sales statement that does not mention Megaspeed, Alibaba or China; the two do not conflict and neither restates the other."
+ },
+ {
+  "n": 664,
+  "relation": "unrelated",
+  "note": "March: market size determines R&D capacity; sworn: why NVIDIA changed its Singapore revenue disclosure. Different subjects."
+ },
+ {
+  "n": 665,
+  "relation": "refinement",
+  "note": "At GTC he puts the hyperscalers at 60% of NVIDIA's business; in April he does not dispute that figure and adds that most of that business serves the hyperscalers' external cloud customers rather than their internal use."
+ },
+ {
+  "n": 666,
+  "relation": "unrelated",
+  "note": "March: NVIDIA's ecosystem is integrated into every major cloud; sworn: NVIDIA is an American company determined to keep America in the lead. Different subjects."
+ },
+ {
+  "n": 667,
+  "relation": "unrelated",
+  "note": "April: NVIDIA does not raise prices when demand is high; sworn: the President never mentioned investing in NVIDIA. Different subjects."
+ },
+ {
+  "n": 668,
+  "relation": "unrelated",
+  "note": "March: NVIDIA's scale-up depends on energy, which he expects to be available; sworn: NVIDIA chips are used worldwide, including by Chinese companies. Different subjects."
+ },
+ {
+  "n": 669,
+  "relation": "unrelated",
+  "note": "Rogan: the 1995 decision to abandon NVIDIA's first architecture; sworn: he learned only recently why NVIDIA stopped sales to Megaspeed. Different subjects."
+ },
+ {
+  "n": 670,
+  "relation": "unrelated",
+  "note": "Rogan: a personal sense of vulnerability from NVIDIA's early years; sworn: NVIDIA now has a chief security officer and an intelligence team. 'Insecurity' in the first is about business survival, not security staffing."
+ },
+ {
+  "n": 671,
+  "relation": "refinement",
+  "note": "In April he said conceding the Chinese market is a disservice to U.S. security and technology leadership; under oath he said the U.S. should not sell China its best weapons systems but that previous-generation chips, 'far inferior' to those in the U.S., should compete worldwide. The sworn version keeps the position and specifies older-generation technology; in the April interview he also said U.S. labs get first access to NVIDIA's newest systems."
+ },
+ {
+  "n": 672,
+  "relation": "unrelated",
+  "note": "Rogan: abandoning NVIDIA's first architecture in 1995; April: not investing early in Anthropic was his miss. Both recount past errors, but different ones."
+ },
+ {
+  "n": 673,
+  "relation": "unrelated",
+  "note": "March: NVIDIA sells a platform through partners rather than finished computers; sworn: he learned Megaspeed was on the no-sell list from the general counsel. Different subjects."
+ },
+ {
+  "n": 674,
+  "relation": "consistent",
+  "note": "Both describe AI as a 'five-layer cake'. At GTC he calls applications the most important layer; in April he says the U.S. should win every layer, including chips. Same framework, different emphasis."
+ },
+ {
+  "n": 675,
+  "relation": "unrelated",
+  "note": "Rogan: he is 'not ambitious' and just wants NVIDIA to stay alive; sworn: he wants to get to the bottom of the Megaspeed reports and will cooperate with inquiries. Different subjects."
+ },
+ {
+  "n": 676,
+  "relation": "unrelated",
+  "note": "April: Vera Rubin and Blackwell systems are abundantly available in the United States; sworn: NVIDIA chips are used worldwide, including by Chinese companies. Different points that do not conflict."
+ },
+ {
+  "n": 677,
+  "relation": "unrelated",
+  "note": "GTC: the world is starting a huge industrial build-out; sworn: China, like every global power, wants the most sophisticated AI chips. Different subjects."
+ },
+ {
+  "n": 678,
+  "relation": "consistent",
+  "note": "On Rogan he describes turning NVIDIA from a technology business into a platform business in the 1990s; at GTC he says NVIDIA now has three platforms. Same self-description at different points in the company's history."
+ },
+ {
+  "n": 679,
+  "relation": "unrelated",
+  "note": "Rogan: the President says what is on his mind; sworn: he first learned from television that the President supported his return. Different subjects."
+ },
+ {
+  "n": 680,
+  "relation": "unrelated",
+  "note": "April: NVIDIA made deep learning accessible to any researcher with a GeForce card; sworn: computing technology is general-purpose and can serve military and intelligence uses. Different points that do not conflict."
+ },
+ {
+  "n": 681,
+  "relation": "unrelated",
+  "note": "March: NVIDIA is 'not in the market share business'; April: NVIDIA made few outside investments in earlier years. Different subjects."
+ },
+ {
+  "n": 682,
+  "relation": "unrelated",
+  "note": "March: nobody buys directly from NVIDIA because it is a platform company; sworn: the President never mentioned investing in NVIDIA. Different subjects."
+ },
+ {
+  "n": 683,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA changed how the industry designs chips; sworn: NVIDIA chips are used worldwide, including by Chinese companies. Different subjects."
+ },
+ {
+  "n": 684,
+  "relation": "unrelated",
+  "note": "April: NVIDIA's kernel-optimisation expertise will still be needed; sworn: there are smuggling-related investigations NVIDIA is part of, supports and conducts. Different subjects."
+ },
+ {
+  "n": 685,
+  "relation": "unrelated",
+  "note": "Rogan: what NVIDIA concluded about deep learning after AlexNet; April: NVIDIA's GPUs made deep learning accessible to any researcher. Two parts of the same history; neither restates or conflicts with the other."
+ },
+ {
+  "n": 686,
+  "relation": "unrelated",
+  "note": "April: most AI advances came from algorithms, not just hardware; sworn: almost every model company does some distillation. Different subjects."
+ },
+ {
+  "n": 687,
+  "relation": "unrelated",
+  "note": "April: forcing NVIDIA out of China would be a policy mistake; sworn: the H20 write-off happened because a rule changed abruptly on a China-only chip. The first is a policy opinion, the second an account of an accounting charge; they do not conflict."
+ },
+ {
+  "n": 688,
+  "relation": "consistent",
+  "note": "Both come from the same Rogan account of TSMC backing NVIDIA's untested production run: first why Morris Chang agreed, then that NVIDIA had a strong purchase order and TSMC risked losing wafers. The two parts fit together."
+ },
+ {
+  "n": 689,
+  "relation": "unrelated",
+  "note": "March: putting CUDA on GeForce was close to an existential risk; sworn: his view of NVIDIA as a startup has had to evolve as he internalised its geopolitical position. Different subjects."
+ },
+ {
+  "n": 690,
+  "relation": "unrelated",
+  "note": "April: why NVIDIA created a faster-response inference segment; sworn: NVIDIA was delighted Megaspeed had a good customer when it was onboarded. Different subjects."
+ },
+ {
+  "n": 691,
+  "relation": "unrelated",
+  "note": "April: he denies NVIDIA allocates GPUs to fragment the market; sworn: he denies any discussion with the President about the President profiting from NVIDIA. Two denials on different subjects."
+ },
+ {
+  "n": 692,
+  "relation": "unrelated",
+  "note": "April: China's existing compute is enormous; sworn: he first became aware of possible Megaspeed diversion around 2025. Different subjects."
+ },
+ {
+  "n": 693,
+  "relation": "consistent",
+  "note": "Rogan: NVIDIA exists because it invented accelerated computing 33 years ago; April: even without AI, accelerated computing would have made NVIDIA very large. Both put accelerated computing, not AI alone, at the root of the company."
+ },
+ {
+  "n": 694,
+  "relation": "unrelated",
+  "note": "Rogan: his sense of vulnerability has never left despite NVIDIA's size; Lex: he regards his work as highly consequential and takes it seriously. Different aspects of his self-description; they do not conflict."
+ },
+ {
+  "n": 695,
+  "relation": "unrelated",
+  "note": "Rogan: the 1995 decision to abandon NVIDIA's first architecture; April: forcing NVIDIA out of China would be a policy mistake. Different subjects."
+ },
+ {
+  "n": 696,
+  "relation": "unrelated",
+  "note": "Rogan: best-case scenario for AI over two decades, with war and cybersecurity remaining threats; sworn: China wants the most sophisticated AI chips. Different subjects."
+ },
+ {
+  "n": 697,
+  "relation": "unrelated",
+  "note": "Rogan: the U.S. is always in a technology race with someone; sworn: the U.S. is best served when the world's AI infrastructure runs on American technology. Different points; no conflict."
+ },
+ {
+  "n": 698,
+  "relation": "unrelated",
+  "note": "Rogan: AI companies will have to cooperate on threats as they do in cybersecurity; sworn: open models let researchers examine and improve AI safety. Different mechanisms; no conflict."
+ },
+ {
+  "n": 699,
+  "relation": "unrelated",
+  "note": "April: why NVIDIA invests in companies such as OpenAI; sworn: he should have been more careful given NVIDIA's geopolitical importance. Different subjects."
+ },
+ {
+  "n": 700,
+  "relation": "consistent",
+  "note": "GTC: NVIDIA's open models are at the frontier of every domain; Lex: open-source models are necessary and NVIDIA will keep building them indefinitely. Both present NVIDIA as a committed builder of open models."
+ },
+ {
+  "n": 701,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA will not give up developing its open models; April: NVIDIA's market share is growing. Different subjects."
+ },
+ {
+  "n": 702,
+  "relation": "unrelated",
+  "note": "March: NVIDIA is a platform company that sells through partners; sworn: he recalls no conversation about whether an official said sales to Megaspeed could continue. Different subjects."
+ },
+ {
+  "n": 703,
+  "relation": "unrelated",
+  "note": "Rogan: people will not be caught unprepared by AI because they improve alongside it; sworn: AI is effective through large-scale computing, not a single chip. Different subjects."
+ },
+ {
+  "n": 704,
+  "relation": "unrelated",
+  "note": "April: China is not held back by lacking EUV for memory; sworn: his 2025 denials of diversion rested on NVIDIA's Megaspeed investigations. Different subjects."
+ },
+ {
+  "n": 705,
+  "relation": "unrelated",
+  "note": "March: market size determines R&D capacity; April: redesigning for older process nodes would cost more R&D than anyone could afford. Both mention R&D cost but make different points."
+ },
+ {
+  "n": 706,
+  "relation": "unrelated",
+  "note": "Rogan: the President says what is on his mind; sworn: the President called him twice while he was out as CEO. Different subjects."
+ },
+ {
+  "n": 707,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA invented the GPU and modern graphics techniques; sworn: NVIDIA chips are used worldwide, including by Chinese companies. Different subjects."
+ },
+ {
+  "n": 708,
+  "relation": "unrelated",
+  "note": "Lex: he gets through setbacks by forgetting them and being tough on himself; sworn: he needs to be more careful about security and is accountable for it. Different subjects."
+ },
+ {
+  "n": 709,
+  "relation": "unrelated",
+  "note": "April: NVIDIA made few outside investments in earlier years; sworn: he does not know how NVIDIA chips came to train a Chinese satellite's AI. Different subjects."
+ },
+ {
+  "n": 710,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA infrastructure can be built with confidence in any cloud or country; April: NVIDIA's success shows models run best on the stack they were created on. Both promote the platform but make different points."
+ },
+ {
+  "n": 711,
+  "relation": "unrelated",
+  "note": "March: NVIDIA's growth is in his view inevitable; sworn: policy involves trade-offs and NVIDIA's role is to explain unintended consequences. Different subjects."
+ },
+ {
+  "n": 712,
+  "relation": "unrelated",
+  "note": "Rogan (December 2025): the President is a good listener one-on-one; sworn: the President called him twice during his weeks out as CEO. Different events a year apart; no conflict."
+ },
+ {
+  "n": 713,
+  "relation": "unrelated",
+  "note": "April: Chinese companies buy NVIDIA chips because they are better; sworn: why NVIDIA changed its Singapore revenue reporting. Different subjects."
+ },
+ {
+  "n": 714,
+  "relation": "consistent",
+  "note": "March: co-design is how NVIDIA raises tokens per second per watt; April: NVIDIA has the highest tokens-per-watt architecture in the world. Same emphasis on energy efficiency as NVIDIA's advantage."
+ },
+ {
+  "n": 715,
+  "relation": "unrelated",
+  "note": "April: NVIDIA does not raise prices when demand is high; sworn: neither Secretary Lutnick nor his family mentioned being invested in NVIDIA. Different subjects."
+ },
+ {
+  "n": 716,
+  "relation": "unrelated",
+  "note": "Rogan: the 1995 decision to abandon NVIDIA's first architecture; sworn: he does not recall when he learned NVIDIA had stopped shipping to Megaspeed. Different subjects."
+ },
+ {
+  "n": 717,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA had a strong purchase order when TSMC began its 1990s production run; sworn: the one case he knows of chips reaching China illegally involved a system maker's employees. Different subjects."
+ },
+ {
+  "n": 718,
+  "relation": "unrelated",
+  "note": "April: NVIDIA made few outside investments in earlier years; sworn: NVIDIA began building an internal intelligence team about a year and a half ago. Different subjects."
+ },
+ {
+  "n": 719,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA's origins in a deal with Sega; sworn: NVIDIA chips are used worldwide, including by Chinese companies. Different subjects."
+ },
+ {
+  "n": 720,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA systems are the lowest-cost AI infrastructure; sworn: NVIDIA is an American company determined to keep America in the lead. Different subjects."
+ },
+ {
+  "n": 721,
+  "relation": "consistent",
+  "note": "GTC: the breadth of applications gives installed NVIDIA GPUs a long useful life; April: the CUDA installed base of several hundred million GPUs is NVIDIA's 'great treasure'. Both rest NVIDIA's value on its installed base and software reach."
+ },
+ {
+  "n": 722,
+  "relation": "unrelated",
+  "note": "March: NVIDIA is growing faster than any company in history and gaining share; sworn: NVIDIA began building an intelligence team about a year and a half ago. Different subjects."
+ },
+ {
+  "n": 723,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA can help every region build sovereign AI models; April: NVIDIA's kernel-optimisation expertise will still be needed. Different subjects."
+ },
+ {
+  "n": 724,
+  "relation": "unrelated",
+  "note": "Rogan: fear of failure drives him more than greed; Lex: he copes with setbacks by forgetting them and being tough on himself. Different aspects of his self-description; no conflict."
+ },
+ {
+  "n": 725,
+  "relation": "consistent",
+  "note": "In April he said the U.S. ought to be ahead and should win every layer of AI, including chips; under oath he said he has always held that the U.S. should have the most advanced chips 'first and most'. The April statement does not mention the GAIN AI bill and so does not bear on his sworn non-recollection of calling that bill 'detrimental'."
+ },
+ {
+  "n": 726,
+  "relation": "unrelated",
+  "note": "GTC: a chip with the wrong architecture is not cheap enough even if free; sworn: Alice Huang's reported claim that she could always get NVIDIA chips was boasting. Different subjects."
+ },
+ {
+  "n": 727,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA has invested billions in AI infrastructure to build its own models and software; April: U.S. labs hear about and can buy NVIDIA's newest technology first, and NVIDIA invests in them. Different subjects."
+ },
+ {
+  "n": 728,
+  "relation": "unrelated",
+  "note": "April: he is not offended when customers try other accelerators; sworn: he gave his old phone and laptop to NVIDIA. Different subjects."
+ },
+ {
+  "n": 729,
+  "relation": "unrelated",
+  "note": "April: China will advance beyond 7-nanometer manufacturing; sworn: his 2025 denials of diversion rested on NVIDIA's Megaspeed investigations. Different subjects."
+ },
+ {
+  "n": 730,
+  "relation": "unrelated",
+  "note": "April: models run best on the stack they were created on; sworn: the previous export policy had wisdom and NVIDIA complied with it. Different subjects."
+ },
+ {
+  "n": 731,
+  "relation": "unrelated",
+  "note": "Rogan: he is driven more by not wanting to fail than by wanting to succeed; sworn: he is a better CEO now and will take NVIDIA to new heights. A statement about motive and a pledge about future performance; they do not conflict."
+ },
+ {
+  "n": 732,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA is one of the most consequential companies in history; sworn: the previous export policy had wisdom and NVIDIA complied with it. Different subjects."
+ },
+ {
+  "n": 733,
+  "relation": "consistent",
+  "note": "On Lex Fridman he says technology leadership matters for all aspects of national security; under oath he says winning the AI competition is imperative for national security and prosperity. Same position."
+ },
+ {
+  "n": 734,
+  "relation": "consistent",
+  "note": "In April he says the bad outcome is AI models worldwide running best on non-American hardware; under oath he says American technology companies winning business around the world benefits U.S. companies, jobs and national security. Same argument for global adoption of the American stack."
+ },
+ {
+  "n": 735,
+  "relation": "unrelated",
+  "note": "Lex: he now thinks of NVIDIA's product as a gigawatt AI factory; April: NVIDIA's kernel-optimisation expertise will still be needed. Different subjects."
+ },
+ {
+  "n": 736,
+  "relation": "unrelated",
+  "note": "GTC: AI startups raise large rounds because they all need compute; sworn: NVIDIA funds open models through startup investments and its own Nemotron spending. Different subjects."
+ },
+ {
+  "n": 737,
+  "relation": "consistent",
+  "note": "GTC: AI factories are NVIDIA's new, third platform; Lex: his mental model of what NVIDIA builds is a gigawatt-scale AI factory rather than a chip. Same description of the company's product."
+ },
+ {
+  "n": 738,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA is one of the most consequential companies in history; sworn: the administration gave NVIDIA's board assurances about him. Different subjects."
+ },
+ {
+  "n": 739,
+  "relation": "unrelated",
+  "note": "April: NVIDIA would not redesign its chips for older process nodes; sworn: he does not believe Megaspeed diverted chips but wants to get to the bottom of recent reports. Different subjects."
+ },
+ {
+  "n": 740,
+  "relation": "unrelated",
+  "note": "April: frightening Americans into treating AI as a nuclear bomb is a disservice; sworn: the Chinese Communist Party poses a threat to U.S. national security. The first is about alarm over AI, not about China; in the April interview he also called China 'an adversary'."
+ },
+ {
+  "n": 741,
+  "relation": "unrelated",
+  "note": "Lex: NVIDIA is integrated into every major cloud and ramping at AWS; April: Anthropic uses Google and AWS chips because those firms invested early. Different points that do not conflict."
+ },
+ {
+  "n": 742,
+  "relation": "consistent",
+  "note": "Lex: $3 trillion in revenue is possible because nothing physical limits NVIDIA; Dwarkesh: the supply chain can support a trillion-dollar scale over the next several years. The figures differ (one a stated possibility, the other a conditional about supply), but both say supply does not cap NVIDIA's growth."
+ },
+ {
+  "n": 743,
+  "relation": "unrelated",
+  "note": "April: NVIDIA's market share is growing; sworn: NVIDIA has a team investigating affiliates of no-sell customers. Different subjects."
+ },
+ {
+  "n": 744,
+  "relation": "unrelated",
+  "note": "Lex: the share of GDP spent on computation will be a hundred times larger; April: the U.S. has a hundred times more compute than anywhere else. They share only the figure 'a hundred times'."
+ },
+ {
+  "n": 745,
+  "relation": "unrelated",
+  "note": "Rogan: the 1995 decision to abandon NVIDIA's first architecture; sworn: he does not know whether anyone vetted Alice Huang. Different subjects."
+ },
+ {
+  "n": 746,
+  "relation": "unrelated",
+  "note": "Rogan: a lasting personal sense of vulnerability from NVIDIA's early years; sworn: he would not have imagined five years ago that NVIDIA would have an intelligence team. Different subjects."
+ },
+ {
+  "n": 747,
+  "relation": "consistent",
+  "note": "GTC: NVIDIA brings customers to the cloud providers by integrating its libraries into their workloads; Lex: NVIDIA's ecosystem is integrated into every major cloud. Same account of NVIDIA's relationship with the clouds."
+ },
+ {
+  "n": 748,
+  "relation": "consistent",
+  "note": "GTC: the supply chain can build multiple gigawatts of AI factories a month; Lex: he thinks of NVIDIA's product as a gigawatt-scale AI factory. Both describe NVIDIA's output in gigawatt-factory terms."
+ },
+ {
+  "n": 749,
+  "relation": "unrelated",
+  "note": "Rogan: his success depended on friends on the board giving him opportunities; sworn: Alice Huang's approach about a role came after their relationship ended and he told the general counsel. Different subjects."
+ },
+ {
+  "n": 750,
+  "relation": "unrelated",
+  "note": "GTC: NVIDIA's DSX platform can recover a factor of two in wasted data-centre power; sworn: he did not see NVIDIA's place in geopolitics clearly until recently. Different subjects."
+ },
+ {
+  "n": 751,
+  "relation": "unrelated",
+  "note": "Rogan: NVIDIA is one of the most consequential companies in history; April: he prefers NVIDIA to be dependable and to honour quoted prices. Different subjects."
+ },
+ {
+  "n": 752,
+  "relation": "consistent",
+  "note": "Rogan: NVIDIA is one of the most consequential companies in history; April: NVIDIA is the foundation of the world's AI industry, a position built over decades. Same assessment of the company's standing."
+ },
+ {
+  "n": 753,
+  "relation": "unrelated",
+  "note": "Rogan: early crises taught NVIDIA to remove waste and work from first principles; sworn: he should have been more careful given NVIDIA's geopolitical importance. Different subjects."
+ },
+ {
+  "n": 754,
+  "relation": "unrelated",
+  "note": "GTC: a 350-fold rise in token generation from co-design; sworn: NVIDIA is the largest U.S. contributor to open AI technology and open systems keep AI safe. Different subjects."
+ },
+ {
+  "n": 755,
+  "relation": "unrelated",
+  "note": "April: NVIDIA does not raise prices when demand is high; sworn: site visits and an investigation of Megaspeed found no evidence substantiating diversion concerns. Different subjects."
+ },
+ {
+  "n": 756,
+  "relation": "unrelated",
+  "note": "April: China will advance beyond 7-nanometer manufacturing; sworn: the new export rule is a step in the right direction but chip-location monitoring will also be needed. Different subjects."
+ },
+ {
+  "n": 757,
+  "relation": "unrelated",
+  "note": "Lex: NVIDIA is a platform company that sells through partners; April: NVIDIA invests in all leading foundation-model companies without picking winners. Different subjects."
+ },
+ {
+  "n": 758,
+  "relation": "unrelated",
+  "note": "April: NVIDIA anticipates supply-chain bottlenecks years ahead; sworn: he did not see NVIDIA's place in geopolitics clearly until recently. Foresight about component supply and awareness of geopolitics are different subjects."
+ },
+ {
+  "n": 759,
+  "relation": "unrelated",
+  "note": "Rogan: the 1995 decision to abandon NVIDIA's first architecture; sworn: he believes he knew before June 2025 that Megaspeed was suspected of diversion and that NVIDIA has no evidence of it. Different subjects."
+ }
+]

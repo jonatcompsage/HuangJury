@@ -1,0 +1,513 @@
+{
+ "claim": "Export controls cost NVIDIA the Chinese market and handed it to Chinese chip makers such as Huawei.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s035",
+   "senate-s121",
+   "dwarkesh-s116",
+   "dwarkesh-s115",
+   "dwarkesh-s123",
+   "senate-s031",
+   "dwarkesh-s107",
+   "senate-s043",
+   "senate-s044",
+   "dwarkesh-s134",
+   "senate-s078",
+   "lex-s011",
+   "senate-s179",
+   "senate-s021",
+   "lex-s008",
+   "dwarkesh-s114",
+   "senate-s126",
+   "senate-s034",
+   "senate-s022",
+   "senate-s037",
+   "senate-s038",
+   "dwarkesh-s098",
+   "senate-s163",
+   "dwarkesh-s099",
+   "dwarkesh-s128",
+   "senate-s132",
+   "dwarkesh-s125",
+   "senate-s127",
+   "senate-s005",
+   "senate-s186",
+   "jre-s126",
+   "senate-s131"
+  ],
+  "qa": [
+   "senate-q161",
+   "senate-q015",
+   "senate-q189",
+   "senate-q243",
+   "dwarkesh-q062",
+   "dwarkesh-q049",
+   "senate-q017",
+   "dwarkesh-q061"
+  ],
+  "signals": {
+   "senate-s035": {
+    "dense": 0.714,
+    "bm25": 17.78,
+    "rank_dense": 1,
+    "rank_bm25": 3,
+    "nli_contra": 0.116,
+    "nli_entail": 0.0
+   },
+   "senate-s121": {
+    "dense": 0.672,
+    "bm25": 14.62,
+    "rank_dense": 4,
+    "rank_bm25": 8,
+    "nli_contra": 0.997,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s116": {
+    "dense": 0.663,
+    "bm25": 12.51,
+    "rank_dense": 5,
+    "rank_bm25": 13,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s115": {
+    "dense": 0.641,
+    "bm25": 18.66,
+    "rank_dense": 8,
+    "rank_bm25": 2,
+    "nli_contra": 0.0,
+    "nli_entail": 0.003
+   },
+   "dwarkesh-s123": {
+    "dense": 0.631,
+    "bm25": 23.16,
+    "rank_dense": 12,
+    "rank_bm25": 1,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "senate-s031": {
+    "dense": 0.636,
+    "bm25": 13.19,
+    "rank_dense": 9,
+    "rank_bm25": 10,
+    "nli_contra": 0.005,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s107": {
+    "dense": 0.635,
+    "bm25": 14.3,
+    "rank_dense": 10,
+    "rank_bm25": 9,
+    "nli_contra": 0.998,
+    "nli_entail": 0.0
+   },
+   "senate-s043": {
+    "dense": 0.673,
+    "bm25": 6.87,
+    "rank_dense": 3,
+    "rank_bm25": 73,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s044": {
+    "dense": 0.677,
+    "bm25": 5.31,
+    "rank_dense": 2,
+    "rank_bm25": 124,
+    "nli_contra": 0.7,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s134": {
+    "dense": 0.628,
+    "bm25": 12.68,
+    "rank_dense": 17,
+    "rank_bm25": 12,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s078": {
+    "dense": 0.633,
+    "bm25": 8.07,
+    "rank_dense": 11,
+    "rank_bm25": 46,
+    "nli_contra": 0.073,
+    "nli_entail": 0.0
+   },
+   "lex-s011": {
+    "dense": 0.627,
+    "bm25": 12.26,
+    "rank_dense": 18,
+    "rank_bm25": 15,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s179": {
+    "dense": 0.655,
+    "bm25": 1.63,
+    "rank_dense": 6,
+    "rank_bm25": 497,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "senate-s021": {
+    "dense": 0.652,
+    "bm25": 2.9,
+    "rank_dense": 7,
+    "rank_bm25": 264,
+    "nli_contra": 0.99,
+    "nli_entail": 0.0
+   },
+   "lex-s008": {
+    "dense": 0.631,
+    "bm25": 7.57,
+    "rank_dense": 13,
+    "rank_bm25": 54,
+    "nli_contra": 0.007,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s114": {
+    "dense": 0.625,
+    "bm25": 9.46,
+    "rank_dense": 19,
+    "rank_bm25": 28,
+    "nli_contra": 1.0,
+    "nli_entail": 0.0
+   },
+   "senate-s126": {
+    "dense": 0.608,
+    "bm25": 11.77,
+    "rank_dense": 33,
+    "rank_bm25": 16,
+    "nli_contra": 0.107,
+    "nli_entail": 0.0
+   },
+   "senate-s034": {
+    "dense": 0.629,
+    "bm25": 2.94,
+    "rank_dense": 15,
+    "rank_bm25": 256,
+    "nli_contra": 0.088,
+    "nli_entail": 0.0
+   },
+   "senate-s022": {
+    "dense": 0.631,
+    "bm25": 3.09,
+    "rank_dense": 14,
+    "rank_bm25": 239,
+    "nli_contra": 0.354,
+    "nli_entail": 0.0
+   },
+   "senate-s037": {
+    "dense": 0.621,
+    "bm25": 6.93,
+    "rank_dense": 23,
+    "rank_bm25": 70,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s038": {
+    "dense": 0.628,
+    "bm25": 2.71,
+    "rank_dense": 16,
+    "rank_bm25": 289,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s098": {
+    "dense": 0.623,
+    "bm25": 7.37,
+    "rank_dense": 21,
+    "rank_bm25": 61,
+    "nli_contra": 0.602,
+    "nli_entail": 0.0
+   },
+   "senate-s163": {
+    "dense": 0.607,
+    "bm25": 9.05,
+    "rank_dense": 34,
+    "rank_bm25": 34,
+    "nli_contra": 0.809,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s099": {
+    "dense": 0.617,
+    "bm25": 7.42,
+    "rank_dense": 27,
+    "rank_bm25": 59,
+    "nli_contra": 0.779,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s128": {
+    "dense": 0.604,
+    "bm25": 11.33,
+    "rank_dense": 37,
+    "rank_bm25": 18,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s132": {
+    "dense": 0.624,
+    "bm25": 2.73,
+    "rank_dense": 20,
+    "rank_bm25": 286,
+    "nli_contra": 0.027,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s125": {
+    "expanded": true,
+    "nli_contra": 1.0,
+    "nli_entail": 0.0
+   },
+   "senate-s127": {
+    "expanded": true,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s005": {
+    "expanded": true,
+    "nli_contra": 0.031,
+    "nli_entail": 0.0
+   },
+   "senate-s186": {
+    "expanded": true,
+    "nli_contra": 0.995,
+    "nli_entail": 0.0
+   },
+   "jre-s126": {
+    "expanded": true,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s131": {
+    "expanded": true,
+    "nli_contra": 0.998,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "U.S. export controls caused NVIDIA to lose its position in the Chinese market, and that market went to Chinese chip makers such as Huawei.",
+   "negation": "U.S. export controls did not cause NVIDIA to lose the Chinese market, or the market did not pass to Chinese chip makers such as Huawei.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "NVIDIA lost its large share of the Chinese market",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "The loss was caused by U.S. export controls",
+     "kind": "fact"
+    },
+    {
+     "id": "E3",
+     "element": "Chinese chip makers such as Huawei took over the market NVIDIA lost",
+     "kind": "fact"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "Implicitly past: the loss has already occurred",
+    "numeric": "None stated; 'the Chinese market' implies all or most of it",
+    "modal": "None; causal claim ('cost', 'handed')"
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Huang says NVIDIA 'used to have a very large share in that market' and no longer does, and describes the policy as conceding 'the second largest market in the world'.",
+    "evidence": [
+     "dwarkesh-s116",
+     "dwarkesh-s123",
+     "dwarkesh-s128"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "asserted",
+    "note": "Huang attributes the loss to the policy: Huawei's record year came 'in the absence of our chip', export controls 'turned out badly for the United States', and Huang rejects the premise that NVIDIA would lose the market anyway if allowed to compete; under oath Huang also describes an abrupt export rule forcing an H20 write-off.",
+    "evidence": [
+     "dwarkesh-s115",
+     "dwarkesh-s134",
+     "dwarkesh-s107",
+     "dwarkesh-s128",
+     "senate-s043"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "asserted",
+    "note": "Huang says Huawei had a record year, many Chinese chip companies went public, and controls 'accelerated' China's chip industry and forced its AI ecosystem onto internal architectures, though Huang also says China's open models are today built on NVIDIA's stack, a reviewed tension.",
+    "evidence": [
+     "dwarkesh-s115",
+     "dwarkesh-s134",
+     "dwarkesh-s123",
+     "dwarkesh-s125"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2026-04-15",
+    "what": "On the Dwarkesh Patel interview (unsworn), Huang says NVIDIA no longer has its former large share in China, that Huawei had a record year in the absence of NVIDIA's chips, and that export controls accelerated China's chip industry.",
+    "evidence": [
+     "dwarkesh-s116",
+     "dwarkesh-s115",
+     "dwarkesh-s134",
+     "dwarkesh-s123",
+     "dwarkesh-s128"
+    ]
+   },
+   {
+    "when": "2026-04-15",
+    "what": "In the same interview Huang says China's open models are today built on NVIDIA's American tech stack.",
+    "evidence": [
+     "dwarkesh-s125"
+    ]
+   },
+   {
+    "when": "2026-12-03",
+    "what": "Under oath, Huang describes the H20 write-off caused by an abrupt export rule, says NVIDIA no longer sells China-only chips, and says NVIDIA should sell to China 'only if the U.S. government determines that it is policy'.",
+    "evidence": [
+     "senate-s043",
+     "senate-s044",
+     "senate-s132"
+    ]
+   }
+  ],
+  "verdict": "sustained",
+  "confidence": "medium",
+  "ruling": "Huang's own statements affirm the claim: Huang says NVIDIA lost its large share of the Chinese market because of export controls and that Huawei and other Chinese chip makers grew in NVIDIA's absence.",
+  "reasoning": "In the unsworn Dwarkesh Patel interview of 15 April 2026, Huang states that NVIDIA 'used to have a very large share' in China and no longer does (dwarkesh-s116, grade A), that Huawei had a record year 'in the absence of our chip' (dwarkesh-s115), and that export controls 'accelerated' China's chip industry (dwarkesh-s134). Huang frames the controls as conceding the second-largest market so Chinese chip makers can gain scale (dwarkesh-s123, dwarkesh-s128). The sworn hearing of 3 December 2026 does not repeat the claim directly but is consistent with it on the cost side: Huang describes an abrupt export rule forcing a write-off of China-only H20 inventory (senate-s043). A reviewed tension (dwarkesh-s125 against dwarkesh-s134) and a 'not too late' qualifier suggest Huang does not regard the shift as complete, which lowers confidence. These are assertions supporting Huang's advocacy for looser rules, not admissions against interest, and they show what Huang says rather than proving the market facts.",
+  "supports": [
+   {
+    "point": "Huang says NVIDIA once had a very large share of the Chinese market and no longer does.",
+    "evidence": [
+     "dwarkesh-s116"
+    ]
+   },
+   {
+    "point": "Huang says Huawei had a record year and Chinese chip companies went public in the absence of NVIDIA's chips.",
+    "evidence": [
+     "dwarkesh-s115",
+     "dwarkesh-q061"
+    ]
+   },
+   {
+    "point": "Huang says export controls turned out badly for the U.S. by accelerating China's chip industry and pushing China's AI ecosystem onto domestic architectures.",
+    "evidence": [
+     "dwarkesh-s134"
+    ]
+   },
+   {
+    "point": "Huang says the policy concedes the world's second-largest market so Chinese chip makers can develop scale and their own ecosystem.",
+    "evidence": [
+     "dwarkesh-s123",
+     "dwarkesh-s128",
+     "dwarkesh-s099"
+    ]
+   },
+   {
+    "point": "Huang rejects the idea that NVIDIA would lose China anyway if allowed to compete, placing the cause on the restrictions.",
+    "evidence": [
+     "dwarkesh-s107",
+     "dwarkesh-q062"
+    ]
+   },
+   {
+    "point": "Under oath Huang says an abrupt export rule forced NVIDIA to scrap China-only H20 work in process.",
+    "evidence": [
+     "senate-s043"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Huang says China's open models are today built on NVIDIA's American tech stack, in reviewed tension with the claim that the ecosystem has already moved to domestic architectures.",
+    "evidence": [
+     "dwarkesh-s125",
+     "dwarkesh-s134"
+    ]
+   },
+   {
+    "point": "Huang says 'It's not too late', implying the loss is not complete.",
+    "evidence": [
+     "dwarkesh-s134"
+    ]
+   },
+   {
+    "point": "Under oath Huang says some NVIDIA chips are used by Chinese companies, so the market is not shown to be entirely lost.",
+    "evidence": [
+     "senate-s121"
+    ]
+   },
+   {
+    "point": "The causal statements are unsworn; under oath Huang offered a hedged position on China sales rather than repeating the loss claim.",
+    "evidence": [
+     "senate-s132",
+     "senate-q161"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements give no figures for NVIDIA's China share before or after the controls, no figures for Huawei's or other Chinese makers' share, and no dates for when the share fell. Huang's words cannot separate the effect of export controls from other factors. NVIDIA's segment revenue disclosures by region, independent market-share data for China's AI accelerator market, and Huawei's reported results would settle the factual question."
+ },
+ "panel": {
+  "verdict": "sustained",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "sustained",
+    "confidence": "medium",
+    "ruling": "Huang's own statements affirm the claim: Huang says NVIDIA lost its large share of the Chinese market because of export controls and that Huawei and other Chinese chip makers grew in NVIDIA's absence."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "sustained",
+    "confidence": "medium",
+    "ruling": "Huang's own statements assert that NVIDIA lost its once-large Chinese share under the export controls and that Huawei and other Chinese chip makers grew in NVIDIA's absence (dwarkesh-s116, dwarkesh-s115, dwarkesh-s134). Confidence is tempered because these statements are unsworn, Huang's statement that China's models still run on NVIDIA's stack is in reviewed tension with them (dwarkesh-s125), and Huang did not repeat the account under oath.",
+    "major_premise": "To sustain the claim, Huang's statements would have to assert that NVIDIA lost its position in China because of U.S. export controls and that Chinese chip makers such as Huawei gained as a result. Contradiction would require statements that NVIDIA kept the Chinese market despite the controls, or that the controls did not benefit Chinese chip makers.",
+    "minor_premise": "In the April 2026 Patel interview, Huang says NVIDIA 'used to have a very large share in that market and we no longer have' it (dwarkesh-s116). Huang says that 'in the absence of our chip' Huawei had a record year and many Chinese chip companies went public (dwarkesh-s115, dwarkesh-q061). Huang says the controls 'turned out badly for the United States', 'accelerated' China's chip industry and forced China's AI ecosystem onto domestic architectures (dwarkesh-s134). Huang also says the policy 'caused the United States to concede the second largest market in the world' (dwarkesh-s128, dwarkesh-s123). Huang's rejection of the idea that NVIDIA would lose China even if allowed to compete (dwarkesh-s107) places the loss on the controls rather than on competition, so it is consistent with the claim. Against this, Huang said in the same interview that China's open models are 'today' built on NVIDIA's stack, a reviewed tension with dwarkesh-s134 (dwarkesh-s125). Under oath, Huang said some NVIDIA chips are used by Chinese companies (senate-s121). In the sworn hearing Huang did not restate the market-loss account and hedged on sales to China (senate-s132, senate-q161)."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "sustained",
+    "confidence": "medium",
+    "ruling": "Huang's own statements run against the negation: Huang says NVIDIA 'used to have a very large share in that market and we no longer have' it (dwarkesh-s116), that 'in the absence of our chip' Huawei had a record year (dwarkesh-s115), and that the controls 'accelerated' China's chip industry and caused the U.S. to 'concede the second largest market' (dwarkesh-s134, dwarkesh-s123, dwarkesh-s128). Confidence is limited because these statements are unsworn, they sit in reviewed tension with Huang's claim that Chinese models are still built on NVIDIA's stack (dwarkesh-s125), and in sworn testimony Huang says only that some NVIDIA chips are used by Chinese companies (senate-s121) without repeating the claim."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "sustained",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "Export controls did not cost NVIDIA the Chinese market, or did not hand that market to Chinese chip makers such as Huawei.",
+   "verdict_on_negation": "contradicted",
+   "implies": "sustained",
+   "ruling": "Huang's own statements run against the negation: Huang says NVIDIA 'used to have a very large share in that market and we no longer have' it (dwarkesh-s116), that 'in the absence of our chip' Huawei had a record year (dwarkesh-s115), and that the controls 'accelerated' China's chip industry and caused the U.S. to 'concede the second largest market' (dwarkesh-s134, dwarkesh-s123, dwarkesh-s128). Confidence is limited because these statements are unsworn, they sit in reviewed tension with Huang's claim that Chinese models are still built on NVIDIA's stack (dwarkesh-s125), and in sworn testimony Huang says only that some NVIDIA chips are used by Chinese companies (senate-s121) without repeating the claim.",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 8,
+   "found": 8,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 43886,
+  "output_tokens": 6325
+ },
+ "id": "c10",
+ "theme": "NVIDIA against global competition",
+ "title": "Did export controls hand China’s market to Huawei?",
+ "ran": "2026-12-04 00:23"
+}

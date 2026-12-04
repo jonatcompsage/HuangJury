@@ -1,0 +1,172 @@
+{
+ "questioners": [
+  {
+   "name": "Joe Rogan",
+   "role": "host",
+   "affiliation": null,
+   "n_exchanges": 81,
+   "start_pid": "jre-0002",
+   "end_pid": "jre-0647",
+   "overall_tone": "friendly",
+   "tone_score": 0.49,
+   "challenge": 2.2,
+   "quality": 3.07,
+   "style": "conversational, admiring and curious; philosophical pushback on AI risk and job loss, story-prompting everywhere else",
+   "focus": "Whether AI could escape human control or become conscious, what AI does to jobs and identity, and then Huang's personal story: NVIDIA's near-failures, his fear-driven work ethic and his immigrant childhood. Opens with shared praise of President Trump. Never raises China, export controls, chip sales, competitors, customers' financing or NVIDIA's valuation risk.",
+   "what_they_got": "Concessions that loss of human control to AI 'could' happen, that task-only jobs 'could be a lot of people' and that the new robot-industry jobs will 'eventually' be automated too; an 'I'm not sure' on post-quantum encryption; volunteered accounts of administration access ('always available'), of telling TSMC he had many customers when he had one, and of being driven by fear of failure. Huang avoided the questions of AI that stops obeying humans, of autonomous military decisions, of identity without work, and took no position on universal basic income.",
+   "huang_demeanor": "Warm, relaxed and expansive; calls him 'Joe', jokes, teaches at length, deflects compliments toward luck and benefactors, and at one point turns interviewer and questions Rogan about his own career. Becomes visibly amused rather than defensive when pressed on AI doom, and emotional when describing his parents.",
+   "best_question": {
+    "q_pid": "jre-0216",
+    "why": "'Don't you think that will all be automated, though?' turns Huang's own new-jobs argument back on itself and draws the concession 'Eventually. And then there'll be something else.'"
+   }
+  }
+ ],
+ "overall": {
+  "temperature": "Friendly throughout and admiring by the end. The first ten minutes are mutual praise of President Trump. From roughly 0:09 to 0:52 Rogan is at his most challenging: he repeatedly, if gently, pushes back on Huang's dismissal of AI risk ('but it could, right?', the blackmail test, 'the fear is that AI is no longer going to listen to you') and on job loss ('That's a lot of people', 'Don't you think that will all be automated?'). After the first hour the conversation becomes storytelling: Rogan mostly reacts ('Wow') and offers compliments while Huang narrates NVIDIA's history and his childhood. There is no hostile or adversarial moment, no interruption to score a point, and no question on any subject that could embarrass NVIDIA commercially or politically.",
+  "friendliest": [
+   "Joe Rogan"
+  ],
+  "most_hostile": [],
+  "best_questions": [
+   {
+    "q_pid": "jre-0216",
+    "questioner": "Joe Rogan",
+    "question": "Won't the new robot manufacturing and maintenance jobs themselves be automated?",
+    "why": "Attacks the weakest link in the new-jobs argument using Huang's own example and gets a concession ('Eventually')."
+   },
+   {
+    "q_pid": "jre-0126",
+    "questioner": "Joe Rogan",
+    "question": "Isn't the real fear that AI stops listening to humans, not that AIs battle each other?",
+    "why": "Correctly identifies that Huang had been answering a different question; Huang still does not address loss of control."
+   },
+   {
+    "q_pid": "jre-0149",
+    "questioner": "Joe Rogan",
+    "question": "An AI model threatened blackmail to avoid shutdown; isn't that a kind of awareness?",
+    "why": "The only challenge grounded in a specific documented event rather than a hypothetical."
+   },
+   {
+    "q_pid": "jre-0136",
+    "questioner": "Joe Rogan",
+    "question": "You think loss of control will not happen, but it could, right?",
+    "why": "A short follow-up that converts 'not going to happen' into 'It could, yeah... extremely unlikely'."
+   },
+   {
+    "q_pid": "jre-0157",
+    "questioner": "Joe Rogan",
+    "question": "If AI perfectly mimics human thought and behaviour, when do we decide it is conscious?",
+    "why": "A precise philosophical test of the imitation-versus-consciousness distinction Huang relies on."
+   },
+   {
+    "q_pid": "jre-0173",
+    "questioner": "Joe Rogan",
+    "question": "What do people whose identity is their job do when AI does it better?",
+    "why": "Raises meaning and identity, not just employment; Huang answers only the employment half."
+   },
+   {
+    "q_pid": "jre-0055",
+    "questioner": "Joe Rogan",
+    "question": "Are you defining safety as accuracy?",
+    "why": "A clarifying question that exposes how narrow Huang's definition of AI safety is."
+   },
+   {
+    "q_pid": "jre-0075",
+    "questioner": "Joe Rogan",
+    "question": "Is military might really the best way to avoid war, not diplomacy?",
+    "why": "Immediate challenge to an absolute claim; Huang widens it to 'all of it'."
+   },
+   {
+    "q_pid": "jre-0220",
+    "questioner": "Joe Rogan",
+    "question": "What do you think of Elon Musk's view that universal basic income will be necessary?",
+    "why": "Direct policy question on which Huang declines to take a side."
+   },
+   {
+    "q_pid": "jre-0382",
+    "questioner": "Joe Rogan",
+    "question": "Did you have a strategy to fix the technology, and did you explain it to Sega's CEO?",
+    "why": "The one probing question in the origin story; the answer implies there was no plan."
+   }
+  ],
+  "softest_questions": [
+   {
+    "q_pid": "jre-0015",
+    "questioner": "Joe Rogan",
+    "question": "Onshore manufacturing just seems like common sense, right?"
+   },
+   {
+    "q_pid": "jre-0005",
+    "questioner": "Joe Rogan",
+    "question": "People only want to look at negative stories about President Trump."
+   },
+   {
+    "q_pid": "jre-0473",
+    "questioner": "Joe Rogan",
+    "question": "Maybe fear of failure is why you're so humble?"
+   },
+   {
+    "q_pid": "jre-0612",
+    "questioner": "Joe Rogan",
+    "question": "Your story, from childhood to NVIDIA almost falling, is really incredible."
+   },
+   {
+    "q_pid": "jre-0643",
+    "questioner": "Joe Rogan",
+    "question": "What you're doing is fascinating; how would I not want to talk to you?"
+   },
+   {
+    "q_pid": "jre-0647",
+    "questioner": "Joe Rogan",
+    "question": "You seem very happy and 100% on the right path."
+   }
+  ],
+  "unanswered": [
+   {
+    "q_pid": "jre-0126",
+    "questioner": "Joe Rogan",
+    "question": "What if AI simply stops listening to humans?",
+    "how_avoided": "Recast as a single-AI scenario and answered with the claim that multiple AI 'life forms' would disagree and balance each other."
+   },
+   {
+    "q_pid": "jre-0163",
+    "questioner": "Joe Rogan",
+    "question": "Are you creating a form of consciousness you cannot control?",
+    "how_avoided": "Affirmed that machines can imitate intelligence, then pivoted to AI generating 90% of the world's knowledge; control was not addressed."
+   },
+   {
+    "q_pid": "jre-0063",
+    "questioner": "Joe Rogan",
+    "question": "What about military AI making decisions an ethical person would not make?",
+    "how_avoided": "Answered whether the military should use AI ('I'm happy...') and praised defense startups; autonomous decision-making was not addressed."
+   },
+   {
+    "q_pid": "jre-0173",
+    "questioner": "Joe Rogan",
+    "question": "What happens to people's identity and purpose when AI does their work?",
+    "how_avoided": "Converted into the question of whether jobs disappear and answered with the radiologist example after a long tutorial on deep learning."
+   },
+   {
+    "q_pid": "jre-0220",
+    "questioner": "Joe Rogan",
+    "question": "Will universal basic income be necessary?",
+    "how_avoided": "Said abundance and basic income cannot both happen, that the truth is probably in the middle, and that the long run is too hard to talk about."
+   },
+   {
+    "q_pid": "jre-0216",
+    "questioner": "Joe Rogan",
+    "question": "What is left when the new jobs are automated too?",
+    "how_avoided": "Conceded 'Eventually' and asserted 'then there'll be something else' without saying what."
+   }
+  ],
+  "patterns": [
+   "Subjects central to the later Senate hearing are absent: there is no question and no statement about China, export controls, chip smuggling, Huawei, tariffs or NVIDIA's investments in its customers. The only policy content is praise for the Trump administration's energy and manufacturing agenda, volunteered by Huang.",
+   "Huang is most direct on personal and historical questions (work habits, fear, family, NVIDIA's early mistakes), where he volunteers unflattering detail, and least direct on AI control, where three successive versions of the same question are reframed as AI-versus-AI or answered with 'history is a guide'.",
+   "His concessions come only after a second or third push and are two or three words long ('It could, yeah', 'Eventually'), after which he restates the optimistic position.",
+   "There is one 'I'm not sure' with deferral to staff, on how post-quantum encryption will work; no question in this interview produces 'I don't recall'.",
+   "Rogan's challenge level falls sharply after the first hour: mean challenge is about 2.6 in the first 50 exchanges and about 1.6 in the last 31, as questions give way to reactions and compliments.",
+   "Huang twice reverses roles: he asks Rogan about his career milestones and setbacks for several minutes, and he jokes that President Trump got him moved up the guest list.",
+   "Many answers and a few questions sit in paragraphs carrying the wrong speaker label (automatic voice clustering); records use the true speaker and note the affected paragraphs."
+  ]
+ }
+}

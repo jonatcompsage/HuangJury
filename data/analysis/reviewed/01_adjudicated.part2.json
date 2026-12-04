@@ -1,0 +1,642 @@
+[
+ {
+  "n": 127,
+  "relation": "unrelated",
+  "note": "The March remark describes how he copes with pressure by handing every risk he perceives to someone who can act on it; the sworn remark is that NVIDIA has questions from the Department of Justice. Neither bears on the other."
+ },
+ {
+  "n": 128,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA did not invest in AI labs earlier; the other concerns Alice Huang's proposals to NVIDIA after she left Megaspeed. Different subjects."
+ },
+ {
+  "n": 129,
+  "relation": "consistent",
+  "note": "Two parts of the same answer making the same argument: restricting chip sales to China sacrifices the chip layer of U.S. industry and a large market."
+ },
+ {
+  "n": 130,
+  "relation": "unrelated",
+  "note": "The April statement is about giving U.S. labs first access to new products; the sworn statement is a commitment to comply with whatever export policy is set. Compatible, but they do not address the same point."
+ },
+ {
+  "n": 131,
+  "relation": "unrelated",
+  "note": "A promise to keep maintaining CUDA for developers and a statement of confidence that chips are not being diverted. Different subjects."
+ },
+ {
+  "n": 132,
+  "relation": "unrelated",
+  "note": "The opening line is a general self-description of NVIDIA as an American technology leader; the reply to Van Hollen explains selling to non-U.S. customers. The senator's challenge was aimed at his separate 'America first and most' principle, and the reply does not retract the opening line."
+ },
+ {
+  "n": 133,
+  "relation": "consistent",
+  "note": "In March he said NVIDIA's success establishes technology leadership for the United States; the sworn opening statement restates NVIDIA as an American leader determined to keep America ahead."
+ },
+ {
+  "n": 134,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA not wanting to be a financier of its customers; the other about who inside NVIDIA managed the Megaspeed account. Different subjects."
+ },
+ {
+  "n": 135,
+  "relation": "unrelated",
+  "note": "One is about not telling the board or company of his affairs; the other about passing Alice Huang's post-Megaspeed proposals to his team after the relationship had ended. Neither contradicts the other."
+ },
+ {
+  "n": 136,
+  "relation": "unrelated",
+  "note": "A 2025 reflection on never losing a founder's sense of insecurity, and a sworn explanation that gaps in his recall reflect NVIDIA's size. Different subjects."
+ },
+ {
+  "n": 137,
+  "relation": "unrelated",
+  "note": "A history of NVIDIA's game-developer ecosystem in the 1990s and a sworn remark about coming to see NVIDIA's role in geopolitics. Different subjects."
+ },
+ {
+  "n": 138,
+  "relation": "unrelated",
+  "note": "A history of NVIDIA's gaming platform strategy and a description of the Fleet Intelligence chip-location technology. Different subjects."
+ },
+ {
+  "n": 139,
+  "relation": "consistent",
+  "note": "Both say NVIDIA was not in a position to fund Anthropic when it needed money and that he did not grasp the need at the time. 'That was my miss' and 'we did it as soon as we could have' are reconciled in his own answer ('even if I understood it, I don't think we would have been in a position')."
+ },
+ {
+  "n": 140,
+  "relation": "tension",
+  "severity": 2,
+  "note": "He told Rounds that NVIDIA ran its own investigation into whether Megaspeed diverted chips, with site visits that found the claims unsubstantiated; he later told Kennedy that no red flags were 'ever raised' from NVIDIA's work with Megaspeed. Both deny evidence of diversion, but the second sits uneasily with diversion claims having been serious enough to investigate; they reconcile only if 'red flags' means confirmed findings."
+ },
+ {
+  "n": 141,
+  "relation": "unrelated",
+  "note": "A claim that NVIDIA works with every AI company, made to explain how it anticipates technology, and a sworn self-description as an American leader. They do not address the same point."
+ },
+ {
+  "n": 142,
+  "relation": "consistent",
+  "note": "In March he said NVIDIA's success matters to the United States because of the tax revenue it generates; under oath, asked whether selling chips to China helps or harms the U.S. in the military race, he used the same tax-revenue argument: more sales worldwide fund the military."
+ },
+ {
+  "n": 143,
+  "relation": "unrelated",
+  "note": "The keynote remark is about spot prices and scarcity of GPUs; the podcast remark is about NVIDIA's system prices rising while cost per token falls. Different quantities, no conflict."
+ },
+ {
+  "n": 144,
+  "relation": "unrelated",
+  "note": "The March statement is about NVIDIA's economic importance to the United States; the sworn statement is a commitment to comply with export policy. They do not address the same point."
+ },
+ {
+  "n": 145,
+  "relation": "unrelated",
+  "note": "One gives his understanding of why Megaspeed was put on the no-sell list; the other concerns whether Entity List companies use NVIDIA customers' cloud services. Different questions."
+ },
+ {
+  "n": 146,
+  "relation": "unrelated",
+  "note": "Adjacent lines of the opening statement: America should get the most advanced chips first and in greater quantity; China, like other powers, wants them. Different assertions that do not conflict."
+ },
+ {
+  "n": 147,
+  "relation": "consistent",
+  "note": "Both sworn answers give the same account of the no-sell decision: it followed Megaspeed's refusal to let NVIDIA staff inspect boxes and was not about Megaspeed's ownership."
+ },
+ {
+  "n": 148,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA not wanting to be a financier; the other about whether NVIDIA is the subject of an investigation or conducting one. Different subjects."
+ },
+ {
+  "n": 149,
+  "relation": "shift",
+  "severity": 1,
+  "note": "In April he said selling to China would 'of course' send China compute and dismissed the concern ('So what?'), arguing the sales benefit the United States; under oath in December, asked whether NVIDIA should be permitted to sell to China, he offered no view of his own and answered 'only if the U.S. government determines that it is policy'. Moments later he said he advocates letting previous-generation technology compete worldwide, so the change is one of emphasis rather than position."
+ },
+ {
+  "n": 150,
+  "relation": "consistent",
+  "note": "Both assert NVIDIA's pre-eminence as a company; the sworn version adds that it is American and committed to keeping America in the lead."
+ },
+ {
+  "n": 151,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other concerns NVIDIA's duty of care over Entity List end users. Different subjects."
+ },
+ {
+  "n": 152,
+  "relation": "unrelated",
+  "note": "The April remark concerns lawful sales adding to China's compute; the sworn remark concerns the one case of illegal diversion he says he knows of. Different matters."
+ },
+ {
+  "n": 153,
+  "relation": "consistent",
+  "note": "Both describe the same change in what NVIDIA builds: from chips to whole gigawatt-scale AI factories."
+ },
+ {
+  "n": 154,
+  "relation": "consistent",
+  "note": "In April he called China 'an adversary' while arguing against treating it as an enemy; under oath he answered yes when asked whether the Chinese government and Communist Party threaten U.S. national security. The sworn answer leaves out the April caveat but does not conflict with it."
+ },
+ {
+  "n": 155,
+  "relation": "unrelated",
+  "note": "A 1995 decision to abandon NVIDIA's first chip architecture and a sworn remark that NVIDIA has no system for knowing end users. Different subjects."
+ },
+ {
+  "n": 156,
+  "relation": "unrelated",
+  "note": "An anecdote about overstating his customer count to TSMC in the 1990s and a sworn remark that NVIDIA is talking with the DOJ and SEC. Different subjects."
+ },
+ {
+  "n": 157,
+  "relation": "consistent",
+  "note": "In April he said selling DRAM and CPUs into China is right; under oath he said he advocates letting previous-generation technology compete around the world. Same position: U.S. chips short of the frontier should be sold there."
+ },
+ {
+  "n": 158,
+  "relation": "consistent",
+  "note": "Consecutive answers giving the same explanation: NVIDIA was not making large outside investments then and did not realise the labs needed one from it."
+ },
+ {
+  "n": 159,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA not wanting to be a financier; the other is a response to a proposed pledge on data-centre tax incentives. Different subjects."
+ },
+ {
+  "n": 160,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other is about when he learned Megaspeed was on the stop-ship list. Different subjects."
+ },
+ {
+  "n": 161,
+  "relation": "unrelated",
+  "note": "A description of NVIDIA's 'vertically integrated, horizontally open' business design and a sworn self-description as an American leader. They do not address the same point."
+ },
+ {
+  "n": 162,
+  "relation": "tension",
+  "severity": 2,
+  "note": "Asked what NVIDIA does to keep chips from affiliates of a no-sell customer, he said 'we have to go study what is happening. I don't know yet'; when Britt concluded there was no process he replied 'No, we do have a process' and described the team now investigating, then added 'We don't know what we don't know yet'. The second answer asserts a process the first could not describe; they reconcile only if 'process' means the current investigation rather than a standing procedure."
+ },
+ {
+  "n": 163,
+  "relation": "unrelated",
+  "note": "A 2025 remark crediting board members and colleagues for his success and a sworn remark that he will be a better CEO. They do not address the same point."
+ },
+ {
+  "n": 164,
+  "relation": "consistent",
+  "note": "He says NVIDIA complied fully with export rules at all times and, separately, that remote access by Chinese firms to chips abroad was allowed by ('a feature of') the previous policy, which NVIDIA followed. As he frames it, the second supports the first."
+ },
+ {
+  "n": 165,
+  "relation": "unrelated",
+  "note": "'Nobody can buy anything from us' in March is a figure of speech about NVIDIA reaching users through partners; the sworn statement is about why Megaspeed went on the no-sell list. Different senses and subjects."
+ },
+ {
+  "n": 166,
+  "relation": "unrelated",
+  "note": "One concerns lawful remote access to chips under the previous policy, the other physical diversion of chips. They are separate questions and the statements do not conflict."
+ },
+ {
+  "n": 167,
+  "relation": "unrelated",
+  "note": "A remark about NVIDIA creating new markets rather than chasing market share and a sworn remark that NVIDIA has no system for knowing end users. Different subjects."
+ },
+ {
+  "n": 168,
+  "relation": "unrelated",
+  "note": "The April remark concerns lawful sales adding to China's compute; the sworn remark concerns when he knew Megaspeed was suspected of diversion. Different matters."
+ },
+ {
+  "n": 169,
+  "relation": "consistent",
+  "note": "He says NVIDIA did not make large outside investments earlier because it did not realise the labs needed them, and that it invests now because the labs need it. The second follows from the first."
+ },
+ {
+  "n": 170,
+  "relation": "consistent",
+  "note": "In April he argued the United States should not give up China's AI developers; under oath he confirmed he holds 'different views' on keeping American AI technology out of China, adding that NVIDIA will comply with whatever is decided."
+ },
+ {
+  "n": 171,
+  "relation": "unrelated",
+  "note": "A description of China's chip industry and talent, and a sworn remark that some NVIDIA chips are used by Chinese companies. Different points."
+ },
+ {
+  "n": 172,
+  "relation": "unrelated",
+  "note": "An argument about why Chinese buyers would use domestic chips absent NVIDIA, and a sworn denial that Megaspeed raised red flags. Different subjects."
+ },
+ {
+  "n": 173,
+  "relation": "unrelated",
+  "note": "The March remark is about how he copes with pressure, by making sure someone is handling every risk he sees; the sworn remark explains gaps in his recall by NVIDIA's size. They are about different things."
+ },
+ {
+  "n": 174,
+  "relation": "consistent",
+  "note": "April: the United States ought to be ahead and has far more compute than anywhere else. December: America should always get the most advanced chips first and in greater quantity. Same position."
+ },
+ {
+  "n": 175,
+  "relation": "unrelated",
+  "note": "A statement about NVIDIA's pricing practice and a sworn statement about not volunteering his affairs to the board. Different subjects."
+ },
+ {
+  "n": 176,
+  "relation": "refinement",
+  "note": "He first said he spoke to both Vice President Vance and the President while he was out as CEO, then specified one call with the Vice President (and, in between, two calls from the President)."
+ },
+ {
+  "n": 177,
+  "relation": "unrelated",
+  "note": "A 1995 decision to abandon NVIDIA's first chip architecture and a sworn remark about being slow to see NVIDIA's place in geopolitics. Different subjects."
+ },
+ {
+  "n": 178,
+  "relation": "unrelated",
+  "note": "A rejection of the idea that NVIDIA would lose the Chinese market anyway, and a sworn refusal to concede that NVIDIA broke export-control law. Different questions."
+ },
+ {
+  "n": 179,
+  "relation": "consistent",
+  "note": "The same account in both appearances: putting CUDA on GeForce consumed profits NVIDIA could not afford, and it did so anyway for strategic reasons."
+ },
+ {
+  "n": 180,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other is about when he was told Megaspeed was on the stop-ship list. Different subjects."
+ },
+ {
+  "n": 181,
+  "relation": "consistent",
+  "note": "April: the world's AI models must be built on the American tech stack. December: the nation is best served when the world's AI infrastructure is built on American technology. Same position."
+ },
+ {
+  "n": 182,
+  "relation": "consistent",
+  "note": "He acknowledges one established case of illegal diversion, by employees of a system maker, and says reports of Blackwell chips in China are still being looked into with no conclusions yet. The two answers fit together."
+ },
+ {
+  "n": 183,
+  "relation": "unrelated",
+  "note": "A 2025 remark about leaders being allowed to be vulnerable and a sworn remark about why the President backed his return. Different subjects."
+ },
+ {
+  "n": 184,
+  "relation": "consistent",
+  "note": "Two parts of the same answer: restricting sales to China gives up a large market and, in his account, has already strengthened China's own chip industry."
+ },
+ {
+  "n": 185,
+  "relation": "unrelated",
+  "note": "A March description of NVIDIA as a platform company whose products reach users through partners, and a sworn remark about who is conducting an investigation. Different subjects."
+ },
+ {
+  "n": 186,
+  "relation": "unrelated",
+  "note": "The Commerce call by Tim Teeter concerned Alice Huang's detention in 2025; the denial that his direct reports spoke to the administration concerns the recent 11 days when he was out as CEO. Different periods, so no conflict."
+ },
+ {
+  "n": 187,
+  "relation": "unrelated",
+  "note": "One is about Megaspeed's customers when NVIDIA vetted it (Alibaba among them), the other about its affiliates, which he says NVIDIA did not then believe existed. Customers and affiliates are different things."
+ },
+ {
+  "n": 188,
+  "relation": "unrelated",
+  "note": "The 2025 remark is a general call to want the President to succeed; the sworn remark denies that the President expects anything in return for backing his reinstatement. They assert different things."
+ },
+ {
+  "n": 189,
+  "relation": "consistent",
+  "note": "April: the United States should not give up the half of AI developers who are in China. December: America is a large part of the computing market but not all of it. Both defend selling outside the United States."
+ },
+ {
+  "n": 190,
+  "relation": "consistent",
+  "note": "Both describe NVIDIA's commitment to building open models; the sworn statement adds a spending figure ('tens of billions of dollars') that is not in the keynote."
+ },
+ {
+  "n": 191,
+  "relation": "unrelated",
+  "note": "One is about the timing of NVIDIA's investments in AI labs; the other about being slow to see NVIDIA's place in geopolitics. Different subjects."
+ },
+ {
+  "n": 192,
+  "relation": "consistent",
+  "note": "Both describe the same state of affairs: NVIDIA is still investigating Megaspeed's affiliates and promises to report back. The 'process' he asserts in the second answer is that investigation."
+ },
+ {
+  "n": 193,
+  "relation": "unrelated",
+  "note": "A 1995 decision to abandon NVIDIA's first chip architecture and a sworn reply that he did not understand a question about export-licence applications. Different subjects."
+ },
+ {
+  "n": 194,
+  "relation": "unrelated",
+  "note": "'Anybody can operate our systems' in April contrasts NVIDIA with custom in-house chips; the sworn statement lists what NVIDIA checked before working with small cloud providers. Different senses of operating capability."
+ },
+ {
+  "n": 195,
+  "relation": "unrelated",
+  "note": "A denial that NVIDIA allocates GPUs to fragment the cloud market and a sworn remark about Entity List companies using customers' clouds. Different subjects."
+ },
+ {
+  "n": 196,
+  "relation": "unrelated",
+  "note": "A 1995 decision to abandon NVIDIA's first chip architecture and a sworn remark about affiliates of no-sell customers. Different subjects."
+ },
+ {
+  "n": 197,
+  "relation": "consistent",
+  "note": "In March he described open-sourcing the Nemotron 3 models, weights and data; under oath he cited NVIDIA's spending on open models and Nemotron. Same commitment; the sworn spending figure is not in the earlier remark."
+ },
+ {
+  "n": 198,
+  "relation": "unrelated",
+  "note": "One says NVIDIA is only now learning of Megaspeed's affiliates from the press; the other describes Megaspeed as a customer's customer and NVIDIA's growing vetting of such firms. They answer different questions and do not conflict."
+ },
+ {
+  "n": 199,
+  "relation": "unrelated",
+  "note": "A remark about NVIDIA creating new markets rather than chasing market share and a sworn remark about affiliates of no-sell customers. Different subjects."
+ },
+ {
+  "n": 200,
+  "relation": "unrelated",
+  "note": "A criticism of policy that would force NVIDIA out of China and a sworn account of his resignation over a code-of-conduct violation. Different subjects."
+ },
+ {
+  "n": 201,
+  "relation": "refinement",
+  "note": "April: nobody advocates shipping everything to China; the United States should have the best, the most and first, while NVIDIA competes worldwide. December: the same formula, now specifying that new generations go to U.S. companies and older generations compete abroad."
+ },
+ {
+  "n": 202,
+  "relation": "consistent",
+  "note": "April: AI models running best on non-American hardware would be the bad outcome. December: the nation is best served when the world's AI infrastructure is built on American technology. Same position."
+ },
+ {
+  "n": 203,
+  "relation": "unrelated",
+  "note": "An anecdote about what he told TSMC in the 1990s and a sworn remark about Megaspeed's customer base when it was onboarded. Different subjects."
+ },
+ {
+  "n": 204,
+  "relation": "unrelated",
+  "note": "A claim that nearly every robotics company works with NVIDIA and a sworn remark that some NVIDIA chips are used by Chinese companies. Different points."
+ },
+ {
+  "n": 205,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In the same stretch of the interview he says NVIDIA tries to invest in all the leading foundation-model companies and needs to 'support everyone', and that NVIDIA does not want to be in the financing business. He reconciles the two by saying NVIDIA invests only where a company needs it ('as much as needed, as little as possible')."
+ },
+ {
+  "n": 206,
+  "relation": "unrelated",
+  "note": "Two different 'only company' claims: the only large company whose sole business is technology, and the only one that accelerates applications of all kinds. They do not bear on each other."
+ },
+ {
+  "n": 207,
+  "relation": "unrelated",
+  "note": "A 1995 decision to abandon NVIDIA's first chip architecture and a sworn account of his resignation. Different subjects."
+ },
+ {
+  "n": 208,
+  "relation": "unrelated",
+  "note": "A remark about doing business with TSMC without a contract and a sworn explanation of gaps in his recall. Different subjects."
+ },
+ {
+  "n": 209,
+  "relation": "shift",
+  "severity": 1,
+  "note": "In April he argued that export regulation should be 'more balanced so that NVIDIA can win around the world instead of giving up the world', China included; under oath in December, asked whether NVIDIA should be permitted to sell to China, he answered 'only if the U.S. government determines that it is policy'. He went on to say he advocates previous-generation sales worldwide, so the position is hedged rather than abandoned."
+ },
+ {
+  "n": 210,
+  "relation": "unrelated",
+  "note": "A remark that NVIDIA's market share is growing and a sworn defence of his earlier statement about counting Megaspeed's chips. Different subjects."
+ },
+ {
+  "n": 211,
+  "relation": "unrelated",
+  "note": "A breakdown of NVIDIA's revenue by customer type and a sworn remark about open AI models and safety. Different subjects."
+ },
+ {
+  "n": 212,
+  "relation": "consistent",
+  "note": "He told Gallego the stop on sales was not about Megaspeed's ownership and told Ricketts he had recently learned the reason was Megaspeed's refusal to let NVIDIA inspect boxes. The two answers agree on the reason."
+ },
+ {
+  "n": 213,
+  "relation": "unrelated",
+  "note": "One describes Megaspeed as a customer of a customer; the other says the stop on sales was not about its ownership. Different aspects of the relationship, no conflict."
+ },
+ {
+  "n": 214,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA not wanting to be a financier; the other about a donation to the inaugural fund. Different subjects."
+ },
+ {
+  "n": 215,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other concerns NVIDIA's communications with the DOJ. Different subjects."
+ },
+ {
+  "n": 216,
+  "relation": "consistent",
+  "note": "He says Chinese firms buy NVIDIA chips because they are better, and that without NVIDIA they would use the domestic chips available. The second is his reply to the interviewer's charge that these claims are incompatible."
+ },
+ {
+  "n": 217,
+  "relation": "unrelated",
+  "note": "A description of NVIDIA becoming an AI-factory company and a sworn remark that some NVIDIA chips are used by Chinese companies. Different points."
+ },
+ {
+  "n": 218,
+  "relation": "unrelated",
+  "note": "A technical claim about China's ability to work around memory limits and a sworn statement of belief about whom NVIDIA sold restricted chips to. Different subjects."
+ },
+ {
+  "n": 219,
+  "relation": "unrelated",
+  "note": "A remark about NVIDIA creating new markets and a sworn explanation of gaps in his recall. Different subjects."
+ },
+ {
+  "n": 220,
+  "relation": "unrelated",
+  "note": "An argument that computing ecosystems are hard to displace and a sworn remark that America is not the whole computing market. Related themes, but they do not assert the same thing or conflict."
+ },
+ {
+  "n": 221,
+  "relation": "unrelated",
+  "note": "A keynote argument that AI demand is broad and durable, and a sworn remark that AI capability depends on large-scale computing rather than single chips. Different points."
+ },
+ {
+  "n": 222,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other is about when the board asked him about his relationships. Different subjects."
+ },
+ {
+  "n": 223,
+  "relation": "consistent",
+  "note": "In both appearances he says NVIDIA does not build or operate clouds and leaves that to others."
+ },
+ {
+  "n": 224,
+  "relation": "consistent",
+  "note": "Both describe the same episode: Alice Huang called him while detained in Singapore, he asked his general counsel about it, and he believes the general counsel then asked the Commerce Department."
+ },
+ {
+  "n": 225,
+  "relation": "unrelated",
+  "note": "A 1995 decision to abandon NVIDIA's first chip architecture and a sworn remark about SEC discussions. Different subjects."
+ },
+ {
+  "n": 226,
+  "relation": "consistent",
+  "note": "Both describe heavy NVIDIA investment in building AI models that it offers openly; the sworn claim to be the largest U.S. contributor to open AI goes further than the keynote but is in line with it."
+ },
+ {
+  "n": 227,
+  "relation": "unrelated",
+  "note": "A commitment to find out when NVIDIA told Commerce of its concerns about Megaspeed, and a remark that NVIDIA has questions from the DOJ. Different agencies and questions."
+ },
+ {
+  "n": 228,
+  "relation": "unrelated",
+  "note": "Same exchange with Kennedy: he says the employee is still employed and that he does not know whether she has taken leave. The two are compatible, and neither supports nor undercuts the other."
+ },
+ {
+  "n": 229,
+  "relation": "unrelated",
+  "note": "A statement about NVIDIA's pricing practice and a response to a proposed pledge on data-centre tax incentives. Different subjects."
+ },
+ {
+  "n": 230,
+  "relation": "unrelated",
+  "note": "A history of the decision to put CUDA on GeForce and a sworn remark that NVIDIA has no system for knowing end users. Different subjects."
+ },
+ {
+  "n": 231,
+  "relation": "unrelated",
+  "note": "A remark about persisting with CUDA and a sworn denial that Alice Huang could always obtain NVIDIA chips through her relationships. Different subjects."
+ },
+ {
+  "n": 232,
+  "relation": "consistent",
+  "note": "He says Alibaba was among Megaspeed's customers when NVIDIA vetted it and, later, that Alibaba is not on the Entity List. Both present Alibaba as an end customer NVIDIA regarded as permissible."
+ },
+ {
+  "n": 233,
+  "relation": "unrelated",
+  "note": "The April remark concerns lawful sales adding to China's compute; the sworn remark is a reply that he did not understand a question about licence applications. Different matters."
+ },
+ {
+  "n": 234,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other concerns when he knew Megaspeed was suspected of diversion. Different subjects."
+ },
+ {
+  "n": 235,
+  "relation": "unrelated",
+  "note": "One refuses to concede that NVIDIA violated export-control law; the other admits he violated NVIDIA's code of conduct. Different kinds of violation."
+ },
+ {
+  "n": 236,
+  "relation": "unrelated",
+  "note": "An argument about Chinese buyers' alternatives to NVIDIA and a sworn remark about inventory write-offs under new export rules. Different subjects."
+ },
+ {
+  "n": 237,
+  "relation": "unrelated",
+  "note": "A general remark on why NVIDIA backs new cloud companies and a sworn statement about who managed the Megaspeed account. Different points."
+ },
+ {
+  "n": 238,
+  "relation": "unrelated",
+  "note": "A remark about NVIDIA creating new markets and a sworn non-recollection of a 2022 SEC settlement. Different subjects."
+ },
+ {
+  "n": 239,
+  "relation": "unrelated",
+  "note": "A 2025 claim about NVIDIA's historical importance and a sworn explanation of gaps in his recall. They do not address the same point."
+ },
+ {
+  "n": 240,
+  "relation": "unrelated",
+  "note": "An anecdote about TSMC's founder in the 1990s and a sworn remark about when Commerce was told of concerns over Megaspeed. Different subjects."
+ },
+ {
+  "n": 241,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA does not become a cloud provider; the other reports what NVIDIA told Commerce about the Chinese military. Different subjects."
+ },
+ {
+  "n": 242,
+  "relation": "unrelated",
+  "note": "The April statement sets out what he thinks policy should allow; the sworn statement says NVIDIA complied with the rules as they stood. Advocacy and compliance are separate questions."
+ },
+ {
+  "n": 243,
+  "relation": "unrelated",
+  "note": "An anecdote about overstating his customer count to TSMC in the 1990s and a sworn remark that some NVIDIA chips are used by Chinese companies. Different subjects."
+ },
+ {
+  "n": 244,
+  "relation": "unrelated",
+  "note": "A remark about customers trying rival accelerators and a sworn defence of his earlier statement about counting Megaspeed's chips. Different subjects."
+ },
+ {
+  "n": 245,
+  "relation": "unrelated",
+  "note": "An April aim that the world be built on the American tech stack and a sworn acknowledgement that China wants the most advanced chips. Different assertions that do not conflict."
+ },
+ {
+  "n": 246,
+  "relation": "unrelated",
+  "note": "A description of his first-principles management method and a sworn refusal to concede an export-control violation. Different subjects."
+ },
+ {
+  "n": 247,
+  "relation": "consistent",
+  "note": "Both make the same claim to be the longest-serving technology CEO. He gives his tenure as '30 years' in December 2025 and '33 ... 34 years' in March 2026; NVIDIA was founded in 1993, so the earlier figure is approximate."
+ },
+ {
+  "n": 248,
+  "relation": "unrelated",
+  "note": "A remark about NVIDIA's historical importance and a sworn remark that some NVIDIA chips are used by Chinese companies. Different points."
+ },
+ {
+  "n": 249,
+  "relation": "unrelated",
+  "note": "One explains selling to non-U.S. customers; the other says the stop on sales to Megaspeed was not about its ownership. Different questions about the same customer."
+ },
+ {
+  "n": 250,
+  "relation": "unrelated",
+  "note": "A view on proprietary versus widely diffused AI models and a sworn acknowledgement that China wants the most advanced chips. Different subjects."
+ },
+ {
+  "n": 251,
+  "relation": "unrelated",
+  "note": "A remark about NVIDIA creating new markets and a sworn remark about being slow to see NVIDIA's place in geopolitics. Different subjects."
+ },
+ {
+  "n": 252,
+  "relation": "unrelated",
+  "note": "An argument that NVIDIA's products will not be commoditised and a sworn remark that NVIDIA has no system for knowing end users. Different subjects."
+ },
+ {
+  "n": 253,
+  "relation": "consistent",
+  "note": "April: AI safety and security depend on a vibrant open-source ecosystem, much of it from China. December: open models help researchers examine and improve AI safety and security. Same position; the sworn version does not mention China."
+ }
+]

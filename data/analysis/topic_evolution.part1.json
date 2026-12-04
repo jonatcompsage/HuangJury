@@ -1,0 +1,348 @@
+[
+  {
+    "slug": "national-security",
+    "headline": "Before the hearing he treated national security as a matter of American technology and military strength and, with Dwarkesh Patel, played down the security risk of selling chips; under oath he agreed plainly that China's government is a threat and that NVIDIA technology can strengthen a military, and most of his testimony concerned his own security lapses.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Said he is happy the U.S. military will use AI for defence, that he is glad defence work is becoming socially acceptable for technologists, and that the best way to avoid war is 'excessive military might', with diplomacy needed as well.",
+        "sids": [
+          "jre-s020",
+          "jre-s021",
+          "jre-s022"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Security came up as a product feature: as AI expands around the world NVIDIA offers confidential computing, in which even a data centre's operator cannot see a customer's data or models.",
+        "sids": [
+          "gtc-s013"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Said technology leadership is important for 'all aspects of national security', not just one.",
+        "sids": [
+          "lex-s084"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Called China 'an adversary' and said he wants the United States to win, but said turning it into an enemy 'likely isn't the best answer' and that dialogue with China is the safest course. On chips and cyber risk he said China already has the compute it needs, conceded it would be 'not good' if Chinese firms built a Mythos-class model first on NVIDIA hardware, and said the same logic would apply to DRAM and electricity.",
+        "sids": [
+          "dwarkesh-s066",
+          "dwarkesh-s079",
+          "dwarkesh-s092",
+          "dwarkesh-s111"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Agreed that the Chinese Communist Party and government pose a threat to U.S. national security, that the U.S. is in a military arms race with China, and that NVIDIA technology can strengthen a military 'because computing technology is general purpose'. On his own conduct he said he did not believe Alice Huang was a spy, never gave her sensitive information and received no government briefing about her, and that he 'should have been more careful', not having seen NVIDIA's place in geopolitics clearly 'until recently'.",
+        "sids": [
+          "senate-s094",
+          "senate-s131",
+          "senate-s015",
+          "senate-s018"
+        ]
+      }
+    ],
+    "current": "Under oath: China's government is a national-security threat and NVIDIA's general-purpose technology can serve a military, but he says he gave Alice Huang no sensitive information or unsupervised access to his devices and did not believe she was a spy. He accepts he was slow to see NVIDIA as a geopolitical actor (dating this both to 'until recently' and to 'the last several years'), and says lawyers advised that he did not have to disclose her on his security-clearance form, advice he later said came only after the recent New York Times article."
+  },
+  {
+    "slug": "chip-smuggling-diversion",
+    "headline": "Addressed only in the hearing: he said he 'regretfully' believes computers containing NVIDIA chips are being smuggled, but that NVIDIA's own sales are not the source and that he does not believe its customer Megaspeed diverted chips to China.",
+    "drift": "new-in-hearing",
+    "timeline": [
+      {
+        "video": "senate",
+        "stance": "Said he 'regretfully' believes computers containing NVIDIA chips are being smuggled, yet later that he still has 'great confidence' NVIDIA chips are not being diverted, separating NVIDIA's own sales from what happens further down the supply chain. On Megaspeed he said he does not believe it diverted chips and that 'no red flags' were ever raised, while also testifying that NVIDIA put it on its no-ship list after it would not let visiting staff inspect boxes.",
+        "sids": [
+          "senate-s020",
+          "senate-s192",
+          "senate-s087",
+          "senate-s050"
+        ]
+      }
+    ],
+    "current": "Under oath he concedes that systems containing NVIDIA chips are being smuggled but maintains that NVIDIA has not sold to any customer it believed was diverting, and that site visits found no evidence Megaspeed did. He said his 2025 public denials were truthful without affirming under oath that he had counted every chip, said NVIDIA has no conclusions yet about Megaspeed's affiliates or Blackwell chips reported in China, and acknowledged questions from the Department of Justice."
+  },
+  {
+    "slug": "knowledge-recollection",
+    "headline": "Almost entirely a hearing topic: under oath he repeatedly said he did not recall or did not know when he learned key facts about Megaspeed, the Commerce Department's inquiries and Alice Huang, while placing his awareness of the Commerce investigation in 2024.",
+    "drift": "new-in-hearing",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "The only related remark: he said he probably reads 'several thousand emails a day'.",
+        "sids": [
+          "jre-s111"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Said that everything he feels 'could put anybody in harm's way' he has told to someone who could do something about it.",
+        "sids": [
+          "lex-s089"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Said he did not recall or did not know when he learned NVIDIA had stopped shipping to Megaspeed, whether or when the Commerce Department was told of NVIDIA's concerns or asked it to suspend sales, or whether NVIDIA staff had been questioned by federal agencies. What he did date: he knew of the Commerce investigation into Megaspeed 'sometime in 2024', learned the reason for the no-sell decision only 'recently', and first heard that Alice Huang might be compromised from recent New York Times reporting.",
+        "sids": [
+          "senate-s161",
+          "senate-s046",
+          "senate-s155",
+          "senate-s146"
+        ]
+      }
+    ],
+    "current": "His sworn account is that he knew of the Commerce investigation into Megaspeed from 2024 and believes he knew of the diversion suspicions before June 2025, but cannot recall most of the surrounding dates and contacts, saying NVIDIA is 'a very large company with many things going on'. Two answers narrowed under questioning: a flat no on whether anyone had linked Alice Huang to Chinese intelligence by May 2025 became 'Not that I recall', and the refused box inspection he gave as his 'only recollection' of the no-sell decision proved to be something he had learned only recently."
+  },
+  {
+    "slug": "trump-administration",
+    "headline": "The standing access to the Trump administration he described warmly to Rogan is consistent with the direct calls from the President and Vice President he confirmed under oath, but the emphasis moved from praising Trump and that access to denying that any deal, money or investment lay behind the President's support for his return as CEO.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Praised Trump as 'an incredibly good listener' and said his energy policy 'saved the AI industry'. Said Commerce Secretary Lutnick told him at the start of the administration that NVIDIA is 'a national treasure' and to call whenever he needed access to the President, and that officials have been available every time he has called.",
+        "sids": [
+          "jre-s002",
+          "jre-s010",
+          "jre-s007",
+          "jre-s008"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Testified that during the 11 days he was out as CEO the President called him twice and said he would be 'delighted' if he came back, and that Vice President Vance offered to assure NVIDIA's board that his return posed no national-security risk. Said the President 'got no deal' for it and denied that Trump making money from NVIDIA was ever a consideration between them; a question about whether he phoned Lutnick over Megaspeed went unanswered.",
+        "sids": [
+          "senate-s061",
+          "senate-s066",
+          "senate-s107",
+          "senate-s045"
+        ]
+      }
+    ],
+    "current": "Under oath he acknowledges direct contact with the President and Vice President around his reinstatement and that the administration gave NVIDIA's board access and assurances about him, but denies any deal or expectation of something in return and says he was not aware that Trump, Lutnick or their families were NVIDIA investors. He confirmed NVIDIA's $25 million ballroom donation and said he believes it gave $1 million to the inaugural fund; he called the administration's public statements clearing him 'their assessment'."
+  },
+  {
+    "slug": "export-controls",
+    "headline": "His criticism of export controls was far stronger with Dwarkesh Patel, where he called being forced out of China a 'policy mistake' and said controls had 'turned out badly', than under oath, where he said NVIDIA's responsibility is to 'comply fully', that it merely explains unintended consequences, and that the new export rule is 'a step in the right direction'.",
+    "drift": "softened",
+    "timeline": [
+      {
+        "video": "dwarkesh",
+        "stance": "Argued against restricting chip sales to China: called being forced to leave China a 'policy mistake', said controls had 'turned out badly for the United States' by accelerating China's chip industry, and predicted it would become clear the U.S. had conceded the world's second-largest market 'for no good reason at all'. Called for a 'more balanced' regulation that lets NVIDIA win around the world.",
+        "sids": [
+          "dwarkesh-s133",
+          "dwarkesh-s134",
+          "dwarkesh-s128",
+          "dwarkesh-s099"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Said the government sets policy and NVIDIA's responsibility is to 'comply fully'; asserted that NVIDIA has complied 'fully at all times' and refused to acknowledge any violation, although a sentence saying NVIDIA complied with all export-control laws was missing from his Senate opening statement. On the policy itself he said there are 'always trade-offs' and that all NVIDIA has done is explain unintended consequences, and called the new export rule 'a step in the right direction' that needs chip-location monitoring added.",
+        "sids": [
+          "senate-s007",
+          "senate-s096",
+          "senate-s190",
+          "senate-s127"
+        ]
+      }
+    ],
+    "current": "Under oath: the government sets export policy and NVIDIA complies, has always complied and concedes no violation; his own disagreement is limited to 'different views' and to pointing out trade-offs. He also acknowledged that NVIDIA has no system for knowing its end users, and described the earlier policy's allowance of remote access to chips as 'a feature' with 'wisdom in it' while calling the new rule that restricts it a step in the right direction."
+  },
+  {
+    "slug": "china-chip-sales",
+    "headline": "His case for not conceding the Chinese market kept its outline but narrowed under oath: to Dwarkesh Patel he said 'any marginal sales' are beneficial and met the concern about sending China compute with 'So what?', while in sworn testimony he limited his advocacy to previous-generation technology and made sales conditional on government policy.",
+    "drift": "softened",
+    "timeline": [
+      {
+        "video": "gtc",
+        "stance": "The only China-related item was commercial: he announced Chinese carmakers BYD and Geely among four new partners for NVIDIA's robotaxi platform.",
+        "sids": [
+          "gtc-s087"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Argued that conceding the Chinese market is 'a disservice' to U.S. national security and technology leadership, that half of AI developers are in China, and that 'any marginal sales' by American technology companies are beneficial. Acknowledged that selling would send China compute ('So what?') while saying nobody advocates shipping everything to China and the U.S. should always have the best technology first, without saying which sales should not be made.",
+        "sids": [
+          "dwarkesh-s117",
+          "dwarkesh-s110",
+          "dwarkesh-s119",
+          "dwarkesh-s130"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Said America should get the most advanced chips first and in the greatest quantity, and that NVIDIA should sell to China 'only if the U.S. government determines that it is policy to do so'; pressed on what he advocates, he said 'previous generation technologies' should be able to compete around the world. Asked whether selling chips to China helps or harms the U.S. in a military race, he answered that more sales generate more tax revenue to fund the U.S. military, and said decoupling would concede half the world to China for good.",
+        "sids": [
+          "senate-s132",
+          "senate-s133",
+          "senate-s179",
+          "senate-s139"
+        ]
+      }
+    ],
+    "current": "Under oath: America first and most, and older-generation chips should be allowed to compete around the world, which was his answer when asked whether he advocates selling to China; NVIDIA will comply with whatever policy is set while he holds 'different views'. He still calls the loss of the Chinese market, from 95% share four years ago to 'practically zero' by his account, 'disadvantageous for the United States'."
+  },
+  {
+    "slug": "us-ai-leadership",
+    "headline": "Consistent across all five appearances, sworn or not: the United States must lead in AI, it leads when the rest of the world builds on American technology, and American companies such as NVIDIA winning business worldwide serves that goal.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Called the technology race 'probably the single most important race' because information, energy and military power all rest on technology, and said the U.S. needs frontier AI 'because we want to be the world leader' while other countries will be well served by older generations of AI.",
+        "sids": [
+          "jre-s014",
+          "jre-s054",
+          "jre-s012"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "In a product keynote he pitched NVIDIA's platform as infrastructure that can be built 'anywhere in the world' and said NVIDIA can help 'every country' build its own sovereign AI.",
+        "sids": [
+          "gtc-s040",
+          "gtc-s077",
+          "gtc-s079"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Said NVIDIA's success is 'very important to the United States' because it generates enormous tax revenues and establishes technology leadership for the nation.",
+        "sids": [
+          "lex-s083"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Said the goal is for all the world's AI developers to build 'on the American tech stack', called it a 'horrible outcome' if DeepSeek came out first on Huawei hardware, and said the U.S. should win 'at every single layer, including the chip layer'. Said the U.S. has a hundred times more compute than anywhere else, a figure at odds with his statement in the same interview that China's compute is 'enormous'.",
+        "sids": [
+          "dwarkesh-s072",
+          "dwarkesh-s088",
+          "dwarkesh-s103",
+          "dwarkesh-s096"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Opened by saying 'America must win the global AI competition' and that the nation 'is best served when the world's AI infrastructure is built on American technology'. Said American companies winning business around the world lowers costs at home, creates American jobs and 'enhances our national security'.",
+        "sids": [
+          "senate-s003",
+          "senate-s004",
+          "senate-s187",
+          "senate-s181"
+        ]
+      }
+    ],
+    "current": "The thesis is unchanged under oath: America must win the AI competition and is best served when the world builds on American technology. Arguments from earlier interviews recur, including the tax revenue he cited to Lex Fridman and the rule that America gets the most advanced chips first and in the greatest quantity, though one senator challenged the latter by citing NVIDIA's reported lobbying against a bill said to require it."
+  },
+  {
+    "slug": "china-capability",
+    "headline": "Between Lex Fridman and Dwarkesh Patel his account of China's strength grew from general admiration for its talent and pace of innovation into specific claims that China already has ample compute, chips and energy, used to argue that export controls cannot hold it back; no hearing statement is recorded on this topic.",
+    "drift": "hardened",
+    "timeline": [
+      {
+        "video": "lex",
+        "stance": "Described China admiringly: about half the world's AI researchers are Chinese, its provinces and cities compete with one another, most of its leaders are engineers, and it is 'the fastest innovating country in the world today'.",
+        "sids": [
+          "lex-s054",
+          "lex-s049",
+          "lex-s051",
+          "lex-s056"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Said China's compute is already 'enormous', that it monopolises mainstream chip-making, and that 7-nanometer chips are 'plenty good' when energy is abundant; cited Huawei shipping 'millions' of chips in a record year. Called the idea that China will be unable to have AI chips 'completely nonsense' and predicted it will advance beyond 7 nanometers.",
+        "sids": [
+          "dwarkesh-s075",
+          "dwarkesh-s078",
+          "dwarkesh-s081",
+          "dwarkesh-s083"
+        ]
+      }
+    ],
+    "current": "As of the Dwarkesh Patel interview, his most recent statement on this, China already has the compute, chips, energy and researchers it needs, so withholding NVIDIA chips does not hold it back. That account sits alongside his statements in the same interview that Chinese researchers are 'limited in compute', that the U.S. has a hundred times more compute than anywhere else, and that NVIDIA's Blackwell generation is 50 times its Hopper predecessor."
+  },
+  {
+    "slug": "board-governance",
+    "headline": "Before the hearing he spoke of 'friends' on his board and said he does not believe in succession planning; under oath he said the board is 'serious about succession planning' though it names no heir, and gave an account of his resignation and return in which he never volunteered his affairs to the board and resigned before it asked.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Called himself the longest-running tech CEO in the world, said the way to last is 'don't get fired', and credited 'many friends that are on the board' for giving him the opportunity to pursue his decisions.",
+        "sids": [
+          "jre-s105",
+          "jre-s106",
+          "jre-s122"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Said 'I don't believe in succession planning', that a leader should instead pass on knowledge and experience continuously, and that he hopes to 'die on the job'. Also recalled having to make clear to the board what the CUDA bet was trying to do.",
+        "sids": [
+          "lex-s124",
+          "lex-s125",
+          "lex-s127",
+          "lex-s012"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Said he violated NVIDIA's code of conduct and resigned without being asked; he had not volunteered his affairs to the board, which 'did not ask me directly until recently'. Said the board is 'serious about succession planning' but does not designate an heir apparent, and attributed his return to encouragement from employees, partners and the industry, while also saying the administration gave the board access and assurances about him.",
+        "sids": [
+          "senate-s086",
+          "senate-s153",
+          "senate-s104",
+          "senate-s112"
+        ]
+      }
+    ],
+    "current": "Under oath: he resigned on his own initiative over a code-of-conduct violation he had not disclosed to the board, and returned at the urging of employees, partners and the industry, an explanation that leaves out the administration's assurances to the board, which he also described. He says succession rests on a 'deep bench' rather than a named heir, defends NVIDIA's change to how it reports Singapore revenue as better disclosure rather than concealment, and acknowledges conversations with the DOJ and the SEC."
+  },
+  {
+    "slug": "personal-conduct-scandal",
+    "headline": "Addressed only in the hearing: he admitted being unfaithful to his wife, a sexual relationship with Megaspeed executive Alice Huang and an affair with a senior NVIDIA employee, took full responsibility, and denied that the relationship gave Megaspeed special access to NVIDIA.",
+    "drift": "new-in-hearing",
+    "timeline": [
+      {
+        "video": "senate",
+        "stance": "Admitted a sexual relationship with Alice Huang from late 2024 until about late 2025 or early 2026 and an affair with a senior NVIDIA employee, saying he fell short of company standards and takes 'full responsibility'. Said the Megaspeed business relationship was managed by his business team 'the entire time' and that her reported claim of special access was 'boasting', while also testifying that she phoned him when detained in Singapore and that he then called NVIDIA's general counsel.",
+        "sids": [
+          "senate-s074",
+          "senate-s083",
+          "senate-s076",
+          "senate-s023"
+        ]
+      }
+    ],
+    "current": "Under oath he admits the affairs and a code-of-conduct violation, says he has told his wife everything, and maintains that the Megaspeed account was handled by his business team throughout. Asked about a company spokesman's statement that his interactions with Alice Huang were not unusual, he said he had not shared that he had had sex with her; he also said that after the relationship ended she approached NVIDIA about a possible role, which he passed to his team and NVIDIA did not pursue."
+  },
+  {
+    "slug": "china-government-relations",
+    "headline": "Addressed only in the hearing: he listed his meetings with senior Chinese figures, said the agreement tied to the Mellanox acquisition was 'non-public' rather than secret, and said whether China's treatment of the Uyghurs is genocide 'is for the government to decide'.",
+    "drift": "new-in-hearing",
+    "timeline": [
+      {
+        "video": "senate",
+        "stance": "Said he has met Premier Li once, President Xi twice at state dinners, Vice Premier He twice to advocate that China open its market to American technology, and trade-association chairman Ren twice at conferences. Said the Mellanox-related agreement 'wasn't a secret' but 'a non-public agreement', and on the Uyghurs that he believes what he has read but that the genocide question 'is for the government to decide'.",
+        "sids": [
+          "senate-s169",
+          "senate-s163",
+          "senate-s170",
+          "senate-s171"
+        ]
+      }
+    ],
+    "current": "Under oath he counts seven meetings with four senior Chinese figures, describing only those with Vice Premier He as advocacy, for opening China's market to American technology. He characterises the Mellanox agreement as non-public rather than secret, saying NVIDIA wanted to keep Mellanox's engineers in Israel, and defers to the U.S. government on whether China is committing genocide."
+  }
+]

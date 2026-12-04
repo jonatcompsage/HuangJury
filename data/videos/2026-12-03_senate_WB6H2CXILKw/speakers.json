@@ -1,0 +1,245 @@
+{
+ "method": "Jensen voice detector (seed: sworn opening statement) + logistic regression + Viterbi; others named from registry / speakers.manual.json",
+ "detector": {
+  "voices_found": 19,
+  "voice_clusters": [
+   {
+    "seconds": 2119,
+    "seed_sim": 0.78,
+    "jensen": true
+   },
+   {
+    "seconds": 1963,
+    "seed_sim": -0.02,
+    "jensen": false
+   },
+   {
+    "seconds": 1251,
+    "seed_sim": -0.23,
+    "jensen": false
+   },
+   {
+    "seconds": 502,
+    "seed_sim": 0.11,
+    "jensen": false
+   },
+   {
+    "seconds": 483,
+    "seed_sim": -0.25,
+    "jensen": false
+   },
+   {
+    "seconds": 398,
+    "seed_sim": -0.24,
+    "jensen": false
+   },
+   {
+    "seconds": 272,
+    "seed_sim": 0.83,
+    "jensen": true
+   },
+   {
+    "seconds": 253,
+    "seed_sim": 0.22,
+    "jensen": false
+   },
+   {
+    "seconds": 250,
+    "seed_sim": -0.35,
+    "jensen": false
+   },
+   {
+    "seconds": 230,
+    "seed_sim": -0.36,
+    "jensen": false
+   },
+   {
+    "seconds": 228,
+    "seed_sim": -0.37,
+    "jensen": false
+   },
+   {
+    "seconds": 197,
+    "seed_sim": 0.58,
+    "jensen": true
+   },
+   {
+    "seconds": 182,
+    "seed_sim": -0.03,
+    "jensen": false
+   },
+   {
+    "seconds": 162,
+    "seed_sim": -0.17,
+    "jensen": false
+   },
+   {
+    "seconds": 144,
+    "seed_sim": -0.23,
+    "jensen": false
+   },
+   {
+    "seconds": 106,
+    "seed_sim": 0.65,
+    "jensen": true
+   },
+   {
+    "seconds": 94,
+    "seed_sim": -0.35,
+    "jensen": false
+   },
+   {
+    "seconds": 89,
+    "seed_sim": 0.69,
+    "jensen": true
+   },
+   {
+    "seconds": 20,
+    "seed_sim": 0.21,
+    "jensen": false
+   }
+  ],
+  "train_units": {
+   "jensen": 463,
+   "other": 926
+  }
+ },
+ "manual_review": {
+  "blocks": 75,
+  "overrides": 109,
+  "voice_label_flipped_by_review": 89,
+  "units_split": 60
+ },
+ "speakers": {
+  "Jensen Huang": {
+   "seconds": 3278.5,
+   "share": 0.323,
+   "units": 826
+  },
+  "Sen. Elizabeth Warren": {
+   "seconds": 854.3,
+   "share": 0.084,
+   "units": 174
+  },
+  "Sen. Tim Scott": {
+   "seconds": 777.6,
+   "share": 0.077,
+   "units": 209
+  },
+  "Sen. Thom Tillis": {
+   "seconds": 546.4,
+   "share": 0.054,
+   "units": 111
+  },
+  "Sen. Catherine Cortez Masto": {
+   "seconds": 302.7,
+   "share": 0.03,
+   "units": 65
+  },
+  "Sen. Ruben Gallego": {
+   "seconds": 292.2,
+   "share": 0.029,
+   "units": 69
+  },
+  "Sen. Dave McCormick": {
+   "seconds": 290.5,
+   "share": 0.029,
+   "units": 89
+  },
+  "Sen. Pete Ricketts": {
+   "seconds": 285.3,
+   "share": 0.028,
+   "units": 61
+  },
+  "Sen. Bernie Moreno": {
+   "seconds": 283.2,
+   "share": 0.028,
+   "units": 67
+  },
+  "Sen. Lisa Blunt Rochester": {
+   "seconds": 281.8,
+   "share": 0.028,
+   "units": 51
+  },
+  "Sen. Chris Van Hollen": {
+   "seconds": 278.4,
+   "share": 0.027,
+   "units": 56
+  },
+  "Sen. Jack Reed": {
+   "seconds": 277.5,
+   "share": 0.027,
+   "units": 65
+  },
+  "Sen. Raphael Warnock": {
+   "seconds": 263.8,
+   "share": 0.026,
+   "units": 63
+  },
+  "Sen. Mark Warner": {
+   "seconds": 245.5,
+   "share": 0.024,
+   "units": 55
+  },
+  "Sen. Katie Britt": {
+   "seconds": 239.9,
+   "share": 0.024,
+   "units": 61
+  },
+  "Sen. John Kennedy": {
+   "seconds": 236.4,
+   "share": 0.023,
+   "units": 69
+  },
+  "Sen. Angela Alsobrooks": {
+   "seconds": 225.3,
+   "share": 0.022,
+   "units": 44
+  },
+  "Sen. Jim Banks": {
+   "seconds": 222.7,
+   "share": 0.022,
+   "units": 51
+  },
+  "Sen. Bill Hagerty": {
+   "seconds": 210.8,
+   "share": 0.021,
+   "units": 49
+  },
+  "Sen. Kevin Cramer": {
+   "seconds": 188.2,
+   "share": 0.019,
+   "units": 60
+  },
+  "Sen. Mike Rounds": {
+   "seconds": 183.1,
+   "share": 0.018,
+   "units": 42
+  },
+  "Sen. Andy Kim": {
+   "seconds": 160.7,
+   "share": 0.016,
+   "units": 30
+  },
+  "Sen. Cynthia Lummis": {
+   "seconds": 125.1,
+   "share": 0.012,
+   "units": 26
+  },
+  "Sen. Mike Crapo": {
+   "seconds": 103.1,
+   "share": 0.01,
+   "units": 20
+  },
+  "Pre-hearing (no speech)": {
+   "seconds": 4.8,
+   "share": 0.0,
+   "units": 8
+  },
+  "Other (staff / off-mic)": {
+   "seconds": 1.7,
+   "share": 0.0,
+   "units": 2
+  }
+ }
+}

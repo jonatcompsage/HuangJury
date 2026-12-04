@@ -1,0 +1,509 @@
+[
+  {
+    "slug": "nvidia-strategy-moat",
+    "headline": "He names the same moat in every appearance, the CUDA platform and its installed base; it is told as luck and near-failure to Rogan, as lowest-cost absolutes in the keynote and as a defence against custom chips to Patel, with differing figures for what the CUDA bet cost the company.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Tells NVIDIA's history as a platform bet that nearly failed: its first three technology choices were all wrong, and adding CUDA doubled chip costs and cut its valuation from about $12 billion to 'two or three billion dollars'. Says it was partly luck that he noticed the 2012 AlexNet result.",
+        "sids": [
+          "jre-s068",
+          "jre-s123",
+          "jre-s126",
+          "jre-s061"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Calls the installed base, hundreds of millions of CUDA systems built up over 20 years, the 'single hardest thing to achieve', and states cost claims as absolutes: NVIDIA's cost per token is 'the lowest in the world' and a chip with the wrong architecture is 'not cheap enough' even if free. Says installed GPUs keep their value for years (six-year-old Ampere prices rising) while, in the same keynote, urging customers to move to Vera Rubin as soon as they can.",
+        "sids": [
+          "gtc-s003",
+          "gtc-s047",
+          "gtc-s048",
+          "gtc-s004"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Calls the CUDA install base NVIDIA's 'single most important' property and says developers can trust '100%' that CUDA will be maintained. Retells the CUDA bet with different figures from those he gave Rogan: cost up 50% rather than doubled, and market value falling to about 'one and a half billion dollars' from $6-8 billion rather than to $2-3 billion from $12 billion.",
+        "sids": [
+          "lex-s065",
+          "lex-s068",
+          "lex-s011",
+          "lex-s013"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Pressed on custom chips, he hedges once, saying NVIDIA's role is 'hard to completely commoditize', and otherwise answers in absolutes: the best performance per total cost of ownership 'in the world, bar none', and growth in Google's TPU and Amazon's Trainium that is '100% Anthropic'. Says NVIDIA has to 'continuously earn' its position and will do 'as much as needed, as little as possible', which is why it does not become a cloud provider.",
+        "sids": [
+          "dwarkesh-s001",
+          "dwarkesh-s024",
+          "dwarkesh-s029",
+          "dwarkesh-s044"
+        ]
+      }
+    ],
+    "current": "His most recent statements on this are from the Patel interview (April 2026), not the hearing: the moat is the CUDA ecosystem and its installed base, NVIDIA's stack has the best performance per total cost of ownership 'bar none', and its share is 'growing, not decreasing'."
+  },
+  {
+    "slug": "personal-values-character",
+    "headline": "The life story and the self-portrait of a humble, fear-driven worker are the same in every room; what changes under oath is the kind of mistake he admits, from early business errors to 'deep personal mistakes'.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Says he is driven more by fear of failure than by wanting to succeed, has used the phrase '30 days from going out of business' for 33 years and is 'not ambitious'. Tells his immigrant story (sent to the United States at about nine, cleaning toilets at his Kentucky school) and recounts telling TSMC that NVIDIA had 'a lot of customers' when it had one.",
+        "sids": [
+          "jre-s094",
+          "jre-s092",
+          "jre-s116",
+          "jre-s081"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Describes himself as 'humble about everything' and denies that wealth, power or fame have made it harder to be humble or to hear disagreement. Says most of what he says publicly he is 'fairly certain about', while admitting that some things he says in public seem less sensible on reflection.",
+        "sids": [
+          "lex-s097",
+          "lex-s098",
+          "lex-s099",
+          "lex-s093"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says NVIDIA's early history, as the least likely of 60 graphics companies to survive, gives him 'enough humility' not to pick winners among the companies he backs.",
+        "sids": [
+          "dwarkesh-s049"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Under oath he gives the same biography in outline (arrived at nine, school in Kentucky), adding that he learned English there and worked as a busboy and dishwasher at Denny's in Oregon. He says 'I've made deep personal mistakes' and has 'learned painful and deep lessons', an admission of a different kind from the early-company errors he described to Rogan, and flatly denies having joked about the controversy the night before the hearing.",
+        "sids": [
+          "senate-s001",
+          "senate-s188",
+          "senate-s082"
+        ]
+      }
+    ],
+    "current": "Under oath he says he has made 'deep personal mistakes' and learned 'painful and deep lessons', and that he has spent the last couple of years reflecting on how NVIDIA moved to the centre of geopolitics. The biography he gives matches the one he told Rogan."
+  },
+  {
+    "slug": "customers-investments",
+    "headline": "Demand outrunning supply is the constant; the figures climb in the friendly rooms (at least $1 trillion of demand through 2027 in the keynote, a possible $3 trillion in revenue with Fridman), while under Patel's questioning and under oath the subject becomes who gets the chips and why NVIDIA funds its own customers.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Tells two early-customer stories: nobody wanted the DGX-1 and he had 'no purchase orders' until Elon Musk took one, which he delivered himself to OpenAI in 2016; and Sega's chief executive agreed to invest $5 million in NVIDIA when it was close to failing.",
+        "sids": [
+          "jre-s064",
+          "jre-s065",
+          "jre-s073"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Says he sees 'at least $1 trillion' of demand through 2027, up from the $500 billion through 2026 he cited a year earlier, and is 'certain' demand will be higher still; says he believes computing demand rose a million-fold in two years. Says five hyperscalers are 60% of NVIDIA's business and, immediately after, that the diversity of AI demand is what makes it resilient.",
+        "sids": [
+          "gtc-s036",
+          "gtc-s033",
+          "gtc-s041",
+          "gtc-s043"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Calls NVIDIA's growth 'extremely likely and in my mind inevitable' and says $3 trillion in revenue is 'of course' possible because nothing physical limits it. Predicts customers will pay $1,000 per million tokens, 'not if, it's only when'; in the keynote a week earlier the premium tier he floated was $150.",
+        "sids": [
+          "lex-s073",
+          "lex-s079",
+          "lex-s077"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says demand exceeds supply and that scarce GPUs go 'first in, first out'; in the China portion of the same interview he says U.S. labs get the first chance to buy and that NVIDIA's latest systems are plentiful in the United States. Calls not funding Anthropic early 'my miss' while saying NVIDIA was not in a position to do it, and says NVIDIA does not want to be a financier while describing a $30 billion-scale investment in OpenAI.",
+        "sids": [
+          "dwarkesh-s007",
+          "dwarkesh-s054",
+          "dwarkesh-s036",
+          "dwarkesh-s050"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Asked why NVIDIA sold chips to Megaspeed while American companies were clamouring for them, he says America is 'a large, large part' of the world's computing market but not all of it. Says 'a lot' of the 22% of revenue once reported under Singapore went to data centres in America.",
+        "sids": [
+          "senate-s078",
+          "senate-s177"
+        ]
+      }
+    ],
+    "current": "Under oath he addressed this topic narrowly: America is a large part of the world's computing market but not all of it, and much of the revenue once reported under Singapore was for data centres in America. His demand forecasts and his account of chip allocation and investments were last given to Patel in April 2026."
+  },
+  {
+    "slug": "ai-future-predictions",
+    "headline": "His certainty about where AI is going varies by room: hedged and gradual with Rogan, absolute in the keynote, 'we've achieved AGI' with Fridman (narrowed within minutes), and with Patel agents that 'aren't good enough' at using tools yet.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Predicts advanced AI will arrive 'much more gradual than we think', with no single moment of arrival. His forecasts are hedged: 90% of the world's knowledge 'will likely be' AI-generated in two or three years, and the technology divide will collapse in five to ten, which he calls a hope 'because I'm not sure'.",
+        "sids": [
+          "jre-s015",
+          "jre-s038",
+          "jre-s051"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Speaks in absolutes: AI 'can actually do work', the ChatGPT moment for self-driving cars has arrived, and every software-as-a-service company will become an agentic one, 'No question about it'. On token prices he is more tentative, saying there may 'one day' be a premium tier at $150 per million tokens.",
+        "sids": [
+          "gtc-s030",
+          "gtc-s086",
+          "gtc-s072",
+          "gtc-s055"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Asked how far off an AI is that could start and run a billion-dollar technology company, he says 'I think it's now. I think we've achieved AGI', then narrows that to a short-lived viral app and puts the odds of agents building NVIDIA at 'zero percent'. Says he is 'absolutely certain' world GDP growth will accelerate.",
+        "sids": [
+          "lex-s104",
+          "lex-s105",
+          "lex-s106",
+          "lex-s078"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Predicts tool-using AI agents will make software-tool companies such as Synopsys and Cadence 'skyrocket', and says this has not happened because agents 'aren't good enough at using their tools yet'.",
+        "sids": [
+          "dwarkesh-s003"
+        ]
+      }
+    ],
+    "current": "His most recent statement on this (Patel, April 2026) is hedged: tool-using agents will lift software-tool companies, but agents 'aren't good enough at using their tools yet'. His broadest claims, that AGI has been achieved in a narrow sense and that GDP growth is certain to accelerate, date from the Fridman interview three weeks earlier."
+  },
+  {
+    "slug": "leadership-management",
+    "headline": "He describes the same flat, group-run way of leading in the friendly rooms and defends that structure under oath as the reason for NVIDIA's breakthroughs; the sworn testimony adds that lessons learned have made him 'a better CEO' than he was.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Describes leading through NVIDIA's near-collapse: laying off most of the company, spending half of its last $1 million on a chip emulator and sending the chip straight to production. Says a leader can be vulnerable, that NVIDIA does not need him to be 'right all the time', and that the only way to stay alert is 'paying attention' himself.",
+        "sids": [
+          "jre-s075",
+          "jre-s080",
+          "jre-s099",
+          "jre-s110"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Says he has 60 direct reports, holds no one-on-ones and passes on what he learns at once: 'Nothing I learn ever sits on my desk longer than a fraction of a second'. Says he has often already decided and shapes employees' beliefs until there is '100% buy-in', and later presents the same habit of reasoning aloud as a chance for anyone to 'intercept' and disagree.",
+        "sids": [
+          "lex-s003",
+          "lex-s126",
+          "lex-s016",
+          "lex-s100"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Under oath he defends the flat structure, a large staff of experts reporting to him, as 'precisely' the reason NVIDIA achieves its technological breakthroughs. Says the lessons he has learned make him 'a better CEO going forward than I was before'.",
+        "sids": [
+          "senate-s102",
+          "senate-s189"
+        ]
+      }
+    ],
+    "current": "Under oath he stands by the flat structure with a large staff of experts reporting directly to him, calling it the reason for NVIDIA's breakthroughs, and says he is 'a better CEO going forward than I was before' who will take the company 'to new heights'."
+  },
+  {
+    "slug": "supply-chain-taiwan",
+    "headline": "Throughout, he describes a supply chain that runs on trust, with suppliers investing after he explains his demand outlook and three decades of business with TSMC without a contract; asked whether bottlenecks worry him he told Fridman both 'all the time' and that they do not, and told Patel none lasts more than two or three years.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Recounts how TSMC founder Morris Chang backed NVIDIA's untested first production run and flew in to probe, without asking outright, whether NVIDIA had any money. Relays Secretary Lutnick telling him President Trump wants critical technology manufactured in the United States.",
+        "sids": [
+          "jre-s084",
+          "jre-s085",
+          "jre-s006"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Says NVIDIA's supply chain can now build thousands of rack systems a week, 'multi-gigawatts of AI factories per month', and tells suppliers it needs 'a lot more capacity' for copper, optics and co-packaged optics. Says Samsung makes the Groq inference chip, to ship in the second half of 2026.",
+        "sids": [
+          "gtc-s062",
+          "gtc-s065",
+          "gtc-s060"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Asked how much supply bottlenecks keep him up at night he says 'all the time', then minutes later that he does not worry about ASML or TSMC because suppliers have told him what they will do and he believes them. Says he personally asks suppliers for 'several billion dollars' of investment each, and that NVIDIA has worked with TSMC for three decades without a contract.",
+        "sids": [
+          "lex-s032",
+          "lex-s038",
+          "lex-s037",
+          "lex-s062"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says 'none of the bottlenecks last longer than' two or three years once suppliers see a demand signal, that the advanced-packaging shortage is largely resolved, and that NVIDIA has the supply chain for business on a trillion-dollar scale over the next several years. Repeats that NVIDIA and TSMC have no legal contract, only trust and 'rough justice'.",
+        "sids": [
+          "dwarkesh-s014",
+          "dwarkesh-s008",
+          "dwarkesh-s006",
+          "dwarkesh-s059"
+        ]
+      }
+    ],
+    "current": "His most recent statements on this are from the Patel interview (April 2026): no chip-supply bottleneck lasts more than two or three years, NVIDIA has the supply chain for business on a trillion-dollar scale, and its relationship with TSMC rests on trust rather than a contract."
+  },
+  {
+    "slug": "ai-jobs-labor",
+    "headline": "The argument is the same in every interview (a job is more than its tasks; radiologists grew in number), and when pressed by Rogan and Fridman he concedes that people whose job is only a task are exposed; his language about those who warn of job loss sharpens, from 'alarmist' with Fridman to 'doomers' with Patel.",
+    "drift": "hardened",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Argues AI adds jobs because a job's purpose exceeds its tasks, citing radiologists, whose numbers he says grew after AI arrived. Pressed by Rogan, he concedes that a worker whose job is only a task will be replaced and that this 'could be a lot of people', and calls the long-run outcome 'hard to answer'.",
+        "sids": [
+          "jre-s041",
+          "jre-s042",
+          "jre-s045",
+          "jre-s047"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Talks about AI as a tool for NVIDIA's own engineers rather than about job loss: '100% of NVIDIA' uses AI coding tools, and he would give each engineer AI tokens worth about half of base pay on top of salary so they are 'amplified 10x'.",
+        "sids": [
+          "gtc-s029",
+          "gtc-s083"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Says the 'alarmist warning went too far' and 'did harm' by scaring people away from radiology, and that the number of software engineers at NVIDIA is 'going to grow, not decline'. After Fridman presses on displacement, he acknowledges AI 'will eliminate many tasks' and that people whose job is the task will be disrupted.",
+        "sids": [
+          "lex-s109",
+          "lex-s110",
+          "lex-s115"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says the hardest bottleneck in the AI build-out is skilled trades such as plumbers and electricians, and ties it to his concern about 'the doomers' describing the end of work. Says discouraging people from software engineering will leave a shortage, as he says happened with radiologists, and repeats the job-versus-task distinction.",
+        "sids": [
+          "dwarkesh-s010",
+          "dwarkesh-s011",
+          "dwarkesh-s012",
+          "dwarkesh-s127"
+        ]
+      }
+    ],
+    "current": "As of the Patel interview (April 2026): fears of AI job loss confuse a job with a task, 'the doomers' are discouraging people from professions that will be short of workers, and the scarce labour in the AI build-out is skilled trades. His acknowledgement that people whose job is the task will be disrupted was last made to Fridman in March 2026."
+  },
+  {
+    "slug": "ai-regulation-safety",
+    "headline": "He consistently treats AI risk as a manageable engineering and security problem rather than an existential one; the safeguard he names changes with the room, from cybersecurity-style cooperation (Rogan) to limits on agents (keynote, Fridman), agents watching agents (Patel) and, under oath, open models.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Says humans losing control to AI is 'not going to happen', conceding when pressed that it is possible but extremely unlikely, and calls the idea of an AI that appears out of nowhere 'far-fetched'. Says most of AI's added power is 'channeled towards safety' and that threats will be handled as in cybersecurity: 'my AI is going to take care of me'.",
+        "sids": [
+          "jre-s034",
+          "jre-s030",
+          "jre-s018",
+          "jre-s031"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Warns that AI agents inside a corporate network can access sensitive information, execute code and communicate externally, says that 'can't possibly be allowed' unrestricted, and presents NVIDIA's NemoClaw reference design as the answer.",
+        "sids": [
+          "gtc-s073",
+          "gtc-s074"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Gives a rule for agent safety: allow an agent any 'two out of those three capabilities' (sensitive data, code execution, external communication) but never all three. Says NVIDIA sent security experts to work on the OpenClaw project.",
+        "sids": [
+          "lex-s028",
+          "lex-s027"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says it is 'essential' that American and Chinese AI researchers talk and try to agree on what AI should not be used for, and predicts AI agents will be watched over by other agents. Says scaring Americans into thinking AI is 'somehow a nuclear bomb' is a 'disservice'.",
+        "sids": [
+          "dwarkesh-s068",
+          "dwarkesh-s070",
+          "dwarkesh-s126"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Under oath he says 'We must keep AI safe' and that 'the best way to do that is with open models and open systems', adding that NVIDIA is the largest contributor to open AI technologies in the United States. He had tied safety to open-source models with Patel; with Rogan the safeguards he named were industry cooperation and each person's own AI.",
+        "sids": [
+          "senate-s106"
+        ]
+      }
+    ],
+    "current": "Under oath: AI must be kept safe, and 'the best way to do that is with open models and open systems'. His view that humans losing control to AI is extremely unlikely was last stated to Rogan in December 2025."
+  },
+  {
+    "slug": "energy-infrastructure",
+    "headline": "Energy is the limiting factor for AI in every appearance; what changes is the remedy he puts forward (small nuclear reactors, tokens per watt, idle grid capacity, energy policy), and the hearing touches the topic only through a qualified commitment on data-centre tax incentives.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Agrees energy is the bottleneck for AI and says that without energy growth there is no industrial or job growth. Predicts 'a whole bunch of small nuclear reactors' within six or seven years, and that in ten years the energy AI needs will be 'minuscule' for most people.",
+        "sids": [
+          "jre-s059",
+          "jre-s057",
+          "jre-s009"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Says every AI data centre is 'by definition' power constrained ('A one gigawatt factory will never become two'), which makes tokens per watt the measure that matters, and that a one-gigawatt site costs about $40 billion before any computers go in. Says NVIDIA's DSX platform can recover a 'factor of two' in wasted power and that NVIDIA will build data centres in space.",
+        "sids": [
+          "gtc-s045",
+          "gtc-s049",
+          "gtc-s067",
+          "gtc-s068"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Calls power 'a concern, but it's not the only concern' and says 'surely we will have the energy'. His preferred near-term fix is the grid's idle capacity: he says it runs at around 60% of peak 99% of the time, and proposes that data centres accept less than 100% uptime in exchange for using it.",
+        "sids": [
+          "lex-s029",
+          "lex-s080",
+          "lex-s039",
+          "lex-s040"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says chip-supply bottlenecks do not worry him; what does is downstream of NVIDIA, above all energy policies that restrict supply: 'you can't create an industry without energy'.",
+        "sids": [
+          "dwarkesh-s015"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Asked to commit that NVIDIA will refuse to sell to customers that take tax incentives to build U.S. data centres, he says 'The way you described it, I would clearly say yes', then adds that he does not understand 'all the nuances'.",
+        "sids": [
+          "senate-s191"
+        ]
+      }
+    ],
+    "current": "Under oath he gave a qualified yes to refusing sales to customers that take tax incentives for U.S. data centres, saying he does not understand 'all the nuances'. His view that energy is the binding constraint on AI was last stated to Patel in April 2026."
+  },
+  {
+    "slug": "products-roadmap",
+    "headline": "The roadmap is the same wherever he gives it, a new architecture every year (Vera Rubin, Rubin Ultra, Feynman); the performance multiples vary, with ten years of progress put at 100,000-fold to Rogan and a million-fold to Fridman.",
+    "drift": "stable",
+    "timeline": [
+      {
+        "video": "jre",
+        "stance": "Says NVIDIA improved the performance of computing 'by 100,000 times' over the last ten years. Says the 2016 DGX-1 sold for $300,000 and cost 'a few billion dollars' to develop.",
+        "sids": [
+          "jre-s056",
+          "jre-s063"
+        ]
+      },
+      {
+        "video": "gtc",
+        "stance": "Lays out a new architecture every year (Rubin, Rubin Ultra, then Feynman) and claims a 350-fold rise in a one-gigawatt factory's token output over two years. Says each generation yields five times the revenue of the last from the same power and urges customers to reach Vera Rubin 'as soon as you can', in the same keynote in which he says older NVIDIA GPUs hold their value for years.",
+        "sids": [
+          "gtc-s064",
+          "gtc-s063",
+          "gtc-s057"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Puts NVIDIA's ten-year gain at 'a million times', against about a hundredfold from Moore's Law (he told Rogan 100,000 times), and says NVIDIA will 'probably' build about 200 Vera Rubin pods a week. On DLSS 5, says gamers' 'AI slop' concern makes sense but that the feature 'enhances, but it doesn't change anything'.",
+        "sids": [
+          "lex-s030",
+          "lex-s047",
+          "lex-s102",
+          "lex-s103"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Commits to the same annual cadence: Vera Rubin this year, Vera Rubin Ultra next year, Feynman the year after and an unnamed successor after that. Says Blackwell is 35 to 50 times more energy efficient than Hopper and that the newly added Groq technology will be folded into the CUDA ecosystem.",
+        "sids": [
+          "dwarkesh-s060",
+          "dwarkesh-s020",
+          "dwarkesh-s139"
+        ]
+      }
+    ],
+    "current": "His most recent statements on this are from the Patel interview (April 2026): one new architecture a year, with Vera Rubin in 2026, Vera Rubin Ultra in 2027 and Feynman in 2028, and Groq's inference technology folded into the CUDA ecosystem."
+  },
+  {
+    "slug": "open-models-distillation",
+    "headline": "He backs open models in every appearance, but the reason he gives moves from spreading AI to every industry, with China credited as a leading open-source contributor (Fridman, Patel), to 'America's freedom to innovate' under oath, where distillation is addressed for the first time in these recordings.",
+    "drift": "shifted",
+    "timeline": [
+      {
+        "video": "gtc",
+        "stance": "Says open-source models are about one-third of the world's AI compute and 'near the frontier', and that NVIDIA's own open models are 'at the frontier of every single domain'. Commits that NVIDIA is 'not going to give up' on them and says it has invested 'billions of dollars' in AI infrastructure to build them.",
+        "sids": [
+          "gtc-s039",
+          "gtc-s075",
+          "gtc-s076",
+          "gtc-s078"
+        ]
+      },
+      {
+        "video": "lex",
+        "stance": "Says world-class models sold as products 'should be proprietary' but open source is 'fundamentally necessary' for many industries to join the AI revolution, and that NVIDIA will keep building open models 'for as long as we shall live'. Says Chinese companies are 'essentially open source all the time', which he gives as the reason China contributes more to open source.",
+        "sids": [
+          "lex-s057",
+          "lex-s058",
+          "lex-s053"
+        ]
+      },
+      {
+        "video": "dwarkesh",
+        "stance": "Says AI safety and security depend on a 'vibrant' open-source ecosystem, much of it 'coming out of China', and states as 'Fact' that China is the largest contributor to open models and that those models are built on NVIDIA's stack. Minutes later he says export controls have already forced China's AI ecosystem onto domestic architectures.",
+        "sids": [
+          "dwarkesh-s071",
+          "dwarkesh-s125"
+        ]
+      },
+      {
+        "video": "senate",
+        "stance": "Under oath he says open models are important to 'America's freedom to innovate' and to AI safety, and that NVIDIA spent 'tens of billions of dollars ourselves to create Nemotron'; the keynote figure was billions invested in AI infrastructure. On distillation he says 'almost every model company' does some form of it and describes it as 'Studying a competitor's product and learning from it', while saying he is not familiar with the reported use of 24,000 fraudulent accounts against Anthropic's model.",
+        "sids": [
+          "senate-s105",
+          "senate-s118",
+          "senate-s120",
+          "senate-s119"
+        ]
+      }
+    ],
+    "current": "Under oath: open models are important to 'America's freedom to innovate' and to AI safety, and NVIDIA has spent 'tens of billions of dollars' creating its own. He describes distillation as 'Studying a competitor's product and learning from it', something almost every model company does, and says he is not familiar with the reported large-scale distillation of Anthropic's model."
+  }
+]

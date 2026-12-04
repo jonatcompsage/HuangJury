@@ -1,0 +1,512 @@
+{
+ "claim": "Huang’s “I don’t recall” answers show that he was culpable and reckless.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s099",
+   "senate-s041",
+   "senate-s024",
+   "senate-s098",
+   "senate-s142",
+   "senate-s161",
+   "senate-s046",
+   "senate-s016",
+   "lex-s124",
+   "senate-s173",
+   "senate-s159",
+   "senate-s089",
+   "senate-s150",
+   "senate-s090",
+   "jre-s098",
+   "senate-s055",
+   "senate-s063",
+   "senate-s065",
+   "senate-s015",
+   "senate-s082",
+   "senate-s144",
+   "senate-s201",
+   "senate-s170",
+   "senate-s051",
+   "senate-s064",
+   "senate-s185",
+   "senate-s140",
+   "senate-s008"
+  ],
+  "qa": [
+   "senate-q281",
+   "senate-q224",
+   "senate-q185",
+   "senate-q193",
+   "senate-q187",
+   "senate-q200",
+   "senate-q083",
+   "senate-q174"
+  ],
+  "signals": {
+   "senate-s099": {
+    "dense": 0.642,
+    "bm25": 14.52,
+    "rank_dense": 2,
+    "rank_bm25": 4,
+    "nli_contra": 0.005,
+    "nli_entail": 0.0
+   },
+   "senate-s041": {
+    "dense": 0.651,
+    "bm25": 9.1,
+    "rank_dense": 1,
+    "rank_bm25": 21,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "senate-s024": {
+    "dense": 0.641,
+    "bm25": 13.67,
+    "rank_dense": 3,
+    "rank_bm25": 8,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s098": {
+    "dense": 0.641,
+    "bm25": 13.5,
+    "rank_dense": 4,
+    "rank_bm25": 9,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s142": {
+    "dense": 0.616,
+    "bm25": 11.43,
+    "rank_dense": 7,
+    "rank_bm25": 12,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s161": {
+    "dense": 0.586,
+    "bm25": 14.27,
+    "rank_dense": 12,
+    "rank_bm25": 6,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s046": {
+    "dense": 0.574,
+    "bm25": 16.86,
+    "rank_dense": 22,
+    "rank_bm25": 2,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s016": {
+    "dense": 0.624,
+    "bm25": 5.97,
+    "rank_dense": 5,
+    "rank_bm25": 88,
+    "nli_contra": 0.001,
+    "nli_entail": 0.005
+   },
+   "lex-s124": {
+    "dense": 0.585,
+    "bm25": 8.89,
+    "rank_dense": 13,
+    "rank_bm25": 22,
+    "nli_contra": 0.008,
+    "nli_entail": 0.001
+   },
+   "senate-s173": {
+    "dense": 0.575,
+    "bm25": 13.85,
+    "rank_dense": 21,
+    "rank_bm25": 7,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s159": {
+    "dense": 0.581,
+    "bm25": 9.14,
+    "rank_dense": 15,
+    "rank_bm25": 18,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s089": {
+    "dense": 0.62,
+    "bm25": 5.62,
+    "rank_dense": 6,
+    "rank_bm25": 99,
+    "nli_contra": 0.132,
+    "nli_entail": 0.0
+   },
+   "senate-s150": {
+    "dense": 0.574,
+    "bm25": 16.44,
+    "rank_dense": 24,
+    "rank_bm25": 3,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s090": {
+    "dense": 0.578,
+    "bm25": 8.25,
+    "rank_dense": 19,
+    "rank_bm25": 28,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "jre-s098": {
+    "dense": 0.603,
+    "bm25": 5.99,
+    "rank_dense": 8,
+    "rank_bm25": 87,
+    "nli_contra": 0.006,
+    "nli_entail": 0.023
+   },
+   "senate-s055": {
+    "dense": 0.57,
+    "bm25": 9.74,
+    "rank_dense": 28,
+    "rank_bm25": 14,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s063": {
+    "dense": 0.571,
+    "bm25": 11.81,
+    "rank_dense": 27,
+    "rank_bm25": 11,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s065": {
+    "dense": 0.596,
+    "bm25": 3.13,
+    "rank_dense": 9,
+    "rank_bm25": 276,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s015": {
+    "dense": 0.581,
+    "bm25": 6.34,
+    "rank_dense": 17,
+    "rank_bm25": 73,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s082": {
+    "dense": 0.573,
+    "bm25": 9.36,
+    "rank_dense": 25,
+    "rank_bm25": 16,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s144": {
+    "dense": 0.593,
+    "bm25": 3.26,
+    "rank_dense": 11,
+    "rank_bm25": 249,
+    "nli_contra": 0.01,
+    "nli_entail": 0.0
+   },
+   "senate-s201": {
+    "dense": 0.567,
+    "bm25": 8.73,
+    "rank_dense": 30,
+    "rank_bm25": 23,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s170": {
+    "dense": 0.594,
+    "bm25": 3.38,
+    "rank_dense": 10,
+    "rank_bm25": 236,
+    "nli_contra": 0.002,
+    "nli_entail": 0.001
+   },
+   "senate-s051": {
+    "dense": 0.552,
+    "bm25": 17.69,
+    "rank_dense": 44,
+    "rank_bm25": 1,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s064": {
+    "dense": 0.559,
+    "bm25": 9.6,
+    "rank_dense": 37,
+    "rank_bm25": 15,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s185": {
+    "dense": 0.584,
+    "bm25": 3.81,
+    "rank_dense": 14,
+    "rank_bm25": 186,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "senate-s140": {
+    "expanded": true,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s008": {
+    "expanded": true,
+    "nli_contra": 0.995,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "Huang's sworn 'I don't recall' answers at the 3 Dec 2026 Senate hearing establish that Huang was culpable and acted recklessly.",
+   "negation": "Huang's 'I don't recall' answers do not establish that Huang was culpable or reckless.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "Huang gave 'I don't recall' or similar non-answers on material questions.",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "Those non-answers are evidence from which culpability can be inferred.",
+     "kind": "fact"
+    },
+    {
+     "id": "E3",
+     "element": "Huang was culpable, meaning at fault for the matters asked about.",
+     "kind": "state_of_mind"
+    },
+    {
+     "id": "E4",
+     "element": "Huang was reckless, meaning Huang disregarded known risks such as warning signs about Alice Huang or Megaspeed.",
+     "kind": "state_of_mind"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "Refers to answers given, chiefly at the 3 Dec 2026 sworn Senate hearing.",
+    "numeric": "none",
+    "modal": "'show' asserts that the non-answers prove culpability and recklessness."
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Huang's sworn record contains many 'I don't recall' or 'not that I recall' answers on the clearance briefing, clearance forms, Commerce contacts, Megaspeed stop-ship timing, the 2022 SEC settlement and warnings about Alice Huang.",
+    "evidence": [
+     "senate-s099",
+     "senate-s098",
+     "senate-s024",
+     "senate-s161",
+     "senate-s046",
+     "senate-s150",
+     "senate-s051",
+     "senate-s173",
+     "senate-s142",
+     "senate-s201",
+     "senate-s063"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "denied",
+    "note": "Huang attributes the gaps to NVIDIA being 'a very large company with many things going on', and a failure to recall is neither an admission nor a denial of any underlying fact.",
+    "evidence": [
+     "senate-q193",
+     "senate-s173"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "denied",
+    "note": "Huang admits personal infidelity and says Huang did not believe Alice Huang was a spy, which is an admission of personal wrongdoing but not of culpability for the matters behind the non-answers.",
+    "evidence": [
+     "senate-s016",
+     "senate-s015",
+     "senate-s089"
+    ]
+   },
+   {
+    "element": "E4",
+    "status": "conflicting",
+    "note": "Huang says the circumstances 'did not raise a red flag', but reviewers flag tension with Huang's dating of awareness of the Commerce investigation to 2024 and with a flat 'No, sir' that became 'Not that I recall' under repeated questioning; Huang also says Huang did not check clearance records and does not know whether anyone vetted Alice Huang.",
+    "evidence": [
+     "senate-s089",
+     "senate-s046",
+     "senate-s140",
+     "senate-s142",
+     "senate-s159",
+     "senate-s090"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2022",
+    "what": "Asked about an SEC settlement over China-related disclosures, Huang says Huang does not recall.",
+    "evidence": [
+     "senate-s173"
+    ]
+   },
+   {
+    "when": "Sometime in 2024",
+    "what": "Huang dates first awareness of the Commerce Department investigation into Megaspeed to sometime in 2024; reviewed conflict notes date the relationship with Alice Huang from late 2024.",
+    "evidence": [
+     "senate-s046",
+     "senate-s089"
+    ]
+   },
+   {
+    "when": "28 May 2025",
+    "what": "Huang answers 'No, sir' to whether anyone had suggested Alice Huang might be linked to Chinese intelligence, later qualified to 'Not that I recall'.",
+    "evidence": [
+     "senate-s140",
+     "senate-s142",
+     "senate-q187"
+    ]
+   },
+   {
+    "when": "After the Megaspeed stop-ship decision (question framed around June 2025)",
+    "what": "Huang says Huang learned of the stop-ship 'sometimes after' and does not recall when.",
+    "evidence": [
+     "senate-s051",
+     "senate-s150"
+    ]
+   },
+   {
+    "when": "3 Dec 2026",
+    "what": "Sworn Senate hearing at which the 'I don't recall' answers were given.",
+    "evidence": [
+     "senate-s099",
+     "senate-s098",
+     "senate-s161",
+     "senate-s201"
+    ]
+   }
+  ],
+  "verdict": "not_established",
+  "confidence": "high",
+  "ruling": "Huang's own words do not establish that Huang was culpable or reckless; 'I don't recall' answers are gaps, not admissions, and Huang denies the underlying red flags.",
+  "reasoning": "The claim treats sworn non-answers from the 3 Dec 2026 Senate hearing as proof of culpability and recklessness, but a failure to recall is neither an admission nor a denial of any fact. Huang's sworn denials (senate-s015, senate-s089) say Huang did not believe Alice Huang was a spy and saw no red flag, and Huang explains the memory gaps by the size of NVIDIA (senate-q193). Reviewed tensions exist: a flat 'No, sir' (senate-s140) became 'Not that I recall' (senate-s142, senate-q187), and Huang dates awareness of the Megaspeed investigation to 2024 (senate-s046) while denying any red flag (senate-s089). These tensions bear on the reliability of Huang's account, but Huang's words alone cannot show which version is accurate or that Huang was culpable. Culpability and recklessness are claims about facts and state of mind that Huang denies and that the record cannot settle; senators' characterizations of arrogance or poor memory (senate-q174, senate-q193, senate-q200) are not evidence.",
+  "supports": [
+   {
+    "point": "Huang's sworn answer to whether anyone warned Huang about Alice Huang shifted from a flat no to 'Not that I recall' under repeated questioning, a reviewed conflict.",
+    "evidence": [
+     "senate-s140",
+     "senate-s142",
+     "senate-q187"
+    ]
+   },
+   {
+    "point": "Huang dates awareness of the Commerce investigation into Megaspeed to 2024 yet says the circumstances raised no red flag, a reviewed tension.",
+    "evidence": [
+     "senate-s046",
+     "senate-s089"
+    ]
+   },
+   {
+    "point": "Huang says Huang did not go back and check clearance records before the hearing and does not know whether anyone vetted Alice Huang.",
+    "evidence": [
+     "senate-s159",
+     "senate-s090"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Huang states under oath that Huang did not believe Alice Huang was a spy or intelligence asset and never received a defensive briefing about her.",
+    "evidence": [
+     "senate-s015",
+     "senate-s089",
+     "senate-s041"
+    ]
+   },
+   {
+    "point": "Huang attributes the memory gaps to the size and activity of NVIDIA, not to concealment.",
+    "evidence": [
+     "senate-q193",
+     "senate-s173"
+    ]
+   },
+   {
+    "point": "Many of the non-answers concern details handled by others in the company (forms, Commerce contacts, BIS notification), which Huang says Huang was not privy to.",
+    "evidence": [
+     "senate-s098",
+     "senate-s024",
+     "senate-s055",
+     "senate-s065"
+    ]
+   },
+   {
+    "point": "The only admission of fault in the evidence concerns Huang's personal life, not the matters behind the non-answers.",
+    "evidence": [
+     "senate-s016"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements cannot show whether the lack of recall is genuine or what Huang actually knew and when. Settling culpability or recklessness would require outside evidence: NVIDIA internal communications and compliance records on Megaspeed, Commerce/BIS correspondence with NVIDIA, the security-clearance forms and briefing records, any government warnings about Alice Huang, and findings of the DOJ and SEC inquiries Huang references."
+ },
+ "panel": {
+  "verdict": "not_established",
+  "confidence": "medium",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "not_established",
+    "confidence": "high",
+    "ruling": "Huang's own words do not establish that Huang was culpable or reckless; 'I don't recall' answers are gaps, not admissions, and Huang denies the underlying red flags."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "not_established",
+    "confidence": "high",
+    "ruling": "Huang's 'I don't recall' answers are gaps in the record, not admissions, and Huang never concedes culpability or recklessness. Huang's own words therefore cannot settle the claim that those answers show culpability or recklessness, though the shift from 'No, sir' to 'Not that I recall' (senate-s140, senate-s142) is a reviewed tension in Huang's account.",
+    "major_premise": "To sustain the claim, Huang's own statements would need to show that the 'I don't recall' answers amount to an admission of culpability or recklessness, for example by Huang acknowledging that the lapses reflected wrongdoing or reckless conduct. To contradict it, Huang's record would need to consistently show the opposite on a claim about what Huang says or believes. But the claim alleges a fact about Huang's state of mind and conduct, and a 'don't recall' answer is neither an admission nor a denial.",
+    "minor_premise": "Huang gives many sworn 'don't recall' or 'don't know' answers: on the clearance briefing and forms (senate-s099, senate-s098), on what followed the Commerce contact (senate-s024), on Commerce requests about Megaspeed (senate-s161, senate-s046, senate-s051, senate-s150, senate-s055), on the 2022 SEC settlement (senate-s173), and on whether anyone suggested Alice Huang was compromised (senate-s142, senate-q187). Some reviewed conflicts bear on these answers: senate-s140 is a flat 'No, sir' that becomes 'Not that I recall' in senate-s142, and senate-s046 sits in tension with senate-s089. When Gallego asserts a 'conveniently poor memory', Huang deflects (senate-q193). Huang admits personal mistakes and infidelity (senate-s016) and denies believing Alice Huang was a spy (senate-s015, senate-s089). Britt's characterization of arrogance (senate-q174) and Ricketts's assertions (senate-q200) are questioners' statements, not evidence. Nothing in Huang's words admits culpability or recklessness."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "contradicted",
+    "confidence": "medium",
+    "ruling": "Under the rules, an \"I don't recall\" answer is a gap, neither admission nor denial, so Huang's non-answers (senate-s098, senate-s099, senate-s142, senate-s161, senate-s173) cannot by themselves show culpability or recklessness, and the accusation of a \"conveniently poor memory\" in senate-q193 is a questioner's assertion, not evidence. Reviewed tensions such as senate-s140 versus senate-s142 show that Huang's account shifted. They do not establish that Huang was culpable or reckless, so the negation stands on the record as presented."
+   }
+  ],
+  "agreement": "2 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "conflicted",
+  "rule_agrees": false,
+  "negation": {
+   "negation": "Huang's \"I don't recall\" answers do not show that Huang was culpable and reckless.",
+   "verdict_on_negation": "sustained",
+   "implies": "contradicted",
+   "ruling": "Under the rules, an \"I don't recall\" answer is a gap, neither admission nor denial, so Huang's non-answers (senate-s098, senate-s099, senate-s142, senate-s161, senate-s173) cannot by themselves show culpability or recklessness, and the accusation of a \"conveniently poor memory\" in senate-q193 is a questioner's assertion, not evidence. Reviewed tensions such as senate-s140 versus senate-s142 show that Huang's account shifted. They do not establish that Huang was culpable or reckless, so the negation stands on the record as presented.",
+   "consistent": false
+  },
+  "quotes": {
+   "quoted": 4,
+   "found": 4,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 31979,
+  "output_tokens": 4309
+ },
+ "id": "c02",
+ "theme": "Huang’s own conduct",
+ "title": "Do the “don’t recall” answers show culpability?",
+ "ran": "2026-12-04 00:19"
+}

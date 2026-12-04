@@ -1,0 +1,452 @@
+{
+ "one_line": "Huang claims at least $1 trillion of demand through 2027 and recasts data centers as power-limited token factories, amid two hours of product promotion.",
+ "abstract": "Huang opens on CUDA's 20th anniversary, arguing that its installed base of hundreds of millions of GPUs is the hardest part of NVIDIA's position to replicate and that it keeps older chips valuable. He presents data-processing libraries and cloud partnerships (Google, AWS, Azure, Oracle, CoreWeave, Palantir), calling NVIDIA 'vertically integrated but horizontally open' and saying it brings customers to the clouds. He says AI has moved from generating to reasoning to doing work, that compute demand has risen a million-fold in two years, and that he sees at least $1 trillion of demand through 2027, up from $500 billion through 2026; five hyperscalers are 60% of the business. He recasts data centers as power-limited token factories, cites a SemiAnalysis benchmark for the lowest cost per token, and says the wrong architecture is too expensive even if free. He shows the Vera Rubin platform, announces Groq inference chips made by Samsung, a roadmap through Feynman, a factory-design platform and a space computer. He calls OpenClaw the operating system of AI agents, warns about agent security and offers NemoClaw, promotes NVIDIA's open models for 'sovereign AI' in every country, imagines token budgets worth half of engineers' pay, and announces robotaxi partners including BYD and Geely. China, export controls and regulation are never mentioned.",
+ "setting": "Scripted annual developer-conference keynote (GTC 2026) delivered solo on stage with slides, hardware props, produced videos, a Disney robot and a closing song. The live audience is developers, customers, suppliers, investors and invited guests he says he 'hand-selected'; he says 450 companies sponsored the event and that financial services is the largest group of attendees. There are no questions and no interlocutor: about 93 minutes of Huang speaking and about 16 minutes of video narration and guests. The mood is celebratory and sales-driven, with repeated thanks to partners for their 'record year'. Huang needed to justify the scale of AI infrastructure spending to customers and investors (the $1 trillion figure), keep suppliers adding capacity, and establish the new products (Vera Rubin, Groq LPX, NemoClaw, open models) as the default choice. Nothing he says is challenged.",
+ "categories": [
+  {
+   "name": "Product, benchmark and roadmap promotion",
+   "share_pct": 30,
+   "what": "Hardware and software launches and performance claims: DLSS 5, Vera Rubin racks, Vera CPU, co-packaged optics, Groq LPX, Rubin Ultra and Feynman, DSX, the SemiAnalysis benchmark."
+  },
+  {
+   "name": "Partner, customer and ecosystem showcase",
+   "share_pct": 23,
+   "what": "Named integrations and partnerships: IBM, Dell, Google Cloud, AWS, Azure, Oracle, CoreWeave, Palantir, industry verticals, the Nemotron coalition, carmakers and Uber."
+  },
+  {
+   "name": "Demand, market-size and token-economics thesis",
+   "share_pct": 23,
+   "what": "The inference inflection, million-fold compute demand, $500 billion to $1 trillion, the 60/40 revenue mix, power-limited token factories, token price tiers and revenue per gigawatt."
+  },
+  {
+   "name": "Agents and the future of enterprise software",
+   "share_pct": 10,
+   "what": "OpenClaw as the operating system of agents, SaaS becoming agentic-as-a-service, agent security, token budgets for engineers."
+  },
+  {
+   "name": "Company strategy and history",
+   "share_pct": 9,
+   "what": "CUDA's installed-base flywheel, GeForce origins, 'vertically integrated but horizontally open', NVIDIA as an algorithm company and AI-factory company."
+  },
+  {
+   "name": "Physical AI, robotics and self-driving",
+   "share_pct": 3,
+   "what": "Robotics partners, the 'ChatGPT moment' for self-driving cars, robotaxi platform partners and the Olaf robot."
+  },
+  {
+   "name": "Stage business, thanks and banter",
+   "share_pct": 2,
+   "what": "Welcomes, thanks to hosts and suppliers, jokes, handling props and slides."
+  }
+ ],
+ "marketing_pct": 70,
+ "reference_for": [
+  "Best source for the '$1 trillion through 2027' demand claim, how it relates to the earlier '$500 billion through 2026' figure, and the reasons he gives for confidence in it (inference inflection, million-fold compute demand, 60/40 revenue mix).",
+  "Best source for his AI-factory and token-economics doctrine: every data center is power-constrained, tokens per watt, a $40 billion gigawatt shell, token price tiers up to $150 per million, and 'if you have the wrong architecture, even if it's free, it's not cheap enough'.",
+  "Best source for how he describes NVIDIA's moat when unchallenged: CUDA installed base and flywheel, long GPU useful life (Ampere prices rising), 'vertically integrated but horizontally open', 'an algorithm company', lowest cost per token.",
+  "His public account of customer and partner relationships: NVIDIA 'bringing customers' to the clouds, bringing OpenAI to AWS, being Oracle's first AI customer as well as supplier, Anthropic and Meta's MSL choosing NVIDIA, the Groq team acquisition and Samsung manufacturing.",
+  "Baseline for comparison with his China and export-control testimony: an unqualified 'any country, anywhere, we're delighted to support you', a 'sovereign AI for every country' pitch, Chinese carmakers BYD and Geely announced as partners, and no mention at all of China, export controls, smuggling, national security or regulation.",
+  "His position on AI and work: all NVIDIA engineers use coding agents, AI 'can actually do work', engineers to get token budgets worth about half of base pay to be 'amplified 10x', every SaaS company becoming agentic.",
+  "His framing of AI agent risk (access to sensitive information, code execution, external communication) and the commercial remedy he offers (NemoClaw guardrails), and his claim that reasoning models made generative AI 'trustworthy'.",
+  "Supply-chain and roadmap commitments: Vera Rubin in production and running at Azure, thousands of racks a week, Groq LP30 shipping around Q3 2026, TSMC co-packaged optics, a yearly cadence through Rubin Ultra and Feynman, and the call for more copper and optics capacity."
+ ],
+ "chapters": [
+  {
+   "title": "Opening film and welcome",
+   "start_pid": "gtc-0000",
+   "summary": "A produced video about tokens and AI factories, then an announcer introduces Huang (the introduction at gtc-0006 is mislabelled as Huang).",
+   "start": 7.8
+  },
+  {
+   "title": "Three platforms and CUDA at twenty",
+   "start_pid": "gtc-0007",
+   "summary": "Huang thanks sponsors and early investors, describes AI as a five-layer cake, and argues CUDA's installed base and software flywheel lower computing cost and extend the useful life of GPUs.",
+   "start": 216.48
+  },
+  {
+   "title": "GeForce history and DLSS 5",
+   "start_pid": "gtc-0014",
+   "summary": "He credits GeForce with funding CUDA and seeding deep learning, then demos DLSS 5 'neural rendering' as the fusion of structured data and generative AI.",
+   "start": 634.32
+  },
+  {
+   "title": "Accelerating structured and unstructured data",
+   "start_pid": "gtc-0019",
+   "summary": "Introduces the cuDF and cuVS libraries with IBM, Dell and Google Cloud examples, and says Moore's Law has run out of steam.",
+   "start": 971.46
+  },
+  {
+   "title": "Cloud partners and 'vertically integrated, horizontally open'",
+   "start_pid": "gtc-0027",
+   "summary": "Google, AWS (with OpenAI coming to AWS), Azure, Oracle, CoreWeave and Palantir; confidential computing; NVIDIA as the company that brings customers to the clouds.",
+   "start": 1458.62
+  },
+  {
+   "title": "Industry verticals and CUDA-X libraries",
+   "start_pid": "gtc-0034",
+   "summary": "A tour of industries with market sizes (finance, healthcare, industrial, retail, robotics, telecom) and the claim that NVIDIA is at heart an algorithm company.",
+   "start": 1927.54
+  },
+  {
+   "title": "AI natives and three inflections",
+   "start_pid": "gtc-0046",
+   "summary": "$150 billion of venture funding for startups that all need compute; generative, reasoning and agentic AI; all of NVIDIA uses coding agents.",
+   "start": 2519.94
+  },
+  {
+   "title": "The inference inflection and the $1 trillion claim",
+   "start_pid": "gtc-0053",
+   "summary": "GPU demand is 'off the charts', compute demand is up a million times, and $500 billion through 2026 becomes at least $1 trillion through 2027.",
+   "start": 2947.64
+  },
+  {
+   "title": "Why the trillion is safe: cost, customers, resilience",
+   "start_pid": "gtc-0058",
+   "summary": "Lowest-cost infrastructure, Anthropic and Meta wins, open models, 60% hyperscalers and 40% everything else, and AI as 'not a one-app technology'.",
+   "start": 3230.92
+  },
+  {
+   "title": "The inference benchmark and the token factory",
+   "start_pid": "gtc-0062",
+   "summary": "The NVLink 72 'giant bet', SemiAnalysis results, power-constrained factories, lowest cost per token and 'even if it's free, it's not cheap enough'.",
+   "start": 3500.58
+  },
+  {
+   "title": "Ten years of systems and the Vera Rubin hardware",
+   "start_pid": "gtc-0071",
+   "summary": "A video history from DGX-1 to Vera Rubin, then an on-stage walkthrough of Vera Rubin racks, the Vera CPU, co-packaged optics and the Rubin Ultra / Kyber rack.",
+   "start": 4079.24
+  },
+  {
+   "title": "Token pricing tiers and revenue per gigawatt",
+   "start_pid": "gtc-0085",
+   "summary": "Tokens as a commodity that segments into price tiers; Blackwell and then Vera Rubin are each said to multiply a factory's revenue fivefold.",
+   "start": 4798.72
+  },
+  {
+   "title": "Groq integration",
+   "start_pid": "gtc-0092",
+   "summary": "NVIDIA acquired the Groq chip team and licensed the technology; NVLink 72 cannot reach very high token speeds, so Groq chips made by Samsung are paired with Vera Rubin through Dynamo, shipping around Q3.",
+   "start": 5204.6
+  },
+  {
+   "title": "Production status and roadmap",
+   "start_pid": "gtc-0100",
+   "summary": "Vera Rubin is running at Azure, the supply chain can build thousands of racks a week, and the roadmap runs through Rubin Ultra and Feynman with both copper and optical interconnect.",
+   "start": 5650.6
+  },
+  {
+   "title": "Designing AI factories; data centers in space",
+   "start_pid": "gtc-0106",
+   "summary": "The Omniverse DSX digital-twin platform and grid-interactive power management ('a factor of two'), plus a planned Vera Rubin Space One computer.",
+   "start": 6044.92
+  },
+  {
+   "title": "OpenClaw and the agentic enterprise",
+   "start_pid": "gtc-0113",
+   "summary": "OpenClaw as the operating system of agents; every company needs an agent strategy; SaaS becomes agentic-as-a-service; the security risk and the NemoClaw reference design.",
+   "start": 6432.86
+  },
+  {
+   "title": "Open models, sovereign AI and the Nemotron coalition",
+   "start_pid": "gtc-0125",
+   "summary": "NVIDIA's open model families are said to be at the frontier; Nemotron is pitched as the base for every country's sovereign AI; coalition members are announced.",
+   "start": 7089.26
+  },
+  {
+   "title": "Enterprise IT renaissance and token budgets",
+   "start_pid": "gtc-0134",
+   "summary": "Enterprise IT is to become a multi-trillion-dollar agent business, and engineers are imagined receiving tokens worth half their base pay.",
+   "start": 7394.26
+  },
+  {
+   "title": "Physical AI: robots, robotaxis and Olaf",
+   "start_pid": "gtc-0136",
+   "summary": "Robotics partners, the 'ChatGPT moment' for self-driving, new robotaxi partners BYD, Hyundai, Nissan and Geely, an Uber deployment, and Disney's Olaf robot on stage.",
+   "start": 7544.27
+  },
+  {
+   "title": "Recap and closing song",
+   "start_pid": "gtc-0166",
+   "summary": "Huang names the four themes of the keynote and hands over to a sung video recap by animated robots.",
+   "start": 8102.08
+  }
+ ],
+ "internal_tensions": [
+  {
+   "a_pid": "gtc-0012",
+   "a_quote": "once you install NVIDIA GPUs, the useful life of it is incredibly high.",
+   "b_pid": "gtc-0093",
+   "b_quote": "So Vera Rubin, you should get there as soon as you can.",
+   "explanation": "Early on he argues that installed NVIDIA GPUs keep their value for many years (six-year-old Ampere prices rising). Later he argues data centers are power-limited, that each new generation yields about five times the revenue from the same power, and that customers should move to Vera Rubin as fast as possible, with a new architecture every year. He does not address what that upgrade pressure implies for the economic life of older chips occupying scarce power.",
+   "severity": "moderate",
+   "a_start": 534.99,
+   "a_end": 540.75,
+   "b_start": 5219.63,
+   "b_end": 5223.79
+  },
+  {
+   "a_pid": "gtc-0060",
+   "a_quote": "NVIDIA's architecture is fungible for all of that and we're incredible for all of that.",
+   "b_pid": "gtc-0094",
+   "b_quote": "all of a sudden, MVLink 72 runs out of steam and simply can't get there. We just don't have enough bandwidth.",
+   "explanation": "In the demand section he presents one fungible NVIDIA architecture as excellent at every AI workload and as the lowest-cost choice. In the Groq section he concedes the GPU systems cannot reach very high token speeds and adds a separate chip 'designed just for inference, this one workload'. He reconciles it by recommending Groq for about a quarter of a data center, but the single-architecture claim is materially narrowed.",
+   "severity": "moderate",
+   "a_start": 3363.55,
+   "a_end": 3368.87,
+   "b_start": 5325.29,
+   "b_end": 5332.41
+  },
+  {
+   "a_pid": "gtc-0061",
+   "a_quote": "60% of our business is hyperscalers, the top five hyperscalers.",
+   "b_pid": "gtc-0062",
+   "b_quote": "The diversity of AI is also its resilience. The span of reach of AI is its resilience.",
+   "explanation": "He cites diversity of demand as the reason AI spending is resilient immediately after saying five customers account for 60% of NVIDIA's business. His bridge is that hyperscalers resell compute to many AI labs and startups, which is asserted rather than quantified.",
+   "severity": "minor",
+   "a_start": 3430.65,
+   "a_end": 3437.11,
+   "b_start": 3509.57,
+   "b_end": 3520.79
+  },
+  {
+   "a_pid": "gtc-0055",
+   "a_quote": "Last year, at this time, I said that where I stood at that moment in time, we saw about $500 billion.",
+   "b_pid": "gtc-0057",
+   "b_quote": "a few short months after GTCDC one year after last GTC, right here where I stand, I see through 2027",
+   "explanation": "He first dates the $500 billion figure to a year earlier, then places himself 'a few short months after GTC DC'. The two figures also cover different periods (through 2026 versus through 2027), so the doubling he presents is not a like-for-like one-year comparison.",
+   "severity": "minor",
+   "a_start": 3146.07,
+   "a_end": 3163.47,
+   "b_start": 3214.29,
+   "b_end": 3229.29
+  }
+ ],
+ "character_notes": [
+  {
+   "observation": "Absolutes are his default register: 'the only', 'every single', '100%', 'no question in my mind', 'in the history of humanity'. Competitive and market claims are almost never qualified, and competitors are never named.",
+   "pids": [
+    "gtc-0011",
+    "gtc-0066",
+    "gtc-0067",
+    "gtc-0068",
+    "gtc-0134",
+    "gtc-0142"
+   ]
+  },
+  {
+   "observation": "He persuades by translating engineering into the buyer's income statement: performance becomes tokens per watt, tokens per watt becomes 'your revenues', and he addresses 'every CEO in the world' directly.",
+   "pids": [
+    "gtc-0076",
+    "gtc-0077",
+    "gtc-0100",
+    "gtc-0101",
+    "gtc-0107"
+   ]
+  },
+  {
+   "observation": "He returns unprompted to a small set of formulas and repeats them as refrains: 'vertically integrated, horizontally open', 'extreme co-design', 'install base', 'token factory'.",
+   "pids": [
+    "gtc-0039",
+    "gtc-0040",
+    "gtc-0053",
+    "gtc-0079",
+    "gtc-0080",
+    "gtc-0121",
+    "gtc-0150"
+   ]
+  },
+  {
+   "observation": "He casts himself as a forecaster who was doubted and then vindicated, leaning on third-party validation: 'Nobody believed me', an analyst 'accused me of sandbagging', re-showing last year's slide because 'I told you something very, very important'.",
+   "pids": [
+    "gtc-0077",
+    "gtc-0078",
+    "gtc-0100",
+    "gtc-0119"
+   ]
+  },
+  {
+   "observation": "He voices the sceptic's question himself and then answers it on his own terms ('Now, does it make any sense?', 'people used to tell me... inference is so easy', 'is copper going to still be important?'), without ever describing a downside scenario.",
+   "pids": [
+    "gtc-0066",
+    "gtc-0075",
+    "gtc-0123"
+   ]
+  },
+  {
+   "observation": "Estimates are presented as shared feeling: the million-fold demand figure is 'I believe', then 'the feeling that we all have', and phrases like 'as you know' and 'as all of you know' presume the audience's agreement.",
+   "pids": [
+    "gtc-0063",
+    "gtc-0060",
+    "gtc-0034",
+    "gtc-0067"
+   ]
+  },
+  {
+   "observation": "Problems are raised only where a product answers them: agent security leads to NemoClaw, wasted power to DSX, the NVLink bandwidth limit to Groq. Admissions in this talk are instrumental rather than reflective.",
+   "pids": [
+    "gtc-0109",
+    "gtc-0127",
+    "gtc-0128",
+    "gtc-0142",
+    "gtc-0143"
+   ]
+  },
+  {
+   "observation": "He is exact with favourable round numbers but loose with dates and counts, correcting himself mid-sentence: 'about 10 years ago, what is it, 8 years ago', '100 libraries, 70 libraries, maybe 40 models', 'last year, at this time' later becoming 'a few short months after GTC DC'.",
+   "pids": [
+    "gtc-0016",
+    "gtc-0017",
+    "gtc-0046",
+    "gtc-0063",
+    "gtc-0065"
+   ]
+  },
+  {
+   "observation": "Partners and suppliers are flattered constantly and by name, and NVIDIA is positioned as their benefactor: suppliers had 'your record year', clouds are 'always asking us to land the next customer', he 'explained AI clouds to Oracle'.",
+   "pids": [
+    "gtc-0033",
+    "gtc-0034",
+    "gtc-0037",
+    "gtc-0042",
+    "gtc-0071",
+    "gtc-0116"
+   ]
+  },
+  {
+   "observation": "Humour is teasing and self-deprecating and is used to soften sales pressure: 'Your parents paid', free seats as 'your price of admission', 'I'm hoping it's developers, not traders', 'This is what happens when you don't practice'.",
+   "pids": [
+    "gtc-0016",
+    "gtc-0026",
+    "gtc-0041",
+    "gtc-0054",
+    "gtc-0100"
+   ]
+  },
+  {
+   "observation": "On work, he speaks only of amplification: every NVIDIA engineer assisted by agents and given tokens to be 'amplified 10x'. Job loss, displacement and social cost do not come up at any point.",
+   "pids": [
+    "gtc-0060",
+    "gtc-0061",
+    "gtc-0153",
+    "gtc-0154"
+   ]
+  },
+  {
+   "observation": "The company story he tells is conviction through hardship: CUDA took most of the company's profits when it 'couldn't afford it', NVLink 72 was 'a giant bet' that 'wasn't easy for anybody'.",
+   "pids": [
+    "gtc-0016",
+    "gtc-0017",
+    "gtc-0070",
+    "gtc-0071"
+   ]
+  }
+ ],
+ "notable_quotes": [
+  {
+   "pid": "gtc-0058",
+   "quote": "In fact, we are going to be short. I am certain computing demand will be much higher than that.",
+   "why": "Follows 'at least $1 trillion' through 2027: the keynote's headline demand claim, stated with certainty.",
+   "start": 3249.41,
+   "end": 3258.15
+  },
+  {
+   "pid": "gtc-0067",
+   "quote": "if you have the wrong architecture, even if it's free, it's not cheap enough.",
+   "why": "His core argument against cheaper competing chips, tied to the fixed cost of a power-limited data center.",
+   "start": 3862.53,
+   "end": 3867.51
+  },
+  {
+   "pid": "gtc-0060",
+   "quote": "You want to put it in any country, anywhere, we're delighted to support you.",
+   "why": "An unqualified statement of willingness to deploy anywhere, with no reference to export rules; a baseline for comparison with his testimony on China.",
+   "start": 3415.37,
+   "end": 3419.55
+  },
+  {
+   "pid": "gtc-0061",
+   "quote": "60% of our business is hyperscalers, the top five hyperscalers.",
+   "why": "A checkable customer-concentration figure given in his own words.",
+   "start": 3430.65,
+   "end": 3437.11
+  },
+  {
+   "pid": "gtc-0055",
+   "quote": "I believe that computing demand has increased by 1 million times in the last two years.",
+   "why": "The quantitative premise for the demand thesis, offered as a belief and 'the feeling that we all have'.",
+   "start": 3109.13,
+   "end": 3116.97
+  },
+  {
+   "pid": "gtc-0032",
+   "quote": "The world's first vertically integrated but horizontally open company.",
+   "why": "His preferred one-line description of NVIDIA's strategy, repeated throughout.",
+   "start": 1809.61,
+   "end": 1816.45
+  },
+  {
+   "pid": "gtc-0030",
+   "quote": "We were Oracle's first AI customer.",
+   "why": "He volunteers that NVIDIA is a customer of a company it supplies, relevant to questions about circular demand.",
+   "start": 1683.69,
+   "end": 1687.47
+  },
+  {
+   "pid": "gtc-0087",
+   "quote": "Tokens are the new commodity.",
+   "why": "The economic frame for the whole 'AI factory' argument.",
+   "start": 4933.29,
+   "end": 4935.89
+  },
+  {
+   "pid": "gtc-0122",
+   "quote": "Every single SaaS company will become a gas company, an agentic as a service company.",
+   "why": "A categorical prediction about the software industry ('gas' is the transcript's rendering of GaaS).",
+   "start": 6886.49,
+   "end": 6892.09
+  },
+  {
+   "pid": "gtc-0135",
+   "quote": "I'm gonna give them probably half of that on top of it as tokens so that they could be amplified 10x.",
+   "why": "His most concrete statement about AI and his own workforce: tokens worth half of base pay per engineer.",
+   "start": 7468.61,
+   "end": 7477.17
+  },
+  {
+   "pid": "gtc-0137",
+   "quote": "BYD, Hyundai, Nissan, Geely, all together 18 million cars built each year.",
+   "why": "Two Chinese carmakers named among new robotaxi-platform partners, in a keynote that never mentions China.",
+   "start": 7652.61,
+   "end": 7664.31
+  },
+  {
+   "pid": "gtc-0014",
+   "quote": "GeForce is NVIDIA's greatest marketing campaign. We attract future customers starting long before you could afford to pay for it yourself. Your parents paid.",
+   "why": "A candid, joking description of how NVIDIA cultivates developers from childhood.",
+   "start": 637.71,
+   "end": 651.85
+  }
+ ],
+ "attribution_issues": [
+  "gtc-0006",
+  "gtc-0009",
+  "gtc-0020",
+  "gtc-0023",
+  "gtc-0025",
+  "gtc-0035",
+  "gtc-0057",
+  "gtc-0074",
+  "gtc-0089",
+  "gtc-0106",
+  "gtc-0112",
+  "gtc-0118",
+  "gtc-0124",
+  "gtc-0126",
+  "gtc-0131",
+  "gtc-0158",
+  "gtc-0165",
+  "gtc-0171",
+  "gtc-0175"
+ ]
+}

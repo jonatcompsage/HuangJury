@@ -1,0 +1,68 @@
+{
+ "method": "Jensen voice detector (seed: sworn opening statement) + logistic regression + Viterbi; others named from registry / speakers.manual.json",
+ "detector": {
+  "voices_found": 6,
+  "voice_clusters": [
+   {
+    "seconds": 1517,
+    "jensen_vote": 0.84,
+    "cohort_z": 1.75,
+    "decision": "jensen"
+   },
+   {
+    "seconds": 1364,
+    "jensen_vote": 0.67,
+    "cohort_z": 1.53,
+    "decision": "jensen"
+   },
+   {
+    "seconds": 1176,
+    "jensen_vote": 0.67,
+    "cohort_z": 1.63,
+    "decision": "jensen"
+   },
+   {
+    "seconds": 1039,
+    "jensen_vote": 0.0,
+    "cohort_z": 0.42,
+    "decision": "other"
+   },
+   {
+    "seconds": 930,
+    "jensen_vote": 0.2,
+    "cohort_z": 1.0,
+    "decision": "undecided"
+   },
+   {
+    "seconds": 701,
+    "jensen_vote": 0.01,
+    "cohort_z": 0.26,
+    "decision": "other"
+   }
+  ],
+  "train_units": {
+   "jensen": 615,
+   "other": 289,
+   "undecided": 166,
+   "from_content_hints": 0
+  }
+ },
+ "manual_review": {
+  "blocks": 5,
+  "overrides": 169,
+  "voice_label_flipped_by_review": 169,
+  "units_split": 23
+ },
+ "speakers": {
+  "Jensen Huang": {
+   "seconds": 5989.3,
+   "share": 0.774,
+   "units": 1352
+  },
+  "Lex Fridman": {
+   "seconds": 1748.2,
+   "share": 0.226,
+   "units": 473
+  }
+ }
+}

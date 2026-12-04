@@ -1,0 +1,1615 @@
+{
+ "notes": "JRE #2422, two voices almost throughout (Joe Rogan host, Jensen Huang guest). u0-2 = show intro jingle (voice-labelled J, overridden to 'Show intro'); interview starts at u3 ('Hello, Jensen', ASR 'Jackson'). Two sponsor reads sit inside the interview block and are Rogan's own voice: Visible ad u318-328 and DraftKings ad u868-877 (both label o, so they resolve to Joe Rogan; filter them by these ranges if ads should be excluded). The DraftKings legal disclaimer u878-885 is a fast-talking announcer that the voiceprint labels J; it has its own block and overrides to 'Other voice'. Producer Jamie never audibly speaks (a 2016 photo is pulled up around u1210-1223 but only Huang and Rogan talk). No played video clips. The voice label is unreliable for short turns in this recording: nearly every Rogan reaction ('Wow', 'Whoa', 'That's crazy') and most of his short follow-up questions inside Huang's long stories are labelled J, often with probability >0.9, hence ~245 J->Rogan overrides; o->Huang errors are rare (14). Bare acknowledgements inside Huang's monologues ('Right.', 'Yes.', 'Sure.', and 'Okay.' after an announced plan or before Rogan's follow-up) are given to Rogan where they follow a complete Huang sentence and Huang then carries on; bare 'Yeah.' and Huang's own didactic 'Okay.' / 'Okay?' stay on the voice label. Fast back-and-forth / cross-talk stretches: u60-68, u129-137, u172-180, u219-234 (horsepower banter), u273-303, u461-466, u491-505, u531-556, u765-774, u953-973, u1018-1034, u1210-1226, u1401-1419, u1485-1510, u1655-1724, u1737-1754, u1878-1924, u1976-1992, u2033-2070, u2224-2232, u2265-2279, u2353-2359. Units with three or more turns are split with the multi-part form (u60, u1222, u1849, u2274; also the short two-turn units u61, u1692, u2270); one-word turns ('yes', 'wow', 'Right?') use the whole turn as starts_with. u1816 has a mid-unit 'yeah' that may be Rogan's and is left whole. From u2233 Huang turns the tables and interviews Rogan about the podcast's origins (Rogan's long answers u2235-2291). Sign-off u2349-2359.",
+ "roster": [
+  {
+   "name": "Jensen Huang",
+   "role": "guest"
+  },
+  {
+   "name": "Joe Rogan",
+   "role": "host"
+  },
+  {
+   "name": "Show intro",
+   "role": "intro jingle / pre-roll"
+  },
+  {
+   "name": "Other voice",
+   "role": "sponsor-disclaimer announcer (DraftKings legal read)"
+  }
+ ],
+ "blocks": [
+  {
+   "u0": 0,
+   "u1": 2,
+   "speaker": "Show intro",
+   "kind": "intro"
+  },
+  {
+   "u0": 3,
+   "u1": 877,
+   "speaker": "Joe Rogan",
+   "kind": "interview"
+  },
+  {
+   "u0": 878,
+   "u1": 885,
+   "speaker": "Other voice",
+   "kind": "sponsor"
+  },
+  {
+   "u0": 886,
+   "u1": 2359,
+   "speaker": "Joe Rogan",
+   "kind": "interview"
+  }
+ ],
+ "overrides": [
+  {
+   "u": 0,
+   "speaker": "Show intro"
+  },
+  {
+   "u": 1,
+   "speaker": "Show intro"
+  },
+  {
+   "u": 2,
+   "speaker": "Show intro"
+  },
+  {
+   "u": 3,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 5,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 6,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 8,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 11,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 13,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 18,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 19,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 46,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 47,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 66,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 79,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 129,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 135,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 160,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 169,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 171,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 174,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 178,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 179,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 180,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 189,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 211,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 223,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 240,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 255,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 277,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 278,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 286,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 298,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 301,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 334,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 348,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 355,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 367,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 389,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 396,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 411,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 429,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 438,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 457,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 462,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 482,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 486,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 491,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 494,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 499,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 503,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 505,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 510,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 531,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 533,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 538,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 543,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 546,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 549,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 556,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 569,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 571,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 573,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 579,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 586,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 588,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 600,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 601,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 623,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 629,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 666,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 668,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 725,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 766,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 769,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 770,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 774,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 790,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 794,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 802,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 805,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 816,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 824,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 878,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 879,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 880,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 881,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 882,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 883,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 884,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 885,
+   "speaker": "Other voice"
+  },
+  {
+   "u": 887,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 916,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 937,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 939,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 943,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 945,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 955,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 956,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 957,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 959,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 961,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 964,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 966,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 970,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 971,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1018,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1025,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1030,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1031,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1091,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1094,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1097,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1098,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1182,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1201,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1205,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1212,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1213,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1218,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1235,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1251,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1257,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1268,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1296,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1360,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1390,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1391,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1393,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1397,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1401,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1403,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1405,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1406,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1408,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1416,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1419,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1440,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1475,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1476,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1482,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1483,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1484,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1485,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1490,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1492,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1494,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1500,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1504,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1506,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1510,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1567,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1613,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1617,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1619,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1622,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1623,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1633,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1635,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1646,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1655,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1659,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1661,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1663,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1667,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1672,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1678,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1681,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1683,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1688,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1693,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1697,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1702,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1704,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1709,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1711,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1714,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1717,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1720,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1721,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1724,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1732,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1745,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1752,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1766,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1787,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1788,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1792,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1794,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1801,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1805,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1807,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1808,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1814,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1830,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1878,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1879,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1887,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1888,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1892,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1896,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1901,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1902,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1905,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1909,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1911,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1917,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1923,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1924,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1945,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1976,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1986,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1987,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 1992,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2007,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2027,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2033,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2035,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2037,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2039,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2047,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2048,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2050,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2056,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2058,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2062,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2064,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2067,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2069,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2070,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2080,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2105,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2108,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2109,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2111,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2126,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2129,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2134,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2138,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2139,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2144,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2153,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2175,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2208,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2212,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2215,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2218,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2220,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2224,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2225,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2231,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2232,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2251,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2265,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2266,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2268,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2271,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2273,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2293,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2300,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2313,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2315,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2317,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2326,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2338,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2353,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2355,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2358,
+   "speaker": "Joe Rogan"
+  },
+  {
+   "u": 2359,
+   "speaker": "Joe Rogan"
+  }
+ ],
+ "splits": [
+  {
+   "u": 60,
+   "parts": [
+    {
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "you know part of part of his",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "yes",
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "he says what's on his mind",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "yes and",
+     "speaker": "Joe Rogan"
+    }
+   ]
+  },
+  {
+   "u": 61,
+   "parts": [
+    {
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "yeah Right.",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 358,
+   "second_speaker_starts_with": "What do you think started off",
+   "first": "Jensen Huang",
+   "second": "Joe Rogan"
+  },
+  {
+   "u": 417,
+   "second_speaker_starts_with": "The thing is, Joe, is that",
+   "first": "Joe Rogan",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 574,
+   "second_speaker_starts_with": "It realizes its strategy for survival",
+   "first": "Jensen Huang",
+   "second": "Joe Rogan"
+  },
+  {
+   "u": 795,
+   "second_speaker_starts_with": "You don't think so?",
+   "first": "Jensen Huang",
+   "second": "Joe Rogan"
+  },
+  {
+   "u": 817,
+   "second_speaker_starts_with": "How could everybody be wealthy though?",
+   "first": "Jensen Huang",
+   "second": "Joe Rogan"
+  },
+  {
+   "u": 818,
+   "second_speaker_starts_with": "Wealthy not because you have a",
+   "first": "Joe Rogan",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1222,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "wow",
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "the same the same amount",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 1684,
+   "second_speaker_starts_with": "I'm not ambitious, for example.",
+   "first": "Joe Rogan",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1692,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "Right?",
+     "speaker": "Joe Rogan"
+    }
+   ]
+  },
+  {
+   "u": 1738,
+   "second_speaker_starts_with": "and their rewriting of history",
+   "first": "Joe Rogan",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1786,
+   "second_speaker_starts_with": "but god that mindset is perfect",
+   "first": "Jensen Huang",
+   "second": "Joe Rogan"
+  },
+  {
+   "u": 1849,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "wow",
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "i know it's pretty amazing",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "wow",
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "and so so one you know",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 2270,
+   "parts": [
+    {
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "It must have been.",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 2274,
+   "parts": [
+    {
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "you were never once punched",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "no not in the show",
+     "speaker": "Joe Rogan"
+    },
+    {
+     "starts_with": "you never did something that",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "u": 5,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'Good to see you again.' right after the greetings; either could say it. Voice label is J for all of u0-6 including the jingle and Rogan's 'Hello, Jensen', so it carries no information here."
+  },
+  {
+   "u": 34,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u34-36 'He's like a kid.' / 'I know.' / 'Let's call him.' kept on the voice label; Rogan may have said 'He's like a kid.' (he says 'He's like a 79-year-old kid.' right after) or the 'I know.'."
+  },
+  {
+   "u": 60,
+   "chosen": "5-part split Rogan / Huang / Rogan 'yes' / Huang / Rogan 'yes and'",
+   "alternative": "n/a",
+   "why": "Turn order is clear; the only doubt is which of the two adjacent 'you know' ends Rogan's part and which starts Huang's."
+  },
+  {
+   "u": 61,
+   "chosen": "split: Rogan 'that's just like an anti-politician' / Huang 'yeah Right.'",
+   "alternative": "'yeah' also Rogan, only 'Right.' Huang",
+   "why": "Rogan finishes his 'yes and' from u60; 'yeah Right.' leads into Huang's u62 'So you know what's on his mind ...'."
+  },
+  {
+   "u": 63,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'Which I think people prefer.' could be Rogan's interjection; label kept (u62-65 all J, only u66 clearly Rogan)."
+  },
+  {
+   "u": 90,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'That's pretty nice.' between two Huang sentences; could be Rogan's reaction."
+  },
+  {
+   "u": 132,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "General: bare 'Yeah.' / 'Okay.' units with a J label that were NOT clear enough to move to Rogan and stay on the voice label - the paired 'Right.' 'Right.' at u132-133 (one is probably Rogan), 'Okay.' at u198, u241, u442, u1989, 'Right.' at u295 and u645 (depend on the uncertain u294 / u644), 'Yeah.' at u404, u1730, u1813, u1921, u2044-2046, u2160, u2169, u2222, u2332, 'Yes.' at u541 and u2174, 'True.' at u1680."
+  },
+  {
+   "u": 135,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'Since the Manhattan Project.' taken as Rogan's interjection because Huang answers 'Yeah. Yeah. Or even going back to ...'; voice 0.79 J."
+  },
+  {
+   "u": 174,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'What is there?' taken as Rogan's question (Huang: 'Yeah, I'm not sure.'); could be Huang's own rhetorical question. u176 'That's the problem.' kept as Huang but could be Rogan."
+  },
+  {
+   "u": 274,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u274-276 'A hundred percent.' / 'Yeah, a hundred percent.' / 'Yeah.' about Palmer Luckey: one of them is probably Rogan; labels kept. u279 'It's awesome.' likewise kept as Huang."
+  },
+  {
+   "u": 278,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'He's a freak.' continues Rogan's 'He came in here with a copper jacket on.'; voice 0.80 J."
+  },
+  {
+   "u": 287,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'So it makes sense.' may be the end of Rogan's 'Well, people are terrified of war' (u286) rather than the start of Huang's 'Best way to avoid it ...'. Voice 0.97 J next to a 0.07 unit, so label kept."
+  },
+  {
+   "u": 294,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'You have to have military might in order to get people to sit down with you.' read as Huang completing his 'All of it' answer; Rogan (who continues 'Otherwise, they just invade') is possible. Voice 0.71."
+  },
+  {
+   "u": 300,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u300 'Why ask for permission?' and u302 'Go back and look at history.' kept as Huang (0.99 / 0.91 between clearly-Rogan units at 0.07 / 0.13); both could be Rogan continuing his own argument."
+  },
+  {
+   "u": 374,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u374-375 '[...] world, isn't it? When you think about that, cyber threats?' sounds like a Rogan aside but both are labelled J (0.72 / 0.98) and Huang continues seamlessly; labels kept."
+  },
+  {
+   "u": 391,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'I think the quantum computers we're supposed to...' could be Rogan cutting in (Huang then says 'Yeah, quantum computers will make it possible'); kept as Huang restarting his own sentence (voice 0.94)."
+  },
+  {
+   "u": 464,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u464-465 'Becomes one AI.' / 'That it's a life form.' - Huang restating Rogan's fear, or Rogan elaborating it; labels kept."
+  },
+  {
+   "u": 496,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'Here's the other thing.' either Huang starting a point and being cut off, or the opening of Rogan's u497; label kept."
+  },
+  {
+   "u": 503,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'Or that consciousness is specific?' read as the second half of Rogan's question in u502 (parallel 'that ...' clauses); voice says J 0.99."
+  },
+  {
+   "u": 640,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u640-641 'We never thought that 10 years ago. Never thought that.' sit inside Rogan's question; voice is J 1.00 between Rogan units at 0.01, so kept as a Huang interjection."
+  },
+  {
+   "u": 644,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'In a different direction.' may be Rogan's interjection (Huang then says 'Right. But ...')."
+  },
+  {
+   "u": 772,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u765-774 rapid exchange about automation: 'Factory workers.' (J 1.00) may be Rogan; label kept. 'Particularly automation', 'Right. So automation' (u769-770) and 'That's a lot of people' are Rogan."
+  },
+  {
+   "u": 806,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'Many people think that.' could be Rogan continuing into 'Andrew Yang thinks that.'; label kept."
+  },
+  {
+   "u": 878,
+   "chosen": "Other voice",
+   "alternative": "Joe Rogan",
+   "why": "u878-885 fast legal disclaimer at the end of the DraftKings ad; assumed to be a separate announcer (voiceprint is nothing like Rogan's ~0.01 and scores 0.81-0.98 'J'). Definitely not Huang."
+  },
+  {
+   "u": 1106,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'The Vulcans had to have seen the warp drive at that very moment.' has voice probability 0.18, but it is the middle of Huang's own Star Trek analogy and u1107 continues it; kept as Huang."
+  },
+  {
+   "u": 1216,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u1216-1217 'Not a lick of black hair, though.' / 'The size of it is significantly smaller.' while looking at the 2016 photo; could be Rogan's comments. Labels kept (0.78 / 0.94)."
+  },
+  {
+   "u": 1221,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'that's a lot of flops' at the start of the unit may be a Rogan quip before Huang's 'and dgx spark is one petaflops'; whole unit left with Huang."
+  },
+  {
+   "u": 1225,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u1225-1226 'Incredible.' / 'Crazy.' after Rogan's 'And it's the size of a small book.' - may be Rogan continuing; labels kept."
+  },
+  {
+   "u": 1237,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'Kind of crazy when you think about it that way because it's a perfect origin story.' kept as Huang (responding to Rogan's framing); Rogan possible. Also u1234 'Isn't it kind of crazy?' (0.52) kept as Huang."
+  },
+  {
+   "u": 1487,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'Doom.' is labelled o but with probability 0.99; kept as part of Rogan's Doom story, could be Huang echoing."
+  },
+  {
+   "u": 1490,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'This is Doom.' read as the end of Rogan's quote ('oh, we're fucked. This is Doom.') over Huang's 'Oh, wow.'; voice J 0.99."
+  },
+  {
+   "u": 1504,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "u1504-1507 overlapping reactions: 'It's a really incredible origin story.' and 'Like you must be like a disaster.' given to Rogan; 'It's amazing.' and 'It's a $5 million.' left with Huang. Any of the four could be the other speaker."
+  },
+  {
+   "u": 1617,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'Afterwards, but he went into production already.' read as Rogan restating ('you went into production'); voice J 0.99."
+  },
+  {
+   "u": 1692,
+   "chosen": "split: Huang 'No.' / Rogan 'Right?'",
+   "alternative": "whole unit Jensen Huang",
+   "why": "'Right?' read as the start of Rogan's 'Right? But isn't that interesting?' (u1693); the unit's voice probability is 1.00, so Huang saying both words is possible."
+  },
+  {
+   "u": 1719,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u1719-1723: 'Exhausting.' (0.44) kept as Huang; 'Always in a state of anxiety.' at u1720 (0.19) given to Rogan as an echo/question before Huang repeats it at u1723. Could be the reverse (Rogan 'Exhausting.', Huang saying the anxiety line twice)."
+  },
+  {
+   "u": 1738,
+   "chosen": "split Joe Rogan -> Jensen Huang at 'and their rewriting of history'",
+   "alternative": "whole of u1738-1744 Joe Rogan",
+   "why": "IMPORTANT, 7 units. Rogan starts 'a lot of people that have delusions of grandeur, they have, you know-' and the sentence continues through u1739-1744 ('... oftentimes had them somehow extraordinarily smart ... The business plan was exactly what they thought. They destroyed the competition and they emerged victorious.'). Attributed to Huang: all six units are voice-labelled J (0.83-0.99) right after Rogan units at 0.11/0.22, the delivery is slow and fragmented like Huang's, and Rogan then delivers the punchline 'Meanwhile, you're like, I'm scared every day.' (u1745). But grammatically it could be one continuous Rogan sentence; if so u1739-1744 should all be Joe Rogan and the split dropped. Worth a listen at 1:53:08-1:53:40."
+  },
+  {
+   "u": 1748,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u1748-1754 both laughing: 'It's so funny.', 'Oh my God.', 'That's amazing.', 'It's so true though.', 'It's so true.', 'It's amazing.' kept on the voice label (Huang) except u1752 'It's amazing.' (0.02, Rogan). The 'amazing' lines at u1750/u1754 may also be Rogan."
+  },
+  {
+   "u": 1766,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'No matter who's president, we should have that attitude.' given to Rogan because Huang replies 'That's right. We want him to succeed.'; voice J 0.91."
+  },
+  {
+   "u": 1788,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'So much of it is kind of up in the air.' taken as the tail of Rogan's interjection (u1786-1787); could already be Huang, who clearly speaks from u1789."
+  },
+  {
+   "u": 1986,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'So right away, you know, this is not a normal school.' fits Huang's narration equally well; given to Rogan because the voice probability is only 0.26 and Rogan follows with 'Nine-year-olds?'."
+  },
+  {
+   "u": 1989,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u1989-1990 'Okay.' / '11-year-olds.' after Huang's 'No, I was the youngest kid.' - may be Rogan's reaction; labels kept."
+  },
+  {
+   "u": 2045,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'At nine.' between two 'Yeah.' - could be Rogan's incredulous echo; label kept (J 1.00)."
+  },
+  {
+   "u": 2104,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u2104 'Oh, my God.' kept as Huang, u2105 'Two years.' given to Rogan (Huang answers 'Yeah, two years.'). Either could be the other speaker."
+  },
+  {
+   "u": 2159,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u2159 'It's a great story.' and u2164 'It really is.' sit between Rogan compliments; kept as Huang on the voice label (0.81 / 0.65) but may be Rogan."
+  },
+  {
+   "u": 2171,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u2171-2174 garbled fragments ('Nobody works hard.' / 'of good decision making.' / 'And the good graces of others.' / 'Yes.'); kept as Huang, but 'of good decision making' (0.43) and 'Yes.' may be Rogan. u2175 'That's really important.' is Rogan."
+  },
+  {
+   "u": 2252,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "u2252-2254 'I wish everybody on the internet could see your setup. It's nuts. I just want to let you guys know that.' kept as a Huang aside about Rogan's studio (voice 0.93 / 0.50 / 0.97, 'you guys' = audience). Alternative: Rogan still quoting what he said on Tom Green's show; then all three are Joe Rogan."
+  },
+  {
+   "u": 2270,
+   "chosen": "split: Rogan 'No.' / Huang 'It must have been.'",
+   "alternative": "whole unit Jensen Huang",
+   "why": "'No.' read as Rogan answering Huang's 'Really?' (u2269); voice probability for the unit is 1.00, so it could be Huang's own 'No, it must have been.'"
+  },
+  {
+   "u": 2274,
+   "chosen": "4-part split Rogan / Huang / Rogan / Huang",
+   "alternative": "n/a",
+   "why": "Rogan 'It was just interesting so I just [did] it' / Huang 'you were never once punched in the face' / Rogan 'no not in the show ... not doing the show' / Huang 'you never did something that [got] big blowback'. The stray 'the' before 'you were never' is left with Rogan's first part."
+  },
+  {
+   "u": 2276,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "'... You could even tell just when we walked in, the way you interacted with everybody, not just me.' read as Rogan complimenting Huang (voice 0.04), with Huang answering 'Yeah, that's cool. People are cool. Yeah, that's cool.' (u2277-2279, J). Alternative: the second half is Huang complimenting Rogan and 'People are cool.' is Rogan."
+  },
+  {
+   "u": 2299,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "Fragment 'crazy story.' after Huang's sentence; may be Rogan ('It's a crazy story. It has to be strange for you.')."
+  },
+  {
+   "u": 2310,
+   "chosen": "Jensen Huang",
+   "alternative": "Joe Rogan",
+   "why": "'You know?' could be the tag on Rogan's u2309 rather than the start of Huang's 'You know, everybody says ...'."
+  },
+  {
+   "u": 2355,
+   "chosen": "Joe Rogan",
+   "alternative": "Jensen Huang",
+   "why": "Closing exchange u2353-2359, all labelled J ~1.00 so voice is no help: 'I think it really is the American dream' (Rogan), 'It is the American dream.' (Huang), 'It really is.' (given to Rogan), 'Thank you so much.' (left with Huang), 'Thank you, Joe.' (Huang), 'All right. Bye, everybody.' (Rogan). 'It really is.' and 'Thank you so much.' could each be the other speaker."
+  }
+ ]
+}

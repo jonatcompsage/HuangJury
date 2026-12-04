@@ -1,0 +1,641 @@
+[
+ {
+  "n": 508,
+  "relation": "unrelated",
+  "note": "The Rogan remark is about NVIDIA's 1993 founding mission having no existing market; the Dwarkesh remark is about why NVIDIA does not become a cloud provider. Different subjects, no conflict."
+ },
+ {
+  "n": 509,
+  "relation": "consistent",
+  "note": "Both are sworn answers about Megaspeed's downstream customers: he says NVIDIA was pleased Megaspeed had Alibaba as a customer, and later that he believes NVIDIA is aware of its customers' customers. The first is an instance of the awareness the second claims; they do not conflict."
+ },
+ {
+  "n": 510,
+  "relation": "consistent",
+  "note": "Both say GeForce put CUDA-capable GPUs in researchers' hands and so opened up deep learning; the GTC version names the researchers, the Dwarkesh version calls it democratising. Same account."
+ },
+ {
+  "n": 511,
+  "relation": "unrelated",
+  "note": "One lists NVIDIA's three product platforms; the other describes the Fleet Intelligence chip-location technology. Different subjects."
+ },
+ {
+  "n": 512,
+  "relation": "consistent",
+  "note": "Both belong to the same argument in the Dwarkesh interview: it is bad for the U.S. if AI models are built to run best on non-American hardware, and conceding China would lead to that. Mutually supporting."
+ },
+ {
+  "n": 513,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA invests in companies such as OpenAI; the other says NVIDIA is still learning about Megaspeed's affiliates. Different subjects."
+ },
+ {
+  "n": 514,
+  "relation": "unrelated",
+  "note": "One describes his first-principles management method; the other NVIDIA's rule of doing only the work nobody else would do. Different subjects."
+ },
+ {
+  "n": 515,
+  "relation": "unrelated",
+  "note": "One is about power efficiency as a limit on AI scaling; the other about open models and AI safety. Different subjects."
+ },
+ {
+  "n": 516,
+  "relation": "consistent",
+  "note": "Both describe AI moving from generating to reasoning and using tools; on Rogan he ties this to safer, more truthful answers, at GTC to AI doing work. Compatible accounts."
+ },
+ {
+  "n": 517,
+  "relation": "unrelated",
+  "note": "One is about supply-chain capacity for trillion-dollar scale; the other is a general description of NVIDIA as an American technology leader. Neither bears on the other."
+ },
+ {
+  "n": 518,
+  "relation": "unrelated",
+  "note": "One is about the long useful life of installed GPUs; the other acknowledges that Chinese companies use NVIDIA chips. Different subjects."
+ },
+ {
+  "n": 519,
+  "relation": "unrelated",
+  "note": "One is about radiologist numbers growing despite AI; the other about AI capability depending on large-scale computing. Different subjects."
+ },
+ {
+  "n": 520,
+  "relation": "unrelated",
+  "note": "Two separate sworn answers about things he says he did not know: whether anyone vetted Alice Huang, and a holding company said to own Megaspeed. Different facts; they do not conflict."
+ },
+ {
+  "n": 521,
+  "relation": "unrelated",
+  "note": "One recounts the 1995 decision to abandon NVIDIA's first chip architecture; the other is his sworn answer that sales to China depend on U.S. government policy. Different subjects."
+ },
+ {
+  "n": 522,
+  "relation": "unrelated",
+  "note": "On Fridman he described NVIDIA as a platform company whose products reach users through partners; under oath he described site visits to Megaspeed's data centres in Malaysia. Different subjects."
+ },
+ {
+  "n": 523,
+  "relation": "unrelated",
+  "note": "One is about his own lack of ambition; the other about why President Trump backed his return. Different subjects."
+ },
+ {
+  "n": 524,
+  "relation": "unrelated",
+  "note": "One recounts the 1995 decision to abandon NVIDIA's first chip architecture; the other says chip leakage to China happens downstream of NVIDIA's own shipments. Different subjects."
+ },
+ {
+  "n": 525,
+  "relation": "unrelated",
+  "note": "One explains why he turned down the offer to run TSMC; the other is his sworn admission that he did not volunteer his affairs to the board. Different subjects."
+ },
+ {
+  "n": 526,
+  "relation": "consistent",
+  "note": "Both apply the same stated philosophy of doing as much as needed and as little as possible: NVIDIA stays out of the cloud business because others will build clouds, and invests in labs such as OpenAI because they need it. Same position."
+ },
+ {
+  "n": 527,
+  "relation": "unrelated",
+  "note": "On Rogan he called AI a new kind of software; under oath he said AI is effective when computing is applied at large scale, not merely because a chip exists. Different points that do not conflict."
+ },
+ {
+  "n": 528,
+  "relation": "consistent",
+  "note": "In both he says open models are important: on Fridman for bringing industries into AI, under oath for U.S. innovation and for research into AI safety. Same position."
+ },
+ {
+  "n": 529,
+  "relation": "unrelated",
+  "note": "'Nobody can buy anything from us' on Fridman is about NVIDIA's technology reaching users inside partners' products; the Dwarkesh remark is about not raising prices when demand is high. Different senses of buying; no conflict."
+ },
+ {
+  "n": 530,
+  "relation": "unrelated",
+  "note": "One is about layoffs after Sega's investment in the 1990s; the other about Alice Huang's ideas being passed to his team. Different subjects."
+ },
+ {
+  "n": 531,
+  "relation": "unrelated",
+  "note": "One is about why TSMC backed NVIDIA's first production run in the 1990s; the other about three decades of business with TSMC without a contract. Different facts about the same relationship; no conflict."
+ },
+ {
+  "n": 532,
+  "relation": "unrelated",
+  "note": "One is his estimate of how much computing demand has grown; the other is about how much compute China has. Different subjects."
+ },
+ {
+  "n": 533,
+  "relation": "unrelated",
+  "note": "One is about China's compute capacity; the other about when he first heard Megaspeed might be diverting chips. Different subjects."
+ },
+ {
+  "n": 534,
+  "relation": "tension",
+  "severity": 1,
+  "note": "On Rogan (December 2025) he said NVIDIA's valuation fell from about $12 billion to $2-3 billion after CUDA launched; on Fridman (March 2026) he said it fell from roughly $6-8 billion to about $1.5 billion. The story is the same but the figures differ; both were offered as rough recollections."
+ },
+ {
+  "n": 535,
+  "relation": "unrelated",
+  "note": "One argues that added AI capability is channelled into safety; the other that open models help researchers improve AI safety. Different arguments that do not conflict."
+ },
+ {
+  "n": 536,
+  "relation": "unrelated",
+  "note": "One compares NVIDIA's market reach with custom chips; the other acknowledges that Chinese companies use NVIDIA chips. Different subjects."
+ },
+ {
+  "n": 537,
+  "relation": "unrelated",
+  "note": "One is a revenue prediction; the other is his sworn belief that NVIDIA did not sell restricted chips to customers it thought would divert them. Different subjects."
+ },
+ {
+  "n": 538,
+  "relation": "consistent",
+  "note": "Both are parts of the same Dwarkesh argument: restricting chip sales to China gives up a large market, and conceding it would let a Chinese tech stack become the world's standard. Mutually supporting."
+ },
+ {
+  "n": 539,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April he said U.S. export controls on China had turned out badly for the United States by speeding up China's own chip industry; under oath in December he called the administration's new rule on chips rented out to bad actors a step in the right direction and said more monitoring is needed. His stance toward controls points in different directions, but the two concern different rules (a sales ban versus anti-diversion measures) and can both be held."
+ },
+ {
+  "n": 540,
+  "relation": "unrelated",
+  "note": "One is about persisting with CUDA despite the cost; the other about NVIDIA not having invested in Anthropic early. Different subjects."
+ },
+ {
+  "n": 541,
+  "relation": "unrelated",
+  "note": "One is a general statement about NVIDIA's importance; the other describes how chips pass from NVIDIA to computer makers and on to data centres. Different subjects."
+ },
+ {
+  "n": 542,
+  "relation": "unrelated",
+  "note": "One is a general statement about NVIDIA's importance; the other acknowledges smuggling-related investigations. Different subjects."
+ },
+ {
+  "n": 543,
+  "relation": "consistent",
+  "note": "Both express confidence in very large growth: on Fridman that NVIDIA's growth is inevitable, on Dwarkesh that its supply chain can support trillion-dollar scale. Compatible."
+ },
+ {
+  "n": 544,
+  "relation": "consistent",
+  "note": "Both are from the opening statement: America must win the AI competition, and China, like other powers, wants the most sophisticated AI chips. Parts of one argument; no conflict."
+ },
+ {
+  "n": 545,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's growth coming from markets that do not yet exist; the other about learning of Megaspeed's affiliates from media reports. Different subjects."
+ },
+ {
+  "n": 546,
+  "relation": "unrelated",
+  "note": "One describes NVIDIA as a platform company that sells through partners; the other is his sworn answer that NVIDIA had no counterintelligence policies or training. Different subjects."
+ },
+ {
+  "n": 547,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's historical importance; the other says Megaspeed had Alibaba as a customer. Different subjects."
+ },
+ {
+  "n": 548,
+  "relation": "unrelated",
+  "note": "In April he said China has plenty of logic and memory capacity; under oath he said China, like every global power, wants the most sophisticated AI chips. One is about what China already has, the other about what it wants, so they do not conflict."
+ },
+ {
+  "n": 549,
+  "relation": "unrelated",
+  "note": "One is about U.S. AI labs getting first access to NVIDIA technology; the other about assurances the administration gave NVIDIA's board. Different subjects."
+ },
+ {
+  "n": 550,
+  "relation": "consistent",
+  "note": "Both come from the same GTC pricing slide and say a premium tier at $150 per million tokens would be an unremarkable cost for critical or research work. Same point."
+ },
+ {
+  "n": 551,
+  "relation": "unrelated",
+  "note": "One is about a leader not needing to be right all the time; the other is a sworn claim of full export-control compliance. Different subjects."
+ },
+ {
+  "n": 552,
+  "relation": "consistent",
+  "note": "Both are from the Dwarkesh interview: NVIDIA was not in a position to invest when Anthropic first needed money, and it now invests in U.S. labs that lack funds. The first is about an earlier period, the second about current practice."
+ },
+ {
+  "n": 553,
+  "relation": "unrelated",
+  "note": "One is about market size funding R&D; the other about computing ecosystems being hard to displace. Different points."
+ },
+ {
+  "n": 554,
+  "relation": "unrelated",
+  "note": "'Market size dictates R&D capacity' explains why NVIDIA broadened beyond a narrow accelerator; 'not in the market-share business' means its growth depends on markets that do not yet exist. Market size and market share are different things here; no conflict."
+ },
+ {
+  "n": 555,
+  "relation": "consistent",
+  "note": "Both claim near-universal partnerships: at GTC with almost every company building robots, on Fridman with every AI company. Same kind of claim."
+ },
+ {
+  "n": 556,
+  "relation": "unrelated",
+  "note": "On Rogan he answered fears of a sentient AI takeover by saying each person's own AI will protect them; at GTC he warned that AI agents inside a company can leak data, then presented security tooling. Different risks; no conflict."
+ },
+ {
+  "n": 557,
+  "relation": "unrelated",
+  "note": "One is about a leader being allowed to be wrong; the other about not minding customers trying rival chips. Different subjects."
+ },
+ {
+  "n": 558,
+  "relation": "consistent",
+  "note": "Both say what matters is the large-scale system rather than the single chip: his mental model is a gigawatt AI factory, and under oath he said AI is effective when computing is applied at large scale."
+ },
+ {
+  "n": 559,
+  "relation": "unrelated",
+  "note": "One is about Chinese AI developers and NVIDIA's ecosystem; the other about why President Trump backed his return. Different subjects."
+ },
+ {
+  "n": 560,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's growth coming from markets that do not yet exist; the other about not yet knowing the details of Megaspeed's affiliates. Different subjects."
+ },
+ {
+  "n": 561,
+  "relation": "unrelated",
+  "note": "One is about his own lack of ambition; the other about not minding customers trying rival chips. Different subjects."
+ },
+ {
+  "n": 562,
+  "relation": "unrelated",
+  "note": "One is about the cost of putting CUDA on GeForce; the other his sworn belief that computers containing NVIDIA chips are being smuggled. Different subjects."
+ },
+ {
+  "n": 563,
+  "relation": "consistent",
+  "note": "Both assert NVIDIA's technical leadership: best performance per total cost of ownership on Dwarkesh, world leader in advanced computing under oath. Same self-description."
+ },
+ {
+  "n": 564,
+  "relation": "unrelated",
+  "note": "One thanks friends on the board for backing his decisions; the other says the administration gave the board assurances about him. Different subjects."
+ },
+ {
+  "n": 565,
+  "relation": "unrelated",
+  "note": "One says nearly every robot maker works with NVIDIA; the other says a chip company cannot see several layers down the supply chain. Different subjects."
+ },
+ {
+  "n": 566,
+  "relation": "unrelated",
+  "note": "One is a prediction about NVIDIA's growth; the other defends its flat management structure. Different subjects."
+ },
+ {
+  "n": 567,
+  "relation": "consistent",
+  "note": "Both are from the GTC keynote and use the same figure of about $2 trillion for the IT industry, once as a comparison for telecoms and once as the base for enterprise IT growth. No conflict."
+ },
+ {
+  "n": 568,
+  "relation": "unrelated",
+  "note": "One recounts the 1995 decision to abandon NVIDIA's first chip architecture; the other says NVIDIA will look into reports of Blackwell chips in China. Different subjects."
+ },
+ {
+  "n": 569,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA is not a cloud provider; the other says he does not know when Commerce was told of NVIDIA's concerns about Megaspeed. Different subjects."
+ },
+ {
+  "n": 570,
+  "relation": "unrelated",
+  "note": "One is about his own lack of ambition; the other says NVIDIA's market share is growing. Different subjects."
+ },
+ {
+  "n": 571,
+  "relation": "refinement",
+  "note": "In April he argued it is bad for the U.S. if AI elsewhere runs best on a non-American tech stack; under oath he made the same case but limited it to previous-generation technology 'far inferior' to what the U.S. has, and agreed the U.S. should not sell China its best weapons systems. The sworn version narrows the earlier one without contradicting it."
+ },
+ {
+  "n": 572,
+  "relation": "consistent",
+  "note": "On Rogan he said Trump is 'our president' and Americans should want him to succeed; under oath he said the President is proud of NVIDIA and thinks he is the right CEO. Both describe a supportive relationship; no conflict."
+ },
+ {
+  "n": 573,
+  "relation": "unrelated",
+  "note": "One is about CUDA's installed base; the other says NVIDIA has no system for knowing end users. Different subjects."
+ },
+ {
+  "n": 574,
+  "relation": "consistent",
+  "note": "Both are from the Dwarkesh interview: NVIDIA made no large outside investments when the labs first needed capital, and now tries to invest in all the leading model companies. He presents this as a change over time, so the two do not conflict."
+ },
+ {
+  "n": 575,
+  "relation": "unrelated",
+  "note": "One is about explaining the CUDA bet to the board; the other is his sworn admission that he should have been more careful. Different subjects."
+ },
+ {
+  "n": 576,
+  "relation": "consistent",
+  "note": "On Fridman he said intelligence scales with compute; under oath he said AI is effective when computing is applied at large scale. Same position."
+ },
+ {
+  "n": 577,
+  "relation": "unrelated",
+  "note": "At GTC he described NVIDIA bringing software customers to cloud providers; under oath he described chips passing from NVIDIA to computer makers and then to data centres. The first is about business development with major clouds, the second about the hardware resale chain; they do not conflict."
+ },
+ {
+  "n": 578,
+  "relation": "unrelated",
+  "note": "One recounts the 1995 decision to abandon NVIDIA's first chip architecture; the other is his sworn reflection on personal mistakes and NVIDIA's place in geopolitics. Different subjects."
+ },
+ {
+  "n": 579,
+  "relation": "unrelated",
+  "note": "Two separate sworn accounts involving general counsel Tim Teeter: how he learned Megaspeed was on the no-sell list, and that he told Teeter about Alice Huang's approach about a role. Different events; no conflict."
+ },
+ {
+  "n": 580,
+  "relation": "unrelated",
+  "note": "On Rogan he said he told TSMC in the 1990s that he had many customers when he had one; on Fridman he said NVIDIA has done business with TSMC for three decades without a contract. Different facts from different periods; neither contradicts the other."
+ },
+ {
+  "n": 581,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA invests in companies such as OpenAI; the other denies Alice Huang's reported claim that she could always get NVIDIA chips. Different subjects."
+ },
+ {
+  "n": 582,
+  "relation": "consistent",
+  "note": "Both stress CUDA's permanence and reach: developers can count on NVIDIA maintaining it, and it runs on several hundred million GPUs in every cloud. Mutually supporting."
+ },
+ {
+  "n": 583,
+  "relation": "unrelated",
+  "note": "One is a 1990s anecdote about Morris Chang; the other is his sworn account of Alice Huang's call after she was detained in Singapore. Different subjects."
+ },
+ {
+  "n": 584,
+  "relation": "unrelated",
+  "note": "In April he cited Huawei's record year as evidence China can make enough AI chips; under oath he said China, like every global power, wants the most sophisticated AI chips. One concerns China's own production, the other its appetite for the best chips; they do not conflict."
+ },
+ {
+  "n": 585,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's history with Oracle; the other about where and when he met Alice Huang. Different subjects."
+ },
+ {
+  "n": 586,
+  "relation": "unrelated",
+  "note": "One is a performance claim about computing over ten years; the other his sworn statement that he will be a better CEO. Different subjects."
+ },
+ {
+  "n": 587,
+  "relation": "consistent",
+  "note": "In March he called NVIDIA one of the most consequential technology companies in history; under oath he called it one of the most important companies in America and the world and said that realisation means he must be more careful. Same view of the company's importance."
+ },
+ {
+  "n": 588,
+  "relation": "unrelated",
+  "note": "One is about explaining the CUDA bet to the board; the other about when Alice Huang approached NVIDIA about a role. Different subjects."
+ },
+ {
+  "n": 589,
+  "relation": "unrelated",
+  "note": "One recounts the 1995 decision to abandon NVIDIA's first chip architecture; the other defends the change in how Singapore revenue is disclosed. Different subjects."
+ },
+ {
+  "n": 590,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's 2012 bet on deep learning; the other about open models and AI safety. Different subjects."
+ },
+ {
+  "n": 591,
+  "relation": "unrelated",
+  "note": "One breaks NVIDIA's revenue down by type of customer; the other acknowledges that Chinese companies use NVIDIA chips. Different subjects."
+ },
+ {
+  "n": 592,
+  "relation": "unrelated",
+  "note": "One explains why NVIDIA invests in companies such as OpenAI; the other says NVIDIA has questions from the Department of Justice. Different subjects."
+ },
+ {
+  "n": 593,
+  "relation": "consistent",
+  "note": "In April he said AI researchers in China prefer to program on NVIDIA's CUDA; under oath he said some NVIDIA chips are used by Chinese companies. Compatible statements about Chinese use of NVIDIA technology."
+ },
+ {
+  "n": 594,
+  "relation": "unrelated",
+  "note": "One is about building a games platform in the 1990s; the other agrees that computing technology can serve military and intelligence uses. Different subjects."
+ },
+ {
+  "n": 595,
+  "relation": "consistent",
+  "note": "At GTC he told suppliers NVIDIA needs much more capacity; on Dwarkesh he said suppliers invest in capacity for NVIDIA because it can sell their output. Mutually supporting."
+ },
+ {
+  "n": 596,
+  "relation": "unrelated",
+  "note": "One says NVIDIA's market share is growing; the other that NVIDIA is in conversations with the DOJ and SEC. Different subjects."
+ },
+ {
+  "n": 597,
+  "relation": "consistent",
+  "note": "In April he said any marginal sale by the U.S. technology industry is beneficial; under oath he said it is advantageous for the U.S. that the world builds on American technology, 'so long as' the U.S. has the best and the most. He attached the same proviso in April, so the position is unchanged."
+ },
+ {
+  "n": 598,
+  "relation": "unrelated",
+  "note": "One predicts that AI's energy needs will become small for most people; the other says predictions that AI would eliminate radiologists were wrong. Different subjects."
+ },
+ {
+  "n": 599,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April he described customers placing purchase orders with NVIDIA and NVIDIA scheduling deliveries around whether a customer's data centre was ready; under oath he said NVIDIA's customers are computer makers and that a cloud operator such as Megaspeed is 'a customer of a customer'. The two use 'customer' for different layers of the chain; they can be reconciled if orders formally pass through computer makers."
+ },
+ {
+  "n": 600,
+  "relation": "unrelated",
+  "note": "One is a 1990s anecdote about NVIDIA lacking money to pay TSMC; the other says chip leakage to China happens downstream of NVIDIA's own shipments. Different subjects."
+ },
+ {
+  "n": 601,
+  "relation": "consistent",
+  "note": "Both say he is not worried about supply bottlenecks such as EUV tools: on Fridman because suppliers have told him what they will do, on Dwarkesh because no bottleneck lasts more than two or three years. Same position."
+ },
+ {
+  "n": 602,
+  "relation": "unrelated",
+  "note": "On Rogan he said added computing power went into reasoning that makes AI answers safer; under oath he said AI is effective when computing is applied at large scale, not merely because a chip exists. Different points; no conflict."
+ },
+ {
+  "n": 603,
+  "relation": "consistent",
+  "note": "At GTC he said AI labs could serve more users and build smarter AI with more capacity; under oath he said AI is effective when computing is applied at large scale. Same view that capability depends on compute at scale."
+ },
+ {
+  "n": 604,
+  "relation": "unrelated",
+  "note": "One is about not picking winners among AI companies; the other explains gaps in his recall by NVIDIA's size. Different subjects."
+ },
+ {
+  "n": 605,
+  "relation": "consistent",
+  "note": "Both describe NVIDIA limiting what it does and relying on partners: it does not build computers or clouds (Fridman) and does not want to be a financier (Dwarkesh). Compatible."
+ },
+ {
+  "n": 606,
+  "relation": "unrelated",
+  "note": "One is about manufacturing capacity for rack systems; the other defends NVIDIA's flat management structure. Different subjects."
+ },
+ {
+  "n": 607,
+  "relation": "unrelated",
+  "note": "One is a general statement about NVIDIA's importance; the other says he believes NVIDIA is aware of its customers' customers. Different subjects."
+ },
+ {
+  "n": 608,
+  "relation": "unrelated",
+  "note": "In April he rejected the argument that AI chips are a kind of weapon, saying it would apply equally to DRAM or electricity; under oath he said China and other powers want the most sophisticated AI chips. The first is about how to classify chips, the second about who wants them; no direct conflict."
+ },
+ {
+  "n": 609,
+  "relation": "unrelated",
+  "note": "One is about U.S. AI labs getting first access to NVIDIA technology; the other about NVIDIA's new security and intelligence staff. Different subjects."
+ },
+ {
+  "n": 610,
+  "relation": "unrelated",
+  "note": "One is about 20 years of investment in CUDA; the other explains gaps in his recall by NVIDIA's size. Different subjects."
+ },
+ {
+  "n": 611,
+  "relation": "unrelated",
+  "note": "One is a general statement about NVIDIA's importance; the other says Megaspeed had Alibaba as a customer. Different subjects."
+ },
+ {
+  "n": 612,
+  "relation": "consistent",
+  "note": "Both use the same formula: NVIDIA is vertically integrated but opens its systems horizontally to every cloud and computer maker. Same self-description."
+ },
+ {
+  "n": 613,
+  "relation": "consistent",
+  "note": "Both treat power as a constraint to be met by efficiency: DSX power management at GTC, co-design for tokens per watt on Fridman. Compatible."
+ },
+ {
+  "n": 614,
+  "relation": "unrelated",
+  "note": "One is about suppliers' record years; the other acknowledges that Chinese companies use NVIDIA chips. Different subjects."
+ },
+ {
+  "n": 615,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April he said the U.S. should compete for the Chinese chip market rather than concede it; under oath he agreed the U.S. is in a military arms race with China that it is important to win. The two pull against each other, though in both settings he said the U.S. should always have the best technology first while still competing abroad (under oath: with previous-generation chips)."
+ },
+ {
+  "n": 616,
+  "relation": "unrelated",
+  "note": "One recounts the 1995 decision to abandon NVIDIA's first chip architecture; the other says NVIDIA has questions from the Department of Justice. Different subjects."
+ },
+ {
+  "n": 617,
+  "relation": "unrelated",
+  "note": "One thanks friends on the board for backing his decisions; the other describes a meeting Alice Huang asked his team to host. Different subjects."
+ },
+ {
+  "n": 618,
+  "relation": "consistent",
+  "note": "Both describe how widely NVIDIA's chips are deployed: several hundred million GPUs in every cloud (April), used across the world including by Chinese companies (sworn). Compatible."
+ },
+ {
+  "n": 619,
+  "relation": "unrelated",
+  "note": "One predicts NVIDIA will employ more software engineers; the other says he is not irreplaceable and NVIDIA has a deep bench. Different subjects."
+ },
+ {
+  "n": 620,
+  "relation": "unrelated",
+  "note": "In April he said the amount of compute China already has is enormous; under oath he said China, like every global power, wants the most sophisticated AI chips. One is about what China has, the other about what it wants; they do not conflict."
+ },
+ {
+  "n": 621,
+  "relation": "unrelated",
+  "note": "One is about building data centres in space; the other says NVIDIA has no system for knowing end users. Only the word 'complicated' is shared."
+ },
+ {
+  "n": 622,
+  "relation": "consistent",
+  "note": "Both say people whose job consists of a single task are the ones automation will displace. Same position, restated."
+ },
+ {
+  "n": 623,
+  "relation": "unrelated",
+  "note": "One is about loving the United States; the other denies that he and Alice Huang were in love. Only the word 'love' is shared."
+ },
+ {
+  "n": 624,
+  "relation": "consistent",
+  "note": "On Rogan he welcomed the U.S. military using AI for defense; under oath he agreed the U.S. is in a military arms race with China that it is important to win. Compatible positions."
+ },
+ {
+  "n": 625,
+  "relation": "unrelated",
+  "note": "One is about a leader not needing to be right all the time; the other attributes the 'no national-security risk' statement to the President and Attorney General. Different subjects."
+ },
+ {
+  "n": 626,
+  "relation": "unrelated",
+  "note": "One is about Sega's 1990s investment in NVIDIA; the other about NVIDIA's investment in OpenAI. Different subjects."
+ },
+ {
+  "n": 627,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's growth coming from markets that do not yet exist; the other defends the change in how Singapore revenue is disclosed. Different subjects."
+ },
+ {
+  "n": 628,
+  "relation": "unrelated",
+  "note": "One says NVIDIA's market share is growing; the other acknowledges smuggling-related investigations. Different subjects."
+ },
+ {
+  "n": 629,
+  "relation": "consistent",
+  "note": "Both are from the Rogan interview and make the same point: countries that want to lead in AI or run it through their whole society need frontier-scale AI factories, while most others will be well served with far less. Same position."
+ },
+ {
+  "n": 630,
+  "relation": "unrelated",
+  "note": "On Rogan he described NVIDIA's 1990s choice to build a graphics chip for one application, games; on Dwarkesh he described today's NVIDIA as accelerating applications of all kinds. The statements are about different periods and do not conflict."
+ },
+ {
+  "n": 631,
+  "relation": "consistent",
+  "note": "Both are from the GTC keynote: NVIDIA's open models are at the frontier, and NVIDIA can work with every region to build its own sovereign AI on them. Parts of the same pitch."
+ },
+ {
+  "n": 632,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's growth coming from markets that do not yet exist; the other says the board did not ask him about his relationships until recently. Different subjects."
+ },
+ {
+  "n": 633,
+  "relation": "unrelated",
+  "note": "One is about acquiring the Groq chip team; the other about NVIDIA's new security and intelligence staff. Different subjects."
+ },
+ {
+  "n": 634,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA not investing in AI labs early; the other about learning of Megaspeed's affiliates from media reports. Different subjects."
+ }
+]

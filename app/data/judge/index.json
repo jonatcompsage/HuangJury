@@ -1,0 +1,105 @@
+{
+ "built": "2026-12-04 00:23",
+ "claims": [
+  {
+   "id": "c01",
+   "theme": "The China threat",
+   "title": "Huang’s view of the China threat, taken as a whole",
+   "claim": "Huang holds that China’s government is a national-security threat to the United States and that NVIDIA’s chips can be put to military use by China, yet that export controls have not slowed China’s AI progress, because China already has the computing power it needs and its real advantage in AI is its researchers, not its access to chips.",
+   "verdict": "conflicted",
+   "confidence": "high",
+   "ran": "2026-12-04 00:18",
+   "mode": "bench"
+  },
+  {
+   "id": "c02",
+   "theme": "Huang’s own conduct",
+   "title": "Do the “don’t recall” answers show culpability?",
+   "claim": "Huang’s “I don’t recall” answers show that he was culpable and reckless.",
+   "verdict": "not_established",
+   "confidence": "medium",
+   "ran": "2026-12-04 00:19",
+   "mode": "bench"
+  },
+  {
+   "id": "c03",
+   "theme": "Huang’s own conduct",
+   "title": "Did Huang recall more than he said?",
+   "claim": "Huang does recall some of the answers he said he could not recall, and chose not to give them.",
+   "verdict": "not_established",
+   "confidence": "high",
+   "ran": "2026-12-04 00:19",
+   "mode": "bench"
+  },
+  {
+   "id": "c04",
+   "theme": "Huang’s own conduct",
+   "title": "Did the relationship with Alice Huang harm U.S. security?",
+   "claim": "Huang’s relationship with Alice Huang harmed U.S. national security and U.S. interests.",
+   "verdict": "not_established",
+   "confidence": "high",
+   "ran": "2026-12-04 00:20",
+   "mode": "bench"
+  },
+  {
+   "id": "c05",
+   "theme": "National security and export controls",
+   "title": "Do chip sales to China serve U.S. security?",
+   "claim": "Selling NVIDIA’s chips to China serves America’s national security.",
+   "verdict": "conflicted",
+   "confidence": "high",
+   "ran": "2026-12-04 00:20",
+   "mode": "bench"
+  },
+  {
+   "id": "c06",
+   "theme": "National security and export controls",
+   "title": "Can NVIDIA tell where its chips end up?",
+   "claim": "NVIDIA can tell where its chips end up after they are sold.",
+   "verdict": "conflicted",
+   "confidence": "high",
+   "ran": "2026-12-04 00:21",
+   "mode": "bench"
+  },
+  {
+   "id": "c07",
+   "theme": "National security and export controls",
+   "title": "Did NVIDIA sell to a customer it believed was diverting?",
+   "claim": "NVIDIA has never sold chips to a customer it believed was diverting them to China.",
+   "verdict": "sustained",
+   "confidence": "medium",
+   "ran": "2026-12-04 00:21",
+   "mode": "bench"
+  },
+  {
+   "id": "c08",
+   "theme": "National security and export controls",
+   "title": "Has NVIDIA always complied with export controls?",
+   "claim": "NVIDIA has always complied with U.S. export controls.",
+   "verdict": "conflicted",
+   "confidence": "medium",
+   "ran": "2026-12-04 00:22",
+   "mode": "bench"
+  },
+  {
+   "id": "c09",
+   "theme": "NVIDIA against global competition",
+   "title": "Is NVIDIA’s lead secure?",
+   "claim": "NVIDIA’s lead over its competitors is secure.",
+   "verdict": "not_established",
+   "confidence": "high",
+   "ran": "2026-12-04 00:22",
+   "mode": "bench"
+  },
+  {
+   "id": "c10",
+   "theme": "NVIDIA against global competition",
+   "title": "Did export controls hand China’s market to Huawei?",
+   "claim": "Export controls cost NVIDIA the Chinese market and handed it to Chinese chip makers such as Huawei.",
+   "verdict": "sustained",
+   "confidence": "high",
+   "ran": "2026-12-04 00:23",
+   "mode": "bench"
+  }
+ ]
+}

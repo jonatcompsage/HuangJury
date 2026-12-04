@@ -1,0 +1,639 @@
+[
+ {
+  "n": 254,
+  "relation": "consistent",
+  "note": "On Rogan he dates NVIDIA's decision to put everything into deep learning to 2012; at GTC he describes the company's resulting change from chip maker to AI infrastructure company. The two fit one account of the strategy and do not conflict."
+ },
+ {
+  "n": 255,
+  "relation": "unrelated",
+  "note": "One is about NVIDIA's 1990s choice to build a graphics chip for games only; the other is a sworn acknowledgment that Chinese companies are among the users of its chips. Different subjects."
+ },
+ {
+  "n": 256,
+  "relation": "consistent",
+  "note": "On Rogan he said NVIDIA does not need him to be a genius who is always right; under oath he said he is not irreplaceable and that succession rests on a deep bench. Both play down the company's dependence on him personally."
+ },
+ {
+  "n": 257,
+  "relation": "unrelated",
+  "note": "The April statement is about not realising NVIDIA needed to invest in AI labs; the sworn statement is about not seeing NVIDIA's place in geopolitics clearly until recently. Both describe a late realisation, but about different matters."
+ },
+ {
+  "n": 258,
+  "relation": "consistent",
+  "note": "In April he listed what the U.S. gains from selling chips to China (technology leadership, developers and models on the American stack); under oath he listed what it gains when American firms win business worldwide (lower costs, jobs, re-industrialisation, national security). The lists differ but the position that foreign sales help the United States is the same."
+ },
+ {
+  "n": 259,
+  "relation": "unrelated",
+  "note": "One concerns NVIDIA's late start in investing in AI labs; the other concerns when the board asked him about his relationships. No common subject."
+ },
+ {
+  "n": 260,
+  "relation": "consistent",
+  "note": "In April he said an AI chip is not enriched uranium and is something China can make itself; under oath he said AI capability comes from very large-scale supercomputers rather than from the mere existence of a chip. Both play down the individual chip as the decisive item and they do not conflict."
+ },
+ {
+  "n": 261,
+  "relation": "unrelated",
+  "note": "Both are from the hearing but concern different agencies and matters: not knowing when BIS or Commerce was told of NVIDIA's concerns about Megaspeed, and NVIDIA currently having conversations with DOJ and the SEC."
+ },
+ {
+  "n": 262,
+  "relation": "unrelated",
+  "note": "The April statement is about whether NVIDIA could hold the Chinese market against domestic chips; the sworn statement is about diversion and what he believed about Megaspeed. Different questions."
+ },
+ {
+  "n": 263,
+  "relation": "unrelated",
+  "note": "A 1995 product-strategy anecdote and a sworn statement that he does not recall when he was told of the Megaspeed stop-ship. No common subject."
+ },
+ {
+  "n": 264,
+  "relation": "consistent",
+  "note": "In the hearing he tells Cortez Masto he recalls a video but not a briefing on his security clearance, and tells Blunt Rochester he did not re-check his records, held the clearance to visit labs and recalls no access to national-security information, again mentioning only a video. The two accounts match."
+ },
+ {
+  "n": 265,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model in general; the sworn statement is about who at NVIDIA managed the Megaspeed account. Different subjects."
+ },
+ {
+  "n": 266,
+  "relation": "unrelated",
+  "note": "At GTC he described NVIDIA bringing software customers to the large cloud providers; under oath he described Megaspeed as a customer of NVIDIA's computer-maker customers. The first is about go-to-market with clouds and the second about who NVIDIA sells chips to, so neither bears on the other."
+ },
+ {
+  "n": 267,
+  "relation": "unrelated",
+  "note": "In April he said NVIDIA assigns many engineers to AI labs to optimise their software; under oath he said NVIDIA has no system for knowing the end users of cloud capacity in Singapore and Malaysia. Different counterparties and different kinds of knowledge."
+ },
+ {
+  "n": 268,
+  "relation": "unrelated",
+  "note": "One is about doing business with TSMC for decades without a contract; the other is about when he learned Megaspeed was on the stop-ship list. No common subject."
+ },
+ {
+  "n": 269,
+  "relation": "unrelated",
+  "note": "The April statement is NVIDIA's 'as much as needed, as little as possible' philosophy about what work the company takes on; the sworn statement is about whether he personally is irreplaceable. Different subjects."
+ },
+ {
+  "n": 270,
+  "relation": "unrelated",
+  "note": "On Rogan he credits NVIDIA's people for what makes the company special; under oath he says he will be a better CEO going forward. No real overlap and no conflict."
+ },
+ {
+  "n": 271,
+  "relation": "consistent",
+  "note": "On Rogan he said the U.S. needs frontier AI while other countries can be well served by older AI; under oath he said each new generation should go to U.S. companies first and older generations should be sold around the world. Same position."
+ },
+ {
+  "n": 272,
+  "relation": "consistent",
+  "note": "In April, asked to acknowledge a security cost of selling to China, he pointed instead to the cost of conceding the world's second-largest market; under oath, asked why chips went to Megaspeed rather than American buyers, he said America is not the whole computing market. Both justify foreign sales by the size of markets outside the U.S."
+ },
+ {
+  "n": 273,
+  "relation": "consistent",
+  "note": "On Rogan he said the U.S. needs frontier AI because it wants to be the world leader; under oath he said America must win the global AI competition. Same position."
+ },
+ {
+  "n": 274,
+  "relation": "unrelated",
+  "note": "One is a claim that NVIDIA's market share is growing; the other is about board composition and succession planning. Different subjects."
+ },
+ {
+  "n": 275,
+  "relation": "consistent",
+  "note": "In April he said the priority in the critical years is that the world's AI models be built on the American tech stack; under oath he said America must win the global AI competition. The sworn statement is the general form of the April one."
+ },
+ {
+  "n": 276,
+  "relation": "unrelated",
+  "note": "The April statement explains why NVIDIA does not become a cloud provider; the sworn statement responds to a request to refuse sales to data-centre builders that take tax incentives. Different subjects."
+ },
+ {
+  "n": 277,
+  "relation": "unrelated",
+  "note": "The Lex statement is about NVIDIA's growth depending on markets that do not yet exist; the sworn statement is about his knowledge of SEC discussions. No common subject."
+ },
+ {
+  "n": 278,
+  "relation": "refinement",
+  "note": "In April he said he wants AI to reach as many countries as possible on the American tech stack; under oath he said that should be pursued by selling older generations worldwide, with each new generation going to U.S. companies first. The sworn statement adds the generational limit to the same goal."
+ },
+ {
+  "n": 279,
+  "relation": "consistent",
+  "note": "In April he described NVIDIA as the foundation of the world's AI industry, a position built over a couple of decades; under oath he said his view of himself and NVIDIA as a startup has had to evolve and that he has internalised its geopolitical position over the last several years. The April description falls within that period and does not conflict with it."
+ },
+ {
+  "n": 280,
+  "relation": "unrelated",
+  "note": "The Lex statement is about the cost of putting CUDA on GeForce; the Dwarkesh statement is about why NVIDIA invests in companies such as OpenAI. Different decisions, no conflict."
+ },
+ {
+  "n": 281,
+  "relation": "unrelated",
+  "note": "Each rejects a questioner's premise, but the premises differ: that NVIDIA would lose China to domestic chips anyway (April), and that foreign sales create scarcity and higher prices in the U.S. (Senate)."
+ },
+ {
+  "n": 282,
+  "relation": "unrelated",
+  "note": "The Lex statement is about explaining the CUDA bet to the board years ago; the sworn statement is his apology for his affairs. No common subject."
+ },
+ {
+  "n": 283,
+  "relation": "consistent",
+  "note": "In the same hearing he says NVIDIA complied fully with export-control rules at all times, and separately that he has learned the government also wants NVIDIA's help in enforcing national security, a goal he says goes beyond legal compliance. The second is presented as additional to compliance, not as a qualification of it."
+ },
+ {
+  "n": 284,
+  "relation": "consistent",
+  "note": "In the hearing he tells Rounds he learned of the Megaspeed stop-ship through a conversation with general counsel Tim Teeter, and tells Gallego he does not recall when he was told. One answers how and the other when, and he had also told Rounds he did not recall when."
+ },
+ {
+  "n": 285,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the sworn statement is that he did not volunteer his affairs to the board. No common subject."
+ },
+ {
+  "n": 286,
+  "relation": "consistent",
+  "note": "In April he said the U.S. should always be first and always have more compute, while disputing the case for denying China chips; under oath he denied favouring unrestricted sales of his best chips to China and restated that America should have the most advanced chips first and in the greatest number. The 'first and most' position is the same in both."
+ },
+ {
+  "n": 287,
+  "relation": "unrelated",
+  "note": "Both are from the hearing but on different matters: when he was told of the Megaspeed stop-ship, and what he did with ideas Alice Huang raised after she had left Megaspeed."
+ },
+ {
+  "n": 288,
+  "relation": "consistent",
+  "note": "In April he said U.S. labs get first notice of and first chance to buy NVIDIA's most advanced technology; under oath he said he disagrees with keeping American AI technology out of China but will comply with whatever policy is set. He voiced the same disagreement with the restrictions in April, so the two are compatible parts of one position."
+ },
+ {
+  "n": 289,
+  "relation": "unrelated",
+  "note": "The Lex statement is about how he copes with pressure by making sure risks have been raised with someone; the sworn statement is that NVIDIA has conversations with DOJ and the SEC. Different subjects."
+ },
+ {
+  "n": 290,
+  "relation": "consistent",
+  "note": "In April the benefits he cited for selling chips to China were technology leadership and developers and models on the American stack; under oath, asked specifically about the military race, he cited tax revenue that funds the military. The justification follows the question asked; the position that such sales help the U.S. is unchanged."
+ },
+ {
+  "n": 291,
+  "relation": "unrelated",
+  "note": "Both are from the hearing but on different matters: not volunteering his affairs to the board, and NVIDIA's due-care responsibility for its customers' customers."
+ },
+ {
+  "n": 292,
+  "relation": "consistent",
+  "note": "In April he described what the U.S. gains from selling chips to China; under oath he said older generations of technology should be sold around the world while new generations go to U.S. companies first. The two support each other."
+ },
+ {
+  "n": 293,
+  "relation": "unrelated",
+  "note": "The April statement is about why NVIDIA does not pursue alternative chip architectures; the sworn statement is about whether Megaspeed diverted chips. No common subject."
+ },
+ {
+  "n": 294,
+  "relation": "unrelated",
+  "note": "The Lex statement is about the historic weight of NVIDIA's work; the sworn statement is that he will be a better CEO going forward. No conflict and little overlap."
+ },
+ {
+  "n": 295,
+  "relation": "unrelated",
+  "note": "The GTC statement is about helping regions customise their own AI models; the sworn statement is about his view of a policy of keeping American AI technology out of China and his pledge to comply. Different subjects."
+ },
+ {
+  "n": 296,
+  "relation": "unrelated",
+  "note": "The Rogan statement is about a lasting sense of insecurity from NVIDIA's early days; the sworn statement defends his earlier claim that NVIDIA had counted every GPU deployed by Megaspeed. No common subject."
+ },
+ {
+  "n": 297,
+  "relation": "consistent",
+  "note": "On Lex he said NVIDIA is driving re-industrialisation and job creation in the United States; under oath he described NVIDIA as an American company determined to keep America in the lead. The two support each other."
+ },
+ {
+  "n": 298,
+  "relation": "consistent",
+  "note": "At GTC he called the installed base the hardest thing to achieve, built over 20 years; on Lex a week later he said that install base, amplified by NVIDIA's yearly execution, is its biggest advantage. Same position."
+ },
+ {
+  "n": 299,
+  "relation": "consistent",
+  "note": "In one exchange with Kennedy he says the relationship raised no red flag and he did not believe she was a spy, denies giving her unsupervised access to his devices, and says he needed to be more careful. The admission is made alongside the denials rather than against them."
+ },
+ {
+  "n": 300,
+  "relation": "unrelated",
+  "note": "The April statement is about NVIDIA's pricing practice; the sworn statement is about not yet knowing how NVIDIA handles affiliates of a no-sell customer. No common subject."
+ },
+ {
+  "n": 301,
+  "relation": "unrelated",
+  "note": "The Lex statement is about explaining the CUDA bet to the board; the sworn statement is about teams assigned to study reports of Blackwell chips in China. No common subject."
+ },
+ {
+  "n": 302,
+  "relation": "unrelated",
+  "note": "In April he said most of NVIDIA's business with the top hyperscalers serves their external cloud customers; under oath he described how NVIDIA vetted smaller cloud providers such as Megaspeed. Different customers and different questions."
+ },
+ {
+  "n": 303,
+  "relation": "unrelated",
+  "note": "The April statement explains why NVIDIA does not become a cloud provider; the sworn statement is that he does not recall when he learned of the Megaspeed stop-ship. No common subject."
+ },
+ {
+  "n": 304,
+  "relation": "unrelated",
+  "note": "On Rogan he welcomed the U.S. military's use of AI; under oath he said the nation is best served when the world's AI infrastructure is built on American technology. Different points with no conflict between them."
+ },
+ {
+  "n": 305,
+  "relation": "consistent",
+  "note": "In April he said NVIDIA does not raise prices or sell to the highest bidder when demand is high; under oath he rejected the suggestion that it sells abroad to create scarcity and charge more at home, saying foreign volume lowers costs for U.S. customers. Both deny using scarcity to raise prices."
+ },
+ {
+  "n": 306,
+  "relation": "unrelated",
+  "note": "The April statement is about trusting TSMC without a contract; the sworn statement is about who at NVIDIA managed the Megaspeed account. Different relationships, no conflict."
+ },
+ {
+  "n": 307,
+  "relation": "unrelated",
+  "note": "One is a claim that NVIDIA's market share is growing; the other is that he is not irreplaceable. Different subjects."
+ },
+ {
+  "n": 308,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the sworn statement is about NVIDIA's communications with DOJ and what preservation requests he knows of. No common subject."
+ },
+ {
+  "n": 309,
+  "relation": "unrelated",
+  "note": "The April statement explains why NVIDIA does not become a cloud provider; the sworn statement recounts why Megaspeed was put on the no-ship list. No common subject."
+ },
+ {
+  "n": 310,
+  "relation": "unrelated",
+  "note": "The Lex statement is about the historic weight of NVIDIA's work; the sworn statement is that he gave his old phone and laptop to the company. No common subject."
+ },
+ {
+  "n": 311,
+  "relation": "consistent",
+  "note": "In April he called NVIDIA the foundation of the world's AI industry; under oath he called it the world leader in advanced computing and an American company determined to keep America ahead. Same self-description."
+ },
+ {
+  "n": 312,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April he said China's AI development is 'going just fine' and that its researchers, being limited in compute, make up for it with smart algorithms; under oath he said AI is effective when computing is brought to bear at very large scale, not through the mere existence of a chip. The first treats limited compute as no real obstacle and the second treats scale of compute as what matters; they are reconcilable if both algorithms and scale count."
+ },
+ {
+  "n": 313,
+  "relation": "unrelated",
+  "note": "The April statement uses NVIDIA's success as evidence that models run best on the stack they were built on; the sworn statement credits NVIDIA's flat structure for its technical breakthroughs. They answer different questions and do not conflict."
+ },
+ {
+  "n": 314,
+  "relation": "consistent",
+  "note": "In April he said the U.S. should win at every layer of the AI industry, including chips; under oath he said America must win the global AI competition. Same position."
+ },
+ {
+  "n": 315,
+  "relation": "unrelated",
+  "note": "In the hearing he says NVIDIA's business relationship with Megaspeed was run by his business team throughout, and later that after Alice Huang had resigned from Megaspeed and their relationship had ended he passed her ideas to his team, which decided not to proceed. The statements concern different periods and different matters, so the second does not contradict the first."
+ },
+ {
+  "n": 316,
+  "relation": "unrelated",
+  "note": "The April statement is about honouring quoted prices; the sworn statement is about his confidence that NVIDIA chips are not diverted. No common subject."
+ },
+ {
+  "n": 317,
+  "relation": "unrelated",
+  "note": "The April statement is about NVIDIA's pricing practice; the sworn statement is that he does not recall a 2022 SEC settlement. No common subject."
+ },
+ {
+  "n": 318,
+  "relation": "consistent",
+  "note": "In April he argued that the U.S. already gets NVIDIA's newest platform and that NVIDIA's interests are American interests in the export debate; under oath he said he holds different views on keeping American AI technology out of China but will comply with whatever policy is set. Both express disagreement with a keep-out policy; the sworn version adds the compliance pledge."
+ },
+ {
+  "n": 319,
+  "relation": "consistent",
+  "note": "In April he said selling chips to China would of course give it compute ('So what?'); under oath he said a Chinese company's remote access to chips abroad gives largely the same capability as possessing them and was a feature of the previous policy. Both treat Chinese access to NVIDIA compute as an expected consequence rather than a failure."
+ },
+ {
+  "n": 320,
+  "relation": "consistent",
+  "note": "In his opening statement he takes responsibility for his affairs and the turmoil they caused; later in the hearing he tells Ricketts he did not volunteer the affairs to the board or the company. Both are admissions and they do not conflict."
+ },
+ {
+  "n": 321,
+  "relation": "unrelated",
+  "note": "The April statement is about the decades it took NVIDIA to reach its position; the sworn statement is that government sets policy and NVIDIA complies. Different subjects."
+ },
+ {
+  "n": 322,
+  "relation": "unrelated",
+  "note": "The Lex statement is about explaining the CUDA bet to the board years ago; the sworn statement is about his code-of-conduct violation and resignation. Different episodes, no conflict."
+ },
+ {
+  "n": 323,
+  "relation": "refinement",
+  "note": "In April he predicted that restricting chip sales would come to be seen as conceding the Chinese market 'for no good reason at all'; under oath he said the U.S. should not sell China its best weapons systems but that previous-generation chips, far inferior to those in the U.S., should compete worldwide. The sworn statement specifies that it is previous-generation technology he wants sold; in April he had also said the U.S. should have the best first."
+ },
+ {
+  "n": 324,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the sworn statement accepts a due-care responsibility regarding customers' customers and the Entity List. Related only loosely, with no conflict."
+ },
+ {
+  "n": 325,
+  "relation": "consistent",
+  "note": "On Rogan and on Lex he tells the same story: AI is now used throughout radiology and the number of radiologists has grown rather than fallen."
+ },
+ {
+  "n": 326,
+  "relation": "consistent",
+  "note": "On Lex he called the CUDA install base NVIDIA's single most important asset; to Patel he called the CUDA ecosystem and its several hundred million GPUs NVIDIA's great treasure. Same position."
+ },
+ {
+  "n": 327,
+  "relation": "unrelated",
+  "note": "Both are from the hearing but on different matters: taking responsibility for his personal affairs, and declining to concede that NVIDIA violated export-control law."
+ },
+ {
+  "n": 328,
+  "relation": "unrelated",
+  "note": "The Rogan statement is about personal AI protecting people from hostile AI; the sworn statement is that China wants the most advanced AI chips. No common subject."
+ },
+ {
+  "n": 329,
+  "relation": "unrelated",
+  "note": "The Rogan statement is an anecdote about overstating NVIDIA's customer count to TSMC in the 1990s; the sworn statement is about NVIDIA's present awareness of its customers' customers. Different eras and subjects."
+ },
+ {
+  "n": 330,
+  "relation": "unrelated",
+  "note": "The April statement is about NVIDIA's pricing practice; the sworn statement is about where in the supply chain chips leaked to China. No common subject."
+ },
+ {
+  "n": 331,
+  "relation": "unrelated",
+  "note": "The April statement is about NVIDIA's pricing practice; the sworn statement denies any understanding with President Trump about profiting from NVIDIA. No common subject."
+ },
+ {
+  "n": 332,
+  "relation": "unrelated",
+  "note": "The April statement argues for a 'more balanced' export regulation; the sworn statement describes his realisation that the government wants NVIDIA's help enforcing national security beyond legal compliance. One is about what the rules should be, the other about NVIDIA's role under them, and neither negates the other."
+ },
+ {
+  "n": 333,
+  "relation": "consistent",
+  "note": "In the same interview he says NVIDIA does not become a cloud provider because others will build clouds, and that it does not want to be a financier because others already are. Both apply the same 'as little as possible' philosophy."
+ },
+ {
+  "n": 334,
+  "relation": "unrelated",
+  "note": "The April statement calls forcing NVIDIA out of China a policy mistake; the sworn statement is his apology for his affairs. The word 'mistake' is the only link."
+ },
+ {
+  "n": 335,
+  "relation": "unrelated",
+  "note": "The April statement is about OpenAI's reliance on NVIDIA compute; the sworn statement is about NVIDIA's contributions to open AI models and safety. Different subjects."
+ },
+ {
+  "n": 336,
+  "relation": "unrelated",
+  "note": "The April statement explains why NVIDIA does not become a cloud provider; the sworn statement is about what he did not tell his spokesman about Alice Huang. No common subject."
+ },
+ {
+  "n": 337,
+  "relation": "consistent",
+  "note": "In April he asked for regulation that lets NVIDIA win around the world rather than have the U.S. 'give up the world', treating NVIDIA as part of the United States; under oath he described NVIDIA as an American company determined to keep America in the lead. The two support each other."
+ },
+ {
+  "n": 338,
+  "relation": "unrelated",
+  "note": "The GTC statement is about NVLink 72's limits for very fast inference and the role of Groq chips; the sworn statement is about whether Megaspeed diverted chips. No common subject."
+ },
+ {
+  "n": 339,
+  "relation": "consistent",
+  "note": "In the hearing he says NVIDIA has always complied fully with export-control rules, and separately denies arguing for unrestricted sales of his best chips to China, saying America should have the most advanced chips first and in the greatest number. These are compatible parts of one stated position."
+ },
+ {
+  "n": 340,
+  "relation": "unrelated",
+  "note": "The April statement is about customers trying rival accelerators; the sworn statement is that NVIDIA was pleased Megaspeed had Alibaba as a customer. Different subjects."
+ },
+ {
+  "n": 341,
+  "relation": "consistent",
+  "note": "On Rogan and on Lex he gives the same account: NVIDIA kept investing in CUDA despite a heavy cost to profits because it believed in where it would lead."
+ },
+ {
+  "n": 342,
+  "relation": "unrelated",
+  "note": "The April statement is about why NVIDIA invests in companies such as OpenAI; the sworn statement is that NVIDIA is still learning about Megaspeed's affiliates. No common subject."
+ },
+ {
+  "n": 343,
+  "relation": "consistent",
+  "note": "In April he said nobody is advocating shipping everything to China, that the U.S. should have the best, the most and first, and that NVIDIA should still compete worldwide; under oath he said NVIDIA's China share fell from 95% to practically zero and called that bad for the U.S. Both argue against giving up the Chinese market."
+ },
+ {
+  "n": 344,
+  "relation": "consistent",
+  "note": "In the hearing he tells Banks America should have the most advanced chips first and in the greatest number, and tells Cramer the U.S. should not sell China its best weapons but that previous-generation, inferior chips should compete worldwide. Same position."
+ },
+ {
+  "n": 345,
+  "relation": "unrelated",
+  "note": "The Lex statement is about how he copes with pressure by making sure risks have been raised with someone; the sworn statement recounts Vice President Vance's offer of assurances to NVIDIA's board. No common subject."
+ },
+ {
+  "n": 346,
+  "relation": "unrelated",
+  "note": "The GTC statement is about open-source models nearing the frontier; the sworn statement is that almost every model company does some distillation. Different points, no conflict."
+ },
+ {
+  "n": 347,
+  "relation": "consistent",
+  "note": "In April he said the U.S. benefits when Chinese developers and their models are on the American tech stack; under oath he said it is advantageous for the U.S. that the world builds its economy on American technology. Same position."
+ },
+ {
+  "n": 348,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the sworn statement is about whether President Trump expects anything in return for backing his reinstatement. No common subject."
+ },
+ {
+  "n": 349,
+  "relation": "unrelated",
+  "note": "One is a claim that NVIDIA's market share is growing; the other is that NVIDIA was pleased Megaspeed had Alibaba as a customer. Different subjects."
+ },
+ {
+  "n": 350,
+  "relation": "unrelated",
+  "note": "On Rogan he described a lasting feeling that NVIDIA is 30 days from going out of business; under oath he explained gaps in his recollection by saying NVIDIA is a very large company with much going on. One is about his mindset and the other about the company's size and complexity."
+ },
+ {
+  "n": 351,
+  "relation": "unrelated",
+  "note": "In the same interview, one statement answers a security hypothetical (it would not be good if Chinese companies built a Mythos-class model first on NVIDIA hardware, and that should not be allowed) and the other rejects the commercial premise that NVIDIA would lose the Chinese market even if allowed to compete. They address different questions; elsewhere in the interview he says the U.S. should always have the best chips first and in greater number."
+ },
+ {
+  "n": 352,
+  "relation": "unrelated",
+  "note": "Both are from the closing exchange with Warren but on different matters: NVIDIA having questions from DOJ, and the administration giving NVIDIA's board assurances about him."
+ },
+ {
+  "n": 353,
+  "relation": "consistent",
+  "note": "On Lex he said NVIDIA builds neither computers nor clouds and that 'nobody can buy anything from us', its platform being integrated into partners' products; under oath he said NVIDIA sells chips to computer makers, who sell computers on to data centres. The Lex phrase is broader if taken literally, but both describe the same indirect route to end users."
+ },
+ {
+  "n": 354,
+  "relation": "unrelated",
+  "note": "The Rogan statement is about building a gaming platform business in the 1990s; the sworn statement is that Chinese companies are among the users of NVIDIA chips. No common subject."
+ },
+ {
+  "n": 355,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the Dwarkesh statement denies allocating scarce GPUs so as to fragment the market. Different subjects."
+ },
+ {
+  "n": 356,
+  "relation": "consistent",
+  "note": "At GTC he said NVIDIA's platform is the only AI infrastructure that can be built with confidence in any cloud or country; on Lex he said NVIDIA is the only AI company that works with every other AI company. Two forms of the same claim of universal reach, with no conflict."
+ },
+ {
+  "n": 357,
+  "relation": "consistent",
+  "note": "His opening statement says America should always get the most advanced chips first and in the greatest number; later in the hearing he tells Cramer the U.S. should not sell China its best weapons but that previous-generation, inferior chips should compete worldwide. Same position."
+ },
+ {
+  "n": 358,
+  "relation": "unrelated",
+  "note": "The Rogan statement is an anecdote about Morris Chang in the 1990s; the sworn statement is that he does not know whether others at NVIDIA have been questioned by federal agencies. No common subject."
+ },
+ {
+  "n": 359,
+  "relation": "tension",
+  "severity": 1,
+  "note": "On Rogan he said Geoffrey Hinton predicted 'about five years ago' that radiologists would not be needed within five years; to Patel he placed such predictions, attributed to unnamed 'doomers', ten years ago. The lesson drawn is the same; the dating differs unless he is referring to different predictions."
+ },
+ {
+  "n": 360,
+  "relation": "unrelated",
+  "note": "The April statement explains why NVIDIA does not become a cloud provider; the sworn statement is that he does not recall whether Commerce asked NVIDIA to suspend sales to Megaspeed. No common subject."
+ },
+ {
+  "n": 361,
+  "relation": "unrelated",
+  "note": "The April statement is that the U.S. gets NVIDIA's newest platform and that NVIDIA is part of the United States; the sworn statement describes his realisation that the government wants NVIDIA's help enforcing national security beyond legal compliance. Different points, no conflict."
+ },
+ {
+  "n": 362,
+  "relation": "unrelated",
+  "note": "Both are from the hearing and both disclaim knowledge, but of different things: his general counsel sharing draft BIS directives with Chinese companies, and the details of SEC discussions."
+ },
+ {
+  "n": 363,
+  "relation": "consistent",
+  "note": "In April he said NVIDIA once had a very large share of the Chinese market and no longer does; under oath he put it at 95% four years ago and practically zero today. Same claim, with figures added."
+ },
+ {
+  "n": 364,
+  "relation": "unrelated",
+  "note": "Both are from the hearing but on different matters: why new export rules will not force a write-off like the earlier one, and his confidence that NVIDIA chips are not being diverted."
+ },
+ {
+  "n": 365,
+  "relation": "unrelated",
+  "note": "Both are from the hearing and both mention Singapore, but one is about Megaspeed's ownership as he recalls it and the other about why NVIDIA changed how it reports Singapore revenue. Different subjects."
+ },
+ {
+  "n": 366,
+  "relation": "unrelated",
+  "note": "The GTC statement is about AI progressing from generating to reasoning to doing work; the sworn statement is that AI capability depends on large-scale computing rather than a single chip. Different points, no conflict."
+ },
+ {
+  "n": 367,
+  "relation": "consistent",
+  "note": "In April he insisted NVIDIA is part of the United States and that the U.S. gets its newest platform; under oath he described NVIDIA as an American company determined to keep America in the lead. Same self-description."
+ },
+ {
+  "n": 368,
+  "relation": "unrelated",
+  "note": "Both are from the hearing but on different matters: his belief that NVIDIA did not sell restricted chips to customers it thought would divert them, and what became of his old phone and laptop."
+ },
+ {
+  "n": 369,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the sworn statement recounts why Megaspeed was put on the no-ship list. Different subjects."
+ },
+ {
+  "n": 370,
+  "relation": "consistent",
+  "note": "At GTC he said putting CUDA on GeForce consumed most of NVIDIA's profits at a time it could not afford it; to Patel he said NVIDIA spent 20 years on CUDA while losing money on it most of that time. Same account in slightly different words."
+ },
+ {
+  "n": 371,
+  "relation": "unrelated",
+  "note": "The GTC statement is about the cost of the CUDA investment; the sworn statement explains gaps in his recollection by NVIDIA's size. No common subject."
+ },
+ {
+  "n": 372,
+  "relation": "unrelated",
+  "note": "The Rogan statement is an anecdote about Morris Chang in the 1990s; the sworn statement is that he does not know whether anyone vetted Alice Huang. No common subject."
+ },
+ {
+  "n": 373,
+  "relation": "unrelated",
+  "note": "The GTC statement is about acquiring the Groq chip team; the sworn statement is about teams assigned to study reports of Blackwell chips in China. The word 'team' is the only link."
+ },
+ {
+  "n": 374,
+  "relation": "unrelated",
+  "note": "The Rogan statement is an anecdote about Morris Chang in the 1990s; the sworn statement is about his knowledge of SEC discussions. No common subject."
+ },
+ {
+  "n": 375,
+  "relation": "consistent",
+  "note": "On Rogan he said other countries do not need frontier AI as the U.S. does and will be well served by older AI; under oath he said it is advantageous for the U.S. that the world builds on American technology, so long as the U.S. has the best and the most. The two fit together."
+ },
+ {
+  "n": 376,
+  "relation": "consistent",
+  "note": "In April he described what the U.S. gains from selling chips to China; in his sworn opening statement he said America should always get the most advanced chips first and in greater number than any other country. He paired the same two points in the April interview, so they are parts of one position."
+ },
+ {
+  "n": 377,
+  "relation": "unrelated",
+  "note": "The April statement is about why NVIDIA invests in its ecosystem, including neoclouds; the sworn statement is about when NVIDIA learned of Megaspeed's affiliates. Different subjects."
+ },
+ {
+  "n": 378,
+  "relation": "unrelated",
+  "note": "The Lex statement describes NVIDIA's platform business model; the sworn statement is about NVIDIA's process for investigating affiliates of no-sell customers. Different subjects."
+ },
+ {
+  "n": 379,
+  "relation": "unrelated",
+  "note": "The April statement is that NVIDIA does not want to be a financier; the sworn statement recounts Alice Huang's interest in investing and banking after leaving Megaspeed. No common subject."
+ },
+ {
+  "n": 380,
+  "relation": "unrelated",
+  "note": "The Rogan statement is about his personal lack of ambition beyond keeping NVIDIA alive and thriving; the sworn statement is about board composition and succession planning. Different subjects."
+ }
+]

@@ -1,0 +1,217 @@
+{
+ "questioners": [
+  {
+   "name": "Dwarkesh Patel",
+   "role": "host",
+   "affiliation": null,
+   "n_exchanges": 71,
+   "start_pid": "dwarkesh-0000",
+   "end_pid": "dwarkesh-0184",
+   "overall_tone": "skeptical",
+   "tone_score": -0.66,
+   "challenge": 4.0,
+   "quality": 4.41,
+   "style": "forensic, technically detailed, self-declared devil's advocate; persistent short follow-ups, restates the crux, stays polite",
+   "focus": "First hour: whether NVIDIA's moat survives TPUs, custom ASICs and customers who can write their own software; supply bottlenecks; why NVIDIA invested late in the AI labs, is not a hyperscaler, and how it allocates scarce GPUs. Then about 37 minutes on whether selling AI chips to China hands an adversary cyber-offensive capability: how much compute China really has, whether Huawei can substitute, whether any lock-in is durable, and whether Huang will acknowledge a security cost.",
+   "what_they_got": "On business: the admission that not funding Anthropic early was 'my miss'; the claims that Anthropic accounts for all TPU and Trainium growth, that ASIC margins are about 65% against NVIDIA's roughly 70%, that neoclouds would not exist without NVIDIA, that allocation is first in, first out, and that there is no legal contract with TSMC. On China: concessions that a Chinese Mythos-class model built on NVIDIA hardware would be 'not good', that the American-tech-stack argument gives 'no guarantee either way', that NVIDIA's chips are better than Huawei's and that selling them would 'of course' send China compute ('So what?'). He did not get an acknowledgment that this is a cost, any figures behind the claims about Chinese capacity, or an answer on sustaining 70% margins. Smuggling and diversion were not raised.",
+   "huang_demeanor": "Relaxed, expansive and occasionally self-critical for the first 57 minutes. In the China section he interrupts, rejects premises, answers with counter-questions, and labels the opposing argument 'lunacy', 'childish', 'narrow-minded' and a 'loser premise', while still inviting Patel to continue ('You don't have to move on... I'm enjoying it') and closing warmly.",
+   "best_question": {
+    "q_pid": "dwarkesh-0164",
+    "why": "After twenty minutes of circling, Patel isolates one proposition, sets the benefits aside and asks for a yes or no: is giving China compute toward Mythos-level cyber capability a potential cost? Huang answers with a different cost and never says yes or no.",
+    "qid": "dwarkesh-q064"
+   }
+  }
+ ],
+ "overall": {
+  "temperature": "A single well-prepared interviewer, so the appearance has two temperatures rather than a range of questioners. For the first 57 minutes (28 exchanges on moat, supply chain, customers and allocation) Patel is neutral-to-skeptical (mean tone -0.32, challenge 3.5) and Huang is calm and mostly direct (19 of 28 answers direct). From the first China question to the end of that topic (43 exchanges, about 37 minutes) Patel's tone stays civil but his challenge rises (mean 4.35) and Huang turns combative or defensive in 37 of 43 answers, with only 9 direct answers; both men interrupt and finish each other's sentences. The final three exchanges on architecture return to a calm, friendly register. Patel is never hostile; the heat comes from Huang's responses. With only one questioner, 'friendliest' and 'most hostile' are left empty.",
+  "friendliest": [],
+  "most_hostile": [],
+  "best_questions": [
+   {
+    "q_pid": "dwarkesh-0164",
+    "questioner": "Dwarkesh Patel",
+    "question": "Leaving benefits aside, does he acknowledge that helping China reach Mythos-level cyber capability sooner is a potential cost of selling it chips?",
+    "why": "Strips the debate to a single yes-or-no proposition he cannot answer 'no' to without contradicting his own concessions.",
+    "qid": "dwarkesh-q064"
+   },
+   {
+    "q_pid": "dwarkesh-0160",
+    "questioner": "Dwarkesh Patel",
+    "question": "How can it be true both that NVIDIA would beat Huawei because its chips are far better and that China would do exactly the same without NVIDIA?",
+    "why": "Names the central contradiction in his case in one sentence, using his own two claims.",
+    "qid": "dwarkesh-q062"
+   },
+   {
+    "q_pid": "dwarkesh-0122",
+    "questioner": "Dwarkesh Patel",
+    "question": "How would Chinese models being built on the American tech stack prevent China from launching Mythos-level cyber attacks first?",
+    "why": "Tests whether the 'American tech stack' argument does any security work; draws the concession 'There's no guarantee either way.'",
+    "qid": "dwarkesh-q044"
+   },
+   {
+    "q_pid": "dwarkesh-0110",
+    "questioner": "Dwarkesh Patel",
+    "question": "If Chinese companies build the next Mythos first and find the vulnerabilities in American software, how is it good that they did so on NVIDIA hardware?",
+    "why": "Turns his own good-news framing into a concrete scenario and gets 'It's not good.'",
+    "qid": "dwarkesh-q038"
+   },
+   {
+    "q_pid": "dwarkesh-0146",
+    "questioner": "Dwarkesh Patel",
+    "question": "Isn't any marginal compute helpful to China, since more compute trains a better model?",
+    "why": "Corrects his restatement of the argument as an extreme and replaces it with a marginal claim that is hard to deny; he answers with a counter-demand.",
+    "qid": "dwarkesh-q055"
+   },
+   {
+    "q_pid": "dwarkesh-0139",
+    "questioner": "Dwarkesh Patel",
+    "question": "How does selling chips to China now help America win long term, when Tesla and iPhone sales there created no lock-in?",
+    "why": "Uses concrete precedents to challenge the lock-in premise on which his whole case rests.",
+    "qid": "dwarkesh-q052"
+   },
+   {
+    "q_pid": "dwarkesh-0099",
+    "questioner": "Dwarkesh Patel",
+    "question": "Isn't HBM2 nearly an order of magnitude behind the newest memory in bandwidth?",
+    "why": "Specific technical objection to the claim that China has enough memory; met with 'Huawei is a networking company.'",
+    "qid": "dwarkesh-q033"
+   },
+   {
+    "q_pid": "dwarkesh-0050",
+    "questioner": "Dwarkesh Patel",
+    "question": "If NVIDIA's price-performance claims are true, why are Anthropic and other big labs moving to other accelerators?",
+    "why": "Confronts the marketing claims with customer behaviour and produces the 'my miss' admission.",
+    "qid": "dwarkesh-q015"
+   },
+   {
+    "q_pid": "dwarkesh-0068",
+    "questioner": "Dwarkesh Patel",
+    "question": "How is saying NVIDIA is not propping up neoclouds compatible with saying those neoclouds would not exist without NVIDIA?",
+    "why": "Catches two statements made minutes apart that pull against each other.",
+    "qid": "dwarkesh-q022"
+   },
+   {
+    "q_pid": "dwarkesh-0150",
+    "questioner": "Dwarkesh Patel",
+    "question": "Doesn't the U.S. already impose export controls on the technology for making advanced DRAM and other chips?",
+    "why": "Answers his reductio ('you might as well say it to DRAMs') with the fact that such controls already exist.",
+    "qid": "dwarkesh-q057"
+   }
+  ],
+  "softest_questions": [
+   {
+    "q_pid": "dwarkesh-0078",
+    "questioner": "Dwarkesh Patel",
+    "question": "Is that same dependability why NVIDIA has a productive relationship with TSMC?",
+    "qid": "dwarkesh-q025"
+   },
+   {
+    "q_pid": "dwarkesh-0184",
+    "questioner": "Dwarkesh Patel",
+    "question": "If the deep learning revolution had never happened, what would NVIDIA be doing?",
+    "qid": "dwarkesh-q071"
+   },
+   {
+    "q_pid": "dwarkesh-0066",
+    "questioner": "Dwarkesh Patel",
+    "question": "Why does NVIDIA go out of its way not to pick winners among AI companies?",
+    "qid": "dwarkesh-q021"
+   },
+   {
+    "q_pid": "dwarkesh-0116",
+    "questioner": "Dwarkesh Patel",
+    "question": "Is his argument that China has abundant energy and just needs to fill it with chips?",
+    "qid": "dwarkesh-q041"
+   }
+  ],
+  "unanswered": [
+   {
+    "q_pid": "dwarkesh-0164",
+    "questioner": "Dwarkesh Patel",
+    "question": "Does he acknowledge that giving China compute toward Mythos-level cyber capability is a potential cost?",
+    "how_avoided": "Answers with the cost of not selling (conceding the second-largest market); never says yes or no.",
+    "qid": "dwarkesh-q064"
+   },
+   {
+    "q_pid": "dwarkesh-0137",
+    "questioner": "Dwarkesh Patel",
+    "question": "If the compute can run a model that finds zero-days in all American software, how is it not a weapon?",
+    "how_avoided": "Says the solution is dialogue with China and staying ahead; does not address whether it is a weapon.",
+    "qid": "dwarkesh-q051"
+   },
+   {
+    "q_pid": "dwarkesh-0152",
+    "questioner": "Dwarkesh Patel",
+    "question": "Do we want to minimize China's ability to reach zero-day-finding AI first?",
+    "how_avoided": "Replies only 'We want the United States to be ahead.'",
+    "qid": "dwarkesh-q058"
+   },
+   {
+    "q_pid": "dwarkesh-0154",
+    "questioner": "Dwarkesh Patel",
+    "question": "How does the U.S. stay ahead if the chips are already in China training such a model?",
+    "how_avoided": "Says the U.S. has tons of compute and researchers and is racing as fast as it can.",
+    "qid": "dwarkesh-q059"
+   },
+   {
+    "q_pid": "dwarkesh-0099",
+    "questioner": "Dwarkesh Patel",
+    "question": "Isn't HBM2 nearly an order of magnitude behind in memory bandwidth?",
+    "how_avoided": "Replies 'Huawei is a networking company', twice, with no figures.",
+    "qid": "dwarkesh-q033"
+   },
+   {
+    "q_pid": "dwarkesh-0118",
+    "questioner": "Dwarkesh Patel",
+    "question": "Don't the next few critical years matter even if China eventually catches up?",
+    "how_avoided": "Answers with a counter-question, then converts the premise into an argument for the American tech stack.",
+    "qid": "dwarkesh-q042"
+   },
+   {
+    "q_pid": "dwarkesh-0088",
+    "questioner": "Dwarkesh Patel",
+    "question": "Chinese AI leaders say they are bottlenecked on compute; isn't it better that U.S. labs get there first?",
+    "how_avoided": "Recasts the argument as requiring China to have no compute at all; the cited statements by Chinese founders are not addressed here or when raised again.",
+    "qid": "dwarkesh-q028"
+   },
+   {
+    "q_pid": "dwarkesh-0040",
+    "questioner": "Dwarkesh Patel",
+    "question": "Can NVIDIA sustain 70%-plus margins if customers can build around CUDA?",
+    "how_avoided": "Answers on performance per TCO and benchmark challenges; margins are not addressed until Patel raises them again.",
+    "qid": "dwarkesh-q012"
+   },
+   {
+    "q_pid": "dwarkesh-0046",
+    "questioner": "Dwarkesh Patel",
+    "question": "Isn't the compute really consumed by a few big labs that can make other accelerators work?",
+    "how_avoided": "Declares the premise wrong and asks to come back and correct it; the correction is never given.",
+    "qid": "dwarkesh-q014"
+   },
+   {
+    "q_pid": "dwarkesh-0026",
+    "questioner": "Dwarkesh Patel",
+    "question": "What does it mean for NVIDIA that Claude and Gemini were trained on TPUs?",
+    "how_avoided": "Describes NVIDIA's broader market reach without addressing frontier-model training on TPUs.",
+    "qid": "dwarkesh-q008"
+   },
+   {
+    "q_pid": "dwarkesh-0011",
+    "questioner": "Dwarkesh Patel",
+    "question": "How does NVIDIA keep doubling when it already takes most of a leading-edge node?",
+    "how_avoided": "Describes demand exceeding supply and bottlenecks being 'swarmed'; gives no mechanism for doubling leading-edge wafer supply.",
+    "qid": "dwarkesh-q003"
+   }
+  ],
+  "patterns": [
+   "Responsiveness splits by topic: outside China 19 of 28 answers are direct; in the China section 9 of 43 are direct, 22 partial and 12 deflections.",
+   "He is most direct and most self-critical on commercial history (the missed Anthropic investment, allocation, pricing, TSMC) and least direct when asked to weigh a security cost against a sale.",
+   "No 'I don't recall' or deferral to staff anywhere; avoidance takes the form of rejecting the premise, answering a neighbouring question, or replying with a counter-question or a demand that Patel 'acknowledge' something.",
+   "Specific technical challenges on Chinese capacity (SMIC volume, HBM2 bandwidth, the 910C against the H200, EUV for memory) draw short assertions without numbers, apart from 'millions' of Huawei chips and 'twice as many'.",
+   "His concessions come only in reply to concrete hypotheticals or 'how' questions (dwarkesh-0110, 0122, 0162), are a sentence long, and are followed at once by a pivot to the commercial or 'tech stack' argument.",
+   "He repeatedly describes Patel's position as more extreme than Patel states it ('no compute', 'lose everything', 'all or nothing'), and Patel repeatedly corrects the restatement.",
+   "Topics that never come up: chip smuggling or diversion, tracking or know-your-customer measures, specific licences or chip models approved for China, the Trump administration, and Huang's personal conduct.",
+   "Several of Huang's short interjections are in paragraphs labelled Dwarkesh Patel, and two of Patel's questions are in paragraphs labelled Jensen Huang, because of rapid cross-talk."
+  ]
+ }
+}

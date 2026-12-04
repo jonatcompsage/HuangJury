@@ -1,0 +1,13 @@
+{
+ "statements": {
+  "extracted": 90,
+  "verified": 90,
+  "dropped": []
+ },
+ "qa": {
+  "extracted": 0,
+  "q_verified": 0,
+  "a_verified": 0,
+  "issues": []
+ }
+}

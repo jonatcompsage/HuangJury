@@ -1,0 +1,73 @@
+{
+ "method": "Jensen voice detector (seed: sworn opening statement) + logistic regression + Viterbi; others named from registry / speakers.manual.json",
+ "detector": {
+  "voices_found": 6,
+  "voice_clusters": [
+   {
+    "seconds": 1101,
+    "jensen_vote": 0.0,
+    "cohort_z": -0.02,
+    "decision": "other"
+   },
+   {
+    "seconds": 829,
+    "jensen_vote": 0.32,
+    "cohort_z": 1.43,
+    "decision": "undecided"
+   },
+   {
+    "seconds": 762,
+    "jensen_vote": 0.8,
+    "cohort_z": 2.18,
+    "decision": "jensen"
+   },
+   {
+    "seconds": 656,
+    "jensen_vote": 0.95,
+    "cohort_z": 2.58,
+    "decision": "jensen"
+   },
+   {
+    "seconds": 653,
+    "jensen_vote": 0.49,
+    "cohort_z": 1.73,
+    "decision": "undecided"
+   },
+   {
+    "seconds": 575,
+    "jensen_vote": 0.84,
+    "cohort_z": 2.16,
+    "decision": "jensen"
+   }
+  ],
+  "train_units": {
+   "jensen": 349,
+   "other": 207,
+   "undecided": 252,
+   "from_content_hints": 0
+  }
+ },
+ "manual_review": {
+  "blocks": 7,
+  "overrides": 41,
+  "voice_label_flipped_by_review": 38,
+  "units_split": 9
+ },
+ "speakers": {
+  "Jensen Huang": {
+   "seconds": 4046.5,
+   "share": 0.754,
+   "units": 1038
+  },
+  "Dwarkesh Patel": {
+   "seconds": 1305.1,
+   "share": 0.243,
+   "units": 361
+  },
+  "Other voice": {
+   "seconds": 17.2,
+   "share": 0.003,
+   "units": 3
+  }
+ }
+}

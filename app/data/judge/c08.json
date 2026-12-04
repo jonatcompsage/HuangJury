@@ -1,0 +1,504 @@
+{
+ "claim": "NVIDIA has always complied with U.S. export controls.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s096",
+   "senate-s035",
+   "senate-s007",
+   "senate-s138",
+   "senate-s037",
+   "senate-s057",
+   "dwarkesh-s098",
+   "dwarkesh-s130",
+   "dwarkesh-s099",
+   "senate-s011",
+   "senate-s190",
+   "senate-s132",
+   "senate-s009",
+   "senate-s044",
+   "senate-s002",
+   "senate-s095",
+   "senate-s137",
+   "senate-s182",
+   "jre-s128",
+   "lex-s083",
+   "senate-s192",
+   "senate-s087",
+   "dwarkesh-s097",
+   "senate-s179",
+   "senate-s058",
+   "senate-s114",
+   "dwarkesh-s110",
+   "senate-s133",
+   "dwarkesh-s119"
+  ],
+  "qa": [
+   "senate-q052",
+   "senate-q189",
+   "dwarkesh-q025",
+   "dwarkesh-q067",
+   "dwarkesh-q049",
+   "senate-q251",
+   "senate-q264",
+   "senate-q015"
+  ],
+  "signals": {
+   "senate-s096": {
+    "dense": 0.683,
+    "bm25": 22.08,
+    "rank_dense": 2,
+    "rank_bm25": 1,
+    "nli_contra": 0.0,
+    "nli_entail": 0.998
+   },
+   "senate-s035": {
+    "dense": 0.691,
+    "bm25": 11.83,
+    "rank_dense": 1,
+    "rank_bm25": 6,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s007": {
+    "dense": 0.653,
+    "bm25": 7.19,
+    "rank_dense": 3,
+    "rank_bm25": 18,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s138": {
+    "dense": 0.623,
+    "bm25": 14.99,
+    "rank_dense": 7,
+    "rank_bm25": 2,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s037": {
+    "dense": 0.632,
+    "bm25": 9.45,
+    "rank_dense": 6,
+    "rank_bm25": 11,
+    "nli_contra": 0.022,
+    "nli_entail": 0.0
+   },
+   "senate-s057": {
+    "dense": 0.589,
+    "bm25": 11.79,
+    "rank_dense": 17,
+    "rank_bm25": 7,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s098": {
+    "dense": 0.653,
+    "bm25": 5.01,
+    "rank_dense": 4,
+    "rank_bm25": 49,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "dwarkesh-s130": {
+    "dense": 0.617,
+    "bm25": 6.49,
+    "rank_dense": 10,
+    "rank_bm25": 24,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s099": {
+    "dense": 0.606,
+    "bm25": 6.35,
+    "rank_dense": 13,
+    "rank_bm25": 27,
+    "nli_contra": 0.996,
+    "nli_entail": 0.0
+   },
+   "senate-s011": {
+    "dense": 0.622,
+    "bm25": 3.66,
+    "rank_dense": 8,
+    "rank_bm25": 107,
+    "nli_contra": 0.011,
+    "nli_entail": 0.001
+   },
+   "senate-s190": {
+    "dense": 0.588,
+    "bm25": 7.94,
+    "rank_dense": 20,
+    "rank_bm25": 14,
+    "nli_contra": 0.004,
+    "nli_entail": 0.001
+   },
+   "senate-s132": {
+    "dense": 0.589,
+    "bm25": 7.03,
+    "rank_dense": 18,
+    "rank_bm25": 20,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s009": {
+    "dense": 0.583,
+    "bm25": 9.83,
+    "rank_dense": 22,
+    "rank_bm25": 8,
+    "nli_contra": 0.019,
+    "nli_entail": 0.0
+   },
+   "senate-s044": {
+    "dense": 0.608,
+    "bm25": 4.88,
+    "rank_dense": 12,
+    "rank_bm25": 53,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "senate-s002": {
+    "dense": 0.644,
+    "bm25": 1.09,
+    "rank_dense": 5,
+    "rank_bm25": 427,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s095": {
+    "dense": 0.612,
+    "bm25": 3.03,
+    "rank_dense": 11,
+    "rank_bm25": 150,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s137": {
+    "dense": 0.58,
+    "bm25": 5.12,
+    "rank_dense": 23,
+    "rank_bm25": 43,
+    "nli_contra": 0.999,
+    "nli_entail": 0.0
+   },
+   "senate-s182": {
+    "dense": 0.603,
+    "bm25": 2.72,
+    "rank_dense": 14,
+    "rank_bm25": 180,
+    "nli_contra": 0.961,
+    "nli_entail": 0.0
+   },
+   "jre-s128": {
+    "dense": 0.617,
+    "bm25": 1.24,
+    "rank_dense": 9,
+    "rank_bm25": 401,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "lex-s083": {
+    "dense": 0.592,
+    "bm25": 2.02,
+    "rank_dense": 15,
+    "rank_bm25": 246,
+    "nli_contra": 0.0,
+    "nli_entail": 0.0
+   },
+   "senate-s192": {
+    "dense": 0.587,
+    "bm25": 2.72,
+    "rank_dense": 21,
+    "rank_bm25": 179,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s087": {
+    "dense": 0.571,
+    "bm25": 4.69,
+    "rank_dense": 32,
+    "rank_bm25": 57,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s097": {
+    "dense": 0.579,
+    "bm25": 4.4,
+    "rank_dense": 25,
+    "rank_bm25": 69,
+    "nli_contra": 0.0,
+    "nli_entail": 0.001
+   },
+   "senate-s179": {
+    "dense": 0.559,
+    "bm25": 5.93,
+    "rank_dense": 41,
+    "rank_bm25": 29,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s058": {
+    "dense": 0.544,
+    "bm25": 14.81,
+    "rank_dense": 57,
+    "rank_bm25": 3,
+    "nli_contra": 0.007,
+    "nli_entail": 0.002
+   },
+   "senate-s114": {
+    "dense": 0.563,
+    "bm25": 5.51,
+    "rank_dense": 37,
+    "rank_bm25": 36,
+    "nli_contra": 0.012,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s110": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.001
+   },
+   "senate-s133": {
+    "expanded": true,
+    "nli_contra": 0.993,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s119": {
+    "expanded": true,
+    "nli_contra": 0.046,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "At every point in time, NVIDIA has acted in compliance with all applicable U.S. export-control rules on its chips and technology.",
+   "negation": "At some point in time, NVIDIA did not comply with an applicable U.S. export-control rule on its chips or technology.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "NVIDIA complied with U.S. export-control rules on its chips and technology.",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "That compliance held at all times, with no exception ('always').",
+     "kind": "timing"
+    },
+    {
+     "id": "E3",
+     "element": "Compliance held under each successive export policy, including the earlier policy that allowed remote access and the current rules.",
+     "kind": "fact"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "'always': universal over all past time",
+    "numeric": "none",
+    "modal": "none; flat factual assertion"
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "asserted",
+    "note": "Under oath, Huang says NVIDIA complied fully with U.S. export-control rules, says it complies fully and requires its computer-maker customers to comply, and answers 'No, sir' when asked whether NVIDIA violated those laws; these are assertions in Huang's own interest, not admissions.",
+    "evidence": [
+     "senate-s096",
+     "senate-s035",
+     "senate-s057",
+     "senate-q052"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "conflicting",
+    "note": "Huang asserts compliance 'fully at all times', but a reviewed conflict records that the same absolute compliance sentence was dropped from the Senate opening statement and replaced with a hedged belief about not selling to customers NVIDIA believed were diverting, and Huang's explanation was that Huang wanted to 'add more content'.",
+    "evidence": [
+     "senate-s096",
+     "senate-s058",
+     "senate-s011"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "asserted",
+    "note": "Huang says the previous policy allowing remote access 'had wisdom in it' and that NVIDIA 'complied with it fully', and commits to comply fully with whatever policy is set.",
+    "evidence": [
+     "senate-s138",
+     "senate-s137",
+     "senate-s007",
+     "senate-s095"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2026-04-15",
+    "what": "In an unsworn interview, Huang argues for 'more balanced' export regulation and says export controls have backfired; Huang does not address NVIDIA's own compliance.",
+    "evidence": [
+     "dwarkesh-s099",
+     "dwarkesh-q067"
+    ]
+   },
+   {
+    "when": "2026-12-03 (opening statement, sworn)",
+    "what": "Huang states a belief that NVIDIA has not sold restricted chips to any customer it believed was diverting to China, and describes a new Chief Compliance Officer and a board export-control oversight committee.",
+    "evidence": [
+     "senate-s011",
+     "senate-s009"
+    ]
+   },
+   {
+    "when": "2026-12-03 (questioning by Sen. Warner, sworn)",
+    "what": "Asked why the House-testimony sentence on complying with all export controls was dropped, Huang says Huang wanted to add content, and denies that NVIDIA violated export laws.",
+    "evidence": [
+     "senate-s058",
+     "senate-s057",
+     "senate-q052"
+    ]
+   },
+   {
+    "when": "2026-12-03 (questioning by Sen. Cortez Masto, sworn)",
+    "what": "Huang asserts NVIDIA complied with U.S. export-control rules 'fully at all times'.",
+    "evidence": [
+     "senate-s096"
+    ]
+   },
+   {
+    "when": "2026-12-03 (questioning by Sen. McCormick, sworn)",
+    "what": "Huang says NVIDIA has no system that enables it to know end users in Singapore and Malaysia cloud capacity.",
+    "evidence": [
+     "senate-q264"
+    ]
+   }
+  ],
+  "verdict": "conflicted",
+  "confidence": "medium",
+  "ruling": "Huang asserts under oath that NVIDIA complied with U.S. export controls fully at all times, but a reviewed conflict in the same sworn testimony shows the absolute compliance statement was dropped from the opening statement in favour of a hedged belief, so Huang's record does not consistently stand behind the 'always' claim.",
+  "reasoning": "In sworn Senate testimony on 2026-12-03, Huang says NVIDIA complied 'fully at all times' (senate-s096), complied fully with the previous remote-access policy (senate-s138), and answers 'No, sir' to whether NVIDIA violated export laws (senate-s057). These are denials of wrongdoing that serve Huang's interest, and they show what Huang says rather than establishing the underlying fact. In the same sworn hearing, Huang's opening statement offers only a belief that NVIDIA did not sell to customers it believed were diverting (senate-s011), and the reviewed conflict between senate-s096 and senate-s058 records that the House sentence on complying with all export controls was removed, with an explanation that does not account for a deletion. Huang also testifies that NVIDIA has no system to know end users (senate-q264), and a reviewed contradiction notes Huang's own account of Megaspeed being placed on a no-ship list (senate-s087). None of these statements admits noncompliance, but they bear directly on whether Huang's record supports an unqualified 'always', which is why the verdict is conflicted rather than sustained.",
+  "supports": [
+   {
+    "point": "Under oath, Huang says NVIDIA complied with U.S. export-control rules 'fully at all times'.",
+    "evidence": [
+     "senate-s096"
+    ]
+   },
+   {
+    "point": "Under oath, Huang says NVIDIA complies fully with export controls and requires its computer-maker customers to do the same.",
+    "evidence": [
+     "senate-s035"
+    ]
+   },
+   {
+    "point": "Under oath, Huang denies that NVIDIA violated U.S. export-control laws.",
+    "evidence": [
+     "senate-s057",
+     "senate-q052"
+    ]
+   },
+   {
+    "point": "Under oath, Huang says NVIDIA complied fully with the previous policy that allowed remote access.",
+    "evidence": [
+     "senate-s138",
+     "senate-s137"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "The sworn opening statement replaces a flat compliance claim with a hedged belief limited to customers NVIDIA 'believed' were diverting.",
+    "evidence": [
+     "senate-s011"
+    ]
+   },
+   {
+    "point": "A reviewed conflict records that the House sentence saying NVIDIA complied with all export controls was dropped, and Huang's explanation was that Huang wanted to 'add more content'.",
+    "evidence": [
+     "senate-s058",
+     "senate-s096"
+    ]
+   },
+   {
+    "point": "Huang testifies that NVIDIA has no system that enables it to know end users.",
+    "evidence": [
+     "senate-q264"
+    ]
+   },
+   {
+    "point": "Huang says the government's national-security goal and a chip company's goal of complying with export law are 'related but not fully overlapping', and that Huang learned this over a couple of years.",
+    "evidence": [
+     "senate-s037"
+    ]
+   },
+   {
+    "point": "Reviewed conflicts note Huang's own account that Megaspeed was put on a no-ship list and that Huang knew of diversion suspicions, which sits against Huang's statement that no red flags were ever raised.",
+    "evidence": [
+     "senate-s087",
+     "senate-q189"
+    ]
+   },
+   {
+    "point": "A reviewed conflict notes Huang told the chairman computers containing NVIDIA chips are being smuggled, while also expressing confidence NVIDIA chips are not being diverted.",
+    "evidence": [
+     "senate-s192"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements cannot settle whether NVIDIA in fact complied at every point; Huang's assertions of compliance are self-serving denials, and the record contains no admission either way. The House opening statement itself is not in the evidence, and the timing of the Megaspeed no-ship decision and the Commerce investigation is described only in reviewers' conflict notes. Commerce Department/BIS enforcement findings, export licence records, NVIDIA's internal compliance and no-ship records, and the outcome of any investigation into Megaspeed or diverted chips would be needed to settle the claim."
+ },
+ "panel": {
+  "verdict": "conflicted",
+  "confidence": "medium",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang asserts under oath that NVIDIA complied with U.S. export controls fully at all times, but a reviewed conflict in the same sworn testimony shows the absolute compliance statement was dropped from the opening statement in favour of a hedged belief, so Huang's record does not consistently stand behind the 'always' claim."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "conflicted",
+    "confidence": "medium",
+    "ruling": "Huang asserted full compliance at all times under oath, but the same sworn testimony shows Huang's formal account narrowed from compliance with all export control laws to a belief-based statement, and a reviewed conflict bears directly on that change. Huang's own words do not settle the claim consistently.",
+    "major_premise": "To sustain the claim, Huang's statements would need to affirm consistently that NVIDIA complied with U.S. export controls at all times. Statements admitting a violation, or a record in which Huang's own account of compliance shifts or narrows, would contradict the claim or leave it conflicted.",
+    "minor_premise": "Under oath, Huang said NVIDIA \"complied with the U.S. export control rules associated with NVIDIA chips or technology fully at all times\" (senate-s096). Huang said NVIDIA complied fully with the previous policy (senate-s138) and complies fully now (senate-s035). Asked whether NVIDIA violated those laws, Huang answered \"No, sir.\" (senate-s057, senate-q052). However, Huang's Senate opening statement replaced the House sentence asserting compliance with all U.S. export control laws with a narrower, hedged belief that NVIDIA did not sell restricted chips to customers \"it believed was diverting or would divert\" (senate-s011). Huang's explanation for the deletion was a wish to \"add more content\" (senate-s058). A reviewed conflict marks senate-s096 as in tension with senate-s058 on this exact point. Huang also said NVIDIA has no system that enables it to know end users (senate-q264). Huang described a newly created Chief Compliance Officer role and a new board export-control committee (senate-s009). A further reviewed contradiction concerns whether red flags were raised about Megaspeed (senate-s087)."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's sworn testimony denies the negation outright: Huang says NVIDIA complied 'fully at all times' (senate-s096, senate-s035, senate-s138) and answers 'No, sir' when asked to acknowledge violations (senate-s057, senate-q052), and no statement of Huang's admits non-compliance. A reviewed tension over why the House line on compliance was dropped (senate-s058), together with the admission that NVIDIA has no system for knowing end users (senate-q264), raises questions, but Huang's own words cannot settle whether a violation occurred."
+   }
+  ],
+  "agreement": "2 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "conflicted",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "NVIDIA has not always complied with U.S. export controls; at some point it failed to comply with them.",
+   "verdict_on_negation": "not_established",
+   "implies": "not_established",
+   "ruling": "Huang's sworn testimony denies the negation outright: Huang says NVIDIA complied 'fully at all times' (senate-s096, senate-s035, senate-s138) and answers 'No, sir' when asked to acknowledge violations (senate-s057, senate-q052), and no statement of Huang's admits non-compliance. A reviewed tension over why the House line on compliance was dropped (senate-s058), together with the admission that NVIDIA has no system for knowing end users (senate-q264), raises questions, but Huang's own words cannot settle whether a violation occurred.",
+   "consistent": false
+  },
+  "quotes": {
+   "quoted": 5,
+   "found": 5,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 40775,
+  "output_tokens": 5548
+ },
+ "id": "c08",
+ "theme": "National security and export controls",
+ "title": "Has NVIDIA always complied with export controls?",
+ "ran": "2026-12-04 00:22"
+}

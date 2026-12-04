@@ -1,0 +1,527 @@
+{
+ "claim": "Huang’s relationship with Alice Huang harmed U.S. national security and U.S. interests.",
+ "mode": "bench",
+ "evidence": {
+  "statements": [
+   "senate-s094",
+   "senate-s015",
+   "senate-s074",
+   "senate-s143",
+   "senate-s142",
+   "senate-s183",
+   "senate-s042",
+   "senate-s089",
+   "senate-s198",
+   "senate-s097",
+   "dwarkesh-s117",
+   "senate-s140",
+   "senate-s041",
+   "lex-s084",
+   "senate-s146",
+   "senate-s003",
+   "dwarkesh-s134",
+   "senate-s040",
+   "senate-s144",
+   "senate-s185",
+   "senate-s199",
+   "senate-s180",
+   "dwarkesh-s126",
+   "dwarkesh-s067",
+   "dwarkesh-s121",
+   "senate-s006",
+   "senate-s100",
+   "senate-s046",
+   "senate-s008"
+  ],
+  "qa": [
+   "senate-q110",
+   "senate-q156",
+   "senate-q179",
+   "senate-q176",
+   "senate-q034",
+   "senate-q078",
+   "senate-q191",
+   "senate-q175"
+  ],
+  "signals": {
+   "senate-s094": {
+    "dense": 0.646,
+    "bm25": 20.67,
+    "rank_dense": 3,
+    "rank_bm25": 4,
+    "nli_contra": 0.545,
+    "nli_entail": 0.0
+   },
+   "senate-s015": {
+    "dense": 0.62,
+    "bm25": 17.71,
+    "rank_dense": 4,
+    "rank_bm25": 6,
+    "nli_contra": 0.077,
+    "nli_entail": 0.0
+   },
+   "senate-s074": {
+    "dense": 0.65,
+    "bm25": 10.79,
+    "rank_dense": 2,
+    "rank_bm25": 25,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s143": {
+    "dense": 0.612,
+    "bm25": 13.64,
+    "rank_dense": 6,
+    "rank_bm25": 12,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s142": {
+    "dense": 0.606,
+    "bm25": 12.73,
+    "rank_dense": 8,
+    "rank_bm25": 14,
+    "nli_contra": 0.004,
+    "nli_entail": 0.0
+   },
+   "senate-s183": {
+    "dense": 0.673,
+    "bm25": 5.12,
+    "rank_dense": 1,
+    "rank_bm25": 75,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s042": {
+    "dense": 0.611,
+    "bm25": 6.5,
+    "rank_dense": 7,
+    "rank_bm25": 55,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s089": {
+    "dense": 0.614,
+    "bm25": 4.04,
+    "rank_dense": 5,
+    "rank_bm25": 104,
+    "nli_contra": 0.019,
+    "nli_entail": 0.0
+   },
+   "senate-s198": {
+    "dense": 0.588,
+    "bm25": 11.41,
+    "rank_dense": 15,
+    "rank_bm25": 16,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s097": {
+    "dense": 0.577,
+    "bm25": 16.75,
+    "rank_dense": 20,
+    "rank_bm25": 9,
+    "nli_contra": 0.101,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s117": {
+    "dense": 0.595,
+    "bm25": 8.92,
+    "rank_dense": 12,
+    "rank_bm25": 39,
+    "nli_contra": 0.014,
+    "nli_entail": 0.002
+   },
+   "senate-s140": {
+    "dense": 0.596,
+    "bm25": 6.11,
+    "rank_dense": 11,
+    "rank_bm25": 58,
+    "nli_contra": 0.007,
+    "nli_entail": 0.0
+   },
+   "senate-s041": {
+    "dense": 0.602,
+    "bm25": 3.8,
+    "rank_dense": 9,
+    "rank_bm25": 121,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "lex-s084": {
+    "dense": 0.564,
+    "bm25": 23.7,
+    "rank_dense": 24,
+    "rank_bm25": 2,
+    "nli_contra": 0.998,
+    "nli_entail": 0.0
+   },
+   "senate-s146": {
+    "dense": 0.587,
+    "bm25": 6.95,
+    "rank_dense": 16,
+    "rank_bm25": 54,
+    "nli_contra": 0.003,
+    "nli_entail": 0.0
+   },
+   "senate-s003": {
+    "dense": 0.553,
+    "bm25": 21.05,
+    "rank_dense": 29,
+    "rank_bm25": 3,
+    "nli_contra": 0.986,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s134": {
+    "dense": 0.581,
+    "bm25": 8.88,
+    "rank_dense": 18,
+    "rank_bm25": 40,
+    "nli_contra": 0.004,
+    "nli_entail": 0.002
+   },
+   "senate-s040": {
+    "dense": 0.586,
+    "bm25": 4.9,
+    "rank_dense": 17,
+    "rank_bm25": 82,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s144": {
+    "dense": 0.576,
+    "bm25": 5.28,
+    "rank_dense": 21,
+    "rank_bm25": 73,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s185": {
+    "dense": 0.542,
+    "bm25": 16.05,
+    "rank_dense": 36,
+    "rank_bm25": 10,
+    "nli_contra": 0.003,
+    "nli_entail": 0.0
+   },
+   "senate-s199": {
+    "dense": 0.548,
+    "bm25": 10.32,
+    "rank_dense": 31,
+    "rank_bm25": 28,
+    "nli_contra": 0.002,
+    "nli_entail": 0.0
+   },
+   "senate-s180": {
+    "dense": 0.55,
+    "bm25": 10.04,
+    "rank_dense": 30,
+    "rank_bm25": 32,
+    "nli_contra": 0.06,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s126": {
+    "dense": 0.601,
+    "bm25": 2.18,
+    "rank_dense": 10,
+    "rank_bm25": 376,
+    "nli_contra": 0.004,
+    "nli_entail": 0.002
+   },
+   "dwarkesh-s067": {
+    "dense": 0.559,
+    "bm25": 8.11,
+    "rank_dense": 26,
+    "rank_bm25": 44,
+    "nli_contra": 0.327,
+    "nli_entail": 0.0
+   },
+   "dwarkesh-s121": {
+    "dense": 0.559,
+    "bm25": 7.26,
+    "rank_dense": 25,
+    "rank_bm25": 53,
+    "nli_contra": 0.018,
+    "nli_entail": 0.0
+   },
+   "senate-s006": {
+    "dense": 0.548,
+    "bm25": 8.03,
+    "rank_dense": 33,
+    "rank_bm25": 45,
+    "nli_contra": 0.996,
+    "nli_entail": 0.0
+   },
+   "senate-s100": {
+    "expanded": true,
+    "nli_contra": 0.001,
+    "nli_entail": 0.0
+   },
+   "senate-s046": {
+    "expanded": true,
+    "nli_contra": 0.04,
+    "nli_entail": 0.0
+   },
+   "senate-s008": {
+    "expanded": true,
+    "nli_contra": 0.03,
+    "nli_entail": 0.0
+   }
+  }
+ },
+ "ruling": {
+  "claim_analysis": {
+   "restated": "Huang's relationship with Alice Huang caused harm to U.S. national security and to U.S. interests.",
+   "negation": "Huang's relationship with Alice Huang did not cause harm to U.S. national security or to U.S. interests.",
+   "elements": [
+    {
+     "id": "E1",
+     "element": "Huang had a relationship with Alice Huang.",
+     "kind": "fact"
+    },
+    {
+     "id": "E2",
+     "element": "That relationship harmed U.S. national security.",
+     "kind": "fact"
+    },
+    {
+     "id": "E3",
+     "element": "That relationship harmed U.S. interests more broadly.",
+     "kind": "fact"
+    }
+   ],
+   "qualifiers": {
+    "negation": false,
+    "temporal": "Past tense ('harmed'); no specific period stated, but the relationship is dated by Huang to late 2024 through late 2025 or early 2026.",
+    "numeric": "none",
+    "modal": "none; the claim asserts actual harm as a fact, not a risk or intent."
+   }
+  },
+  "findings": [
+   {
+    "element": "E1",
+    "status": "admitted",
+    "note": "Under oath, Huang admits a sexual relationship with Alice Huang beginning in late 2024 and ending around late 2025 or early 2026, after meeting her at the end of 2023.",
+    "evidence": [
+     "senate-s074",
+     "senate-q078",
+     "senate-q176"
+    ]
+   },
+   {
+    "element": "E2",
+    "status": "not_addressed",
+    "note": "Huang never says whether the relationship harmed national security; Huang's sworn statements address only Huang's own beliefs (not believing Alice Huang was a spy, no red flag) and when Huang learned of allegations, which do not settle whether harm occurred.",
+    "evidence": [
+     "senate-s015",
+     "senate-s089",
+     "senate-s041",
+     "senate-s146"
+    ]
+   },
+   {
+    "element": "E3",
+    "status": "not_addressed",
+    "note": "No statement by Huang speaks to whether the relationship damaged U.S. interests; Huang's general statements on national security and export policy do not mention the relationship.",
+    "evidence": [
+     "senate-s003",
+     "dwarkesh-s117",
+     "lex-s084"
+    ]
+   }
+  ],
+  "timeline": [
+   {
+    "when": "End of 2023",
+    "what": "Huang meets Alice Huang at an NVIDIA-hosted dinner in Southeast Asia for new cloud customers.",
+    "evidence": [
+     "senate-q176"
+    ]
+   },
+   {
+    "when": "Sometime in 2024",
+    "what": "Huang says Huang became aware of the Commerce Department investigation into Megaspeed, without recalling exactly when.",
+    "evidence": [
+     "senate-s046"
+    ]
+   },
+   {
+    "when": "Late 2024",
+    "what": "Sexual relationship between Huang and Alice Huang begins, by Huang's account.",
+    "evidence": [
+     "senate-s074"
+    ]
+   },
+   {
+    "when": "28 May 2025",
+    "what": "Earnings call at which Huang argued against export controls; Huang testifies no one had suggested Alice Huang might be linked to Chinese intelligence (later 'Not that I recall').",
+    "evidence": [
+     "senate-s140",
+     "senate-q175",
+     "senate-s142"
+    ]
+   },
+   {
+    "when": "Late 2025 or early 2026",
+    "what": "Relationship ends, by Huang's account.",
+    "evidence": [
+     "senate-s074"
+    ]
+   },
+   {
+    "when": "After the relationship ended",
+    "what": "Alice Huang approaches Huang's team about a meeting; Huang says Huang told general counsel Tim Teeter.",
+    "evidence": [
+     "senate-s198",
+     "senate-s199"
+    ]
+   },
+   {
+    "when": "Recent, before 3 Dec 2026",
+    "what": "Huang says Huang first learned of Alice Huang's possible Chinese military links from New York Times reporting; legal advice about non-disclosure came after that article.",
+    "evidence": [
+     "senate-s146",
+     "senate-q179",
+     "senate-s143"
+    ]
+   },
+   {
+    "when": "3 Dec 2026",
+    "what": "Sworn Senate testimony: Huang says Huang did not believe Alice Huang was a spy and did not report the relationship under the security clearance.",
+    "evidence": [
+     "senate-s015",
+     "senate-s089",
+     "senate-s100",
+     "senate-q110"
+    ]
+   }
+  ],
+  "verdict": "not_established",
+  "confidence": "high",
+  "ruling": "Huang's own words establish the relationship but do not reach whether it harmed U.S. national security or U.S. interests. Huang neither admits nor directly denies harm, so the claim cannot be settled from this record.",
+  "reasoning": "In sworn testimony on 3 Dec 2026, Huang admitted a relationship with Alice Huang from late 2024 to around late 2025 or early 2026 (senate-s074). The claim, however, turns on a fact about the world, that the relationship caused harm, and no statement by Huang addresses that. Huang's sworn denials concern Huang's own state of mind, that Huang did not believe Alice Huang was a spy and saw no red flag (senate-s015, senate-s089), and these are evidence of what Huang says, not proof that no harm occurred. Reviewed conflicts exist around the circumstances (awareness of the Megaspeed investigation in 2024 versus no red flag, senate-s046/senate-s089; the timing of legal advice on non-disclosure, senate-s100/senate-s143; and a shift from 'No, sir' to 'Not that I recall', senate-s140/senate-s142), but none of them speaks to whether harm resulted. The record therefore neither sustains nor contradicts the claim.",
+  "supports": [
+   {
+    "point": "Huang admits, under oath, the relationship with Alice Huang that the claim concerns.",
+    "evidence": [
+     "senate-s074",
+     "senate-q078"
+    ]
+   },
+   {
+    "point": "Huang held a U.S. security clearance and did not report the relationship to the federal government, and the legal advice cited came only after the New York Times article.",
+    "evidence": [
+     "senate-s097",
+     "senate-s100",
+     "senate-q110",
+     "senate-s143"
+    ]
+   },
+   {
+    "point": "Huang dates awareness of the Commerce investigation into Megaspeed, Alice Huang's company, to sometime in 2024, overlapping the start of the relationship.",
+    "evidence": [
+     "senate-s046"
+    ]
+   },
+   {
+    "point": "Huang says Alice Huang told Huang's team that NVIDIA's position in China 'really needed to be enhanced'.",
+    "evidence": [
+     "senate-s199"
+    ]
+   },
+   {
+    "point": "Huang states under oath that the Chinese Communist Party and Chinese government pose a threat to U.S. national security.",
+    "evidence": [
+     "senate-s094",
+     "senate-q156"
+    ]
+   }
+  ],
+  "undercuts": [
+   {
+    "point": "Huang testifies under oath that Huang did not believe Alice Huang was a Chinese intelligence asset or spy and that the circumstances raised no red flag.",
+    "evidence": [
+     "senate-s015",
+     "senate-s089",
+     "senate-s041"
+    ]
+   },
+   {
+    "point": "Huang says Huang first learned of possible Chinese military links from recent New York Times reporting and received no defensive briefing.",
+    "evidence": [
+     "senate-s146",
+     "senate-q179",
+     "senate-s015"
+    ]
+   },
+   {
+    "point": "Huang says Alice Huang's approach to NVIDIA came after the relationship ended and that Huang reported it to the general counsel.",
+    "evidence": [
+     "senate-s198"
+    ]
+   },
+   {
+    "point": "Huang says Huang was not made aware of Megaspeed's stop-ship status until some time later.",
+    "evidence": [
+     "senate-q191"
+    ]
+   }
+  ],
+  "record_gaps": "Huang's statements do not say what, if anything, was shared with Alice Huang, whether NVIDIA chips or information reached Chinese entities through her or Megaspeed, or whether any U.S. policy outcome was affected; Huang also did not answer whether the stop-ship was discussed with her (senate-q191). Settling the claim would require evidence outside Huang's words, such as Commerce Department investigation findings on Megaspeed, intelligence or counterintelligence assessments of Alice Huang, NVIDIA internal records and communications, and security-clearance filings."
+ },
+ "panel": {
+  "verdict": "not_established",
+  "confidence": "high",
+  "votes": [
+   {
+    "judge": "Full ruling",
+    "verdict": "not_established",
+    "confidence": "high",
+    "ruling": "Huang's own words establish the relationship but do not reach whether it harmed U.S. national security or U.S. interests. Huang neither admits nor directly denies harm, so the claim cannot be settled from this record."
+   },
+   {
+    "judge": "Second opinion (legal syllogism)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's sworn statements admit the relationship and the non-disclosure, and the reviewed conflicts concern what Huang knew and when, but no statement by Huang affirms, describes or directly addresses any harm to U.S. national security or interests. Huang's words cannot settle whether such harm occurred.",
+    "major_premise": "To sustain the claim, Huang's own statements would need to admit or affirm that the relationship with Alice Huang caused harm to U.S. national security or U.S. interests, for example by acknowledging that sensitive information, chips or policy positions were compromised through it. Huang's consistent statements that no harm occurred, with nothing in the record pointing the other way, would weigh against it. Because the claim alleges a fact about the world (harm caused), Huang's denials or silence would leave it unsettled rather than contradicted.",
+    "minor_premise": "Huang admits under oath to a sexual relationship with Alice Huang from late 2024 to around late 2025 or early 2026 (senate-s074) and to not reporting it under a security clearance, on attorneys' advice that a reviewed conflict dates to after the New York Times article (senate-s100, senate-s143, senate-q110). Huang dates awareness of the Commerce investigation into Megaspeed to sometime in 2024 (senate-s046), yet says the circumstances raised no red flag (senate-s089). Huang denies believing Alice Huang was a spy or intelligence asset (senate-s015, senate-s041), says first hearing of alleged Chinese military links from recent reporting (senate-s146, senate-q179), and answers 'Not that I recall' on prior warnings (senate-s142, conflicting with the flat 'No, sir' in senate-s140). Huang does not say whether the Megaspeed stop-ship was discussed with Alice Huang (senate-q191). Huang describes the CCP as a threat (senate-s094) and links national security to chip leadership and export policy (dwarkesh-s117, senate-s003), but nowhere states or denies that the relationship itself caused any harm, and no statement describes any transfer of information or technology through it."
+   },
+   {
+    "judge": "Negation test (ruled on the opposite claim)",
+    "verdict": "not_established",
+    "confidence": "medium",
+    "ruling": "Huang's sworn statements never address whether the relationship caused or avoided any harm. Huang says only that Huang did not believe Alice Huang was a spy, saw no red flag and first heard of alleged Chinese military links from a New York Times story (senate-s015, senate-s089, senate-s146). Those are statements about Huang's beliefs, and reviewed conflicts touch on them (senate-s046, senate-s140/s142, senate-s100/s143), so Huang's own words cannot settle this alleged fact about the world either way."
+   }
+  ],
+  "agreement": "3 of 3",
+  "split": false,
+  "failed": {}
+ },
+ "checks": {
+  "rule_verdict": "not_established",
+  "rule_agrees": true,
+  "negation": {
+   "negation": "Huang's relationship with Alice Huang did not harm U.S. national security or U.S. interests.",
+   "verdict_on_negation": "not_established",
+   "implies": "not_established",
+   "ruling": "Huang's sworn statements never address whether the relationship caused or avoided any harm. Huang says only that Huang did not believe Alice Huang was a spy, saw no red flag and first heard of alleged Chinese military links from a New York Times story (senate-s015, senate-s089, senate-s146). Those are statements about Huang's beliefs, and reviewed conflicts touch on them (senate-s046, senate-s140/s142, senate-s100/s143), so Huang's own words cannot settle this alleged fact about the world either way.",
+   "consistent": true
+  },
+  "quotes": {
+   "quoted": 2,
+   "found": 2,
+   "missing": []
+  }
+ },
+ "usage": {
+  "model": "claude-opus-5-5",
+  "calls": 3,
+  "input_tokens": 35843,
+  "output_tokens": 4268
+ },
+ "id": "c04",
+ "theme": "Huang’s own conduct",
+ "title": "Did the relationship with Alice Huang harm U.S. security?",
+ "ran": "2026-12-04 00:20"
+}

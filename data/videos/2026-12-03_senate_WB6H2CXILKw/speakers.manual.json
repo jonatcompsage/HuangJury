@@ -1,0 +1,2013 @@
+{
+ "hearing": {
+  "committee": "U.S. Senate Committee on Banking, Housing, and Urban Affairs",
+  "chair": "Sen. Tim Scott",
+  "ranking_member": "Sen. Elizabeth Warren",
+  "presiding_notes": "Chairman Scott presides from the gavel (u9) to adjournment (u2325) except for a stretch during the floor vote series (he had announced votes for ~11:45 and that the hearing would continue through them). Text cue: u1981 (2:49:37) 'On behalf of the chairman, Senator Marino' — someone other than the chair recognizes Moreno. The acting presider is never named. On voice similarity (voice_embeddings.npy, used only as a cross-check) the four recognition/housekeeping lines u1803 (2:37:06 'We'll accept that for the record.'), u1807 ('And with that, Senator Also Brooks.'), u1879 (2:43:22 'Okay, and with that Senator Kramer.') and u1981 all sit closest to Sen. Mike Rounds (pooled 0.96 vs 0.91 for the next-best senator; Scott is not in the top four), so they are attributed to Rounds with medium confidence. Scott is still in the chair at u1722-u1723 (2:30:02 'Next will be Senator Banks.') and is back by u2063 (2:56:57 'Senator McCormick, the floor is yours.'); both match his voice and phrasing. So the gavel was with the acting presider from some point after 2:30 until some point before 2:57. If you want a strictly text-only attribution, relabel u1803, u1807, u1879 and u1981 as 'Unidentified senator A'.",
+  "notes": "Structure: pre-roll silence (u0-u7); Scott opening statement (u8-u78); Warren opening statement (u79-u127); oath (u128-u135); Huang oral statement (u136-u214, ~7 min, chair's '15 seconds' warning inside u197); Tillis parliamentary inquiry about a subpoena for Commerce Secretary Lutnick for the hearing on the 17th (u215-u234), deferred by the chair (u235-u240). One round of questions, 6 minutes each (chair's announcement u241-u243), alternating R/D by seniority: Scott, Warren, Crapo, Reed, Rounds, Warner, Tillis (second parliamentary inquiry u719-u733), Van Hollen, Kennedy, Cortez Masto, Hagerty, Warnock, Lummis, Kim, Britt, Gallego, Ricketts, Blunt Rochester, Banks, Alsobrooks, Cramer, Moreno, McCormick. No recess: a floor vote series began around 11:45 and the hearing continued through it. No formal second round, but Warren used her closing-statement time for follow-up questions (u2182-u2258). Then Tillis's motion to authorize a subpoena for Secretary Lutnick (u2259-u2276), an objection from a member who is never named (attributed to Moreno by voice; for a strictly text-only attribution relabel u2278-u2288, u2292 and u2303-u2305 as 'Unidentified senator B'), a voice vote (u2317-u2319), housekeeping and adjournment (u2320-u2325). u2326-u2327 ('Thank you.') are post-adjournment silence artifacts like the pre-roll, labeled Other. Tina Smith is the only member on the hint list who never appears. Method: speakers were worked out from the text (recognition cues, forms of address, question/answer logic). The per-unit voice embeddings were then used as a cross-check only: on units of 2.5 s or more, the text-based speaker is also the nearest voice centroid for 1318 of 1343 units (601 of 604 at 6 s or more), the rest being near-ties or cross-talk. The cross-check changed a handful of short-unit calls, identified the acting presider and the unnamed objector, and moved u2305 from Tillis to Moreno. Voice similarity is unreliable below about 1 s, so short answers rest on context. 'Yes, sir.' lines that are NOT Huang: u218 (Scott to Tillis), u1482 (Britt to the chair). Echoes of Huang's short answers by the questioner (kept with the senator): u1498 'No, sir.', u1519 'Recent.', u1524 'That's recent.', u1557 'Holding company.' (all Gallego), u1817 'You don't recall?' (Alsobrooks). The extra key 'multi_speaker_units' lists the units with three or more speaker turns; each is now split exactly with the multi-part 'parts' form in 'splits' (this includes Huang's 'no ma'am' in u1814 and his 'no I resigned' / 'I resigned' in u1594), and its entry records the reading and any judgment call. The extra key 'uncertain' lists units whose attribution is a judgment call."
+ },
+ "roster": [
+  {
+   "name": "Jensen Huang",
+   "role": "Witness (CEO, NVIDIA)",
+   "party_state": null,
+   "first_unit": 136,
+   "evidence": "u136-u138 'Chairman Scott, Ranking Member Warren, thank you for the opportunity to appear today. My name is Jensen Huang.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Tim Scott",
+   "role": "Chairman",
+   "party_state": "R-SC",
+   "first_unit": 8,
+   "evidence": "u9 'This hearing will come to order.'; Huang u136 'Chairman Scott,'; Tillis u2268 'through the leadership of Chair Scott'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Elizabeth Warren",
+   "role": "Ranking Member",
+   "party_state": "D-MA",
+   "first_unit": 79,
+   "evidence": "u78 'Ranking Member Warren, you are now recognized for your opening statement.'; second turn u2180-u2182 'the ranking member would offer her closing comments'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Thom Tillis",
+   "role": "Member",
+   "party_state": "R-NC",
+   "first_unit": 215,
+   "evidence": "u216 'Mr. Will Dillis.' / u224 'Mr. Chilis' (parliamentary inquiry); u717 'Senator Tillis.'; u2260 'Senator Tillis.'; Kennedy u966 'You let Tillis go on forever.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Mike Crapo",
+   "role": "Member",
+   "party_state": "R-ID",
+   "first_unit": 393,
+   "evidence": "u392 'Senator Grable.' — garbled; decoded as Crapo (CRAY-poh) because the chair alternates R/D in seniority order and this is the first Republican slot after the chair (followed by Reed, Rounds, Warner, Tillis...). The voice in this block matches no other questioner.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Sen. Jack Reed",
+   "role": "Member",
+   "party_state": "D-RI",
+   "first_unit": 468,
+   "evidence": "u467 'Senator Reid.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Mike Rounds",
+   "role": "Member; apparently also acting presiding officer for part of the vote series (u1803, u1807, u1879, u1981)",
+   "party_state": "R-SD",
+   "first_unit": 555,
+   "evidence": "u554 'Senator Reynolds.' — misheard 'Rounds'; fits seniority order between Reed and Warner. The acting-chair lines (u1803 'We'll accept that for the record.', u1807 'And with that, Senator Also Brooks.', u1879 'Okay, and with that Senator Kramer.', u1981 'On behalf of the chairman, Senator Marino.') carry no name cue; they are given to Rounds on voice similarity only, medium confidence (see presiding_notes). The 'high' confidence applies to his question block.",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Mark Warner",
+   "role": "Member",
+   "party_state": "D-VA",
+   "first_unit": 631,
+   "evidence": "u630 'Senator Warner.' (u626 'Senator Warren.' is the chair's first, premature call); self-description u633 'having been in the business for 20 years', u707 'as a former CEO myself'; Hagerty u1077 'Senator Warner just mentioned that'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Chris Van Hollen",
+   "role": "Member",
+   "party_state": "D-MD",
+   "first_unit": 796,
+   "evidence": "u795 'Senator Van Hollen.'; Cramer u1957 'Senator Van Hollen had this theory'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. John Kennedy",
+   "role": "Member",
+   "party_state": "R-LA",
+   "first_unit": 881,
+   "evidence": "u877 and u880 'Senator Kennedy.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Catherine Cortez Masto",
+   "role": "Member",
+   "party_state": "D-NV",
+   "first_unit": 989,
+   "evidence": "u988 'Senator Cortez-Vasto.'; Gallego u1520 'answering questions to Senator Cortez Masto'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Bill Hagerty",
+   "role": "Member",
+   "party_state": "R-TN",
+   "first_unit": 1067,
+   "evidence": "u1066 'Senator Haggerty.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Raphael Warnock",
+   "role": "Member",
+   "party_state": "D-GA",
+   "first_unit": 1156,
+   "evidence": "u1155 'Senator Ornard, the time is yours.' — NOT Warner (who already questioned at u631, and whose voice is different): the speaker says u1192 'I'm a preacher, but your sins are not why we're here' and the chair answers u1246 'I know you're a preacher brother'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Cynthia Lummis",
+   "role": "Member",
+   "party_state": "R-WY",
+   "first_unit": 1250,
+   "evidence": "u1249 'Senator Lummis, the floor is yours.'; u1327 'Thank you, Senator Lim.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Andy Kim",
+   "role": "Member",
+   "party_state": "D-NJ",
+   "first_unit": 1330,
+   "evidence": "u1329 'Senator Kim.'; Warren u2243 'I heard you tell Senator Kim'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Katie Britt",
+   "role": "Member",
+   "party_state": "R-AL",
+   "first_unit": 1393,
+   "evidence": "u1392 'Senator Britton.'; u1481 'Senator Britt, are you finished?'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Ruben Gallego",
+   "role": "Member",
+   "party_state": "D-AZ",
+   "first_unit": 1487,
+   "evidence": "u1486 'Senator Gallego.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Pete Ricketts",
+   "role": "Member",
+   "party_state": "R-NE",
+   "first_unit": 1585,
+   "evidence": "u1584 'Ricketts.'; u1649/u1652 'Senator Ricketts, thank you ... I'm going to use your time right now Senator Ricketts.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Lisa Blunt Rochester",
+   "role": "Member",
+   "party_state": "D-DE",
+   "first_unit": 1656,
+   "evidence": "u1656 'next is senator but Rochester' (her 'thank you' begins at the end of u1656); u1690 'when I came to the House of Representatives as a House member and even as a senator'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Jim Banks",
+   "role": "Member",
+   "party_state": "R-IN",
+   "first_unit": 1724,
+   "evidence": "u1723 'Next will be Senator Banks.'; u1755 'The GAIN AI bill last year that I introduced'; Moreno u2001/u2030 'Senator Banks just said'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Angela Alsobrooks",
+   "role": "Member",
+   "party_state": "D-MD",
+   "first_unit": 1808,
+   "evidence": "u1807 'And with that, Senator Also Brooks.'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Kevin Cramer",
+   "role": "Member",
+   "party_state": "R-ND",
+   "first_unit": 1880,
+   "evidence": "u1879 'Okay, and with that Senator Kramer.'; Moreno u2001 'what senator kramer just said'",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Bernie Moreno",
+   "role": "Member; apparently also the unnamed member who objects to the form of Tillis's subpoena motion (u2278-u2288, u2292, u2303-u2305)",
+   "party_state": "R-OH",
+   "first_unit": 1982,
+   "evidence": "u1981 'On behalf of the chairman, Senator Marino.' The objector in the closing motion debate (u2278 'Mr. Chairman, the piece of paper that we were just handed...') is never named; he is given to Moreno on voice similarity only (0.90-0.94 to Moreno's question block on every unit over 5 s, next-best senator <= 0.88), consistent with the content (Tillis answers him 'Maybe Democrats change their mind'); medium-high confidence. The 'high' confidence applies to his question block.",
+   "confidence": "high"
+  },
+  {
+   "name": "Sen. Dave McCormick",
+   "role": "Member",
+   "party_state": "R-PA",
+   "first_unit": 2064,
+   "evidence": "u2063 'Senator McCormick, the floor is yours.'; u2112 'I've been a CEO'; named by the chair at u259 ('McCormick, Banks, Ricketts')",
+   "confidence": "high"
+  }
+ ],
+ "blocks": [
+  {
+   "u0": 0,
+   "u1": 7,
+   "speaker": "Pre-hearing (no speech)",
+   "kind": "preroll"
+  },
+  {
+   "u0": 8,
+   "u1": 78,
+   "speaker": "Sen. Tim Scott",
+   "kind": "opening statement"
+  },
+  {
+   "u0": 79,
+   "u1": 127,
+   "speaker": "Sen. Elizabeth Warren",
+   "kind": "opening statement"
+  },
+  {
+   "u0": 128,
+   "u1": 135,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 136,
+   "u1": 214,
+   "speaker": "Sen. Tim Scott",
+   "kind": "witness statement"
+  },
+  {
+   "u0": 215,
+   "u1": 215,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 216,
+   "u1": 216,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 217,
+   "u1": 217,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 218,
+   "u1": 218,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 219,
+   "u1": 223,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 224,
+   "u1": 228,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 229,
+   "u1": 234,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 235,
+   "u1": 243,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 244,
+   "u1": 308,
+   "speaker": "Sen. Tim Scott",
+   "kind": "questioning"
+  },
+  {
+   "u0": 309,
+   "u1": 391,
+   "speaker": "Sen. Elizabeth Warren",
+   "kind": "questioning"
+  },
+  {
+   "u0": 392,
+   "u1": 392,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 393,
+   "u1": 466,
+   "speaker": "Sen. Mike Crapo",
+   "kind": "questioning"
+  },
+  {
+   "u0": 467,
+   "u1": 467,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 468,
+   "u1": 553,
+   "speaker": "Sen. Jack Reed",
+   "kind": "questioning"
+  },
+  {
+   "u0": 554,
+   "u1": 554,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 555,
+   "u1": 629,
+   "speaker": "Sen. Mike Rounds",
+   "kind": "questioning"
+  },
+  {
+   "u0": 630,
+   "u1": 630,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 631,
+   "u1": 715,
+   "speaker": "Sen. Mark Warner",
+   "kind": "questioning"
+  },
+  {
+   "u0": 716,
+   "u1": 717,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 718,
+   "u1": 793,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "questioning"
+  },
+  {
+   "u0": 794,
+   "u1": 795,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 796,
+   "u1": 879,
+   "speaker": "Sen. Chris Van Hollen",
+   "kind": "questioning"
+  },
+  {
+   "u0": 880,
+   "u1": 880,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 881,
+   "u1": 987,
+   "speaker": "Sen. John Kennedy",
+   "kind": "questioning"
+  },
+  {
+   "u0": 988,
+   "u1": 988,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 989,
+   "u1": 1064,
+   "speaker": "Sen. Catherine Cortez Masto",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1065,
+   "u1": 1066,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1067,
+   "u1": 1154,
+   "speaker": "Sen. Bill Hagerty",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1155,
+   "u1": 1155,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1156,
+   "u1": 1242,
+   "speaker": "Sen. Raphael Warnock",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1243,
+   "u1": 1249,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1250,
+   "u1": 1325,
+   "speaker": "Sen. Cynthia Lummis",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1326,
+   "u1": 1329,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1330,
+   "u1": 1391,
+   "speaker": "Sen. Andy Kim",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1392,
+   "u1": 1392,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1393,
+   "u1": 1484,
+   "speaker": "Sen. Katie Britt",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1485,
+   "u1": 1486,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1487,
+   "u1": 1582,
+   "speaker": "Sen. Ruben Gallego",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1583,
+   "u1": 1584,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1585,
+   "u1": 1648,
+   "speaker": "Sen. Pete Ricketts",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1649,
+   "u1": 1656,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1657,
+   "u1": 1721,
+   "speaker": "Sen. Lisa Blunt Rochester",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1722,
+   "u1": 1723,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1724,
+   "u1": 1806,
+   "speaker": "Sen. Jim Banks",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1807,
+   "u1": 1807,
+   "speaker": "Sen. Mike Rounds",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1808,
+   "u1": 1878,
+   "speaker": "Sen. Angela Alsobrooks",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1879,
+   "u1": 1879,
+   "speaker": "Sen. Mike Rounds",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1880,
+   "u1": 1980,
+   "speaker": "Sen. Kevin Cramer",
+   "kind": "questioning"
+  },
+  {
+   "u0": 1981,
+   "u1": 1981,
+   "speaker": "Sen. Mike Rounds",
+   "kind": "chair business"
+  },
+  {
+   "u0": 1982,
+   "u1": 2062,
+   "speaker": "Sen. Bernie Moreno",
+   "kind": "questioning"
+  },
+  {
+   "u0": 2063,
+   "u1": 2063,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2064,
+   "u1": 2178,
+   "speaker": "Sen. Dave McCormick",
+   "kind": "questioning"
+  },
+  {
+   "u0": 2179,
+   "u1": 2182,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2183,
+   "u1": 2258,
+   "speaker": "Sen. Elizabeth Warren",
+   "kind": "questioning"
+  },
+  {
+   "u0": 2259,
+   "u1": 2259,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2260,
+   "u1": 2260,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2261,
+   "u1": 2276,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2277,
+   "u1": 2277,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2278,
+   "u1": 2288,
+   "speaker": "Sen. Bernie Moreno",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2289,
+   "u1": 2290,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2291,
+   "u1": 2291,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2292,
+   "u1": 2292,
+   "speaker": "Sen. Bernie Moreno",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2293,
+   "u1": 2302,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2303,
+   "u1": 2305,
+   "speaker": "Sen. Bernie Moreno",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2306,
+   "u1": 2306,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2307,
+   "u1": 2309,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2310,
+   "u1": 2312,
+   "speaker": "Sen. Thom Tillis",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2313,
+   "u1": 2319,
+   "speaker": "Sen. Tim Scott",
+   "kind": "chair business"
+  },
+  {
+   "u0": 2320,
+   "u1": 2325,
+   "speaker": "Sen. Tim Scott",
+   "kind": "closing"
+  },
+  {
+   "u0": 2326,
+   "u1": 2327,
+   "speaker": "Other (staff / off-mic)",
+   "kind": "closing"
+  }
+ ],
+ "overrides": [
+  {
+   "u": 136,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 146,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 157,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 167,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 298,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 455,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 480,
+   "speaker": "Sen. Jack Reed"
+  },
+  {
+   "u": 492,
+   "speaker": "Sen. Jack Reed"
+  },
+  {
+   "u": 504,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 548,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 559,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 566,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 590,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 626,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 628,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 646,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 649,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 659,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 670,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 691,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 699,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 700,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 703,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 720,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 728,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 729,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 730,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 731,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 732,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 733,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 765,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 771,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 841,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 877,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 878,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 902,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 941,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 962,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 968,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 974,
+   "speaker": "Sen. John Kennedy"
+  },
+  {
+   "u": 981,
+   "speaker": "Sen. Thom Tillis"
+  },
+  {
+   "u": 983,
+   "speaker": "Sen. Thom Tillis"
+  },
+  {
+   "u": 992,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1085,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1097,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1118,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1153,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 1203,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1245,
+   "speaker": "Sen. Raphael Warnock"
+  },
+  {
+   "u": 1266,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1322,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1398,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1420,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1424,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1443,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1445,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1450,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1478,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 1479,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1480,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 1481,
+   "speaker": "Sen. Tim Scott"
+  },
+  {
+   "u": 1484,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1497,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1518,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1523,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1527,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1549,
+   "speaker": "Sen. Ruben Gallego"
+  },
+  {
+   "u": 1556,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1607,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1610,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1672,
+   "speaker": "Sen. Lisa Blunt Rochester"
+  },
+  {
+   "u": 1684,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1706,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1728,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1737,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1739,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1766,
+   "speaker": "Sen. Jim Banks"
+  },
+  {
+   "u": 1775,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1786,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1803,
+   "speaker": "Sen. Mike Rounds"
+  },
+  {
+   "u": 1812,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1816,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1821,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1822,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1823,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1825,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1843,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1872,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1887,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1888,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1892,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1894,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1897,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1908,
+   "speaker": "Sen. Kevin Cramer"
+  },
+  {
+   "u": 1930,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1939,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1946,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2043,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2089,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2102,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2125,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2154,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2165,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2167,
+   "speaker": "Sen. Dave McCormick"
+  },
+  {
+   "u": 2175,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2185,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2199,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2240,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 2251,
+   "speaker": "Jensen Huang"
+  }
+ ],
+ "splits": [
+  {
+   "u": 197,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "You have about 15 seconds",
+     "speaker": "Sen. Tim Scott"
+    },
+    {
+     "starts_with": "My affairs brought Turmoil to",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 226,
+   "second_speaker_starts_with": "thank you, Mr. Chair.",
+   "first": "Sen. Tim Scott",
+   "second": "Sen. Thom Tillis"
+  },
+  {
+   "u": 255,
+   "second_speaker_starts_with": "It's extremely complex.",
+   "first": "Sen. Tim Scott",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 379,
+   "second_speaker_starts_with": "I'm asking what's on the form.",
+   "first": "Jensen Huang",
+   "second": "Sen. Elizabeth Warren"
+  },
+  {
+   "u": 381,
+   "second_speaker_starts_with": "All I'm asking is what you put",
+   "first": "Jensen Huang",
+   "second": "Sen. Elizabeth Warren"
+  },
+  {
+   "u": 382,
+   "parts": [
+    {
+     "speaker": "Sen. Elizabeth Warren"
+    },
+    {
+     "starts_with": "But we put- What we put-",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "Your credibility is on the line",
+     "speaker": "Sen. Elizabeth Warren"
+    }
+   ]
+  },
+  {
+   "u": 580,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "well let me just be clear",
+     "speaker": "Sen. Mike Rounds"
+    },
+    {
+     "starts_with": "I'm about to explain",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 581,
+   "second_speaker_starts_with": "yes sir I'm about to explain that",
+   "first": "Sen. Mike Rounds",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 662,
+   "second_speaker_starts_with": "How many times did the President",
+   "first": "Jensen Huang",
+   "second": "Sen. Mark Warner"
+  },
+  {
+   "u": 689,
+   "second_speaker_starts_with": "all right let's um i think",
+   "first": "Jensen Huang",
+   "second": "Sen. Mark Warner"
+  },
+  {
+   "u": 851,
+   "second_speaker_starts_with": "mr wong i understand that",
+   "first": "Jensen Huang",
+   "second": "Sen. Chris Van Hollen"
+  },
+  {
+   "u": 896,
+   "second_speaker_starts_with": "yes sir I did",
+   "first": "Sen. John Kennedy",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1000,
+   "second_speaker_starts_with": "I'm asking you your position right now.",
+   "first": "Jensen Huang",
+   "second": "Sen. Catherine Cortez Masto"
+  },
+  {
+   "u": 1004,
+   "second_speaker_starts_with": "and when you've received that security clearance",
+   "first": "Jensen Huang",
+   "second": "Sen. Catherine Cortez Masto"
+  },
+  {
+   "u": 1007,
+   "second_speaker_starts_with": "There's a briefing that comes after",
+   "first": "Jensen Huang",
+   "second": "Sen. Catherine Cortez Masto"
+  },
+  {
+   "u": 1008,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "right and in that",
+     "speaker": "Sen. Catherine Cortez Masto"
+    },
+    {
+     "starts_with": "I did not recall a briefing",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 1039,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "let me ask you this",
+     "speaker": "Sen. Catherine Cortez Masto"
+    },
+    {
+     "starts_with": "we put",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "let me ask you this",
+     "speaker": "Sen. Catherine Cortez Masto"
+    },
+    {
+     "starts_with": "we put mega speed",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "you put them",
+     "speaker": "Sen. Catherine Cortez Masto"
+    }
+   ]
+  },
+  {
+   "u": 1040,
+   "second_speaker_starts_with": "my compliance team export control team",
+   "first": "Sen. Catherine Cortez Masto",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1119,
+   "second_speaker_starts_with": "yes",
+   "first": "Sen. Bill Hagerty",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1181,
+   "second_speaker_starts_with": "i have limited i have limited time",
+   "first": "Jensen Huang",
+   "second": "Sen. Raphael Warnock"
+  },
+  {
+   "u": 1182,
+   "second_speaker_starts_with": "i don't agree with that",
+   "first": "Jensen Huang",
+   "second": "Sen. Raphael Warnock"
+  },
+  {
+   "u": 1315,
+   "second_speaker_starts_with": "it took me 33 years to build nvidia",
+   "first": "Sen. Cynthia Lummis",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1363,
+   "parts": [
+    {
+     "speaker": "Sen. Andy Kim"
+    },
+    {
+     "starts_with": "if we learn that they're renting",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "how would you learn about that",
+     "speaker": "Sen. Andy Kim"
+    }
+   ]
+  },
+  {
+   "u": 1364,
+   "second_speaker_starts_with": "that's precisely one because",
+   "first": "Sen. Andy Kim",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1367,
+   "second_speaker_starts_with": "You're saying that there's very likely",
+   "first": "Jensen Huang",
+   "second": "Sen. Andy Kim"
+  },
+  {
+   "u": 1370,
+   "second_speaker_starts_with": "long isn't that exactly what",
+   "first": "Jensen Huang",
+   "second": "Sen. Andy Kim"
+  },
+  {
+   "u": 1384,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "that mr. Tita reportedly testified",
+     "speaker": "Sen. Andy Kim"
+    },
+    {
+     "starts_with": "the commerce department typically shares",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 1385,
+   "second_speaker_starts_with": "and then mr.",
+   "first": "Jensen Huang",
+   "second": "Sen. Andy Kim"
+  },
+  {
+   "u": 1387,
+   "second_speaker_starts_with": "You're not aware that he shared",
+   "first": "Jensen Huang",
+   "second": "Sen. Andy Kim"
+  },
+  {
+   "u": 1414,
+   "parts": [
+    {
+     "speaker": "Sen. Katie Britt"
+    },
+    {
+     "starts_with": "i believe",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "yes or no",
+     "speaker": "Sen. Katie Britt"
+    },
+    {
+     "starts_with": "i believe that previous generation",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 1415,
+   "second_speaker_starts_with": "so that's it so that's yes",
+   "first": "Jensen Huang",
+   "second": "Sen. Katie Britt"
+  },
+  {
+   "u": 1416,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "is that yes",
+     "speaker": "Sen. Katie Britt"
+    },
+    {
+     "starts_with": "only if the united states government",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "but but when you speak",
+     "speaker": "Sen. Katie Britt"
+    }
+   ]
+  },
+  {
+   "u": 1460,
+   "second_speaker_starts_with": "Do you think that it should change?",
+   "first": "Jensen Huang",
+   "second": "Sen. Katie Britt"
+  },
+  {
+   "u": 1534,
+   "second_speaker_starts_with": "so I just want to make clear",
+   "first": "Jensen Huang",
+   "second": "Sen. Ruben Gallego"
+  },
+  {
+   "u": 1540,
+   "second_speaker_starts_with": "i i just find it astounding",
+   "first": "Jensen Huang",
+   "second": "Sen. Ruben Gallego"
+  },
+  {
+   "u": 1575,
+   "second_speaker_starts_with": "Okay, sometime later.",
+   "first": "Jensen Huang",
+   "second": "Sen. Ruben Gallego"
+  },
+  {
+   "u": 1594,
+   "parts": [
+    {
+     "speaker": "Sen. Pete Ricketts"
+    },
+    {
+     "starts_with": "no I resigned",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "so the board did not ask",
+     "speaker": "Sen. Pete Ricketts"
+    },
+    {
+     "starts_with": "I resigned",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "I'm asking you do the board",
+     "speaker": "Sen. Pete Ricketts"
+    }
+   ]
+  },
+  {
+   "u": 1595,
+   "second_speaker_starts_with": "the board the board meeting",
+   "first": "Sen. Pete Ricketts",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1596,
+   "second_speaker_starts_with": "okay mr. chair I suggest",
+   "first": "Jensen Huang",
+   "second": "Sen. Pete Ricketts"
+  },
+  {
+   "u": 1648,
+   "second_speaker_starts_with": "I'll use it actually.",
+   "first": "Sen. Pete Ricketts",
+   "second": "Sen. Tim Scott"
+  },
+  {
+   "u": 1656,
+   "second_speaker_starts_with": "thank you",
+   "first": "Sen. Tim Scott",
+   "second": "Sen. Lisa Blunt Rochester"
+  },
+  {
+   "u": 1701,
+   "second_speaker_starts_with": "know of any conversation either way",
+   "first": "Sen. Lisa Blunt Rochester",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1732,
+   "second_speaker_starts_with": "not not a secret agreement but",
+   "first": "Jensen Huang",
+   "second": "Sen. Jim Banks"
+  },
+  {
+   "u": 1733,
+   "parts": [
+    {
+     "speaker": "Sen. Jim Banks"
+    },
+    {
+     "starts_with": "that's the way they describe it",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "your one this morning an article",
+     "speaker": "Sen. Jim Banks"
+    }
+   ]
+  },
+  {
+   "u": 1748,
+   "parts": [
+    {
+     "speaker": "Sen. Jim Banks"
+    },
+    {
+     "starts_with": "I disagree sir",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "you disagree",
+     "speaker": "Sen. Jim Banks"
+    },
+    {
+     "starts_with": "I just made that very",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "we said that you even said",
+     "speaker": "Sen. Jim Banks"
+    }
+   ]
+  },
+  {
+   "u": 1749,
+   "second_speaker_starts_with": "I disagree sir I I believe",
+   "first": "Sen. Jim Banks",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1757,
+   "second_speaker_starts_with": "you don't know the details of my bill",
+   "first": "Jensen Huang",
+   "second": "Sen. Jim Banks"
+  },
+  {
+   "u": 1759,
+   "second_speaker_starts_with": "i don't recall making",
+   "first": "Sen. Jim Banks",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1814,
+   "parts": [
+    {
+     "speaker": "Sen. Angela Alsobrooks"
+    },
+    {
+     "starts_with": "no ma'am",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "so then i can assume",
+     "speaker": "Sen. Angela Alsobrooks"
+    }
+   ]
+  },
+  {
+   "u": 1849,
+   "second_speaker_starts_with": "Singapore is a small city state,",
+   "first": "Sen. Angela Alsobrooks",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1886,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "okay from is it important",
+     "speaker": "Sen. Kevin Cramer"
+    },
+    {
+     "starts_with": "it's very in the United States",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 2051,
+   "second_speaker_starts_with": "The way you described it",
+   "first": "Sen. Bernie Moreno",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 2057,
+   "parts": [
+    {
+     "speaker": "Sen. Bernie Moreno"
+    },
+    {
+     "starts_with": "I'm not in a place to",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "yes you are",
+     "speaker": "Sen. Bernie Moreno"
+    },
+    {
+     "starts_with": "two layers down",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "oh yeah",
+     "speaker": "Sen. Bernie Moreno"
+    },
+    {
+     "starts_with": "how they are really",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "oh yeah absolutely you can",
+     "speaker": "Sen. Bernie Moreno"
+    },
+    {
+     "starts_with": "I you know what it could",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "well",
+     "speaker": "Sen. Bernie Moreno"
+    }
+   ]
+  },
+  {
+   "u": 2127,
+   "parts": [
+    {
+     "speaker": "Sen. Dave McCormick"
+    },
+    {
+     "starts_with": "i don't believe",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "i'm not trying to",
+     "speaker": "Sen. Dave McCormick"
+    },
+    {
+     "starts_with": "i don't believe so",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "but you believe you have a set",
+     "speaker": "Sen. Dave McCormick"
+    }
+   ]
+  },
+  {
+   "u": 2129,
+   "second_speaker_starts_with": "no sir that's not what i",
+   "first": "Sen. Dave McCormick",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 2146,
+   "parts": [
+    {
+     "speaker": "Sen. Dave McCormick"
+    },
+    {
+     "starts_with": "in the case of alibaba",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "i don't know i might not have",
+     "speaker": "Sen. Dave McCormick"
+    }
+   ]
+  },
+  {
+   "u": 2147,
+   "parts": [
+    {
+     "speaker": "Sen. Dave McCormick"
+    },
+    {
+     "starts_with": "i believe we are aware of our customers",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "okay well i don't",
+     "speaker": "Sen. Dave McCormick"
+    }
+   ]
+  },
+  {
+   "u": 2170,
+   "second_speaker_starts_with": "you as you as the ceo",
+   "first": "Jensen Huang",
+   "second": "Sen. Dave McCormick"
+  },
+  {
+   "u": 2182,
+   "second_speaker_starts_with": "and instead of closing comments",
+   "first": "Sen. Tim Scott",
+   "second": "Sen. Elizabeth Warren"
+  },
+  {
+   "u": 2192,
+   "second_speaker_starts_with": "Have you been asked to preserve books",
+   "first": "Jensen Huang",
+   "second": "Sen. Elizabeth Warren"
+  }
+ ],
+ "multi_speaker_units": [
+  {
+   "u": 197,
+   "resolved_as": "parts",
+   "detail": "Huang reading his statement / Scott 'You have about 15 seconds' / Huang repeats 'My affairs brought Turmoil to the company'."
+  },
+  {
+   "u": 382,
+   "resolved_as": "parts",
+   "detail": "Warren 'I'm just going to close by saying-' / Huang 'But we put- What we put-' / Warren 'Your credibility is on the line...'."
+  },
+  {
+   "u": 580,
+   "resolved_as": "parts",
+   "detail": "Huang / Rounds 'well let me just be clear ... no sell list' / Huang 'I'm about to explain'."
+  },
+  {
+   "u": 1008,
+   "resolved_as": "parts",
+   "detail": "Huang 'I? Recall seeing a video, but I don't recall' / Cortez Masto 'right and in that' / Huang 'I did not recall a briefing.'"
+  },
+  {
+   "u": 1039,
+   "resolved_as": "parts",
+   "detail": "Huang '...and we were we put' / Cortez Masto 'let me ask you this' / Huang 'we put' / Cortez Masto 'let me ask you this' / Huang 'we put mega speed' / Cortez Masto 'you put them'. In the next unit (u1040, two-way) the single word 'black' inside Cortez Masto's 'on the block list black on your block list' is left with her."
+  },
+  {
+   "u": 1363,
+   "resolved_as": "parts",
+   "detail": "Kim 'power out to' (end of his question) / Huang 'if we learn ... we would surely engage them we would' / Kim 'how would you learn about that ...'."
+  },
+  {
+   "u": 1384,
+   "resolved_as": "parts",
+   "detail": "Huang 'was the' / Kim repeats 'that mr. Tita reportedly testified ... at bis' / Huang 'the commerce department typically shares their policy'. Judgment call: the opening 'was the' is read as Huang asking what the question was."
+  },
+  {
+   "u": 1414,
+   "resolved_as": "parts",
+   "detail": "Britt '...sold to china or those affiliated with china' / Huang 'i believe' / Britt 'yes or no' / Huang 'i believe that previous generation technologies'. Judgment call: the opening 'have only have a few most advanced first' is kept whole with Britt ('I only have a few [minutes]. Most advanced first, but do you believe...'); 'most advanced first' could be the tail of Huang's previous sentence."
+  },
+  {
+   "u": 1416,
+   "resolved_as": "parts",
+   "detail": "Huang 'only if' / Britt 'is that yes' / Huang 'only if the united states government determines to be policy' / Britt 'but but when you speak ...'."
+  },
+  {
+   "u": 1594,
+   "resolved_as": "parts",
+   "detail": "Ricketts 'good you said that you resigned did the board ask for your resignation' / Huang 'no I resigned' / Ricketts 'so the board did not ask you for your resignation' / Huang 'I resigned' / Ricketts 'I'm asking you do the board ask'. (Voice label J; the earlier whole-unit override to Ricketts is removed.)"
+  },
+  {
+   "u": 1733,
+   "resolved_as": "parts",
+   "detail": "Banks 'agreement with the chinese communist party that's how you assess it' / Huang 'that's the way they describe it i don't think it's' / Banks 'your one this morning an article appeared on cnbc'. Judgment call: 'your one' is read as a misheard 'Mr. Huang' opening Banks's next question."
+  },
+  {
+   "u": 1748,
+   "resolved_as": "parts",
+   "detail": "Banks '...is that correct' / Huang 'I disagree sir' / Banks 'you disagree' / Huang 'I just made that very' / Banks 'we said that you even said'."
+  },
+  {
+   "u": 1814,
+   "resolved_as": "parts",
+   "detail": "Alsobrooks 'an sec investigation' / Huang 'no ma'am' / Alsobrooks 'so then i can assume ...'."
+  },
+  {
+   "u": 1886,
+   "resolved_as": "parts",
+   "detail": "Huang 'amen the whole' (garbled end of his previous sentence) / Cramer 'okay from is it important we win the race ... with China' / Huang 'it's very in the United States It's very important that all of America wins the'."
+  },
+  {
+   "u": 2057,
+   "resolved_as": "parts",
+   "detail": "Moreno 'the data centers and no tax' / Huang 'I'm not in a place to tell somebody' / Moreno 'yes you are' / Huang 'two layers down' / Moreno 'oh yeah' / Huang 'how they are really' / Moreno 'oh yeah absolutely you can just not sell to them' / Huang 'I you know what it could do is I could' / Moreno 'well' (continues in u2058). Rapid cross-talk; turn boundaries follow the sense of the two interleaved sentences."
+  },
+  {
+   "u": 2127,
+   "resolved_as": "parts",
+   "detail": "McCormick 'that you don't and you have confidence based on i don't mean' / Huang 'i don't believe' / McCormick 'i'm not trying to' / Huang 'i don't believe so' / McCormick 'but you believe you have a set of compliance ...'. Judgment call: 'i don't mean' is kept with McCormick (pairs with his 'i'm not trying to'); it could be Huang."
+  },
+  {
+   "u": 2146,
+   "resolved_as": "parts",
+   "detail": "McCormick 'even trying' / Huang 'in the case of alibaba' / McCormick 'i don't know i might not have alibaba were you trying did you ...'. Judgment call: 'i don't know i might not have alibaba' is overlapped speech; it is given to McCormick (dismissing the Alibaba example before 'were you trying'), so no 'I don't know' is credited to Huang here; it could be Huang."
+  },
+  {
+   "u": 2147,
+   "resolved_as": "parts",
+   "detail": "McCormick '... if i might' / Huang 'i believe we are aware of our customers customers customers' / McCormick 'okay well i don't' (continues in u2148)."
+  }
+ ],
+ "uncertain": [
+  {
+   "u": 548,
+   "assigned": "Sen. Tim Scott",
+   "alt": "Sen. Jack Reed",
+   "why": "'And a short answer.' between Reed's 'Final question.' and 'Short answer.'; read as the chair's condition (voice agrees), could be Reed himself."
+  },
+  {
+   "u": 601,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Mike Rounds",
+   "why": "'What was the explanation?' — reads like the senator's follow-up, but the voice label is J, it runs straight into Huang's answer and the voice is not Rounds's; left as Huang restating the question."
+  },
+  {
+   "u": 656,
+   "assigned": "Sen. Mark Warner",
+   "alt": "Jensen Huang",
+   "why": "'Wasn't that long ago.' 2 s after Warner's 'When did you first learn...' and 2 s before Huang's 'On TV...'; read as Warner prodding, could be the start of Huang's answer."
+  },
+  {
+   "u": 700,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Mark Warner",
+   "why": "Stray 'Sir.' after Huang's 'Never, sir.'"
+  },
+  {
+   "u": 716,
+   "assigned": "Sen. Tim Scott",
+   "alt": "Jensen Huang",
+   "why": "'Thank you, sir.' at the end of Warner's time, same second as 'Senator Tillis.'; read as the chair cutting Warner off."
+  },
+  {
+   "u": 727,
+   "assigned": "Sen. Thom Tillis",
+   "alt": "Sen. Tim Scott or an off-mic quip by another senator",
+   "why": "'You can take a break after I finish.' follows Tillis's sentence without a gap but the voice is off-mic and matches neither Tillis nor Scott well."
+  },
+  {
+   "u": 771,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Thom Tillis",
+   "why": "'United States, United States.' — fragment as Tillis cuts in on Huang's answer."
+  },
+  {
+   "u": 797,
+   "assigned": "Sen. Chris Van Hollen",
+   "alt": "Jensen Huang",
+   "why": "'Thank you, sir.' immediately after Van Hollen's 'Thank you, Mr. Chairman.'"
+  },
+  {
+   "u": 878,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Chris Van Hollen",
+   "why": "'It is very clear that the supply chain is extremely complicated.' — Huang's talking point, spoken over the chair calling Kennedy; the voice is not Van Hollen's on-mic voice."
+  },
+  {
+   "u": 902,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. John Kennedy",
+   "why": "'But it doesn't change the fact...' — read as Huang continuing u901 before Kennedy cuts in."
+  },
+  {
+   "u": 968,
+   "assigned": "Sen. Tim Scott",
+   "alt": "Sen. Thom Tillis",
+   "why": "'It only felt like forever.' — retort to Kennedy's 'You let Tillis go on forever.' (u967 'Last question.' is Kennedy by voice)."
+  },
+  {
+   "u": 981,
+   "assigned": "Sen. Thom Tillis",
+   "alt": "Sen. Tim Scott",
+   "why": "'Chair, Parliamentary Inquiry.' and u983 'Six minutes and 30 seconds.' — Tillis's catchphrase used as a joke, off-mic; u983 could be the chair answering. u984-u987 ('Thank you, Mr. Chair. / Mr. Cortez. / I'm sorry. / I apologize, Mr. Chair.') are left with Kennedy (voice agrees): he seems to be apologizing to Cortez Masto for running over."
+  },
+  {
+   "u": 1119,
+   "assigned": "split",
+   "alt": "Sen. Bill Hagerty",
+   "why": "Trailing 'yes' read as Huang answering 'I'd like to continue this conversation'; could be Hagerty."
+  },
+  {
+   "u": 1244,
+   "assigned": "Sen. Tim Scott",
+   "alt": "Sen. Raphael Warnock",
+   "why": "'You gave me six minutes and you use seven.' read as the chair's 'I gave you six minutes and you used seven'."
+  },
+  {
+   "u": 1245,
+   "assigned": "Sen. Raphael Warnock",
+   "alt": "Sen. Tim Scott",
+   "why": "'Dougie Fresh, do you know that reference?' — banter about 'six minutes'; voice is closer to Warnock than to Scott, text fits either."
+  },
+  {
+   "u": 1322,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Cynthia Lummis",
+   "why": "'That would be a great pleasure for' — a male voice, read as Huang finishing his offer to come back and report."
+  },
+  {
+   "u": 1326,
+   "assigned": "Sen. Tim Scott",
+   "alt": "Jensen Huang",
+   "why": "'Yes.' between Lummis's thanks and the chair's 'Thank you, Senator Lim.'; u1328 'Thanks.' also left with the chair (could be Lummis or Huang). Both are too short for any voice evidence."
+  },
+  {
+   "u": 1420,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Katie Britt",
+   "why": "'And that's very important to differentiate.' — a male voice; Huang's distinction between previous-generation and latest chips; Britt then insists 'So that's a yes.'"
+  },
+  {
+   "u": 1484,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Katie Britt",
+   "why": "Second 'Yes, sir.' (0.2 s) after Britt's 'Yes, sir. Thank you.'; u1485 'Thank you.' is the chair."
+  },
+  {
+   "u": 1498,
+   "assigned": "Sen. Ruben Gallego",
+   "alt": "Jensen Huang",
+   "why": "Second 'No, sir.' read as Gallego echoing Huang's u1497 answer (he echoes answers repeatedly); could be Huang repeating himself."
+  },
+  {
+   "u": 1556,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Ruben Gallego",
+   "why": "First 'Holding company.' read as Huang asking; the second (u1557) is clearly Gallego."
+  },
+  {
+   "u": 1560,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Ruben Gallego",
+   "why": "'Never heard of that.' voice label J but p=0.11; could be a Gallego echo, but the voice is not Gallego's on-mic voice, so left as Huang."
+  },
+  {
+   "u": 1583,
+   "assigned": "Sen. Tim Scott",
+   "alt": "Sen. Ruben Gallego",
+   "why": "'Done.' after Gallego's 'I'll go back [yield back].', just before the chair's 'Ricketts.'"
+  },
+  {
+   "u": 1701,
+   "assigned": "split",
+   "alt": "Jensen Huang",
+   "why": "'So you don't recall know of any conversation either way.' — two voices merged: split as Blunt Rochester 'So you don't recall' / Huang 'know of any conversation either way' (her next line is 'Okay, so you don't know if...'); voice label J, so it could be Huang throughout."
+  },
+  {
+   "u": 1706,
+   "assigned": "Jensen Huang",
+   "alt": null,
+   "why": "'I don't recall.' voiceprint 0.07 but it can only be the witness (male voice in Blunt Rochester's time)."
+  },
+  {
+   "u": 1803,
+   "assigned": "Sen. Mike Rounds",
+   "alt": "Sen. Tim Scott",
+   "why": "Acting-chair lines u1803, u1807, u1879, u1981: no name cue, attributed to Rounds by voice (see presiding_notes)."
+  },
+  {
+   "u": 1821,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Angela Alsobrooks",
+   "why": "'I'm not so jealous.' (garbled, probably 'I'm not, Senator, just...') leading into Huang's 'I'm unfamiliar with it. I just don't recall.'"
+  },
+  {
+   "u": 1843,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Angela Alsobrooks",
+   "why": "'Excuse me.' (0.3 s) as Alsobrooks interrupts; the voice is male."
+  },
+  {
+   "u": 1885,
+   "assigned": "Jensen Huang",
+   "alt": "split Cramer/Huang",
+   "why": "Opens 'are we in an AI race with China maybe like' — either Cramer softening his 'AI war' question or Huang rephrasing it; left whole as Huang (J 0.98)."
+  },
+  {
+   "u": 1888,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Kevin Cramer",
+   "why": "'That's correct.' after Huang's 'all of America wins the race.'"
+  },
+  {
+   "u": 2043,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Bernie Moreno",
+   "why": "'It is very difficult.' after Huang's 'We will comply with it fully.'"
+  },
+  {
+   "u": 2155,
+   "assigned": "Sen. Dave McCormick",
+   "alt": "Sen. Tim Scott",
+   "why": "'Last question.' twice (u2155-u2156); the first may be the chair."
+  },
+  {
+   "u": 2240,
+   "assigned": "Jensen Huang",
+   "alt": "Sen. Elizabeth Warren",
+   "why": "'NVIDIA is conducting.' repeated after Huang's u2239; a male voice, so Huang repeating himself rather than Warren echoing. Same for u2251 'When Megaspeed was formed.'"
+  },
+  {
+   "u": 2278,
+   "assigned": "Sen. Bernie Moreno",
+   "alt": "Unidentified senator B",
+   "why": "Objector in the subpoena-motion debate (u2278-u2288, u2292, u2303-u2305): never named, attributed to Moreno by voice."
+  },
+  {
+   "u": 2289,
+   "assigned": "Sen. Thom Tillis",
+   "alt": "Sen. Tim Scott",
+   "why": "u2289-u2291 'May I ask if he'll yield for a question? / If the member will yield for a question? / Well, the member will yield.' — split Tillis, Tillis, Scott by guess."
+  },
+  {
+   "u": 2310,
+   "assigned": "Sen. Thom Tillis",
+   "alt": "Sen. Tim Scott",
+   "why": "'And there will be no subsequent hearing.' — Tillis adding to the chair's reading of the motion (u2310-u2312); voice agrees."
+  }
+ ]
+}

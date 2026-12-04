@@ -1,0 +1,316 @@
+file,column,type,description
+appearances.csv,key,string,Short id of the appearance; joins to every other table's `video` column.
+appearances.csv,label,string,Display name.
+appearances.csv,title,string,Title of the video on YouTube.
+appearances.csv,channel,string,Publishing channel.
+appearances.csv,host,string,Interviewer or chair.
+appearances.csv,date,date,Date of the appearance.
+appearances.csv,venue,string,Kind of venue.
+appearances.csv,sworn,boolean,"True for the Senate hearing, the only appearance under oath and the anchor of the analysis."
+appearances.csv,youtube_id,string,YouTube video id.
+appearances.csv,youtube_url,string,Link to the video.
+appearances.csv,duration_seconds,number,Length of the recording.
+appearances.csv,recency_weight,number,0.5 ^ (days before the hearing / 270).
+appearances.csv,venue_weight,number,Weight for how considered the setting is (sworn testimony 1.0).
+appearances.csv,weight,number,recency_weight × venue_weight: how much a statement from this appearance counts when others are scored against it.
+appearances.csv,n_statements,integer,Statements catalogued from this appearance.
+appearances.csv,n_questions,integer,Question-and-answer exchanges catalogued.
+appearances.csv,statements_grade_A,integer,Statements graded A (Corroborated).
+appearances.csv,statements_grade_B,integer,Statements graded B (Consistent).
+appearances.csv,statements_grade_C,integer,Statements graded C (In tension).
+appearances.csv,statements_grade_D,integer,Statements graded D (Heavily contested).
+appearances.csv,statements_grade_F,integer,Statements graded F (Contradicted).
+appearances.csv,one_line,string,One-sentence summary.
+appearances.csv,abstract,string,Paragraph summary.
+appearances.csv,setting,string,Background to the appearance.
+appearances.csv,marketing_pct,number,Reviewer's estimate of the share of the talk that is product marketing.
+appearances.csv,reference_for,string,What this appearance is a good source for.
+appearances.csv,huang_words,integer,Words spoken by Huang.
+appearances.csv,huang_words_per_minute,number,His speaking rate.
+appearances.csv,hedges_per_1k_words,number,"Hedging phrases per 1,000 of his words."
+appearances.csv,absolutes_per_1k_words,number,"Absolute words (never, always, every…) per 1,000."
+appearances.csv,norecall_per_1k_words,number,"“Don't recall / don't know” phrases per 1,000."
+appearances.csv,i_we_ratio,number,“I” divided by “we”.
+appearances.csv,direct_answer_rate,number,Share of exchanges answered directly.
+appearances.csv,norecall_answer_rate,number,Share of exchanges answered “don't recall / don't know”.
+appearances.csv,mean_question_tone,number,Mean q_tone_score (−2 hostile … +2 admiring).
+appearances.csv,mean_question_difficulty,number,Mean q_challenge (1–5).
+appearances.csv,mean_question_quality,number,Mean q_quality (1–5).
+appearances.csv,questions_grade,string,Letter grade for the questions he was asked (see labels.csv: letter_grade).
+appearances.csv,questions_score,number,"Mean question insight, 1–5."
+appearances.csv,answers_grade,string,Letter grade for how he answered.
+appearances.csv,answers_score,number,"Difficulty-weighted mean answer score, 0–1."
+appearances.csv,interaction_grade,string,Letter grade for what the exchanges produced.
+appearances.csv,interaction_score,number,"Mean exchange score, 0–1."
+appearances.csv,questions_answered,integer,Exchanges answered directly or partially.
+appearances.csv,questions_answerable,integer,Exchanges where he had a chance to answer.
+appearances.csv,speaker_units,integer,Sentence-level units the recording was cut into for speaker labelling.
+appearances.csv,speaker_labels_changed_by_review,integer,Units whose speaker label was changed by the line-by-line review.
+appearances.csv,speaker_units_split_by_review,integer,Units the review split because two people spoke in them.
+appearances.csv,statements_extracted,integer,Statements proposed by the extraction pass.
+appearances.csv,statements_verified,integer,Statements whose quote was found verbatim in the transcript and kept.
+statements.csv,sid,string,Statement id (appearance key + running number).
+statements.csv,video,string,Appearance it was made in; joins to appearances.key.
+statements.csv,date,date,Date of the appearance.
+statements.csv,venue,string,Kind of venue.
+statements.csv,sworn,boolean,True if made under oath in the Senate hearing.
+statements.csv,speaker,string,Always Jensen Huang: only his own statements are catalogued.
+statements.csv,start_seconds,number,Where the quoted words begin in the recording.
+statements.csv,end_seconds,number,Where they end.
+statements.csv,timecode,string,start_seconds as h:mm:ss.
+statements.csv,youtube_url,string,Link that opens the video at that second.
+statements.csv,pid,string,Transcript paragraph the quote is in; joins to transcript_paragraphs.pid.
+statements.csv,quote,string,"His words, verbatim from the transcript (machine-checked)."
+statements.csv,claim,string,The statement restated as one self-contained sentence.
+statements.csv,context,string,What prompted it.
+statements.csv,domain,string,Broad area (see labels.csv).
+statements.csv,topic,string,Topic slug; joins to topics.slug.
+statements.csv,topic_label,string,Topic name.
+statements.csv,theme,string,One of eight broad themes.
+statements.csv,theme_label,string,Theme name.
+statements.csv,type,string,Kind of statement (see labels.csv).
+statements.csv,importance,integer,"1–5. 5 = a defining position or sworn claim with legal, policy or investment consequences; 3 = substantive; 1 = colour."
+statements.csv,certainty,string,How firmly he said it (see labels.csv).
+statements.csv,self_interest,string,Whether the position serves his or NVIDIA's interest (see labels.csv).
+statements.csv,checkable,boolean,True if an outsider could verify it against records.
+statements.csv,consistency_score,integer,"0–100: how well the statement holds up against everything else he said. Starts at 72, rises with independent support, falls with conflicts; other statements count by their appearance weight. It measures consistency, not truth."
+statements.csv,grade,string,Letter for consistency_score (see labels.csv).
+statements.csv,grade_label,string,The grade in words.
+statements.csv,grade_reason,string,One line on why it got that score.
+statements.csv,n_supporting,integer,Related statements that support it.
+statements.csv,n_conflicting,integer,"Related statements in conflict with it (contradiction, reversal, shift or tension)."
+statements.csv,sworn_ledger,string,Sworn statements only: how it stands against the rest of the record (see labels.csv).
+statements.csv,sworn_ledger_label,string,The ledger category in words.
+statements.csv,appearance_weight,number,Weight of the appearance it comes from.
+statements.csv,answers_qid,string,The exchange it was said in; joins to questions_answers.qid. Empty for prepared remarks and keynotes.
+statements.csv,questioner,string,Who asked the question it answers.
+statements.csv,thread_id,string,Recurring line of thought it belongs to; joins to threads.tid.
+statements.csv,sentiment,number,"−1 negative … +1 positive, from a sentiment model run on the quote."
+statements.csv,voice_match,number,0–1: how closely the audio of the quote matches Huang's voiceprint.
+statements.csv,quote_match_pct,number,How exactly the quote matched the transcript (100 = character for character).
+statements.csv,map_x,number,Position on the topic map (t-SNE of the claim's embedding).
+statements.csv,map_y,number,Position on the topic map.
+statement_pairs.csv,pair_id,string,Id of the reviewed pair.
+statement_pairs.csv,a_sid,string,First statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement.
+statement_pairs.csv,a_video,string,Its appearance.
+statement_pairs.csv,a_date,date,Its date.
+statement_pairs.csv,a_claim,string,Its claim.
+statement_pairs.csv,a_quote,string,Its verbatim quote.
+statement_pairs.csv,a_youtube_url,string,Link to the second.
+statement_pairs.csv,b_sid,string,Second statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement.
+statement_pairs.csv,b_video,string,Its appearance.
+statement_pairs.csv,b_date,date,Its date.
+statement_pairs.csv,b_claim,string,Its claim.
+statement_pairs.csv,b_quote,string,Its verbatim quote.
+statement_pairs.csv,b_youtube_url,string,Link to the second.
+statement_pairs.csv,same_appearance,boolean,True if both statements come from the same appearance.
+statement_pairs.csv,involves_sworn,boolean,True if at least one was made under oath.
+statement_pairs.csv,relation,string,The reviewer's label for how the two statements relate (see labels.csv).
+statement_pairs.csv,relation_group,string,"support, conflict or unrelated."
+statement_pairs.csv,severity,integer,"1–3, conflicts only (see labels.csv)."
+statement_pairs.csv,note,string,The reviewer's reasoning: what each statement asserts and where they diverge.
+statement_pairs.csv,origin,string,"How the pair came to be reviewed: proposed by embedding similarity, or found by close reading."
+statement_pairs.csv,similarity,number,Cosine similarity of the two claims' embeddings (BGE base).
+statement_pairs.csv,nli_contradiction,number,Contradiction probability from a cross-encoder NLI model (max of both directions). Noisy: do not use it as a label.
+statement_pairs.csv,nli_entailment,number,Entailment probability from the same model.
+statement_relations.csv,sid,string,The statement being scored; joins to statements.sid.
+statement_relations.csv,video,string,Its appearance.
+statement_relations.csv,related_sid,string,The other statement.
+statement_relations.csv,related_video,string,The other statement's appearance.
+statement_relations.csv,relation,string,How the other statement relates to this one (see labels.csv).
+statement_relations.csv,relation_group,string,support or conflict.
+statement_relations.csv,severity,integer,"1–3, conflicts only."
+statement_relations.csv,related_weight,number,How much the other statement counts toward this one's score (its appearance weight).
+statement_relations.csv,note,string,Reviewer's reasoning.
+statement_relations.csv,claim,string,This statement's claim.
+statement_relations.csv,related_claim,string,The other statement's claim.
+conflicts.csv,id,string,Conflict id.
+conflicts.csv,kind,string,"contradiction, reversal, shift or tension (see labels.csv: relation)."
+conflicts.csv,severity,integer,1–3 (see labels.csv).
+conflicts.csv,scope,string,Where the two statements were made (see labels.csv).
+conflicts.csv,topic,string,Topic slug.
+conflicts.csv,topic_label,string,Topic name.
+conflicts.csv,a_sid,string,First statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement.
+conflicts.csv,a_video,string,Its appearance.
+conflicts.csv,a_date,date,Its date.
+conflicts.csv,a_claim,string,Its claim.
+conflicts.csv,a_quote,string,Its verbatim quote.
+conflicts.csv,a_youtube_url,string,Link to the second.
+conflicts.csv,b_sid,string,Second statement; joins to statements.sid. Empty where a conflict quotes a passage that is not a catalogued statement.
+conflicts.csv,b_video,string,Its appearance.
+conflicts.csv,b_date,date,Its date.
+conflicts.csv,b_claim,string,Its claim.
+conflicts.csv,b_quote,string,Its verbatim quote.
+conflicts.csv,b_youtube_url,string,Link to the second.
+conflicts.csv,note,string,What each statement asserts and why they conflict.
+conflicts.csv,source,string,Whether the conflict came from the semantic comparison or from close reading of one transcript.
+questions_answers.csv,qid,string,Exchange id.
+questions_answers.csv,video,string,Appearance; joins to appearances.key.
+questions_answers.csv,date,date,Date.
+questions_answers.csv,venue,string,Kind of venue.
+questions_answers.csv,sworn,boolean,True if in the Senate hearing.
+questions_answers.csv,questioner,string,Who asked.
+questions_answers.csv,questioner_affiliation,string,"Party and state, or outlet."
+questions_answers.csv,questioner_role,string,Their role.
+questions_answers.csv,question,string,"The question, summarised."
+questions_answers.csv,question_quote,string,"The questioner's words, verbatim."
+questions_answers.csv,q_start_seconds,number,Where the question starts.
+questions_answers.csv,q_end_seconds,number,Where it ends.
+questions_answers.csv,q_timecode,string,q_start_seconds as h:mm:ss.
+questions_answers.csv,q_youtube_url,string,Link to the question.
+questions_answers.csv,q_pid,string,Transcript paragraph of the question.
+questions_answers.csv,answer,string,"His answer, summarised."
+questions_answers.csv,answer_quote,string,"His words, verbatim."
+questions_answers.csv,a_start_seconds,number,Where the answer starts.
+questions_answers.csv,a_end_seconds,number,Where it ends.
+questions_answers.csv,a_youtube_url,string,Link to the answer.
+questions_answers.csv,a_pid,string,Transcript paragraph of the answer.
+questions_answers.csv,topic,string,Topic slug.
+questions_answers.csv,topic_label,string,Topic name.
+questions_answers.csv,q_type,string,Form of the question (see labels.csv).
+questions_answers.csv,q_tone,string,Tone of the question (see labels.csv).
+questions_answers.csv,q_tone_score,integer,−2 hostile … +2 admiring.
+questions_answers.csv,q_challenge,integer,"Difficulty, 1–5 (see labels.csv)."
+questions_answers.csv,q_quality,integer,"Quality, 1–5 (see labels.csv)."
+questions_answers.csv,question_insight,number,0.65 × q_quality + 0.35 × q_challenge.
+questions_answers.csv,question_grade,string,Letter for question_insight.
+questions_answers.csv,a_responsiveness,string,Whether and how he answered (see labels.csv).
+questions_answers.csv,answer_score,number,"1.0 direct, 0.6 partial, 0.2 deflected or don't recall, 0 declined; empty if he had no chance to answer."
+questions_answers.csv,exchange_score,number,sqrt(question_insight / 5 × answer_score): what the exchange produced. 0 when he had no chance to answer.
+questions_answers.csv,a_tone,string,Tone of his answer.
+questions_answers.csv,a_tone_score,integer,−2 combative … +2 effusive.
+questions_answers.csv,answer_latency_seconds,number,Pause between the end of the question and the start of his answer.
+questions_answers.csv,question_sentiment,number,"Sentiment model score of the question, −1 … +1."
+questions_answers.csv,question_anger,number,Emotion model's anger probability for the question.
+questions_answers.csv,answer_sentiment,number,Sentiment model score of the answer.
+questions_answers.csv,answer_voice_match,number,How closely the answer's audio matches Huang's voiceprint.
+questions_answers.csv,notable,string,"Why the exchange matters, where the reviewer noted it."
+question_pairs.csv,a_qid,string,First exchange; joins to questions_answers.qid.
+question_pairs.csv,b_qid,string,Second exchange.
+question_pairs.csv,a_video,string,Its appearance.
+question_pairs.csv,b_video,string,Its appearance.
+question_pairs.csv,shared_question,string,"The question both exchanges ask, in plain words."
+question_pairs.csv,verdict,string,Whether his two answers agree (see labels.csv).
+question_pairs.csv,note,string,Reviewer's comparison of the two answers.
+question_pairs.csv,a_questioner,string,Who asked the first.
+question_pairs.csv,a_question,string,First question.
+question_pairs.csv,a_answer,string,His first answer.
+question_pairs.csv,b_questioner,string,Who asked the second.
+question_pairs.csv,b_question,string,Second question.
+question_pairs.csv,b_answer,string,His second answer.
+question_pairs.csv,question_similarity,number,Cosine similarity of the two questions' embeddings.
+question_groups.csv,id,string,Group id.
+question_groups.csv,shared_question,string,A question he was asked more than once.
+question_groups.csv,verdict,string,Whether his answers agree (see labels.csv).
+question_groups.csv,across_appearances,boolean,True if the question came up in more than one appearance.
+question_groups.csv,n_exchanges,integer,Exchanges in the group.
+question_groups.csv,qids,string,"Their ids, separated by “; ”."
+question_groups.csv,note,string,How the answers compare.
+questioners.csv,video,string,Appearance.
+questioners.csv,name,string,The questioner.
+questioners.csv,role,string,Their role.
+questioners.csv,affiliation,string,"Party and state, or outlet."
+questioners.csv,n_exchanges,integer,Exchanges with Huang.
+questioners.csv,overall_tone,string,Tone across their questions.
+questioners.csv,tone_score,number,−2 hostile … +2 admiring.
+questioners.csv,difficulty,number,"How hard their questions were, 1–5."
+questioners.csv,quality,number,"How good their questions were, 1–5."
+questioners.csv,questions_grade,string,Letter grade for the insight of their questions.
+questioners.csv,questions_score,number,"Mean question insight, 1–5."
+questioners.csv,answers_grade,string,Letter grade for how he answered them.
+questioners.csv,answers_score,number,"Difficulty-weighted mean answer score, 0–1."
+questioners.csv,interaction_grade,string,Letter grade for what the interaction produced.
+questioners.csv,interaction_score,number,"Mean exchange score, 0–1."
+questioners.csv,turns,integer,Their turns.
+questioners.csv,real_questions,integer,"Turns that were questions, not accusations put as statements."
+questioners.csv,answerable,integer,Turns he had a chance to answer.
+questioners.csv,answered,integer,Answered directly or partially.
+questioners.csv,answered_directly,integer,Answered directly.
+questioners.csv,dont_recall,integer,“Don't recall / don't know”.
+questioners.csv,deflected,integer,Deflected.
+questioners.csv,declined,integer,Declined.
+questioners.csv,no_chance_to_answer,integer,Turns where he was cut off or asked nothing.
+questioners.csv,style,string,How they questioned.
+questioners.csv,focus,string,What they asked about.
+questioners.csv,what_they_got,string,What their questioning produced.
+questioners.csv,huang_demeanor,string,How he behaved with them.
+questioners.csv,best_question,string,Their best question.
+topics.csv,slug,string,Topic id.
+topics.csv,label,string,Topic name.
+topics.csv,theme,string,Broad theme.
+topics.csv,theme_label,string,Theme name.
+topics.csv,n_statements,integer,Statements on the topic.
+topics.csv,n_jre,integer,Statements on the topic in the Joe Rogan Experience #2422 appearance.
+topics.csv,n_gtc,integer,Statements on the topic in the GTC 2026 keynote appearance.
+topics.csv,n_lex,integer,Statements on the topic in the Lex Fridman Podcast #494 appearance.
+topics.csv,n_dwarkesh,integer,Statements on the topic in the Dwarkesh Patel interview appearance.
+topics.csv,n_senate,integer,Statements on the topic in the U.S. Senate hearing testimony appearance.
+topics.csv,headline,string,His position in a sentence.
+topics.csv,drift,string,"How the position moved across appearances, in a word or two."
+topics.csv,current_position,string,"Where he stands now, weighting the sworn testimony most."
+topic_positions.csv,topic,string,Topic slug; joins to topics.slug.
+topic_positions.csv,topic_label,string,Topic name.
+topic_positions.csv,video,string,Appearance.
+topic_positions.csv,date,date,Date.
+topic_positions.csv,stance,string,What he said on the topic in that appearance.
+topic_positions.csv,n_statements,integer,Statements on the topic in that appearance.
+topic_positions.csv,sentiment_open,number,Sentiment of his first statement on the topic there (−1 … +1).
+topic_positions.csv,sentiment_close,number,Sentiment of his last.
+topic_positions.csv,sentiment_high,number,Most positive.
+topic_positions.csv,sentiment_low,number,Most negative.
+topic_positions.csv,sentiment_mean,number,Mean.
+topic_positions.csv,n_absolute,integer,Statements made with absolute certainty.
+topic_positions.csv,n_confident,integer,Statements made with confident certainty.
+topic_positions.csv,n_hedged,integer,Statements made with hedged certainty.
+topic_positions.csv,n_uncertain,integer,Statements made with uncertain certainty.
+topic_positions.csv,sids,string,"The statements, separated by “; ”."
+threads.csv,tid,string,Thread id.
+threads.csv,title,string,The recurring line of thought.
+threads.csv,topic,string,Topic slug.
+threads.csv,topic_label,string,Topic name.
+threads.csv,consistent,boolean,True if no statement in the thread conflicts with another.
+threads.csv,includes_sworn,boolean,True if he also said it under oath.
+threads.csv,n_statements,integer,Statements in the thread.
+threads.csv,videos,string,Appearances it shows up in.
+threads.csv,sids,string,"The statements, separated by “; ”."
+profile_findings.csv,id,string,Finding id.
+profile_findings.csv,section,string,Part of the profile.
+profile_findings.csv,section_title,string,Its name.
+profile_findings.csv,heading,string,"The question, trait, policy area or title."
+profile_findings.csv,finding,string,What the record shows.
+profile_findings.csv,rating,string,"The reviewer's rating, where one was given."
+profile_findings.csv,basis,string,What the finding rests on.
+profile_findings.csv,points_for,string,Evidence for.
+profile_findings.csv,points_against,string,Evidence against.
+profile_findings.csv,self_interest,string,Policy beliefs: whether the belief serves NVIDIA's interest.
+profile_findings.csv,in_his_words_sid,string,A statement that puts it in his own words.
+profile_findings.csv,evidence_ids,string,"Statement and exchange ids the finding cites, separated by “; ”."
+transcript_paragraphs.csv,pid,string,Paragraph id.
+transcript_paragraphs.csv,video,string,Appearance.
+transcript_paragraphs.csv,start_seconds,number,Where the paragraph starts.
+transcript_paragraphs.csv,end_seconds,number,Where it ends.
+transcript_paragraphs.csv,timecode,string,start_seconds as h:mm:ss.
+transcript_paragraphs.csv,speaker,string,"Who is speaking: voiceprint clustering, then a line-by-line review of the language that has the final say."
+transcript_paragraphs.csv,is_huang,boolean,True if the speaker is Jensen Huang.
+transcript_paragraphs.csv,voice_match,number,0–1: how closely the audio matches Huang's voiceprint.
+transcript_paragraphs.csv,text,string,Automatic transcription (Whisper large-v3-turbo). Expect misheard names and rough punctuation.
+transcript_paragraphs.csv,youtube_url,string,Link to the second.
+speakers.csv,video,string,Appearance.
+speakers.csv,speaker,string,Speaker.
+speakers.csv,seconds,number,Time they spoke.
+speakers.csv,share_of_speech,number,Their share of all speech in the recording.
+speakers.csv,units,integer,Sentence-level units attributed to them.
+machine_pairs.csv,a_sid,string,First statement.
+machine_pairs.csv,b_sid,string,Second statement.
+machine_pairs.csv,similarity,number,Cosine similarity of the claims' embeddings.
+machine_pairs.csv,nli_contradiction,number,Cross-encoder NLI contradiction probability (max of both directions).
+machine_pairs.csv,nli_entailment,number,NLI entailment probability.
+machine_pairs.csv,across_appearances,boolean,True if the statements come from different appearances.
+machine_pairs.csv,involves_sworn,boolean,True if one is sworn.
+machine_pairs.csv,proposed,string,"What the machine signals suggested before review. Unreviewed: a signal, not a label."
+word_timings.csv,video,string,Appearance.
+word_timings.csv,n,integer,Position of the word in the recording.
+word_timings.csv,start_seconds,number,Where the word starts.
+word_timings.csv,end_seconds,number,Where it ends.
+word_timings.csv,word,string,The word as transcribed.
+word_timings.csv,confidence,number,The transcription model's probability for the word.

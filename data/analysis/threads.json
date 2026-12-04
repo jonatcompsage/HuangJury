@@ -1,0 +1,1897 @@
+[
+ {
+  "members": [
+   "gtc-s059",
+   "lex-s007",
+   "lex-s019",
+   "lex-s081",
+   "dwarkesh-s001",
+   "dwarkesh-s044",
+   "dwarkesh-s046",
+   "dwarkesh-s048",
+   "dwarkesh-s050",
+   "dwarkesh-s053",
+   "dwarkesh-s057",
+   "dwarkesh-s108",
+   "dwarkesh-s137",
+   "dwarkesh-s138",
+   "senate-s151",
+   "senate-s191",
+   "senate-s194",
+   "senate-s195"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "lex",
+   "senate"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t001"
+ },
+ {
+  "members": [
+   "jre-s062",
+   "gtc-s001",
+   "gtc-s062",
+   "gtc-s063",
+   "gtc-s066",
+   "gtc-s067",
+   "gtc-s078",
+   "lex-s029",
+   "lex-s070",
+   "dwarkesh-s007",
+   "dwarkesh-s022",
+   "dwarkesh-s023",
+   "dwarkesh-s028",
+   "dwarkesh-s030"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "jre",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t002"
+ },
+ {
+  "members": [
+   "jre-s123",
+   "jre-s125",
+   "jre-s126",
+   "gtc-s005",
+   "lex-s008",
+   "lex-s009",
+   "lex-s011",
+   "lex-s012",
+   "lex-s013",
+   "dwarkesh-s043"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "jre",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t003"
+ },
+ {
+  "members": [
+   "jre-s093",
+   "jre-s128",
+   "gtc-s076",
+   "lex-s066",
+   "lex-s068",
+   "lex-s123",
+   "dwarkesh-s058",
+   "dwarkesh-s062"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "jre",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t004"
+ },
+ {
+  "members": [
+   "gtc-s075",
+   "gtc-s077",
+   "lex-s058",
+   "lex-s059",
+   "dwarkesh-s125",
+   "senate-s105",
+   "senate-s106"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "lex",
+   "senate"
+  ],
+  "topic": "open-models-distillation",
+  "tid": "t005"
+ },
+ {
+  "members": [
+   "jre-s017",
+   "gtc-s030",
+   "gtc-s032",
+   "dwarkesh-s086",
+   "dwarkesh-s087",
+   "senate-s071"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "jre",
+   "senate"
+  ],
+  "topic": "china-capability",
+  "tid": "t006"
+ },
+ {
+  "members": [
+   "gtc-s011",
+   "gtc-s016",
+   "lex-s069",
+   "dwarkesh-s018",
+   "senate-s123"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "lex",
+   "senate"
+  ],
+  "topic": "customers-investments",
+  "tid": "t007"
+ },
+ {
+  "members": [
+   "jre-s108",
+   "gtc-s085",
+   "lex-s033",
+   "dwarkesh-s017"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "jre",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t008"
+ },
+ {
+  "members": [
+   "jre-s096",
+   "jre-s099",
+   "dwarkesh-s015",
+   "dwarkesh-s031",
+   "dwarkesh-s106",
+   "dwarkesh-s118",
+   "senate-s011",
+   "senate-s110",
+   "senate-s137",
+   "senate-s192"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre",
+   "senate"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t009"
+ },
+ {
+  "members": [
+   "jre-s069",
+   "jre-s075",
+   "dwarkesh-s092",
+   "dwarkesh-s107",
+   "dwarkesh-s133",
+   "senate-s012",
+   "senate-s057",
+   "senate-s200"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre",
+   "senate"
+  ],
+  "topic": "leadership-management",
+  "tid": "t010"
+ },
+ {
+  "members": [
+   "gtc-s010",
+   "gtc-s015",
+   "gtc-s037",
+   "gtc-s040",
+   "lex-s023",
+   "dwarkesh-s024",
+   "dwarkesh-s090"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t011"
+ },
+ {
+  "members": [
+   "lex-s083",
+   "lex-s085",
+   "dwarkesh-s097",
+   "dwarkesh-s098",
+   "dwarkesh-s102",
+   "dwarkesh-s105",
+   "senate-s002"
+  ],
+  "videos": [
+   "dwarkesh",
+   "lex",
+   "senate"
+  ],
+  "topic": "us-ai-leadership",
+  "tid": "t012"
+ },
+ {
+  "members": [
+   "jre-s040",
+   "jre-s043",
+   "lex-s109",
+   "dwarkesh-s012"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre",
+   "lex"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t013"
+ },
+ {
+  "members": [
+   "jre-s055",
+   "jre-s056",
+   "lex-s030",
+   "dwarkesh-s141"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t014"
+ },
+ {
+  "members": [
+   "jre-s060",
+   "jre-s061",
+   "gtc-s006",
+   "dwarkesh-s142"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "jre"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t015"
+ },
+ {
+  "members": [
+   "gtc-s003",
+   "lex-s065",
+   "lex-s067",
+   "dwarkesh-s021"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t016"
+ },
+ {
+  "members": [
+   "gtc-s039",
+   "dwarkesh-s071",
+   "senate-s006"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc",
+   "senate"
+  ],
+  "topic": "open-models-distillation",
+  "tid": "t017"
+ },
+ {
+  "members": [
+   "dwarkesh-s047",
+   "dwarkesh-s072",
+   "dwarkesh-s093",
+   "senate-s003",
+   "senate-s004",
+   "senate-s008"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "us-ai-leadership",
+  "tid": "t018"
+ },
+ {
+  "members": [
+   "dwarkesh-s099",
+   "dwarkesh-s114",
+   "dwarkesh-s119",
+   "senate-s078",
+   "senate-s121",
+   "senate-s179"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "china-chip-sales",
+  "tid": "t019"
+ },
+ {
+  "members": [
+   "dwarkesh-s104",
+   "dwarkesh-s129",
+   "senate-s133",
+   "senate-s166",
+   "senate-s180"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "china-chip-sales",
+  "tid": "t020"
+ },
+ {
+  "members": [
+   "gtc-s014",
+   "dwarkesh-s054",
+   "dwarkesh-s055",
+   "dwarkesh-s132"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc"
+  ],
+  "topic": "customers-investments",
+  "tid": "t021"
+ },
+ {
+  "members": [
+   "gtc-s065",
+   "dwarkesh-s004",
+   "dwarkesh-s005",
+   "dwarkesh-s009"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc"
+  ],
+  "topic": "supply-chain-taiwan",
+  "tid": "t022"
+ },
+ {
+  "members": [
+   "jre-s077",
+   "jre-s122",
+   "senate-s189"
+  ],
+  "videos": [
+   "jre",
+   "senate"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t023"
+ },
+ {
+  "members": [
+   "jre-s088",
+   "jre-s124",
+   "senate-s102"
+  ],
+  "videos": [
+   "jre",
+   "senate"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t024"
+ },
+ {
+  "members": [
+   "gtc-s004",
+   "gtc-s031",
+   "lex-s031"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t025"
+ },
+ {
+  "members": [
+   "gtc-s026",
+   "lex-s025",
+   "lex-s074"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t026"
+ },
+ {
+  "members": [
+   "gtc-s041",
+   "gtc-s042",
+   "dwarkesh-s027"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc"
+  ],
+  "topic": "customers-investments",
+  "tid": "t027"
+ },
+ {
+  "members": [
+   "gtc-s055",
+   "gtc-s056",
+   "lex-s077"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t028"
+ },
+ {
+  "members": [
+   "gtc-s069",
+   "gtc-s070",
+   "lex-s026"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t029"
+ },
+ {
+  "members": [
+   "lex-s038",
+   "dwarkesh-s013",
+   "dwarkesh-s014"
+  ],
+  "videos": [
+   "dwarkesh",
+   "lex"
+  ],
+  "topic": "supply-chain-taiwan",
+  "tid": "t030"
+ },
+ {
+  "members": [
+   "lex-s049",
+   "dwarkesh-s064",
+   "dwarkesh-s065"
+  ],
+  "videos": [
+   "dwarkesh",
+   "lex"
+  ],
+  "topic": "china-capability",
+  "tid": "t031"
+ },
+ {
+  "members": [
+   "lex-s073",
+   "lex-s079",
+   "dwarkesh-s006"
+  ],
+  "videos": [
+   "dwarkesh",
+   "lex"
+  ],
+  "topic": "customers-investments",
+  "tid": "t032"
+ },
+ {
+  "members": [
+   "dwarkesh-s074",
+   "dwarkesh-s096",
+   "senate-s005"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "export-controls",
+  "tid": "t033"
+ },
+ {
+  "members": [
+   "dwarkesh-s110",
+   "senate-s181",
+   "senate-s187"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "us-ai-leadership",
+  "tid": "t034"
+ },
+ {
+  "members": [
+   "dwarkesh-s130",
+   "senate-s030",
+   "senate-s186"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "china-chip-sales",
+  "tid": "t035"
+ },
+ {
+  "members": [
+   "jre-s006",
+   "lex-s084"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "supply-chain-taiwan",
+  "tid": "t036"
+ },
+ {
+  "members": [
+   "jre-s027",
+   "dwarkesh-s126"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t037"
+ },
+ {
+  "members": [
+   "jre-s030",
+   "dwarkesh-s070"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t038"
+ },
+ {
+  "members": [
+   "jre-s034",
+   "lex-s124"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t039"
+ },
+ {
+  "members": [
+   "jre-s041",
+   "lex-s108"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t040"
+ },
+ {
+  "members": [
+   "jre-s042",
+   "dwarkesh-s127"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t041"
+ },
+ {
+  "members": [
+   "jre-s047",
+   "lex-s115"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t042"
+ },
+ {
+  "members": [
+   "jre-s052",
+   "gtc-s027"
+  ],
+  "videos": [
+   "gtc",
+   "jre"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t043"
+ },
+ {
+  "members": [
+   "jre-s063",
+   "gtc-s049"
+  ],
+  "videos": [
+   "gtc",
+   "jre"
+  ],
+  "topic": "products-roadmap",
+  "tid": "t044"
+ },
+ {
+  "members": [
+   "jre-s068",
+   "dwarkesh-s049"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t045"
+ },
+ {
+  "members": [
+   "jre-s074",
+   "dwarkesh-s051"
+  ],
+  "videos": [
+   "dwarkesh",
+   "jre"
+  ],
+  "topic": "customers-investments",
+  "tid": "t046"
+ },
+ {
+  "members": [
+   "jre-s091",
+   "lex-s088"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "leadership-management",
+  "tid": "t047"
+ },
+ {
+  "members": [
+   "jre-s101",
+   "lex-s112"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "leadership-management",
+  "tid": "t048"
+ },
+ {
+  "members": [
+   "jre-s104",
+   "lex-s114"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t049"
+ },
+ {
+  "members": [
+   "jre-s105",
+   "lex-s107"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "board-governance",
+  "tid": "t050"
+ },
+ {
+  "members": [
+   "jre-s106",
+   "lex-s125"
+  ],
+  "videos": [
+   "jre",
+   "lex"
+  ],
+  "topic": "board-governance",
+  "tid": "t051"
+ },
+ {
+  "members": [
+   "gtc-s002",
+   "dwarkesh-s103"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc"
+  ],
+  "topic": "energy-infrastructure",
+  "tid": "t052"
+ },
+ {
+  "members": [
+   "gtc-s013",
+   "senate-s036"
+  ],
+  "videos": [
+   "gtc",
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t053"
+ },
+ {
+  "members": [
+   "gtc-s044",
+   "lex-s021"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t054"
+ },
+ {
+  "members": [
+   "gtc-s048",
+   "dwarkesh-s032"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t055"
+ },
+ {
+  "members": [
+   "gtc-s051",
+   "lex-s076"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "energy-infrastructure",
+  "tid": "t056"
+ },
+ {
+  "members": [
+   "gtc-s058",
+   "dwarkesh-s139"
+  ],
+  "videos": [
+   "dwarkesh",
+   "gtc"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t057"
+ },
+ {
+  "members": [
+   "gtc-s073",
+   "lex-s028"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t058"
+ },
+ {
+  "members": [
+   "gtc-s079",
+   "lex-s057"
+  ],
+  "videos": [
+   "gtc",
+   "lex"
+  ],
+  "topic": "us-ai-leadership",
+  "tid": "t059"
+ },
+ {
+  "members": [
+   "lex-s062",
+   "dwarkesh-s059"
+  ],
+  "videos": [
+   "dwarkesh",
+   "lex"
+  ],
+  "topic": "supply-chain-taiwan",
+  "tid": "t060"
+ },
+ {
+  "members": [
+   "dwarkesh-s066",
+   "senate-s094"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t061"
+ },
+ {
+  "members": [
+   "dwarkesh-s116",
+   "senate-s182"
+  ],
+  "videos": [
+   "dwarkesh",
+   "senate"
+  ],
+  "topic": "china-chip-sales",
+  "tid": "t062"
+ },
+ {
+  "members": [
+   "senate-s025",
+   "senate-s033",
+   "senate-s051",
+   "senate-s055",
+   "senate-s076",
+   "senate-s080",
+   "senate-s090",
+   "senate-s134",
+   "senate-s135",
+   "senate-s148",
+   "senate-s149",
+   "senate-s150",
+   "senate-s152",
+   "senate-s153",
+   "senate-s155",
+   "senate-s160",
+   "senate-s161",
+   "senate-s173",
+   "senate-s174",
+   "senate-s203",
+   "senate-s205",
+   "senate-s210"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t063"
+ },
+ {
+  "members": [
+   "dwarkesh-s034",
+   "dwarkesh-s035",
+   "dwarkesh-s036",
+   "dwarkesh-s037",
+   "dwarkesh-s038",
+   "dwarkesh-s039",
+   "dwarkesh-s040",
+   "dwarkesh-s052"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "customers-investments",
+  "tid": "t064"
+ },
+ {
+  "members": [
+   "dwarkesh-s094",
+   "dwarkesh-s100",
+   "dwarkesh-s120",
+   "dwarkesh-s123",
+   "dwarkesh-s124",
+   "dwarkesh-s128",
+   "dwarkesh-s134"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "export-controls",
+  "tid": "t065"
+ },
+ {
+  "members": [
+   "senate-s026",
+   "senate-s027",
+   "senate-s032",
+   "senate-s047",
+   "senate-s079",
+   "senate-s087",
+   "senate-s156"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t066"
+ },
+ {
+  "members": [
+   "senate-s034",
+   "senate-s081",
+   "senate-s136",
+   "senate-s193",
+   "senate-s204",
+   "senate-s206",
+   "senate-s209"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t067"
+ },
+ {
+  "members": [
+   "senate-s049",
+   "senate-s050",
+   "senate-s052",
+   "senate-s053",
+   "senate-s054",
+   "senate-s101"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t068"
+ },
+ {
+  "members": [
+   "jre-s023",
+   "jre-s024",
+   "jre-s029",
+   "jre-s031",
+   "jre-s032"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t069"
+ },
+ {
+  "members": [
+   "senate-s007",
+   "senate-s037",
+   "senate-s095",
+   "senate-s096",
+   "senate-s132"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "export-controls",
+  "tid": "t070"
+ },
+ {
+  "members": [
+   "senate-s015",
+   "senate-s041",
+   "senate-s089",
+   "senate-s142",
+   "senate-s201"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t071"
+ },
+ {
+  "members": [
+   "senate-s017",
+   "senate-s018",
+   "senate-s088",
+   "senate-s117",
+   "senate-s188"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t072"
+ },
+ {
+  "members": [
+   "senate-s020",
+   "senate-s031",
+   "senate-s038",
+   "senate-s126",
+   "senate-s164"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t073"
+ },
+ {
+  "members": [
+   "senate-s045",
+   "senate-s067",
+   "senate-s068",
+   "senate-s069",
+   "senate-s107"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "trump-administration",
+  "tid": "t074"
+ },
+ {
+  "members": [
+   "senate-s097",
+   "senate-s098",
+   "senate-s099",
+   "senate-s159",
+   "senate-s185"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t075"
+ },
+ {
+  "members": [
+   "senate-s122",
+   "senate-s124",
+   "senate-s125",
+   "senate-s197",
+   "senate-s211"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t076"
+ },
+ {
+  "members": [
+   "jre-s002",
+   "jre-s003",
+   "jre-s004",
+   "jre-s100"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "trump-administration",
+  "tid": "t077"
+ },
+ {
+  "members": [
+   "jre-s081",
+   "jre-s082",
+   "jre-s084",
+   "jre-s087"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t078"
+ },
+ {
+  "members": [
+   "dwarkesh-s073",
+   "dwarkesh-s088",
+   "dwarkesh-s089",
+   "dwarkesh-s091"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "us-ai-leadership",
+  "tid": "t079"
+ },
+ {
+  "members": [
+   "dwarkesh-s075",
+   "dwarkesh-s076",
+   "dwarkesh-s079",
+   "dwarkesh-s084"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "china-capability",
+  "tid": "t080"
+ },
+ {
+  "members": [
+   "senate-s070",
+   "senate-s073",
+   "senate-s108",
+   "senate-s109"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "trump-administration",
+  "tid": "t081"
+ },
+ {
+  "members": [
+   "senate-s100",
+   "senate-s143",
+   "senate-s144",
+   "senate-s145"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t082"
+ },
+ {
+  "members": [
+   "jre-s020",
+   "jre-s026",
+   "jre-s028"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t083"
+ },
+ {
+  "members": [
+   "jre-s038",
+   "jre-s051",
+   "jre-s057"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t084"
+ },
+ {
+  "members": [
+   "jre-s053",
+   "jre-s054",
+   "jre-s058"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t085"
+ },
+ {
+  "members": [
+   "jre-s067",
+   "jre-s078",
+   "jre-s079"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t086"
+ },
+ {
+  "members": [
+   "jre-s070",
+   "jre-s071",
+   "jre-s072"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t087"
+ },
+ {
+  "members": [
+   "jre-s094",
+   "jre-s095",
+   "jre-s107"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t088"
+ },
+ {
+  "members": [
+   "dwarkesh-s067",
+   "dwarkesh-s068",
+   "dwarkesh-s101"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "national-security",
+  "tid": "t089"
+ },
+ {
+  "members": [
+   "dwarkesh-s077",
+   "dwarkesh-s080",
+   "dwarkesh-s081"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "china-capability",
+  "tid": "t090"
+ },
+ {
+  "members": [
+   "dwarkesh-s082",
+   "dwarkesh-s083",
+   "dwarkesh-s115"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "china-capability",
+  "tid": "t091"
+ },
+ {
+  "members": [
+   "senate-s009",
+   "senate-s019",
+   "senate-s114"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t092"
+ },
+ {
+  "members": [
+   "senate-s014",
+   "senate-s065",
+   "senate-s147"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t093"
+ },
+ {
+  "members": [
+   "senate-s022",
+   "senate-s175",
+   "senate-s176"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "board-governance",
+  "tid": "t094"
+ },
+ {
+  "members": [
+   "senate-s023",
+   "senate-s198",
+   "senate-s199"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "personal-conduct-scandal",
+  "tid": "t095"
+ },
+ {
+  "members": [
+   "senate-s024",
+   "senate-s064",
+   "senate-s130"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t096"
+ },
+ {
+  "members": [
+   "senate-s040",
+   "senate-s042",
+   "senate-s172"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "trump-administration",
+  "tid": "t097"
+ },
+ {
+  "members": [
+   "jre-s011",
+   "jre-s121"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t098"
+ },
+ {
+  "members": [
+   "jre-s018",
+   "jre-s019"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-regulation-safety",
+  "tid": "t099"
+ },
+ {
+  "members": [
+   "jre-s045",
+   "jre-s046"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t100"
+ },
+ {
+  "members": [
+   "jre-s048",
+   "jre-s050"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t101"
+ },
+ {
+  "members": [
+   "jre-s080",
+   "jre-s086"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "leadership-management",
+  "tid": "t102"
+ },
+ {
+  "members": [
+   "jre-s111",
+   "jre-s112"
+  ],
+  "videos": [
+   "jre"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t103"
+ },
+ {
+  "members": [
+   "gtc-s021",
+   "gtc-s081"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t104"
+ },
+ {
+  "members": [
+   "gtc-s023",
+   "gtc-s034"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "customers-investments",
+  "tid": "t105"
+ },
+ {
+  "members": [
+   "gtc-s024",
+   "gtc-s043"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t106"
+ },
+ {
+  "members": [
+   "gtc-s033",
+   "gtc-s036"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "customers-investments",
+  "tid": "t107"
+ },
+ {
+  "members": [
+   "gtc-s072",
+   "gtc-s084"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t108"
+ },
+ {
+  "members": [
+   "gtc-s082",
+   "gtc-s083"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "ai-jobs-labor",
+  "tid": "t109"
+ },
+ {
+  "members": [
+   "gtc-s087",
+   "gtc-s088"
+  ],
+  "videos": [
+   "gtc"
+  ],
+  "topic": "china-chip-sales",
+  "tid": "t110"
+ },
+ {
+  "members": [
+   "lex-s001",
+   "lex-s022"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t111"
+ },
+ {
+  "members": [
+   "lex-s004",
+   "lex-s119"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "leadership-management",
+  "tid": "t112"
+ },
+ {
+  "members": [
+   "lex-s014",
+   "lex-s096"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t113"
+ },
+ {
+  "members": [
+   "lex-s016",
+   "lex-s100"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "leadership-management",
+  "tid": "t114"
+ },
+ {
+  "members": [
+   "lex-s034",
+   "lex-s080"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "supply-chain-taiwan",
+  "tid": "t115"
+ },
+ {
+  "members": [
+   "lex-s040",
+   "lex-s072"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "energy-infrastructure",
+  "tid": "t116"
+ },
+ {
+  "members": [
+   "lex-s043",
+   "lex-s044"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "leadership-management",
+  "tid": "t117"
+ },
+ {
+  "members": [
+   "lex-s050",
+   "lex-s055"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "china-capability",
+  "tid": "t118"
+ },
+ {
+  "members": [
+   "lex-s087",
+   "lex-s092"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t119"
+ },
+ {
+  "members": [
+   "lex-s089",
+   "lex-s091"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t120"
+ },
+ {
+  "members": [
+   "lex-s093",
+   "lex-s099"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t121"
+ },
+ {
+  "members": [
+   "lex-s097",
+   "lex-s128"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t122"
+ },
+ {
+  "members": [
+   "lex-s098",
+   "lex-s121"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "personal-values-character",
+  "tid": "t123"
+ },
+ {
+  "members": [
+   "lex-s104",
+   "lex-s105"
+  ],
+  "videos": [
+   "lex"
+  ],
+  "topic": "ai-future-predictions",
+  "tid": "t124"
+ },
+ {
+  "members": [
+   "dwarkesh-s002",
+   "dwarkesh-s042"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t125"
+ },
+ {
+  "members": [
+   "dwarkesh-s020",
+   "dwarkesh-s131"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "products-roadmap",
+  "tid": "t126"
+ },
+ {
+  "members": [
+   "dwarkesh-s025",
+   "dwarkesh-s026"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t127"
+ },
+ {
+  "members": [
+   "dwarkesh-s033",
+   "dwarkesh-s061"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "nvidia-strategy-moat",
+  "tid": "t128"
+ },
+ {
+  "members": [
+   "dwarkesh-s063",
+   "dwarkesh-s095"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "china-capability",
+  "tid": "t129"
+ },
+ {
+  "members": [
+   "dwarkesh-s078",
+   "dwarkesh-s109"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "china-capability",
+  "tid": "t130"
+ },
+ {
+  "members": [
+   "dwarkesh-s113",
+   "dwarkesh-s135"
+  ],
+  "videos": [
+   "dwarkesh"
+  ],
+  "topic": "china-capability",
+  "tid": "t131"
+ },
+ {
+  "members": [
+   "senate-s013",
+   "senate-s056"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t132"
+ },
+ {
+  "members": [
+   "senate-s028",
+   "senate-s029"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "chip-smuggling-diversion",
+  "tid": "t133"
+ },
+ {
+  "members": [
+   "senate-s035",
+   "senate-s138"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "export-controls",
+  "tid": "t134"
+ },
+ {
+  "members": [
+   "senate-s039",
+   "senate-s075"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "personal-conduct-scandal",
+  "tid": "t135"
+ },
+ {
+  "members": [
+   "senate-s043",
+   "senate-s044"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "export-controls",
+  "tid": "t136"
+ },
+ {
+  "members": [
+   "senate-s046",
+   "senate-s048"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t137"
+ },
+ {
+  "members": [
+   "senate-s059",
+   "senate-s061"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "trump-administration",
+  "tid": "t138"
+ },
+ {
+  "members": [
+   "senate-s060",
+   "senate-s063"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "trump-administration",
+  "tid": "t139"
+ },
+ {
+  "members": [
+   "senate-s066",
+   "senate-s208"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "trump-administration",
+  "tid": "t140"
+ },
+ {
+  "members": [
+   "senate-s083",
+   "senate-s084"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "personal-conduct-scandal",
+  "tid": "t141"
+ },
+ {
+  "members": [
+   "senate-s085",
+   "senate-s086"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "knowledge-recollection",
+  "tid": "t142"
+ },
+ {
+  "members": [
+   "senate-s115",
+   "senate-s162"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "national-security",
+  "tid": "t143"
+ },
+ {
+  "members": [
+   "senate-s165",
+   "senate-s168"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "china-chip-sales",
+  "tid": "t144"
+ },
+ {
+  "members": [
+   "senate-s170",
+   "senate-s171"
+  ],
+  "videos": [
+   "senate"
+  ],
+  "topic": "china-government-relations",
+  "tid": "t145"
+ }
+]

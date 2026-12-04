@@ -1,0 +1,643 @@
+[
+ {
+  "n": 0,
+  "relation": "consistent",
+  "note": "Both answers to Sen. Blunt Rochester say the same thing: he does not recall or know of any communication from Commerce about NVIDIA's Megaspeed sales, whether permission to continue or a request to stop."
+ },
+ {
+  "n": 1,
+  "relation": "unrelated",
+  "note": "Different subjects: the April remark defends his argument about Chinese buyers choosing between NVIDIA and domestic chips; the sworn statement is about whether NVIDIA sold restricted chips to customers it believed were diverting them."
+ },
+ {
+  "n": 2,
+  "relation": "consistent",
+  "note": "Both say NVIDIA does not sell to customers that divert chips to China. The opening statement limits this to his belief and to what NVIDIA believed about its customers; the answer to Sen. McCormick is worded more categorically ('we don't sell to customers who divert'), then confined to direct customers because chips are hard to track once inside computers."
+ },
+ {
+  "n": 3,
+  "relation": "refinement",
+  "note": "To Sen. Cortez Masto he said his attorneys advised that he did not have to disclose Alice Huang on his clearance form; asked by Sen. Gallego when, he said the advice came after the recent New York Times article. The second answer supplies the timing, which the first left unstated; the two do not conflict."
+ },
+ {
+  "n": 4,
+  "relation": "consistent",
+  "note": "Same account to Sen. Crapo and Sen. Van Hollen: NVIDIA is only now learning about Megaspeed's affiliates and does not yet know the details."
+ },
+ {
+  "n": 5,
+  "relation": "unrelated",
+  "note": "No conflict: the two superlatives have different scopes. In April he called China the largest contributor to open-source software and open models in the world; under oath he called NVIDIA the largest contributor to open AI technologies in the United States."
+ },
+ {
+  "n": 6,
+  "relation": "consistent",
+  "note": "Same figure in both interviews: about 50% of the world's AI researchers are Chinese. In March he added that most of them are still in China; in April he said China 'has' 50% and that most researchers in the AI labs are Chinese."
+ },
+ {
+  "n": 7,
+  "relation": "unrelated",
+  "note": "Different subjects: the April remark is about lawful sales giving China compute; the sworn statement is about whether NVIDIA sold restricted chips to customers it believed were diverting them."
+ },
+ {
+  "n": 8,
+  "relation": "consistent",
+  "note": "Compatible descriptions of the same 60%: at GTC he said 'some' of the top-five hyperscaler business is their own internal AI use; in April he said 'most' of it serves the hyperscalers' external cloud customers. The emphasis differs, the split described does not."
+ },
+ {
+  "n": 9,
+  "relation": "consistent",
+  "note": "Consecutive answers to Sen. Kim that fit together: Megaspeed had Alibaba among its customers, and NVIDIA had no concern about that and welcomed it as offtake."
+ },
+ {
+  "n": 10,
+  "relation": "consistent",
+  "note": "Same explanation to Sen. Scott and to Sen. Alsobrooks: Singapore is a billing and procurement location, and the reporting change was made to show investors where chips are actually shipped."
+ },
+ {
+  "n": 11,
+  "relation": "unrelated",
+  "note": "Different subjects: a 1995 decision to abandon NVIDIA's first chip architecture versus whether NVIDIA violated U.S. export-control laws."
+ },
+ {
+  "n": 12,
+  "relation": "consistent",
+  "note": "Same claim to Sen. Crapo and Sen. Van Hollen: NVIDIA's site visits and investigation of Megaspeed found no evidence that the diversion concerns were substantiated. The second answer adds that inventory was reconciled against shipments."
+ },
+ {
+  "n": 13,
+  "relation": "consistent",
+  "note": "Both acknowledge contact between NVIDIA and the Department of Justice. He first called it 'questions from the DOJ' and, two answers later, 'conversations' with the DOJ and also with the SEC."
+ },
+ {
+  "n": 14,
+  "relation": "consistent",
+  "note": "Same account to Sen. Warren and Sen. Ricketts: NVIDIA looked into the Megaspeed diversion concerns when they were raised, did not find diversion, and he holds that view today."
+ },
+ {
+  "n": 15,
+  "relation": "unrelated",
+  "note": "Different subjects: a general remark about leadership and vulnerability versus his confidence that NVIDIA's customers are not diverting chips."
+ },
+ {
+  "n": 16,
+  "relation": "unrelated",
+  "note": "Different subjects: why NVIDIA does not become a cloud provider versus whether Entity List companies use NVIDIA customers' cloud services."
+ },
+ {
+  "n": 17,
+  "relation": "consistent",
+  "note": "Both say NVIDIA is learning about Megaspeed's affiliates only now, from recent reports. The answer to Sen. Britt adds that NVIDIA believes there were no affiliates when it first dealt with Megaspeed."
+ },
+ {
+  "n": 18,
+  "relation": "consistent",
+  "note": "Consecutive answers to Sen. Warren with the same position: his earlier public statements were not false, and he believed then and believes now that Megaspeed did not divert chips to China."
+ },
+ {
+  "n": 19,
+  "relation": "unrelated",
+  "note": "Different subjects: NVIDIA's market share versus chip diversion."
+ },
+ {
+  "n": 20,
+  "relation": "consistent",
+  "note": "Same position: he did not believe during their relationship, and says he does not believe now, that Alice Huang is a Chinese intelligence asset. The opening statement is in the past tense, the answer to Sen. Reed in the present."
+ },
+ {
+  "n": 21,
+  "relation": "refinement",
+  "note": "In April he said the U.S. should compete for the Chinese market rather than concede it, adding in the same answer that the best technology should always be in the U.S. first. Under oath he stated the limit explicitly: it is previous-generation technology, 'far inferior' to what the U.S. has, that should compete abroad."
+ },
+ {
+  "n": 22,
+  "relation": "consistent",
+  "note": "Same account to Sen. Rounds and Sen. Gallego: he learned that Megaspeed had been put on stop-ship only some time after it happened."
+ },
+ {
+  "n": 23,
+  "relation": "consistent",
+  "note": "Parts of one account given to Sen. Rounds: general counsel Tim Teeter put Megaspeed on the no-ship list, and Huang learned of it later, in a conversation with Teeter."
+ },
+ {
+  "n": 24,
+  "relation": "consistent",
+  "note": "Same position, framed both times as belief: NVIDIA did not sell to customers it thought were diverting chips, and Megaspeed in particular had not diverted chips to China."
+ },
+ {
+  "n": 25,
+  "relation": "unrelated",
+  "note": "Two different SEC matters: he says he does not recall a 2022 settlement, and separately that he is aware of current 'SEC discussions' without knowing the details. Neither answer bears on the other."
+ },
+ {
+  "n": 26,
+  "relation": "consistent",
+  "note": "Parts of the same answer to Sen. Kim on vetting: Megaspeed was a customer of NVIDIA's customers, NVIDIA increasingly vets such downstream customers, and in Megaspeed's case it noted Alibaba among its customers."
+ },
+ {
+  "n": 27,
+  "relation": "unrelated",
+  "note": "Different subjects: a description of NVIDIA's platform business model versus whether Entity List companies use NVIDIA customers' cloud services."
+ },
+ {
+  "n": 28,
+  "relation": "unrelated",
+  "note": "Different subjects: when Commerce was told of NVIDIA's concerns about Megaspeed versus SEC discussions with NVIDIA. Both are statements of limited knowledge."
+ },
+ {
+  "n": 29,
+  "relation": "unrelated",
+  "note": "Different subjects: why NVIDIA does not become a cloud provider versus whether Megaspeed diverted chips."
+ },
+ {
+  "n": 30,
+  "relation": "unrelated",
+  "note": "Different subjects: customers trying rival accelerators versus chip diversion."
+ },
+ {
+  "n": 31,
+  "relation": "consistent",
+  "note": "Same self-assessment in both interviews: NVIDIA is one of the most consequential companies in history (in March, 'technology companies')."
+ },
+ {
+  "n": 32,
+  "relation": "unrelated",
+  "note": "Different subjects: the share of AI developers who are in China versus NVIDIA's contributions to open models and their role in AI safety."
+ },
+ {
+  "n": 33,
+  "relation": "unrelated",
+  "note": "Different subjects: whether NVIDIA wants to be in the financing business versus whether it violated export-control laws."
+ },
+ {
+  "n": 34,
+  "relation": "unrelated",
+  "note": "Different subjects: a general remark about leadership and vulnerability versus whether NVIDIA's dealings with Megaspeed raised red flags."
+ },
+ {
+  "n": 35,
+  "relation": "consistent",
+  "note": "Same explanation given twice to Sen. Rounds: Megaspeed did not want NVIDIA's visitors to inspect some boxes, and Tim Teeter put it on the no-sell list for that reason."
+ },
+ {
+  "n": 36,
+  "relation": "consistent",
+  "note": "Same answer to Sen. Rounds and Sen. Gallego: he does not recall when he was told that Megaspeed had been put on stop-ship."
+ },
+ {
+  "n": 37,
+  "relation": "unrelated",
+  "note": "Different questions: when he personally learned of the stop-ship versus when Commerce was told of NVIDIA's concerns. He says he does not know either; the answers do not bear on each other."
+ },
+ {
+  "n": 38,
+  "relation": "consistent",
+  "note": "Compatible descriptions of NVIDIA's new compliance and security structure: the opening statement names a Chief Compliance Officer, a Vice President of Global Intelligence and a board oversight committee; the answer to Sen. Lummis names the chief security officer and the global intelligence team. He lists the compliance, security and intelligence functions together in his answer to Sen. Moreno."
+ },
+ {
+  "n": 39,
+  "relation": "consistent",
+  "note": "Both say NVIDIA is only now learning about Megaspeed's affiliates. The answer to Sen. Britt adds that NVIDIA believes none existed when it first dealt with Megaspeed."
+ },
+ {
+  "n": 40,
+  "relation": "consistent",
+  "note": "Same claim to Sen. Crapo and Sen. Rounds: NVIDIA made site visits to Megaspeed's data centres and found no evidence that the diversion claims were substantiated."
+ },
+ {
+  "n": 41,
+  "relation": "unrelated",
+  "note": "Different subjects: the April remark is about policy forcing NVIDIA out of the Chinese market; the sworn statement is about illegal diversion and Megaspeed."
+ },
+ {
+  "n": 42,
+  "relation": "consistent",
+  "note": "Both are statements that he does not know what passed between NVIDIA and the Commerce Department about Megaspeed: neither when Commerce was told of NVIDIA's concerns, nor whether Commerce asked NVIDIA to suspend sales."
+ },
+ {
+  "n": 43,
+  "relation": "consistent",
+  "note": "In April he said selling to China would 'of course' send it compute and that this was acceptable, while also saying the U.S. should always have the best technology first. Under oath he denied arguing for unrestricted sale of his best chips and restated that position: the most advanced chips to America first, older generations sold abroad."
+ },
+ {
+  "n": 44,
+  "relation": "unrelated",
+  "note": "Different subjects: NVIDIA's pricing practice versus sales to customers suspected of diversion."
+ },
+ {
+  "n": 45,
+  "relation": "consistent",
+  "note": "Consecutive answers to Sen. Gallego that agree: he was told of the Megaspeed stop-ship some time after it happened and does not recall when."
+ },
+ {
+  "n": 46,
+  "relation": "unrelated",
+  "note": "Different subjects: his view that forcing NVIDIA out of China is a policy mistake versus his refusal to say NVIDIA violated export-control laws."
+ },
+ {
+  "n": 47,
+  "relation": "unrelated",
+  "note": "Different subjects: why NVIDIA does not become a cloud provider versus Megaspeed's affiliates."
+ },
+ {
+  "n": 48,
+  "relation": "unrelated",
+  "note": "Different subjects: NVIDIA's investments in AI model companies versus whether Megaspeed diverted chips."
+ },
+ {
+  "n": 49,
+  "relation": "consistent",
+  "note": "Mutually supporting denials to Sen. Reed and Sen. Warner: the President never said he would make money from NVIDIA and never mentioned having invested in it."
+ },
+ {
+  "n": 50,
+  "relation": "consistent",
+  "note": "Both acknowledge that Chinese companies use NVIDIA chips; in April he added that they buy them because they are better than the alternatives."
+ },
+ {
+  "n": 51,
+  "relation": "refinement",
+  "note": "Asked whether the President ever brought up the allegations against Alice Huang, he said no; asked next whether they ever had any conversation about her, he said 'Not until it came to light.' The second answer qualifies the first by indicating she was discussed once the matter was public; it does not say who raised it."
+ },
+ {
+  "n": 52,
+  "relation": "unrelated",
+  "note": "Different subjects: a 1990s anecdote about what he told TSMC versus how NVIDIA vets its customers' customers today."
+ },
+ {
+  "n": 53,
+  "relation": "consistent",
+  "note": "Consecutive answers to Sen. Ricketts that agree: he did not volunteer his affairs to the board. The second adds that the board did not ask him directly until recently."
+ },
+ {
+  "n": 54,
+  "relation": "refinement",
+  "note": "In April he said ceding the Chinese market would keep the U.S. from winning the chip race, while the newest chips remain abundant in the U.S. Under oath he stated the limit explicitly: previous-generation technology, 'far inferior' to what the U.S. has, should compete around the world, and the best weapons systems should not be sold."
+ },
+ {
+  "n": 55,
+  "relation": "consistent",
+  "note": "Same answer to Sen. Warner and Sen. Warnock on why the President backed his return: the President thinks he is the right CEO for NVIDIA and that the industry matters to the country. To Warnock he prefaced it by saying he cannot know the President's mind."
+ },
+ {
+  "n": 56,
+  "relation": "unrelated",
+  "note": "Different subjects: a 1990s anecdote about NVIDIA's own customers versus Megaspeed having Alibaba as a customer."
+ },
+ {
+  "n": 57,
+  "relation": "unrelated",
+  "note": "No conflict: the two concern different things. One says NVIDIA learned of Megaspeed's affiliates only in recent weeks; the other says he was aware before June 2025 that Megaspeed itself was suspected of diversion."
+ },
+ {
+  "n": 58,
+  "relation": "unrelated",
+  "note": "Different claims: the April remark is his view that selling to China gives it compute and that this is acceptable; the sworn statement reports what NVIDIA told Commerce about the Chinese military's reliance on American technology. Neither contradicts the other."
+ },
+ {
+  "n": 59,
+  "relation": "refinement",
+  "note": "In April he objected that restricting sales means the U.S. gives up a vast part of the world market. Under oath he specified what should be sold: previous-generation technology, 'far inferior' to what the U.S. has, and not the equivalent of the best weapons systems."
+ },
+ {
+  "n": 60,
+  "relation": "refinement",
+  "note": "In April he listed the benefits to the U.S. of selling chips to China. Asked under oath whether he advocates selling to China, he said he advocates letting previous-generation technologies compete around the world and that it was 'more nuanced' than a yes: the same direction, stated more narrowly and without naming China."
+ },
+ {
+  "n": 61,
+  "relation": "unrelated",
+  "note": "Different subjects: whether anyone vetted Alice Huang versus whether NVIDIA staff have been questioned by federal agencies. Both are statements that he does not know."
+ },
+ {
+  "n": 62,
+  "relation": "consistent",
+  "note": "Same claim to Sen. Rounds and Sen. Van Hollen: site visits to Megaspeed's data centres found no evidence that the diversion claims were substantiated. The second adds that inventory was reconciled against shipments."
+ },
+ {
+  "n": 63,
+  "relation": "consistent",
+  "note": "Same position to Sen. Scott and Sen. Warren: he does not believe Megaspeed diverted chips to China."
+ },
+ {
+  "n": 64,
+  "relation": "refinement",
+  "note": "After volunteering 'We have questions from the DOJ', he clarified that it is NVIDIA, not he personally, that is in communication with the DOJ, and that he knows of no document-preservation request made to him."
+ },
+ {
+  "n": 65,
+  "relation": "consistent",
+  "note": "Same account of the legal advice: to Sen. Cortez Masto, that his attorneys advised he did not have to disclose Alice Huang on the clearance form; to Sen. Gallego, that they advised the forms were filled out properly and did not tell him to withhold anything."
+ },
+ {
+  "n": 66,
+  "relation": "consistent",
+  "note": "Consecutive answers to Sen. Warren in the same form: asked yes or no whether he counted every chip and knew where they went, he says only that his statements were, and are, truthful."
+ },
+ {
+  "n": 67,
+  "relation": "consistent",
+  "note": "Parts of one account: Tim Teeter put Megaspeed on the no-sell list after the box-inspection incident, and Huang was told only later."
+ },
+ {
+  "n": 68,
+  "relation": "consistent",
+  "note": "Same denial in the opening statement and to Sen. Kennedy: he did not believe Alice Huang was a spy."
+ },
+ {
+  "n": 69,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April he said most advances in AI came from algorithms, 'not just the raw hardware', arguing that China's researchers matter more than its chip deficit; under oath he said AI is effective when computing is brought to bear at very large scale, not through the mere existence of a chip. The first plays down compute and the second makes its scale decisive, though both can hold if algorithms and scale each matter."
+ },
+ {
+  "n": 70,
+  "relation": "unrelated",
+  "note": "Different questions: when Commerce was told of NVIDIA's concerns versus when he personally was told of the stop-ship. He says he does not know either; the answers do not bear on each other."
+ },
+ {
+  "n": 71,
+  "relation": "unrelated",
+  "note": "Different subjects: whether anyone vetted Alice Huang versus SEC discussions with NVIDIA."
+ },
+ {
+  "n": 72,
+  "relation": "tension",
+  "severity": 2,
+  "note": "He volunteered that NVIDIA has 'questions from the DOJ', then answered 'No, NVIDIA is conducting' when Sen. Warren said 'So you are part of an ongoing investigation.' Receiving DOJ questions sits uneasily with that 'No', unless he meant that he personally is not part of one, or that fielding questions does not make NVIDIA a subject of one."
+ },
+ {
+  "n": 73,
+  "relation": "unrelated",
+  "note": "Different questions: when Commerce was told of NVIDIA's concerns versus when he personally learned of the stop-ship."
+ },
+ {
+  "n": 74,
+  "relation": "unrelated",
+  "note": "Different rules: he declines to say NVIDIA violated U.S. export-control laws, and separately says he violated NVIDIA's code of conduct and resigned over it. The admission does not concern export law."
+ },
+ {
+  "n": 75,
+  "relation": "unrelated",
+  "note": "Different subjects: a claim that NVIDIA's only business is technology versus the remark that the company is large and busy, offered to explain what he does not recall."
+ },
+ {
+  "n": 76,
+  "relation": "consistent",
+  "note": "Same position to Sen. Reed and Sen. Kennedy: he did not, and does not, believe Alice Huang was a Chinese intelligence asset."
+ },
+ {
+  "n": 77,
+  "relation": "unrelated",
+  "note": "Different subjects: a 1995 decision to abandon a flawed chip architecture versus Alice Huang's approach to NVIDIA about working with it after their relationship ended."
+ },
+ {
+  "n": 78,
+  "relation": "consistent",
+  "note": "Compatible: he does not recall filling out his clearance form and believes someone at the company prepared it, and his lawyers advised that the form was filled out properly. He says both in one answer to Sen. Gallego."
+ },
+ {
+  "n": 79,
+  "relation": "unrelated",
+  "note": "Different subjects: Megaspeed's affiliates versus SEC discussions with NVIDIA."
+ },
+ {
+  "n": 80,
+  "relation": "consistent",
+  "note": "Same account to Sen. Rounds and Sen. Gallego: the stop-ship decision was made by Tim Teeter and Huang learned of it only later."
+ },
+ {
+  "n": 81,
+  "relation": "consistent",
+  "note": "Same answer to Sen. Van Hollen and Sen. McCormick on reports of Blackwell chips in China: NVIDIA is looking into them and has no conclusions yet. To McCormick he says teams have already been assigned."
+ },
+ {
+  "n": 82,
+  "relation": "consistent",
+  "note": "Both say NVIDIA works to keep the United States ahead; in April he gave specifics (U.S. labs hear about and can buy its newest technology first)."
+ },
+ {
+  "n": 83,
+  "relation": "consistent",
+  "note": "Compatible admissions about the same episode: he violated NVIDIA's code of conduct and resigned without being asked to, and he had not volunteered his affairs to the board."
+ },
+ {
+  "n": 84,
+  "relation": "unrelated",
+  "note": "Different subjects: energy supply as the constraint that worries him versus chip diversion."
+ },
+ {
+  "n": 85,
+  "relation": "unrelated",
+  "note": "Different subjects: customers trying rival accelerators versus sales to customers suspected of diversion."
+ },
+ {
+  "n": 86,
+  "relation": "unrelated",
+  "note": "Different subjects: whether NVIDIA wants to be a financier versus what he told NVIDIA's board about his affairs."
+ },
+ {
+  "n": 87,
+  "relation": "consistent",
+  "note": "No conflict: one answer gives the reason he understands Megaspeed was put on the no-sell list; the other says he does not recall when he was told it had happened. Both describe a decision taken by others that he learned of afterwards."
+ },
+ {
+  "n": 88,
+  "relation": "consistent",
+  "note": "Parts of one account: he learned of the Megaspeed stop-ship from a conversation with Tim Teeter, some time after it happened."
+ },
+ {
+  "n": 89,
+  "relation": "consistent",
+  "note": "Same position in April and under oath: the U.S. is best served when the world's AI is built on the American technology stack."
+ },
+ {
+  "n": 90,
+  "relation": "consistent",
+  "note": "Consecutive answers to Sen. Alsobrooks with the same explanation: Singapore is a billing and procurement location rather than a destination for chips, and the disclosure was changed to make that clear to investors."
+ },
+ {
+  "n": 91,
+  "relation": "tension",
+  "severity": 1,
+  "note": "In April he answered the point that selling to China gives it more compute with 'So what?', saying the U.S. benefits. Under oath, asked how NVIDIA chips came to help train a Chinese satellite AI reportedly used to attack U.S. troops, he said he did not know, suggested older chips available worldwide and promised to look into it; the two pull apart on whether China's access to NVIDIA compute is a concern, but the April remark was about commercial sales in general, not military use."
+ },
+ {
+  "n": 92,
+  "relation": "unrelated",
+  "note": "Different subjects: whether NVIDIA sold to customers it believed were diverting chips versus his policy view on which chips should be sold to China."
+ },
+ {
+  "n": 93,
+  "relation": "unrelated",
+  "note": "Different subjects: whether NVIDIA wants to be a financier versus why NVIDIA changed how it reports Singapore revenue."
+ },
+ {
+  "n": 94,
+  "relation": "tension",
+  "severity": 1,
+  "note": "To Sen. Alsobrooks he said he was aware of 'SEC discussions' with NVIDIA; later, when Sen. Warren said 'So you are part of an ongoing investigation', he answered 'No, NVIDIA is conducting.' The acknowledged SEC contact pulls slightly against that 'No', but the Warren exchange was about chip smuggling, and the 'No' may refer to him personally."
+ },
+ {
+  "n": 95,
+  "relation": "consistent",
+  "note": "Compatible: he confirms he received a security clearance in the past and says he is not sure whether he still holds it."
+ },
+ {
+  "n": 96,
+  "relation": "unrelated",
+  "note": "Different subjects: whether he gave Alice Huang sensitive information versus whether he had heard of her holding company."
+ },
+ {
+  "n": 97,
+  "relation": "unrelated",
+  "note": "Different subjects: a 1990s anecdote about what he told TSMC of NVIDIA's own customers versus NVIDIA's view of Megaspeed's customer base when it was onboarded."
+ },
+ {
+  "n": 98,
+  "relation": "unrelated",
+  "note": "Different subjects: the April remark concerns lawful sales giving China compute; the sworn statement concerns whether Megaspeed illegally diverted chips."
+ },
+ {
+  "n": 99,
+  "relation": "consistent",
+  "note": "Same commitment in March and under oath: open models are necessary and NVIDIA will keep building them. The sworn statement adds that NVIDIA is the largest U.S. contributor and that open models are the best route to AI safety."
+ },
+ {
+  "n": 100,
+  "relation": "unrelated",
+  "note": "Different subjects: the April remark concerns lawful sales giving China compute; the sworn answer concerns reports of export-restricted Blackwell chips found in China."
+ },
+ {
+  "n": 101,
+  "relation": "unrelated",
+  "note": "Different subjects: why Chinese buyers would choose NVIDIA over domestic chips versus whether remote access differs from physical possession under the previous export rules."
+ },
+ {
+  "n": 102,
+  "relation": "unrelated",
+  "note": "Different subjects: NVIDIA's pricing practice versus what he knows of Commerce's communications about Megaspeed."
+ },
+ {
+  "n": 103,
+  "relation": "unrelated",
+  "note": "Different subjects: why NVIDIA does not become a cloud provider versus a 2022 SEC settlement."
+ },
+ {
+  "n": 104,
+  "relation": "unrelated",
+  "note": "No conflict: one answer gives NVIDIA's internal reason for halting sales to Megaspeed (the box-inspection incident); the other says he does not know whether Commerce ever asked NVIDIA to halt them. Different questions."
+ },
+ {
+  "n": 105,
+  "relation": "tension",
+  "severity": 2,
+  "note": "He said 'there are investigations that we are part of, that we are supporting, and that we are doing ourselves'; when Sen. Warren restated this as 'So you are part of an ongoing investigation', he replied 'No, NVIDIA is conducting.' As an answer about the company, the reply withdraws the 'part of' wording used seconds before; it is reconcilable if the 'No' distinguished himself personally from NVIDIA, as he had done earlier in the same exchange."
+ },
+ {
+  "n": 106,
+  "relation": "consistent",
+  "note": "Same position in March and under oath: open models are necessary and NVIDIA invests heavily in building them. The sworn answer adds a figure (tens of billions of dollars on Nemotron) that the March interview did not give."
+ },
+ {
+  "n": 107,
+  "relation": "consistent",
+  "note": "Compatible: in April he said NVIDIA once had a very large share of the Chinese market and no longer does; under oath he said some NVIDIA chips are used by Chinese companies. Neither says how many."
+ },
+ {
+  "n": 108,
+  "relation": "tension",
+  "severity": 2,
+  "note": "To Sen. Kennedy he said no red flags were 'ever raised' from NVIDIA's work with Megaspeed; to Sen. Ricketts he said he believes he knew before June 2025 that Megaspeed was suspected of chip diversion and that NVIDIA made site visits when the issues were raised. The two fit only if suspicion raised by others, which he says NVIDIA's visits did not substantiate, is not counted as a red flag from NVIDIA's own work."
+ },
+ {
+  "n": 109,
+  "relation": "unrelated",
+  "note": "Different subjects: NVIDIA's licensing of Groq inference technology versus its Fleet Intelligence chip-location tool."
+ },
+ {
+  "n": 110,
+  "relation": "unrelated",
+  "note": "Different subjects: NVIDIA's pricing practice versus whether Megaspeed diverted chips."
+ },
+ {
+  "n": 111,
+  "relation": "unrelated",
+  "note": "Different subjects: customers trying rival accelerators versus whether NVIDIA's dealings with Megaspeed raised red flags."
+ },
+ {
+  "n": 112,
+  "relation": "unrelated",
+  "note": "Different subjects: the April remark is about Chinese companies building a frontier cyber-capable model first; the sworn statement is about illegal diversion of chips and Megaspeed."
+ },
+ {
+  "n": 113,
+  "relation": "consistent",
+  "note": "Two separate donations, each confirmed: he believes NVIDIA gave $1 million to the inaugural fund, and he confirms the $25 million ballroom donation. In both answers he disputes how the payment is characterised."
+ },
+ {
+  "n": 114,
+  "relation": "unrelated",
+  "note": "Different subjects: his remark that he is not personally ambitious versus whether he is irreplaceable as CEO and how NVIDIA plans succession."
+ },
+ {
+  "n": 115,
+  "relation": "consistent",
+  "note": "Mutually supporting: in April he predicted that conceding China would let a Chinese technology stack become the world standard; under oath he said the U.S. is best served when the world's AI infrastructure is built on American technology."
+ },
+ {
+  "n": 116,
+  "relation": "consistent",
+  "note": "One states his belief, based on NVIDIA's investigation at the time, that Megaspeed did not divert chips; the other says NVIDIA has no conclusions yet on recent reports of Blackwell chips in China. He presents these together throughout the hearing: a belief formed earlier, and new reports still being examined."
+ },
+ {
+  "n": 117,
+  "relation": "unrelated",
+  "note": "Different subjects: why NVIDIA does not become a cloud provider versus whether NVIDIA is part of an investigation."
+ },
+ {
+  "n": 118,
+  "relation": "unrelated",
+  "note": "Different subjects: at GTC he described NVIDIA bringing software customers to the large clouds; under oath he described what NVIDIA checked when vetting small, new cloud providers such as Megaspeed."
+ },
+ {
+  "n": 119,
+  "relation": "unrelated",
+  "note": "No conflict: one answer is about Megaspeed's customers (Alibaba among them), the other about its ownership (Singaporean, as far as he recalls) and why sales stopped."
+ },
+ {
+  "n": 120,
+  "relation": "unrelated",
+  "note": "Different subjects: his argument about Chinese buyers and domestic alternatives versus NVIDIA's compliance with export-control rules."
+ },
+ {
+  "n": 121,
+  "relation": "unrelated",
+  "note": "No conflict: in April he argued that keeping China's AI developers on NVIDIA's platform is in the U.S. interest; the sworn statement is a general description of NVIDIA as an American company working to keep America ahead."
+ },
+ {
+  "n": 122,
+  "relation": "unrelated",
+  "note": "Different subjects: why Anthropic uses Google and Amazon chips versus use of NVIDIA chips by Chinese companies."
+ },
+ {
+  "n": 123,
+  "relation": "consistent",
+  "note": "Same position in April and under oath: the world's AI should be built on the American technology stack."
+ },
+ {
+  "n": 124,
+  "relation": "consistent",
+  "note": "Same principle in April and under oath: the U.S. should always get the most advanced chips first and have more of them than anyone else. In April he added that denying China chips would only work if China otherwise had no compute."
+ },
+ {
+  "n": 125,
+  "relation": "unrelated",
+  "note": "No conflict: the April remark is about Huawei and other Chinese chipmakers doing well while NVIDIA is largely shut out of China; the sworn statement says some NVIDIA chips are used by Chinese companies, without saying how they were obtained."
+ },
+ {
+  "n": 126,
+  "relation": "unrelated",
+  "note": "Different subjects: why NVIDIA does not become a cloud provider versus why Megaspeed was put on NVIDIA's no-sell list."
+ }
+]

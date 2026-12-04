@@ -1,0 +1,188 @@
+{
+ "questioners": [
+  {
+   "name": "Lex Fridman",
+   "role": "host",
+   "affiliation": null,
+   "n_exchanges": 68,
+   "start_pid": "lex-0001",
+   "end_pid": "lex-0277",
+   "overall_tone": "admiring",
+   "tone_score": 1.1,
+   "challenge": 1.75,
+   "quality": 3.03,
+   "style": "admiring, technically literate, philosophical; long reflective prompts, few follow-ups, no adversarial questions",
+   "focus": "Systems engineering and co-design, NVIDIA's history and moat, scaling blockers (power, supply chain), China's and TSMC's engineering cultures, AGI and jobs, and Huang's psychology: pressure, suffering, humility, mortality.",
+   "what_they_got": "Conceded: low points 'all the time', enormous anxiety, saying things in public that look less sensible later, that AI will eliminate tasks and disrupt task-only jobs, that gamers' 'AI slop' concern makes sense, that he gets taken advantage of. Claimed: 60 direct reports and no one-on-ones, shaping his board's and staff's beliefs, telling someone about every risk, no contract with TSMC, no worry about supply bottlenecks, 'we've achieved AGI', growth 'inevitable', no belief in succession planning. Avoided: naming any current blocker that worries him, a timeline for compute in space, what should be done for displaced workers. Never asked: export controls, China chip sales, Huawei, smuggling, the Trump administration, his wealth, customer financing or any personal controversy.",
+   "huang_demeanor": "Relaxed, expansive and warm; reasons aloud at length, jokes at his own expense, compliments the host, and shows no defensiveness. He becomes most animated on token economics, OpenClaw and jobs, and quietest on mortality.",
+   "best_question": {
+    "q_pid": "lex-0198",
+    "why": "The only question that asks him to examine a possible flaw in himself - whether wealth, power and fame make it harder to be wrong and to hear dissent - and it drew his self-assessment of how reliable his public statements are.",
+    "qid": "lex-q051"
+   }
+  }
+ ],
+ "overall": {
+  "temperature": "Uniformly friendly to admiring from the first sentence, in which Fridman calls NVIDIA one of the most important companies in the history of human civilisation, to a closing exchange of mutual thanks. There is no hostile or adversarial moment. The few points of friction are mild and brief: Fridman notices that Huang did not list the supply chain as a worry and presses once on specific bottlenecks; he relays gamers' complaint about DLSS 5; he reacts with surprise to 'we've achieved AGI'; and he dwells seriously on the pain of job loss. The temperature does not rise at any of these; if anything the conversation grows warmer and more personal in its last 50 minutes (suffering, humility, mortality, hope).",
+  "friendliest": [
+   "Lex Fridman"
+  ],
+  "most_hostile": [],
+  "best_questions": [
+   {
+    "q_pid": "lex-0198",
+    "questioner": "Lex Fridman",
+    "question": "Do wealth, power and fame make it harder for him to be humble, admit he is wrong and hear dissenting opinions?",
+    "why": "Personal and pointed without being hostile; forces a self-assessment on humility, dissent and the reliability of his public statements.",
+    "qid": "lex-q051"
+   },
+   {
+    "q_pid": "lex-0219",
+    "questioner": "Lex Fridman",
+    "question": "How far away is an AI system that could start, grow and run a technology company worth over $1 billion - 5, 10, 15 or 20 years?",
+    "why": "Gives AGI a concrete, operational definition (an AI that can do Huang's own job) and asks for a number of years, which produced the claim 'we've achieved AGI' and exposed how he then narrowed it.",
+    "qid": "lex-q057"
+   },
+   {
+    "q_pid": "lex-0091",
+    "questioner": "Lex Fridman",
+    "question": "Does he worry about specific bottlenecks such as ASML's EUV tools or TSMC's advanced packaging scaling fast enough?",
+    "why": "Names specific chokepoints (ASML EUV, TSMC packaging) and asks a yes/no question after Huang had been general; it drew a flat 'No' that sits awkwardly with 'all the time' minutes earlier.",
+    "qid": "lex-q022"
+   },
+   {
+    "q_pid": "lex-0086",
+    "questioner": "Lex Fridman",
+    "question": "Why doesn't he list the supply chain among the blockers that keep him up at night?",
+    "why": "The one moment the host points out a gap in what Huang had said and asks him to account for it.",
+    "qid": "lex-q021"
+   },
+   {
+    "q_pid": "lex-0235",
+    "questioner": "Lex Fridman",
+    "question": "Many white-collar workers fear for their jobs and there will be real pain from AI; what should be done about it?",
+    "why": "Refuses the purely optimistic framing and insists on the reality of suffering from job loss; it drew Huang's concession that task-only jobs will be disrupted.",
+    "qid": "lex-q062"
+   },
+   {
+    "q_pid": "lex-0188",
+    "questioner": "Lex Fridman",
+    "question": "Given all the suffering involved in building NVIDIA, has he hit psychological low points?",
+    "why": "Direct personal question that produced an unguarded admission ('all the time') and a description of his coping habits.",
+    "qid": "lex-q049"
+   },
+   {
+    "q_pid": "lex-0258",
+    "questioner": "Lex Fridman",
+    "question": "Does he think about his mortality, and is he afraid of death?",
+    "why": "Led him to volunteer that he rejects succession planning and hopes to die on the job, a governance-relevant statement.",
+    "qid": "lex-q066"
+   },
+   {
+    "q_pid": "lex-0207",
+    "questioner": "Lex Fridman",
+    "question": "What does he make of gamers' complaint that DLSS 5 makes games look like AI slop?",
+    "why": "Puts real outside criticism of an NVIDIA product to him and lets him answer it.",
+    "qid": "lex-q054"
+   },
+   {
+    "q_pid": "lex-0033",
+    "questioner": "Lex Fridman",
+    "question": "What were the internal meetings like when NVIDIA decided to risk everything on CUDA?",
+    "why": "Asks for the inside of a decision rather than its outcome; produced his account of informing the board about the CUDA risk.",
+    "qid": "lex-q008"
+   },
+   {
+    "q_pid": "lex-0096",
+    "questioner": "Lex Fridman",
+    "question": "What prevents data centers from using idle grid power - regulation or bureaucracy?",
+    "why": "A simple follow-up ('what's stopping it?') that turned a slogan about idle grid power into a specific three-part diagnosis.",
+    "qid": "lex-q024"
+   }
+  ],
+  "softest_questions": [
+   {
+    "q_pid": "lex-0122",
+    "questioner": "Lex Fridman",
+    "question": "Fridman calls NVIDIA's systems some of the greatest engineering in history.",
+    "qid": "lex-q031"
+   },
+   {
+    "q_pid": "lex-0137",
+    "questioner": "Lex Fridman",
+    "question": "Fridman thanks him for truly open-sourcing Nemotron 3.",
+    "qid": "lex-q035"
+   },
+   {
+    "q_pid": "lex-0205",
+    "questioner": "Lex Fridman",
+    "question": "Fridman, a gamer, thanks NVIDIA for years of incredible graphics.",
+    "qid": "lex-q053"
+   },
+   {
+    "q_pid": "lex-0044",
+    "questioner": "Lex Fridman",
+    "question": "Isn't he shaping the wider global landscape of innovation, not just NVIDIA?",
+    "qid": "lex-q011"
+   },
+   {
+    "q_pid": "lex-0175",
+    "questioner": "Lex Fridman",
+    "question": "Isn't it easy to imagine needing exponentially more 'token factories' given what AI can solve?",
+    "qid": "lex-q045"
+   },
+   {
+    "q_pid": "lex-0273",
+    "questioner": "Lex Fridman",
+    "question": "Fridman says the scientific mysteries AI might unlock excite him most.",
+    "qid": "lex-q068"
+   }
+  ],
+  "unanswered": [
+   {
+    "q_pid": "lex-0048",
+    "questioner": "Lex Fridman",
+    "question": "Which blockers to continued AI scaling concern him most and keep him up at night?",
+    "how_avoided": "Answered with a history of blockers other people predicted and that proved wrong; when re-asked (lex-0076) he named power 'but not the only concern' and moved to NVIDIA's efficiency gains.",
+    "qid": "lex-q013"
+   },
+   {
+    "q_pid": "lex-0162",
+    "questioner": "Lex Fridman",
+    "question": "How far off is compute in space - 5, 10 or 20 years?",
+    "how_avoided": "Gave no number; said he is 'more practical', listed engineering problems under study, and returned to eliminating waste in the grid.",
+    "qid": "lex-q043"
+   },
+   {
+    "q_pid": "lex-0235",
+    "questioner": "Lex Fridman",
+    "question": "Many white-collar workers fear for their jobs and there will be real pain from AI; what should be done about it?",
+    "how_avoided": "Reframed a question about collective pain as individual advice (break down the anxiety, become expert in AI); conceded disruption but offered nothing for those displaced.",
+    "qid": "lex-q062"
+   },
+   {
+    "q_pid": "lex-0156",
+    "questioner": "Lex Fridman",
+    "question": "How does the CUDA install-base moat evolve with AI factories, and will NVIDIA's future be all about the AI factory?",
+    "how_avoided": "Described how his mental picture of the product grew from chip to gigawatt factory; did not say how the CUDA moat carries over.",
+    "qid": "lex-q040"
+   },
+   {
+    "q_pid": "lex-0112",
+    "questioner": "Lex Fridman",
+    "question": "Does he see parallels between NVIDIA's co-design and Musk's approach to systems engineering?",
+    "how_avoided": "Described his own 'speed of light' method rather than comparing it with Musk's.",
+    "qid": "lex-q028"
+   }
+  ],
+  "patterns": [
+   "No question touched export controls, chip sales to China, Huawei, smuggling or diversion, the Trump administration, tariffs, customer financing, his wealth or his personal conduct; the single China question asked him to explain China's success, and he answered admiringly.",
+   "No 'I don't recall', no refusals and no defensiveness: 54 of 68 answers were direct, 11 partial and 3 deflections.",
+   "Deflections cluster on questions asking him to name a worry or commit to a timeline (blockers, space compute); he is most direct on management method, personal habits and bullish forecasts.",
+   "He volunteered several of the most consequential statements without being asked: shaping his board's beliefs, telling someone about every risk, NVIDIA's importance to U.S. national security, no succession planning, and the radiologist argument on jobs.",
+   "Fridman's follow-ups are rare and gentle; when Huang narrowed the AGI claim or sidestepped the 'blockers' question, the host accepted the reframing.",
+   "The host's own statements frequently supply the praise ('one of the most brilliant decisions ever made by a company', 'greatest engineering in history'), which Huang accepts and extends rather than qualifies.",
+   "Transcript note: speaker labels are unreliable at turn boundaries; several of Huang's key replies (including 'I think we've achieved AGI') sit inside paragraphs labelled 'Lex Fridman'."
+  ]
+ }
+}

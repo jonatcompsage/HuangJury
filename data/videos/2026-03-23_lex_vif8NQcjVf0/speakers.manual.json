@@ -1,0 +1,1169 @@
+{
+ "notes": "Two voices only: host Lex Fridman and guest Jensen Huang. u0-u3 is Fridman's solo intro; the recording then jumps (0:25 -> 0:55) into the middle of his first question at u4. u1020-u1028 is Fridman's mid-roll sponsor read ('Quick pause...back to my conversation'); u1785-u1790 is his outro with an Alan Kay quote, u1791 is a trailing 'Thank you.' (likely ASR artefact, left with Fridman). No video inserts or other guests. Dominant error of the voice label: stretches of Huang's monologue labelled 'o' (quieter delivery), e.g. u14-19, u179-183, u342-348, u354-357, u593-597, u1228-1234, u1692-1702 - all overridden to Huang on content. Several lower-cased run-on units contain a turn change and are split (u131, u913, u927, u929, u986-988, u1001-1002, u1195-1198, u1212, u1303, u1604, u1733); units with three or more turns use the multi-part split form (u370, u836, u839, u926, u1213; also u616 'No. / Okay.' and u1704). Bare backchannels ('Yeah.') inside the other speaker's turn were left on the voice label unless they answer a direct question or the voice probability clearly contradicts the label. Quick cross-talk at u63-67, u552-558, u768-771, u1118-1133, u1586-1597.",
+ "roster": [
+  {
+   "name": "Jensen Huang",
+   "role": "guest"
+  },
+  {
+   "name": "Lex Fridman",
+   "role": "host"
+  }
+ ],
+ "blocks": [
+  {
+   "u0": 0,
+   "u1": 3,
+   "speaker": "Lex Fridman",
+   "kind": "intro"
+  },
+  {
+   "u0": 4,
+   "u1": 1019,
+   "speaker": "Lex Fridman",
+   "kind": "interview"
+  },
+  {
+   "u0": 1020,
+   "u1": 1028,
+   "speaker": "Lex Fridman",
+   "kind": "sponsor"
+  },
+  {
+   "u0": 1029,
+   "u1": 1784,
+   "speaker": "Lex Fridman",
+   "kind": "interview"
+  },
+  {
+   "u0": 1785,
+   "u1": 1791,
+   "speaker": "Lex Fridman",
+   "kind": "outro"
+  }
+ ],
+ "overrides": [
+  {
+   "u": 14,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 15,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 16,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 17,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 18,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 19,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 35,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 62,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 66,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 72,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 73,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 74,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 82,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 86,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 88,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 89,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 102,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 103,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 142,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 166,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 179,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 180,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 181,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 182,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 183,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 188,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 189,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 190,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 192,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 221,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 223,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 235,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 236,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 243,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 244,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 302,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 303,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 338,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 342,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 343,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 344,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 345,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 346,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 347,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 348,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 354,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 355,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 356,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 357,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 368,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 383,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 408,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 433,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 434,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 448,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 449,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 459,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 463,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 470,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 471,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 473,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 484,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 499,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 504,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 515,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 552,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 555,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 556,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 562,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 593,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 594,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 595,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 596,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 597,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 638,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 644,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 668,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 669,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 670,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 685,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 697,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 706,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 707,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 708,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 712,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 722,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 873,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 905,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 909,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 915,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 916,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 917,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 923,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 947,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 948,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 968,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 969,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 970,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 982,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 985,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1109,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1120,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1126,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1129,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 1131,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 1176,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1218,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1222,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 1228,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1229,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1230,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1231,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1232,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1233,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1234,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1250,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1251,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1252,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1253,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1270,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1322,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1324,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1334,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1367,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1369,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1381,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1401,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 1404,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1407,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1422,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1423,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1425,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1481,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1482,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1483,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1502,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1561,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1578,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1583,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1586,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1587,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1596,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1601,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1602,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1643,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1644,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1661,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1666,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1673,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1674,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1675,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1692,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1693,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1694,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1695,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1696,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1697,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1698,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1699,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1700,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1701,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1702,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1718,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1719,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1737,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1738,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1760,
+   "speaker": "Jensen Huang"
+  },
+  {
+   "u": 1774,
+   "speaker": "Lex Fridman"
+  },
+  {
+   "u": 1784,
+   "speaker": "Jensen Huang"
+  }
+ ],
+ "splits": [
+  {
+   "u": 131,
+   "second_speaker_starts_with": "can you take me to that decision",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  },
+  {
+   "u": 370,
+   "parts": [
+    {
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "for example these ai model architectures",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "yeah",
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "right and",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 616,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "Okay",
+     "speaker": "Lex Fridman"
+    }
+   ]
+  },
+  {
+   "u": 836,
+   "parts": [
+    {
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "it's a builder nation",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "it's a builder nation yeah",
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "it's a builder nation um",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 839,
+   "parts": [
+    {
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "i love it",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "yeah and thank",
+     "speaker": "Lex Fridman"
+    }
+   ]
+  },
+  {
+   "u": 913,
+   "second_speaker_starts_with": "story is true i didn't i didn't",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 926,
+   "parts": [
+    {
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "yeah",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "everybody at every scale not just",
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "yeah no doubt",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "to accomplish this kind of complexity",
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "see now i",
+     "speaker": "Jensen Huang"
+    }
+   ]
+  },
+  {
+   "u": 927,
+   "second_speaker_starts_with": "exactly um so nvidia is now",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  },
+  {
+   "u": 929,
+   "second_speaker_starts_with": "our single most important uh property",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 986,
+   "second_speaker_starts_with": "what do you think about the space angle",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  },
+  {
+   "u": 987,
+   "second_speaker_starts_with": "cooling issues is not easy you know",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 988,
+   "second_speaker_starts_with": "yeah we're already there uh nvidia",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1001,
+   "second_speaker_starts_with": "how crazy of an idea do you think",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  },
+  {
+   "u": 1002,
+   "second_speaker_starts_with": "you know i'm just so much more",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1195,
+   "second_speaker_starts_with": "so given all the in insane intense",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  },
+  {
+   "u": 1196,
+   "second_speaker_starts_with": "oh yeah oh yeah sure all the time",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1198,
+   "second_speaker_starts_with": "yeah see what you could do about",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1212,
+   "second_speaker_starts_with": "yeah trust me i know but you",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  },
+  {
+   "u": 1213,
+   "parts": [
+    {
+     "speaker": "Lex Fridman"
+    },
+    {
+     "starts_with": "that's right",
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "keep working towards that",
+     "speaker": "Lex Fridman"
+    }
+   ]
+  },
+  {
+   "u": 1303,
+   "second_speaker_starts_with": "tolerance for embarrassment, I think it's the",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1604,
+   "second_speaker_starts_with": "i don't know if the chip will",
+   "first": "Lex Fridman",
+   "second": "Jensen Huang"
+  },
+  {
+   "u": 1704,
+   "parts": [
+    {
+     "speaker": "Jensen Huang"
+    },
+    {
+     "starts_with": "well from a fan perspective",
+     "speaker": "Lex Fridman"
+    }
+   ]
+  },
+  {
+   "u": 1733,
+   "second_speaker_starts_with": "yeah what an exciting time to be",
+   "first": "Jensen Huang",
+   "second": "Lex Fridman"
+  }
+ ],
+ "uncertain": [
+  {
+   "u": 64,
+   "chosen": "Lex Fridman",
+   "alternative": "Lex Fridman 'You still have' + Jensen Huang 'more.'",
+   "why": "Answer 'more' to 'you still have 60 reports?' is probably Huang cutting in; one word, too short to split. u66 'More.' is overridden to Huang; the bare 'Yeah.' at u65/u67 left on the voice label."
+  },
+  {
+   "u": 159,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'Install base is everything.' sits inside Huang's install-base argument but has voice 0.01 and reads like a host summary that Huang then rephrases ('Install base defines an architecture'). Kept voice label."
+  },
+  {
+   "u": 221,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "Bare 'Yeah.' (also u223) between Fridman's two confirm-seeking statements and directly before Huang's 'And you reason about how to get there' - read as Huang's affirmations despite low voice probability."
+  },
+  {
+   "u": 368,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'Perfect.' after Fridman's 'For example, mixture of experts with sparsity' - reads as Huang's 'perfect (example)' interjection; voice 0.09."
+  },
+  {
+   "u": 370,
+   "chosen": "4 parts: Lex Fridman -> Jensen Huang -> Lex Fridman 'yeah' -> Jensen Huang 'right and'",
+   "alternative": "'yeah right' both Jensen Huang (his own tag) or both Lex Fridman",
+   "why": "Tail of Fridman's question, Huang's answer, then a one-word backchannel 'yeah' read as Fridman and 'right and' as Huang continuing into u371. Who says the bare 'yeah' is a guess."
+  },
+  {
+   "u": 465,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'Because we're all trying to figure it out.' could be another Huang interjection like u459/u463 (voice 0.12, same as u463), or Fridman continuing 'Part of it is memes'. Kept voice label."
+  },
+  {
+   "u": 474,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "u474-u475 'They install super easy. It makes sure that it's secure.' - 'They' and voice 0.01 point to Fridman describing NemoClaw, but it could be Huang continuing before 'We give you two out of three rights'."
+  },
+  {
+   "u": 499,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'The token cost is coming down.' continues Huang's sentence grammatically (then 'it's coming down an order of magnitude every year'), but voice 0.06 - could be a Fridman interjection."
+  },
+  {
+   "u": 504,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'We should also get more power.' reads as Huang cutting into Fridman's question (voice 0.32 between Fridman lines at 0.00-0.02)."
+  },
+  {
+   "u": 515,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "Bare 'Yeah.' labelled J with probability 0.02 inside Huang's answer; treated as Fridman backchannel. u514 'It's incredible.' (0.37) left as Huang but could be Fridman."
+  },
+  {
+   "u": 552,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "Quick cross-talk u552-u558 ('Upstream, downstream' x2, 'GEV, Caterpillar', 'Yeah, that's downstream from us', 'Yeah, yeah', 'Yeah, the whole thing'): first 'Upstream, downstream', 'GEV, Caterpillar' and 'downstream from us' given to Huang, the echoes left with Fridman."
+  },
+  {
+   "u": 712,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'Why does it have to take this long?' inside Fridman's remark about Musk meetings; voice 0.68 vs 0.00-0.01 for neighbours and it echoes Huang's own earlier phrase (u693), so read as a Huang interjection."
+  },
+  {
+   "u": 722,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'That's right.' at the end of Fridman's long remark, before his next question - read as Huang's agreement (voice 0.02)."
+  },
+  {
+   "u": 771,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'That's just one pod.' is said four times (u768-u771); first two are Huang (J), u770 is Fridman's echo, u771 'Yeah, that's just one pod.' could be either - kept voice label."
+  },
+  {
+   "u": 836,
+   "chosen": "4 parts: Lex Fridman -> Jensen Huang 'it's a builder nation' -> Lex Fridman 'it's a builder nation yeah' -> Jensen Huang 'it's a builder nation um our country's leaders...'",
+   "alternative": "the 'yeah' opens Huang's last turn instead of closing Fridman's echo; or all three repetitions are Huang",
+   "why": "The phrase is said three times in quick succession; the middle one is read as Fridman's echo. Exact owner of the 'yeah' is unclear."
+  },
+  {
+   "u": 839,
+   "chosen": "3 parts: Lex Fridman -> Jensen Huang 'i love it' -> Lex Fridman 'yeah and thank'",
+   "alternative": "leading 'some of the brightest minds' is Jensen Huang finishing u838",
+   "why": "Huang's 'I love it' (about Perplexity) is now isolated. The first four words could be Huang's appositive to 'incredible engineers' rather than Fridman's agreement; left with Fridman (voice label changes at this unit)."
+  },
+  {
+   "u": 909,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'That's pretty great.' after 'we don't have a contract' - read as Huang (voice 0.30); Fridman's 'Amazing. Okay.' follows at 0.01-0.02."
+  },
+  {
+   "u": 926,
+   "chosen": "6 parts: Lex Fridman -> Jensen Huang 'yeah' -> Lex Fridman -> Jensen Huang 'yeah no doubt' -> Lex Fridman -> Jensen Huang 'see now i'",
+   "alternative": "the first bare 'yeah' is Fridman's own filler",
+   "why": "'yeah no doubt' and 'see now i' (continues as 'can help both companies' in u927) are clearly Huang; the first one-word 'yeah' is read as his backchannel but could be Fridman's."
+  },
+  {
+   "u": 985,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'Entire infrastructure.' answers Fridman's 'pods, not individual chips' and runs into Huang's 'And I'm hoping my next click...'; voice 0.01 though."
+  },
+  {
+   "u": 987,
+   "chosen": "split Lex Fridman -> Jensen Huang at 'cooling issues is not easy'",
+   "alternative": "Huang starts two words later at 'is not easy'",
+   "why": "Exact cut-in point of Huang's 'cooling ... is not easy' inside Fridman's space-compute question is unclear."
+  },
+  {
+   "u": 1035,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "Lone 'why,' between Huang's 'in my mind inevitable' and '(we're) the largest computer company in history' - either Fridman prompting 'Why?' or Huang's own 'let me explain why' with words lost. Kept voice label."
+  },
+  {
+   "u": 1122,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "Rapid exchange u1118-u1126 around 'the iPhone of tokens': 'Agents.' / 'Yeah, agents.' / 'True.' / 'Agents in general.' left on the voice label (Fridman); one of them is likely Huang. u1120 'Yeah.' (answer) and u1126 'The iPhone of tokens arrived.' (his own slogan repeated, voice 0.04) given to Huang."
+  },
+  {
+   "u": 1129,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'Yeah.' (u1129) and 'That says something.' (u1131) labelled J with probability 0.01 between Huang's 'It went straight up' lines - read as Fridman reactions."
+  },
+  {
+   "u": 1228,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "u1228-u1236 'How hard could it be? And nobody's ever done it. It looks gigantic. It's going to cost hundreds of billions... And you just go, yeah, but how hard could it be? You know?' all labelled o with low probabilities but it is one continuous Huang riff; u1228-u1234 given to Huang. The final 'Yeah.' (u1235) and repeated 'How hard could it be?' (u1236) left with Fridman as his echo - could also be Huang."
+  },
+  {
+   "u": 1270,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'And so you're constantly learning and, you know.' finishes Huang's generic-'you' sentence from u1269; could be Fridman summarising before his next question (voice 0.22)."
+  },
+  {
+   "u": 1303,
+   "chosen": "split Lex Fridman -> Jensen Huang",
+   "alternative": "all Lex Fridman or all Jensen Huang",
+   "why": "'And I think to maintain / tolerance for embarrassment, I think it's the tolerance.' voice 0.49; read as Huang cutting in with 'tolerance for embarrassment', which Fridman then affirms ('I mean, that's a real thing'). Boundary and attribution both uncertain."
+  },
+  {
+   "u": 1324,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'Yeah, exactly.' after Fridman's anecdote ('they make great gaming GPUs') - read as Huang's reaction; voice 0.01."
+  },
+  {
+   "u": 1369,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'It's yet another tool.' (voice 0.28) after Fridman's 'It's wonderful.' (0.01); Huang repeats the same phrase twice right after."
+  },
+  {
+   "u": 1382,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'Doom.' (u1381) is Huang's answer; 'Doom, unquestionably.' (u1382, voice 0.04) could be Huang reinforcing or Fridman agreeing - kept voice label."
+  },
+  {
+   "u": 1566,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'okay, I'm worried about my, literally, I'm worried about my job.' has voice 0.88 but label o and continues Fridman's sentence (his 'literally' recurs nearby); possible overlap with Huang."
+  },
+  {
+   "u": 1586,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "u1586-u1587 'So awesome. So excited for you.' is Huang reacting to Fridman's China/Taiwan trip (content), though voice is 0.01-0.02; u1588 'Where do I, what do I,' is labelled J 0.95 but reads like Fridman's example query - kept on the voice label (Huang was role-playing user queries in this passage). Likely overlapping speech."
+  },
+  {
+   "u": 1593,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "u1593-u1597 rapid exchange about AI knowing Huang's favourite restaurants: 'And it will actually tell you.' / 'Oh, yeah, yeah.' / 'Is it accurate?' / 'Yeah, yeah.' / 'All right.' Only u1596 (answer to 'Is it accurate?') overridden to Huang; either u1593 or u1594 is probably Huang too."
+  },
+  {
+   "u": 1601,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'Computex.' then 'NVIDIA GTC Taiwan.' (voice 0.76) - both read as Huang naming where their paths will cross; 'Computex.' (0.15) could be Fridman."
+  },
+  {
+   "u": 1649,
+   "chosen": "Lex Fridman",
+   "alternative": "Jensen Huang",
+   "why": "'The word we should really elevate is humanity.' (voice 0.01, surrounded by Huang at 1.00) - either Fridman completing the thought, which Huang then picks up ('Character, humanity, all of those things'), or Huang's own contrast with 'intelligence is a word that we've elevated'. Full sentence; kept voice label."
+  },
+  {
+   "u": 1661,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'You should be inspired by that.' completes Huang's 'don't let this commoditization of intelligence cause you anxiety'; voice 0.01, so it may be Fridman opening his reply."
+  },
+  {
+   "u": 1704,
+   "chosen": "2 parts: Jensen Huang 'you know it's a' -> Lex Fridman 'well from a fan perspective...'",
+   "alternative": "all Lex Fridman (self-repair: 'you know, it's a - well, ...')",
+   "why": "Four-word fragment before Fridman's turn-initial 'well'; read as Huang trailing off after u1703, voice for the unit is 0.00 so it may be Fridman's own false start."
+  },
+  {
+   "u": 1760,
+   "chosen": "Jensen Huang",
+   "alternative": "Lex Fridman",
+   "why": "'And it's all within our reach.' echoes Huang's 'now within our reach' (u1732) and is followed by Fridman's 'Yeah. Jensen, thank you'; voice 0.14, could be Fridman wrapping up."
+  }
+ ]
+}

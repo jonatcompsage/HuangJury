@@ -1,0 +1,901 @@
+{
+ "questioners": [
+  {
+   "name": "Sen. Tim Scott",
+   "role": "chair",
+   "affiliation": "R-SC",
+   "n_exchanges": 6,
+   "start_pid": "senate-0036",
+   "end_pid": "senate-0049",
+   "overall_tone": "skeptical",
+   "tone_score": -0.83,
+   "challenge": 3.33,
+   "quality": 3.5,
+   "style": "stern, businesslike, document-seeking",
+   "focus": "Whether chip smuggling is occurring; NVIDIA's June 2025 change in how it reported Singapore revenue; the general counsel's call to Commerce about Alice Huang's detention in Singapore; what he knows about Megaspeed.",
+   "what_they_got": "A sworn concession that systems containing NVIDIA chips are being smuggled; a promise to produce Southeast Asia revenue and shipment records; confirmation that Alice Huang phoned him from detention and that he then called his general counsel, who he believes contacted Commerce. He did not say whether he directed that call and did not recall what followed.",
+   "huang_demeanor": "Deferential and measured; long explanatory answers about supply-chain complexity until asked to be brief.",
+   "best_question": {
+    "q_pid": "senate-0045",
+    "why": "Names the caller, the official and the event, and asks the one thing that matters about it: whether Huang directed or knew of his general counsel's approach to Commerce on Alice Huang's behalf.",
+    "qid": "senate-q004"
+   }
+  },
+  {
+   "name": "Sen. Elizabeth Warren",
+   "role": "ranking member",
+   "affiliation": "D-MA",
+   "n_exchanges": 28,
+   "start_pid": "senate-0050",
+   "end_pid": "senate-0073",
+   "overall_tone": "hostile",
+   "tone_score": -1.22,
+   "challenge": 4.55,
+   "quality": 4.17,
+   "style": "prosecutorial; quotes his own words back, demands yes-or-no answers, interrupts, and closes with a speech",
+   "focus": "His public statements that there was no evidence of diversion and that he had 'counted every one' of Megaspeed's chips; what NVIDIA told the Commerce Department about the Chinese military in export license applications. Later: Closing follow-up only: whether any federal agency has questioned him or NVIDIA or sought records; how the president could declare him cleared while NVIDIA says it is still investigating; his 'delighted' remark about Alibaba.",
+   "what_they_got": "A denial that the 'counted every one' statement was a lie, but no chip numbers and no sworn re-affirmation of it; confirmation that NVIDIA told Commerce the Chinese military was unlikely to depend on American technology. When the license question was repeated he said he did not understand it. Five of his answers were cut off. Later: He has not been questioned that he recalls; NVIDIA is in 'communications' and 'conversations' with the Justice Department and the SEC; the board received assurances about him from 'the highest levels of government'; 'investigations that we are part of' was withdrawn within seconds; 'delighted' was confined to the time Megaspeed was formed.",
+   "huang_demeanor": "Guarded and legalistic; falls back on 'statements that were truthful' and 'I don't understand the question', never raises his voice. Later: Guarded and hedged, correcting himself twice in real time; no response to her closing statement.",
+   "best_question": {
+    "q_pid": "senate-0065",
+    "why": "Asks about a specific representation in NVIDIA's own license applications, documents the committee holds and can release, so the answer is checkable.",
+    "qid": "senate-q015"
+   }
+  },
+  {
+   "name": "Sen. Mike Crapo",
+   "role": "committee member",
+   "affiliation": "R-ID",
+   "n_exchanges": 4,
+   "start_pid": "senate-0075",
+   "end_pid": "senate-0085",
+   "overall_tone": "neutral",
+   "tone_score": 0.25,
+   "challenge": 2.25,
+   "quality": 3.25,
+   "style": "clarifying and accommodating; lets him talk",
+   "focus": "Whether he believes Megaspeed diverted chips, what the Megaspeed 'affiliates' are, whether NVIDIA chips are illegally in China, and where in the supply chain the leakage occurs.",
+   "what_they_got": "The 'no evidence the concerns were substantiated' formula on Megaspeed; an admission that he does not personally know the details of the affiliates; acknowledgment of one diversion case that ended in an indictment; an uninterrupted account of NVIDIA's four-pillar approach and the claim that leakage happens downstream of NVIDIA's customers.",
+   "huang_demeanor": "Relaxed and expansive; his longest answer of the first half.",
+   "best_question": {
+    "q_pid": "senate-0077",
+    "why": "A simple request to define a term he had used repeatedly; it exposed that he could not describe the affiliates of a multi-billion-dollar customer.",
+    "qid": "senate-q022"
+   }
+  },
+  {
+   "name": "Sen. Jack Reed",
+   "role": "committee member",
+   "affiliation": "D-RI",
+   "n_exchanges": 14,
+   "start_pid": "senate-0087",
+   "end_pid": "senate-0112",
+   "overall_tone": "adversarial",
+   "tone_score": -1.0,
+   "challenge": 3.71,
+   "quality": 3.64,
+   "style": "opens with an indictment-style statement, then short pointed questions",
+   "focus": "His candor (the spokesman's denial, the annual-report certification, his House testimony); what President Trump told him about Alice Huang; the missing defensive briefing; export-rule write-offs; whether the President's financial stake in NVIDIA was discussed.",
+   "what_they_got": "An admission that he did not tell his own spokesman about the sexual relationship before the company's public statement; denials that the President ever raised the allegations or his own gain from NVIDIA; 'I don't know' on whether the President failed him; a present-tense statement that he does not believe Alice Huang is a Chinese intelligence asset.",
+   "huang_demeanor": "Halting and contrite on the affair, flat and brief on the President, mildly defensive when interrupted on export rules.",
+   "best_question": {
+    "q_pid": "senate-0088",
+    "why": "Quotes a dated statement by NVIDIA's own spokesman and asks whether it was true, forcing the admission that the spokesman had not been told.",
+    "qid": "senate-q028"
+   }
+  },
+  {
+   "name": "Sen. Mike Rounds",
+   "role": "committee member",
+   "affiliation": "R-SD",
+   "n_exchanges": 12,
+   "start_pid": "senate-0114",
+   "end_pid": "senate-0141",
+   "overall_tone": "neutral",
+   "tone_score": -0.33,
+   "challenge": 3.75,
+   "quality": 4.33,
+   "style": "methodical, timeline-building, forensic",
+   "focus": "The chronology: when he learned of the Commerce investigation, when and why NVIDIA put Megaspeed on its no-sell list, and whether NVIDIA told Commerce.",
+   "what_they_got": "Awareness of the investigation 'sometime in 2024'; the no-ship decision was taken by general counsel Tim Teeter after Megaspeed would not let NVIDIA inspect boxed systems, and Huang learned of it later, at a time he cannot recall; he does not know when or whether Commerce was told and promised to find out.",
+   "huang_demeanor": "Cooperative but vague on dates; prefaces answers with 'I don't recall' or 'I would be guessing' and attributes the decision to his general counsel.",
+   "best_question": {
+    "q_pid": "senate-0136",
+    "why": "Having established that NVIDIA cut Megaspeed off, asks when it told the regulator, noting Commerce did not act for about 18 months; he could not answer.",
+    "qid": "senate-q049"
+   }
+  },
+  {
+   "name": "Sen. Mark Warner",
+   "role": "committee member",
+   "affiliation": "D-VA",
+   "n_exchanges": 20,
+   "start_pid": "senate-0143",
+   "end_pid": "senate-0184",
+   "overall_tone": "adversarial",
+   "tone_score": -0.85,
+   "challenge": 3.95,
+   "quality": 4.25,
+   "style": "brisk cross-examination by a former executive; cuts off long answers",
+   "focus": "The export-compliance sentence dropped from his opening statement; his contacts with the President and Vice President during the 11 days he was out as CEO; offers of help; whether he knew administration officials held NVIDIA stock.",
+   "what_they_got": "A flat refusal to concede any export-control violation; the President called him twice and said he would be delighted to see him return; Vice President Vance offered the board administration assurances that his return posed no national security risk; categorical denials that the President or Secretary Lutnick ever mentioned owning NVIDIA stock or that anything is expected in return.",
+   "huang_demeanor": "Crisp and direct, mostly one-line answers, with hedges ('not that I recall', 'not to my knowledge') on who else spoke to the administration.",
+   "best_question": {
+    "q_pid": "senate-0145",
+    "why": "Compares his House and Senate opening statements, notes that the claim of full export-control compliance was removed, and asks whether he now concedes violations.",
+    "qid": "senate-q052"
+   }
+  },
+  {
+   "name": "Sen. Thom Tillis",
+   "role": "committee member",
+   "affiliation": "R-NC",
+   "n_exchanges": 4,
+   "start_pid": "senate-0190",
+   "end_pid": "senate-0195",
+   "overall_tone": "friendly",
+   "tone_score": 0.5,
+   "challenge": 2.75,
+   "quality": 3.5,
+   "style": "sympathetic and discursive; mostly statements and requests for the record",
+   "focus": "Supply-chain complexity and chip tracking, AI-enabled threats to cryptography, and why the board removed and then reinstated him, including possible pressure from the administration. He also made two parliamentary inquiries seeking a subpoena for Secretary Lutnick (procedure, not catalogued).",
+   "what_they_got": "Almost nothing on the record: one answer, cut off after a primer on AI scale; the governance questions were left for written responses.",
+   "huang_demeanor": "Polite; began a technical explanation and yielded when interrupted.",
+   "best_question": {
+    "q_pid": "senate-0194",
+    "why": "Asks what changed between the board's decision to remove him and its decision to bring him back, the governance question no one else in this half posed; it was left for the record.",
+    "qid": "senate-q073"
+   }
+  },
+  {
+   "name": "Sen. Chris Van Hollen",
+   "role": "committee member",
+   "affiliation": "D-MD",
+   "n_exchanges": 14,
+   "start_pid": "senate-0197",
+   "end_pid": "senate-0222",
+   "overall_tone": "adversarial",
+   "tone_score": -1.07,
+   "challenge": 4.21,
+   "quality": 4.07,
+   "style": "prosecutorial, builds a chronology, sometimes answers his own questions",
+   "focus": "Donations and access to President Trump; the dates and nature of his relationship with Alice Huang; whether it won Megaspeed preferential chip supply; whether Megaspeed's affiliates moved Blackwell chips to China.",
+   "what_they_got": "A denial that he paid for the Mar-a-Lago dinner, with acknowledgment of the inaugural donation; dates for the sexual relationship (late 2024 to about early 2026); a denial that it gave her chip access; an admission that NVIDIA learned of Megaspeed's affiliates from media reports and has no conclusions on Blackwell chips in China. He would not say whether such a relationship is 'not normal'.",
+   "huang_demeanor": "Defensive on donations and on any link between the relationship and business; subdued and factual on dates; formulaic on diversion.",
+   "best_question": {
+    "q_pid": "senate-0218",
+    "why": "Extends the 'no evidence' claim from Megaspeed to its affiliates and asks whether NVIDIA has checked them; the answer is that it is learning of them from the press.",
+    "qid": "senate-q087"
+   }
+  },
+  {
+   "name": "Sen. John Kennedy",
+   "role": "committee member",
+   "affiliation": "R-LA",
+   "n_exchanges": 15,
+   "start_pid": "senate-0224",
+   "end_pid": "senate-0272",
+   "overall_tone": "hostile",
+   "tone_score": -1.2,
+   "challenge": 3.47,
+   "quality": 2.93,
+   "style": "folksy, mocking, rapid-fire; rhetorical jabs mixed with sharp factual questions",
+   "focus": "Fairness to the senior employee he had an affair with; why the circumstances around Alice Huang raised no red flags; counter-intelligence awareness and vetting; her access to his devices; whether he asked Secretary Lutnick about Megaspeed.",
+   "what_they_got": "Admission of an affair with a senior employee; insistence that she is still employed and that the board did not ask him to leave; 'no red flags' and 'I did not believe she was a spy'; he does not know whether anyone vetted her; a denial that she had unsupervised access to his phone or computer; repeated concessions that he should have been more careful. The Lutnick question went unanswered.",
+   "huang_demeanor": "Contrite and subdued, returning to '25 years going to China' and 'I should have been more careful'; firm only in denying the TV-joking claim and the device access.",
+   "best_question": {
+    "q_pid": "senate-0263",
+    "why": "A specific, checkable counter-intelligence allegation, unsupervised access to his phone and computer, put as a yes-or-no question; it drew a flat sworn denial.",
+    "qid": "senate-q102"
+   }
+  },
+  {
+   "name": "Sen. Catherine Cortez Masto",
+   "role": "committee member",
+   "affiliation": "D-NV",
+   "n_exchanges": 14,
+   "start_pid": "senate-0274",
+   "end_pid": "senate-0296",
+   "overall_tone": "adversarial",
+   "tone_score": -0.93,
+   "challenge": 3.86,
+   "quality": 3.79,
+   "style": "short leading questions in sequence, then a long closing indictment",
+   "focus": "His security clearance and its reporting obligations; whether he reported the relationship; the 2024-2026 chronology of the Commerce investigation, NVIDIA's block on Megaspeed and the affair; reported Blackwell chips in China.",
+   "what_they_got": "He has 'different views' on keeping American AI technology out of China; asserts full export-control compliance 'at all times'; confirms he held a clearance, does not recall a briefing, and did not report the relationship, on his attorneys' advice; disputes that the no-ship decision followed from the Commerce request. Her last two and a half minutes were statement, leaving him no time to respond.",
+   "huang_demeanor": "Polite but defensive; leans on counsel's advice and imperfect recollection.",
+   "best_question": {
+    "q_pid": "senate-0286",
+    "why": "Ties his security clearance to a concrete duty to report close foreign and romantic contacts, then asks whether he reported Alice Huang; he had not.",
+    "qid": "senate-q110"
+   }
+  },
+  {
+   "name": "Sen. Bill Hagerty",
+   "role": "committee member",
+   "affiliation": "R-TN",
+   "n_exchanges": 6,
+   "start_pid": "senate-0298",
+   "end_pid": "senate-0315",
+   "overall_tone": "skeptical",
+   "tone_score": -0.67,
+   "challenge": 3.17,
+   "quality": 3.67,
+   "style": "boardroom critique, forward-looking; ends on a friendly ideological question",
+   "focus": "Key-man risk from 60-plus direct reports, succession planning and board governance; political bias in AI models.",
+   "what_they_got": "No commitment to change the structure and no description of a succession plan, only a spirited defense that NVIDIA is 'built differently' and prefers a deep bench to an heir apparent; ready agreement on model bias, turned into a case for open models.",
+   "huang_demeanor": "Assertive and animated in defending his management model; warm and enthusiastic on the bias question.",
+   "best_question": {
+    "q_pid": "senate-0299",
+    "why": "Uses his own facts (60 direct reports, new compliance and security roles all reporting to him) to frame key-man risk and asks whether he will change the structure.",
+    "qid": "senate-q118"
+   }
+  },
+  {
+   "name": "Sen. Raphael Warnock",
+   "role": "committee member",
+   "affiliation": "D-GA",
+   "n_exchanges": 11,
+   "start_pid": "senate-0317",
+   "end_pid": "senate-0337",
+   "overall_tone": "adversarial",
+   "tone_score": -1.2,
+   "challenge": 3.0,
+   "quality": 2.6,
+   "style": "sermonizing, populist, talks over answers",
+   "focus": "Why President Trump intervened to restore him as CEO; the Mar-a-Lago dinner and the $25 million ballroom donation; succession and whether he is irreplaceable; one set of rules for billionaires.",
+   "what_they_got": "A flat denial that the president made any 'deal' for his job and that he paid a million dollars for the Mar-a-Lago dinner; confirmation of the $25 million ballroom gift, reframed as a gift to the nation; 'No one is irreplaceable'; no commitment to fire a subordinate for the same conduct; reinstatement credited to an outpouring from employees, partners and industry.",
+   "huang_demeanor": "Polite but pushed back on premises and kept trying to finish answers while being talked over; did not respond to the call to resign for good.",
+   "best_question": {
+    "q_pid": "senate-0332",
+    "why": "Asking whether he would fire a subordinate for the conduct he admitted himself tests the double standard directly; he would not say yes.",
+    "qid": "senate-q132"
+   }
+  },
+  {
+   "name": "Sen. Cynthia Lummis",
+   "role": "committee member",
+   "affiliation": "R-WY",
+   "n_exchanges": 5,
+   "start_pid": "senate-0341",
+   "end_pid": "senate-0354",
+   "overall_tone": "neutral",
+   "tone_score": 0.0,
+   "challenge": 2.8,
+   "quality": 3.2,
+   "style": "measured, constructive, governance-focused",
+   "focus": "Whether NVIDIA's and Huang's personal security controls match the sensitivity of what they hold; the elevated chief security officer role; security expertise on the board; how NVIDIA will communicate with U.S. intelligence; assurance to shareholders.",
+   "what_they_got": "Repeated admissions that he 'should have been more careful' and that NVIDIA will never match CIA or NSA standards; disclosure of an in-house intelligence team of former U.S. intelligence officers begun about a year and a half ago; no director with a security background was named.",
+   "huang_demeanor": "Contrite and deferential; volunteered to come back and report on changes.",
+   "best_question": {
+    "q_pid": "senate-0347",
+    "why": "A simple factual question about board composition that he answered by describing employees instead, revealing a gap at director level.",
+    "qid": "senate-q137"
+   }
+  },
+  {
+   "name": "Sen. Andy Kim",
+   "role": "committee member",
+   "affiliation": "D-NJ",
+   "n_exchanges": 16,
+   "start_pid": "senate-0356",
+   "end_pid": "senate-0388",
+   "overall_tone": "skeptical",
+   "tone_score": -0.9,
+   "challenge": 4.1,
+   "quality": 4.2,
+   "style": "methodical, well-briefed, rapid follow-ups",
+   "focus": "Chinese distillation of U.S. models; what vetting preceded Megaspeed's cloud-partner status; Alibaba as Megaspeed's customer; whether NVIDIA can see who rents its partners' compute; the new end-user rule; the general counsel's early access to draft Commerce rules and reported sharing with Alibaba and ByteDance.",
+   "what_they_got": "'Delighted' that Alibaba was Megaspeed's customer; vetting described in purely commercial terms; an effective concession that NVIDIA cannot see its cloud partners' clients ('nearly impossible' several layers down); the new rule called 'not sufficient yet'; 'I'm not aware of that' on whether he directed his general counsel to engage Chinese companies on the rulemaking.",
+   "huang_demeanor": "Calm, reframing ('a customer of a customer'), deflecting on distillation and protective of his general counsel.",
+   "best_question": {
+    "q_pid": "senate-0374",
+    "why": "Moves from whether NVIDIA would act on military use to how it could ever find out, exposing that no mechanism exists.",
+    "qid": "senate-q149"
+   }
+  },
+  {
+   "name": "Sen. Katie Britt",
+   "role": "committee member",
+   "affiliation": "R-AL",
+   "n_exchanges": 19,
+   "start_pid": "senate-0390",
+   "end_pid": "senate-0431",
+   "overall_tone": "skeptical",
+   "tone_score": -0.6,
+   "challenge": 3.2,
+   "quality": 3.6,
+   "style": "lawyerly syllogism, insistent yes-or-no",
+   "focus": "Building from his agreement that China is a security risk to whether he personally believes in and advocates selling to China; controls on affiliates of blocked customers; remote access to chips located outside China.",
+   "what_they_got": "Agreement that China is a national security risk and that his product is dual-use; no yes-or-no on China sales after five attempts ('It is more nuanced than that'); no process described for screening affiliates ('I don't know yet'); 'There's largely no difference' between remote access and possession, defended as 'a feature' of the old policy.",
+   "huang_demeanor": "Courteous and formulaic, repeating 'previous generation technologies' and 'only if the U.S. government determines'; contrite at the end, when the chair told him to stop talking.",
+   "best_question": {
+    "q_pid": "senate-0418",
+    "why": "A precise technical question that drew a clear concession: remote access gives Chinese firms essentially the same capability as holding the chips.",
+    "qid": "senate-q170"
+   }
+  },
+  {
+   "name": "Sen. Ruben Gallego",
+   "role": "committee member",
+   "affiliation": "D-AZ",
+   "n_exchanges": 19,
+   "start_pid": "senate-0434",
+   "end_pid": "senate-0476",
+   "overall_tone": "adversarial",
+   "tone_score": -1.1,
+   "challenge": 4.3,
+   "quality": 3.9,
+   "style": "prosecutorial timeline-building, blunt, perjury warnings",
+   "focus": "When he first had any indication Alice Huang might be tied to Chinese intelligence; when his lawyers advised that no clearance or board disclosure was needed; Megaspeed's ownership and stop-ship status; whether he ever discussed the ban with her.",
+   "what_they_got": "Sworn testimony that he first learned of the intelligence concern from a recent New York Times story and that the legal advice came after it; an initial 'No, sir' that softened twice to 'Not that I recall'; he had never heard of her holding company and was not told of the stop-ship until 'sometime later'; no answer on whether he discussed the ban with her.",
+   "huang_demeanor": "Terse and careful, increasingly reliant on recollection qualifiers; did not respond to the 'sold out your country' accusation.",
+   "best_question": {
+    "q_pid": "senate-0448",
+    "why": "Pinning the lawyers' no-disclosure advice to before or after the article established that it was obtained only after the story broke.",
+    "qid": "senate-q181"
+   }
+  },
+  {
+   "name": "Sen. Pete Ricketts",
+   "role": "committee member",
+   "affiliation": "R-NE",
+   "n_exchanges": 8,
+   "start_pid": "senate-0478",
+   "end_pid": "senate-0492",
+   "overall_tone": "adversarial",
+   "tone_score": -1.2,
+   "challenge": 4.2,
+   "quality": 4.1,
+   "style": "prosecutorial opening, then an extended indictment speech",
+   "focus": "Whether he misled NVIDIA's board about his relationships; whether the board sought his resignation; why Megaspeed sales stopped and when he knew of diversion suspicions; his past statements minimizing chip smuggling; subpoenaing the board.",
+   "what_they_got": "'I did not volunteer my affairs' instead of a yes or no; a claim the board did not ask him directly until recently; that he resigned before the board meeting began; that he learned why Megaspeed sales stopped only between the House and Senate hearings; 'I believe so' on knowing of diversion suspicions before June 2025.",
+   "huang_demeanor": "Brief, careful and non-committal; silent through the closing speech in which the senator said he did not believe a word of his testimony.",
+   "best_question": {
+    "q_pid": "senate-0478",
+    "why": "A yes-or-no question about lying to the board, anchored in two named press reports; the non-answer ('I did not volunteer') is itself informative.",
+    "qid": "senate-q194"
+   }
+  },
+  {
+   "name": "Sen. Lisa Blunt Rochester",
+   "role": "committee member",
+   "affiliation": "D-DE",
+   "n_exchanges": 11,
+   "start_pid": "senate-0494",
+   "end_pid": "senate-0519",
+   "overall_tone": "skeptical",
+   "tone_score": -1.0,
+   "challenge": 4.0,
+   "quality": 4.5,
+   "style": "calm, precise, checklist of factual yes-or-no questions",
+   "focus": "Custody of the phone and laptop Alice Huang had access to; his security-clearance records, training and forms; whether Commerce cleared or warned NVIDIA about Megaspeed sales during its investigation; counterintelligence policies at NVIDIA.",
+   "what_they_got": "The devices are now held by the company, with no firm commitment on forensic access; he did not check his clearance records before testifying; his training was 'a video a long time ago' and someone else prepared his forms; no recollection of Commerce guidance 'either way'; no counterintelligence policies or training 'that I know of'.",
+   "huang_demeanor": "Cooperative in tone and brief; bristled once at 'assumptions built into your question'.",
+   "best_question": {
+    "q_pid": "senate-0509",
+    "why": "Asks whether the government itself told NVIDIA it could keep selling to a company under investigation, a question that cuts at both NVIDIA and the Commerce Department.",
+    "qid": "senate-q209"
+   }
+  },
+  {
+   "name": "Sen. Jim Banks",
+   "role": "committee member",
+   "affiliation": "R-IN",
+   "n_exchanges": 16,
+   "start_pid": "senate-0521",
+   "end_pid": "senate-0553",
+   "overall_tone": "hostile",
+   "tone_score": -1.7,
+   "challenge": 3.8,
+   "quality": 3.2,
+   "style": "combative, personal, rapid changes of subject",
+   "focus": "The non-public Mellanox agreement with Chinese authorities; a report that NVIDIA chips trained a Chinese satellite AI used by Iran; NVIDIA's lobbying against his GAIN AI bill; his contacts with Xi Jinping and senior Chinese officials; the Uyghur genocide; his remarks about China hawks.",
+   "what_they_got": "'It wasn't a secret. It was a non-public agreement'; 'Terrible, sir' on the Iran report; he does not know the details of the bill NVIDIA lobbied against and does not recall calling it detrimental; a sworn list of Chinese officials he has met; three refusals to say in his own voice that China is committing genocide.",
+   "huang_demeanor": "Defensive and clipped; contradicted the senator directly ('I disagree, sir') but did not answer the closing accusations.",
+   "best_question": {
+    "q_pid": "senate-0531",
+    "why": "Sets his professed 'America first and most' position against the $5 million NVIDIA reportedly spent to defeat a bill requiring exactly that.",
+    "qid": "senate-q217"
+   }
+  },
+  {
+   "name": "Sen. Angela Alsobrooks",
+   "role": "committee member",
+   "affiliation": "D-MD",
+   "n_exchanges": 10,
+   "start_pid": "senate-0555",
+   "end_pid": "senate-0573",
+   "overall_tone": "adversarial",
+   "tone_score": -1.2,
+   "challenge": 4.4,
+   "quality": 3.9,
+   "style": "prosecutorial, filing-based, builds to an accusation",
+   "focus": "Whether the White House calls about his reinstatement touched on the SEC; NVIDIA's 2022 SEC settlement and any current SEC investigation; why NVIDIA stopped reporting Singapore revenue after it reached 22% of sales.",
+   "what_they_got": "Sworn denials that the SEC came up on the calls or that anyone promised protection; 'I don't recall' on the 2022 settlement; acknowledgment of 'SEC discussions'; a combative defense that Singapore is a billing hub and much of that 22% was destined for U.S. data centers.",
+   "huang_demeanor": "Short and calm at first, then his most combative of the half, telling the senator the disclosure change addressed 'precisely your misunderstanding'.",
+   "best_question": {
+    "q_pid": "senate-0563",
+    "why": "Uses two specific NVIDIA filings to ask why a 22% revenue line disappeared just as Singapore diversion drew scrutiny.",
+    "qid": "senate-q234"
+   }
+  },
+  {
+   "name": "Sen. Kevin Cramer",
+   "role": "committee member",
+   "affiliation": "R-ND",
+   "n_exchanges": 13,
+   "start_pid": "senate-0575",
+   "end_pid": "senate-0611",
+   "overall_tone": "skeptical",
+   "tone_score": -0.6,
+   "challenge": 2.9,
+   "quality": 3.0,
+   "style": "folksy Socratic questioning, analogies, wry",
+   "focus": "Whether China chip sales help or hurt in a military arms race, by analogy to missiles, pharmaceuticals and rare earths; his vulnerability to blackmail; his clearance status; whether foreign sales create scarcity and higher prices at home.",
+   "what_they_got": "Agreement that the U.S. is in a military arms race with China; the argument that foreign sales fund the military through tax revenue; a claim NVIDIA's China share fell from 95% to practically zero; 'We were not in love'; 'I've told my wife everything'; he is not sure whether he still holds a clearance.",
+   "huang_demeanor": "Engaged and complimentary ('You make an excellent point, sir'), arguing the economics with confidence; curt only on the relationship.",
+   "best_question": {
+    "q_pid": "senate-0599",
+    "why": "Reframes the affair as a counterintelligence exposure: has anyone inventoried what she could hold over him? He answered about his marriage instead.",
+    "qid": "senate-q248"
+   }
+  },
+  {
+   "name": "Sen. Bernie Moreno",
+   "role": "committee member",
+   "affiliation": "R-OH",
+   "n_exchanges": 8,
+   "start_pid": "senate-0613",
+   "end_pid": "senate-0631",
+   "overall_tone": "friendly",
+   "tone_score": 0.2,
+   "challenge": 2.8,
+   "quality": 2.6,
+   "style": "supportive and coaching, then an off-topic pledge demand",
+   "focus": "What he will do differently and why Americans should trust him; a proposal to route advanced-chip exports through Department of War review; a demand that no NVIDIA customer take tax incentives for data centers.",
+   "what_they_got": "A list of governance changes (chief compliance officer, security chief reporting to him, an intelligence unit) and the claim 'I'm a better CEO going forward than I was before'; no personal view on Department of War review; a qualified 'yes' on the tax pledge that was hedged immediately.",
+   "huang_demeanor": "Warm, emotional and expansive when invited to make his case; evasive when asked for his own policy view.",
+   "best_question": {
+    "q_pid": "senate-0620",
+    "why": "The only concrete structural proposal put to him in this half: treat NVIDIA as a defense contractor and move export review from Commerce to the Pentagon.",
+    "qid": "senate-q254"
+   }
+  },
+  {
+   "name": "Sen. Dave McCormick",
+   "role": "committee member",
+   "affiliation": "R-PA",
+   "n_exchanges": 14,
+   "start_pid": "senate-0633",
+   "end_pid": "senate-0664",
+   "overall_tone": "skeptical",
+   "tone_score": -1.0,
+   "challenge": 4.6,
+   "quality": 4.6,
+   "style": "forensic, CEO-to-CEO, evidence-led",
+   "focus": "His assurance six months earlier that Blackwell chips would not reach China, against reports that they have; Singapore's revenue surge and remote access; the due-care duty to know customers' customers; Alice Huang's approach to NVIDIA about a role after the affair.",
+   "what_they_got": "'I still have great confidence' chips are not being diverted; a flat admission that 'We don't have a system' for knowing end users; agreement that a diligence duty predated the new rule; confirmation that his former partner pitched his team after leaving Megaspeed, that he passed her ideas on, and that NVIDIA decided not to hire her.",
+   "huang_demeanor": "Composed but increasingly defensive; repeatedly talked past the concession of overconfidence the senator was seeking.",
+   "best_question": {
+    "q_pid": "senate-0634",
+    "why": "Sets his own assurance to senators six months earlier against three specific press and prosecutorial reports, and asks what he has learned.",
+    "qid": "senate-q260"
+   }
+  }
+ ],
+ "overall": {
+  "temperature": "First half: Predominantly adversarial. After hostile opening statements from both the chairman and the ranking member, eight of the eleven questioners in this half pressed him skeptically or worse; the mean question tone over 123 catalogued items was -0.84 on a -2 to +2 scale. Warren (repeated accusations of lying, five interruptions, a call for prosecution) and Kennedy (mockery of his claimed naivety) were the harshest; Reed, Van Hollen, Cortez Masto and Warner were prosecutorial; Scott was stern but businesslike and Hagerty a skeptical critic of governance; Rounds was neutral and forensic. The friendly stretches were Crapo, who let him speak at length, Tillis, who was personally sympathetic, and Hagerty's final question on AI bias. The temperature peaked early with Warren, eased with Crapo and Rounds, rose again through Van Hollen, Kennedy and Cortez Masto, and ended the half on a calmer governance discussion. Huang stayed calm throughout: contrite on personal conduct, formulaic on Megaspeed, crisp on the President, defensive on governance. Second half: This half of the hearing (Warnock through the close) was predominantly adversarial and bipartisan in its skepticism: 11 of 13 questioners averaged a negative tone and the mean question tone was about -1.0 on the -2 to +2 scale. It opened hot with Warnock's attack on Huang's ties to President Trump and a call to resign for good, cooled briefly with Lummis's measured security-governance questions, then settled into sustained forensic pressure from Kim, Britt and Gallego. Hostility peaked with Republican indictments from Ricketts and Banks, and Huang's own sharpest pushback came against Alsobrooks over NVIDIA's Singapore revenue disclosure. Cramer and especially Moreno gave him the only real breathing room, before McCormick's composed but exacting cross-examination and Warren's closing follow-ups returned to a prosecutorial register. Huang stayed polite and mostly calm throughout, relying on stock formulas and recollection hedges rather than confrontation. The session ended in procedure: the chair and ranking member both endorsed subpoenaing NVIDIA's board in principle, and a motion pre-authorizing a subpoena for Commerce Secretary Lutnick if he fails to appear on December 17 passed by voice vote after one member objected to the procedure.",
+  "friendliest": [
+   "Sen. Mike Crapo",
+   "Sen. Bernie Moreno",
+   "Sen. Thom Tillis",
+   "Sen. Cynthia Lummis"
+  ],
+  "most_hostile": [
+   "Sen. John Kennedy",
+   "Sen. Jim Banks",
+   "Sen. Elizabeth Warren",
+   "Sen. Elizabeth Warren",
+   "Sen. Chris Van Hollen",
+   "Sen. Pete Ricketts",
+   "Sen. Jack Reed"
+  ],
+  "best_questions": [
+   {
+    "q_pid": "senate-0145",
+    "questioner": "Sen. Mark Warner",
+    "question": "Your House statement said NVIDIA complied with all U.S. export controls and today's statement leaves that out; do you now acknowledge NVIDIA violated those laws?",
+    "why": "Built on a comparison of his two sworn opening statements two days apart; a discrepancy only careful preparation finds, and one he could explain only as 'adding more content'.",
+    "qid": "senate-q052"
+   },
+   {
+    "q_pid": "senate-0634",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Six months ago you assured us Blackwell chips would not reach China; they are now reported in Shanghai and Shenzhen. Why were you so confident, and what have you learned?",
+    "why": "Evidence-based and built on his own recent assurance to senators; it cannot be answered without either conceding overconfidence or doubling down, and he doubled down.",
+    "qid": "senate-q260"
+   },
+   {
+    "q_pid": "senate-0136",
+    "questioner": "Sen. Mike Rounds",
+    "question": "When did NVIDIA tell BIS or Commerce about the concerns that led it to stop selling to Megaspeed, given Commerce did not list the company for about 18 months?",
+    "why": "The end point of a patient timeline: if NVIDIA knew enough to cut the customer off, when did the regulator learn? He did not know and promised to find out.",
+    "qid": "senate-q049"
+   },
+   {
+    "q_pid": "senate-0642",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Do you have a system that makes you confident Chinese entities using cloud capacity in Singapore and Malaysia are not on the entity list?",
+    "why": "Narrow and concrete enough to force a flat admission: 'We don't have a system that enables that to happen.'",
+    "qid": "senate-q264"
+   },
+   {
+    "q_pid": "senate-0286",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "As a security-clearance holder obliged to report close foreign and romantic contacts, did you ever report your relationship with Alice Huang to the federal government?",
+    "why": "Converts the personal scandal into a concrete legal duty with a yes-or-no answer; he conceded he did not report it, citing his attorneys' advice.",
+    "qid": "senate-q110"
+   },
+   {
+    "q_pid": "senate-0478",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did you ever provide false or misleading information to NVIDIA's board about your romantic relationships? Yes or no?",
+    "why": "A sworn yes-or-no on candor to the board, anchored in two named reports; he answered only that he 'did not volunteer' the affairs.",
+    "qid": "senate-q194"
+   },
+   {
+    "q_pid": "senate-0065",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "On export license applications, did NVIDIA tell the Commerce Department that China's military has no motive or reason to rely on diverted chips?",
+    "why": "Targets a written representation to the government that the committee can check against the documents; he confirmed a softer version and then said he did not understand the question.",
+    "qid": "senate-q015"
+   },
+   {
+    "q_pid": "senate-0448",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "Was your lawyers' advice that you need not disclose the relationship under your clearance given before or after the New York Times article?",
+    "why": "A timeline question with only two possible answers; it established that the advice came after the story broke.",
+    "qid": "senate-q181"
+   },
+   {
+    "q_pid": "senate-0171",
+    "questioner": "Sen. Mark Warner",
+    "question": "Did the President or Vice President offer you any assistance in relation to the investigations?",
+    "why": "A tight follow-up to a carefully limited answer ('not related to hearing'); it produced the disclosure that the Vice President offered the board assurances about his return.",
+    "qid": "senate-q065"
+   },
+   {
+    "q_pid": "senate-0384",
+    "questioner": "Sen. Andy Kim",
+    "question": "Your general counsel reportedly shared draft export directives with Alibaba and ByteDance; did you direct him to engage Chinese companies on this rulemaking?",
+    "why": "Draws on testimony given the previous day and asks about Huang's own instructions; 'I'm not aware of that' is a striking answer to a question about what he himself directed.",
+    "qid": "senate-q154"
+   },
+   {
+    "q_pid": "senate-0218",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Have you checked all of Megaspeed's affiliates to confirm none transferred Blackwell or other chips to China?",
+    "why": "Tests the scope of the 'no evidence' claim; the answer was that NVIDIA is learning about the affiliates from media reports.",
+    "qid": "senate-q087"
+   },
+   {
+    "q_pid": "senate-0509",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "While Commerce was investigating Megaspeed in 2025, did any government official tell NVIDIA it could keep selling chips to Megaspeed or its affiliates?",
+    "why": "Tests the government's role as well as NVIDIA's; either answer would be consequential, and he recalled no conversation 'either way'.",
+    "qid": "senate-q209"
+   }
+  ],
+  "softest_questions": [
+   {
+    "q_pid": "senate-0312",
+    "questioner": "Sen. Bill Hagerty",
+    "question": "Will you act to make sure AI models present both sides and remove left-leaning bias?",
+    "qid": "senate-q123"
+   },
+   {
+    "q_pid": "senate-0615",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "What are you going to do differently, and why should the American people have confidence in you and your company?",
+    "qid": "senate-q252"
+   },
+   {
+    "q_pid": "senate-0083",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Have I got it right that the problem lies in the downstream supply chain, and should Congress keep focusing on smuggling and diversion?",
+    "qid": "senate-q024"
+   },
+   {
+    "q_pid": "senate-0392",
+    "questioner": "Sen. Katie Britt",
+    "question": "Do you believe your company produces one of the most powerful and transformational products there is?",
+    "qid": "senate-q157"
+   },
+   {
+    "q_pid": "senate-0192",
+    "questioner": "Sen. Thom Tillis",
+    "question": "What should the American people know about the risks of smuggled chips combined with AI that could break current cryptography?",
+    "qid": "senate-q072"
+   },
+   {
+    "q_pid": "senate-0577",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Is it important that we win the AI race with China?",
+    "qid": "senate-q240"
+   },
+   {
+    "q_pid": "senate-0190",
+    "questioner": "Sen. Thom Tillis",
+    "question": "Would you submit for the record an explanation of how complex the chip supply chain is?",
+    "qid": "senate-q071"
+   },
+   {
+    "q_pid": "senate-0581",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Is it important that the United States wins the military arms race?",
+    "qid": "senate-q242"
+   },
+   {
+    "q_pid": "senate-0075",
+    "questioner": "Sen. Mike Crapo",
+    "question": "Is it accurate that you do not believe Megaspeed smuggled or transferred your chips into China?",
+    "qid": "senate-q021"
+   },
+   {
+    "q_pid": "senate-0349",
+    "questioner": "Sen. Cynthia Lummis",
+    "question": "Can you describe how communication between the U.S. government and your intelligence team would be conducted?",
+    "qid": "senate-q138"
+   }
+  ],
+  "unanswered": [
+   {
+    "q_pid": "senate-0136",
+    "questioner": "Sen. Mike Rounds",
+    "question": "When did NVIDIA tell BIS or Commerce about its concerns over Megaspeed and its decision to stop selling?",
+    "how_avoided": "'I don't know the details of that'; he agreed to find out and report back.",
+    "qid": "senate-q049"
+   },
+   {
+    "q_pid": "senate-0472",
+    "questioner": "Sen. Ruben Gallego",
+    "question": "When did you talk to Alice Huang about why NVIDIA banned her company?",
+    "how_avoided": "Answered a different question twice: that he does not recall when he was told Megaspeed was on stop-ship. Whether he discussed it with her was never addressed.",
+    "qid": "senate-q192"
+   },
+   {
+    "q_pid": "senate-0053",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "How many chips did NVIDIA sell to Megaspeed and which were deployed to China?",
+    "how_avoided": "Answered only the first half of the question ('It was not a lie') and restated his belief; no numbers.",
+    "qid": "senate-q009"
+   },
+   {
+    "q_pid": "senate-0478",
+    "questioner": "Sen. Pete Ricketts",
+    "question": "Did you ever give NVIDIA's board false or misleading information about your romantic relationships?",
+    "how_avoided": "Substituted 'I did not volunteer my affairs' for a yes or no, and said the board did not ask directly until recently without saying what he told it then.",
+    "qid": "senate-q194"
+   },
+   {
+    "q_pid": "senate-0061",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Are you testifying under oath that you counted every chip and know for a fact none were diverted to China?",
+    "how_avoided": "Began to qualify the remark as made 'in the context of that article', was interrupted, then said only that 'the statement I'm making is truthful'.",
+    "qid": "senate-q013"
+   },
+   {
+    "q_pid": "senate-0384",
+    "questioner": "Sen. Andy Kim",
+    "question": "Did you direct your general counsel to engage Chinese companies about the draft export rules?",
+    "how_avoided": "Said 'I'm not aware of that', then vouched for the general counsel's compliance while saying he did not know what was being referred to.",
+    "qid": "senate-q154"
+   },
+   {
+    "q_pid": "senate-0069",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "What exactly did NVIDIA's license applications tell Commerce about the Chinese military's reliance on diverted chips?",
+    "how_avoided": "After a softer first version, he asked for the question to be repeated, said he did not understand it because it conflated several things, and was cut off three times.",
+    "qid": "senate-q017"
+   },
+   {
+    "q_pid": "senate-0376",
+    "questioner": "Sen. Andy Kim",
+    "question": "Is it very likely NVIDIA chips have been used for AI work by the Chinese government or military?",
+    "how_avoided": "Said it is nearly impossible for a chip company to know several layers down the supply chain; gave no assessment of likelihood.",
+    "qid": "senate-q150"
+   },
+   {
+    "q_pid": "senate-0258",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did you ever call Commerce Secretary Lutnick to ask what he knew about Megaspeed?",
+    "how_avoided": "He asked 'What was your question, sir?'; Kennedy declined to repeat it and moved on.",
+    "qid": "senate-q101"
+   },
+   {
+    "q_pid": "senate-0396",
+    "questioner": "Sen. Katie Britt",
+    "question": "Do you personally believe NVIDIA should be permitted to sell its products to China, yes or no?",
+    "how_avoided": "Across five attempts answered 'only if the U.S. government determines' and 'previous generation technologies should compete around the world'; 'It is more nuanced than that.'",
+    "qid": "senate-q159"
+   },
+   {
+    "q_pid": "senate-0213",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Why did NVIDIA sell scarce chips to Megaspeed and its affiliates when American companies wanted them?",
+    "how_avoided": "One general sentence about America not being the whole market before he was interrupted; the senator then answered the question himself.",
+    "qid": "senate-q084"
+   },
+   {
+    "q_pid": "senate-0412",
+    "questioner": "Sen. Katie Britt",
+    "question": "What steps does NVIDIA take to keep chips from affiliates of companies on its no-sale list?",
+    "how_avoided": "Said NVIDIA has to study what is happening and 'I don't know yet'; described an investigation team rather than a control.",
+    "qid": "senate-q167"
+   },
+   {
+    "q_pid": "senate-0209",
+    "questioner": "Sen. Chris Van Hollen",
+    "question": "Would you agree that a sexual relationship with a major buyer of NVIDIA chips is not normal?",
+    "how_avoided": "Pivoted to an assurance that the business relationship was managed by his business team.",
+    "qid": "senate-q082"
+   },
+   {
+    "q_pid": "senate-0509",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "Did any government official tell NVIDIA it could continue selling to Megaspeed while Commerce was investigating it?",
+    "how_avoided": "Does not recall any conversation 'either way', and does not know whether Commerce ever asked NVIDIA to stop.",
+    "qid": "senate-q209"
+   },
+   {
+    "q_pid": "senate-0045",
+    "questioner": "Sen. Tim Scott",
+    "question": "Did you direct your general counsel's call to Commerce about Alice Huang's detention?",
+    "how_avoided": "Described calling the general counsel to ask what he knew and said he does not recall what happened next; never said whether he directed the call.",
+    "qid": "senate-q004"
+   },
+   {
+    "q_pid": "senate-0498",
+    "questioner": "Sen. Lisa Blunt Rochester",
+    "question": "Can the committee get the devices Alice Huang had access to for forensic examination?",
+    "how_avoided": "Said he would 'love to cooperate' and would discuss it with his team; no commitment.",
+    "qid": "senate-q204"
+   },
+   {
+    "q_pid": "senate-0305",
+    "questioner": "Sen. Bill Hagerty",
+    "question": "What succession plan did the board have in place?",
+    "how_avoided": "Said NVIDIA 'was built differently' and described a philosophy (no heir apparent, deep bench) rather than a plan.",
+    "qid": "senate-q120"
+   },
+   {
+    "q_pid": "senate-0545",
+    "questioner": "Sen. Jim Banks",
+    "question": "Do you believe the Chinese government is committing genocide against the Uyghurs?",
+    "how_avoided": "'I believe what I read', then 'It is described that they do', then 'It is for the government to decide'; never stated in his own voice.",
+    "qid": "senate-q224"
+   },
+   {
+    "q_pid": "senate-0299",
+    "questioner": "Sen. Bill Hagerty",
+    "question": "Will you change the organizational structure of 60-plus direct reports?",
+    "how_avoided": "Defended the structure at length as the source of NVIDIA's success without saying yes or no.",
+    "qid": "senate-q118"
+   },
+   {
+    "q_pid": "senate-0531",
+    "questioner": "Sen. Jim Banks",
+    "question": "Why did NVIDIA spend a reported $5 million lobbying against the GAIN AI bill?",
+    "how_avoided": "Said he does not know the details of the bill and does not recall calling it detrimental to the United States.",
+    "qid": "senate-q217"
+   },
+   {
+    "q_pid": "senate-0147",
+    "questioner": "Sen. Mark Warner",
+    "question": "Why did you remove the sentence saying NVIDIA complied with all export controls?",
+    "how_avoided": "Said he used the second statement 'to add more content', which does not explain a deletion, and was cut off.",
+    "qid": "senate-q053"
+   },
+   {
+    "q_pid": "senate-0557",
+    "questioner": "Sen. Angela Alsobrooks",
+    "question": "Can you confirm NVIDIA settled with the SEC in 2022 over inadequate disclosures?",
+    "how_avoided": "'I don't recall'; on a current SEC investigation, conceded only 'SEC discussions' whose details he does not know.",
+    "qid": "senate-q230"
+   },
+   {
+    "q_pid": "senate-0077",
+    "questioner": "Sen. Mike Crapo",
+    "question": "What are the Megaspeed affiliate companies?",
+    "how_avoided": "Does not personally know the details; a team is studying it.",
+    "qid": "senate-q022"
+   },
+   {
+    "q_pid": "senate-0599",
+    "questioner": "Sen. Kevin Cramer",
+    "question": "Have you or your lawyers inventoried the secrets Alice Huang may know about you?",
+    "how_avoided": "Answered 'I've told my wife everything' and did not address his exposure to coercion.",
+    "qid": "senate-q248"
+   },
+   {
+    "q_pid": "senate-0254",
+    "questioner": "Sen. John Kennedy",
+    "question": "Did NVIDIA's security staff vet Alice Huang?",
+    "how_avoided": "'I don't know if anybody vetted her.'",
+    "qid": "senate-q099"
+   },
+   {
+    "q_pid": "senate-0622",
+    "questioner": "Sen. Bernie Moreno",
+    "question": "What do you personally think of putting advanced-chip exports under Department of War review?",
+    "how_avoided": "Said there are always trade-offs and NVIDIA will comply fully with whatever policy is set.",
+    "qid": "senate-q255"
+   },
+   {
+    "q_pid": "senate-0194",
+    "questioner": "Sen. Thom Tillis",
+    "question": "Why did the board remove you and then reinstate you?",
+    "how_avoided": "Not avoided by Huang: the senator said there was no time and reserved it for the record.",
+    "qid": "senate-q073"
+   },
+   {
+    "q_pid": "senate-0646",
+    "questioner": "Sen. Dave McCormick",
+    "question": "With hindsight, was your confidence in NVIDIA's controls badly overstated?",
+    "how_avoided": "Said a chip company can know its direct customers very well and that knowing customers' customers is harder; never addressed whether he had been overconfident.",
+    "qid": "senate-q266"
+   },
+   {
+    "q_pid": "senate-0296",
+    "questioner": "Sen. Catherine Cortez Masto",
+    "question": "What was your compliance before today?",
+    "how_avoided": "Not avoided by Huang: asked at the end of a long statement as time expired.",
+    "qid": "senate-q117"
+   },
+   {
+    "q_pid": "senate-0660",
+    "questioner": "Sen. Dave McCormick",
+    "question": "Did you really think hiring a former customer you had had an affair with was a viable possibility?",
+    "how_avoided": "Said only that the relationship had ended by then and that she 'had some good ideas'.",
+    "qid": "senate-q272"
+   },
+   {
+    "q_pid": "senate-0094",
+    "questioner": "Sen. Jack Reed",
+    "question": "Did the President fail you and the public by not warning you about Alice Huang?",
+    "how_avoided": "'I don't know, sir', followed by a pivot to his belief that she is not an intelligence asset.",
+    "qid": "senate-q032"
+   },
+   {
+    "q_pid": "senate-0684",
+    "questioner": "Sen. Elizabeth Warren",
+    "question": "Who is telling the truth about whether this has been investigated, you or the president?",
+    "how_avoided": "Called the president's statement 'their assessment'; on whether NVIDIA is under investigation, said it is 'part of' investigations and then retracted to an investigation NVIDIA is conducting.",
+    "qid": "senate-q281"
+   }
+  ],
+  "patterns": [
+   "On Megaspeed he never asserts as fact that no chips were diverted: every answer is framed as belief or as the result of NVIDIA's own site visits ('no evidence that the claims were substantiated', used with Crapo, Rounds and Van Hollen), and he would not repeat under oath that he 'counted every one'.",
+   "Of 151 exchanges in which he had a chance to respond, 52 answers were direct, 53 partial, 24 deflections, 19 'don't recall / don't know' and 3 were cut off; 13 further records are statements or accusations that left him no opening.",
+   "'I don't recall' and 'I don't know' cluster on the internal timeline and on security hygiene: when he learned of the investigation and of the no-ship decision, when Commerce was notified, the clearance briefing, whether Alice Huang was vetted, what the affiliates are. Compliance decisions are attributed to general counsel Tim Teeter.",
+   "Recollection and knowledge hedges clustered on what he knew and when: when he learned of the intelligence concern about Alice Huang and of Megaspeed's stop-ship status, what Commerce told NVIDIA, the 2022 SEC settlement, his clearance status, his own quoted remark about the GAIN AI bill, and his general counsel's dealings with Chinese companies. Democrats drew 14 of the 19 such answers.",
+   "He was most direct about the Trump administration: 17 of 22 answered questions on that topic drew direct replies, mostly one-line categorical denials ('No, sir', 'Not one time', 'Never', 'Absolutely not') that stock holdings or favors were discussed, alongside volunteered detail on two calls from the President and the Vice President's offer of assurances to the board.",
+   "He was most direct when denying specific allegations about the Trump administration (no deal for his job, no paid Mar-a-Lago dinner, no SEC protection promised), when stating personal chronology (met Alice Huang at the end of 2023; the job approach came after the relationship), and when arguing economics (Singapore as a billing hub, the scarcity-pricing theory).",
+   "Personal-conduct questions drew short admissions (sex with Alice Huang, an affair with a senior employee, not telling his spokesman, not reporting the relationship under his clearance) and the refrain 'I should have been more careful'; he denied any link between the relationship and Megaspeed's chip supply.",
+   "He would not give a personal opinion on any policy question: whether NVIDIA should sell to China, whether the remote-access rule should change, Department of War review of chip exports, or whether China is committing genocide. Each was returned to 'whatever the U.S. government decides' and 'we will comply fully'.",
+   "Deflection was concentrated on governance (Hagerty on structure and succession) and on normative questions (Van Hollen's 'not normal', Kennedy's 'fair'), where he answered a neighbouring question instead.",
+   "Stock formulas recurred across questioners: 'previous generation technologies should be able to compete around the world', 'America should have the most advanced first and most', 'customers' customers', 'chasing it to the ground', and 'I need to be more careful'.",
+   "Tone by party in this half: the five Democrats averaged -0.99 and the six Republicans -0.6. Only Democrats pressed donations, presidential stock holdings and the reinstatement calls. Republicans ranged from Kennedy, the most mocking questioner of either party, and a stern chairman to neutral or friendly (Rounds, Crapo, Tillis), yet several consequential lines came from them: Rounds's compliance timeline, Tillis's suggestion that the board feared the administration, Hagerty's key-man critique.",
+   "The most consequential concessions came from narrow factual questions rather than speeches: remote access is 'largely no difference' from possession (Britt); 'We don't have a system' to know end users (McCormick); no counterintelligence policies 'that I know of' and no check of his clearance records (Blunt Rochester); he believes he knew of diversion suspicions before June 2025 (Ricketts); NVIDIA is in conversations with the Justice Department and the SEC, and its board received government assurances about him (Warren).",
+   "Of 123 catalogued items, 19 were statements or accusations he was given no chance to answer and 7 answers were cut off (five of them by Warren); the senators who interrupted least (Crapo, Rounds) drew the longest and most detailed answers.",
+   "He corrected or softened his own answers in real time several times: 'No, sir' became 'Not that I recall' (Gallego); 'I don't believe so' was followed by 'We have questions from the DOJ' (Warren); 'investigations that we are part of' became 'NVIDIA is conducting' (Warren); a qualified 'yes' on data-center tax incentives was hedged in the same sentence (Moreno).",
+   "New sworn facts from this half: systems with NVIDIA chips are being smuggled; he knew of the Megaspeed investigation in 2024; the sexual relationship ran from late 2024 to about early 2026; he learned of his own company's stop-ship decision after the fact; NVIDIA learned of Megaspeed's affiliates from the press; the Vice President offered the board national-security assurances about his return.",
+   "Tone did not split cleanly by party in this transcript. Democrats averaged -1.1 and Republicans -0.8 on question tone, but the single most hostile questioner was a Republican (Banks), Ricketts was as harsh as any Democrat, and the two friendliest (Moreno, Lummis) were also Republicans. Democrats' questions rated somewhat higher on challenge (4.1 against 3.5).",
+   "Subject matter did differ by party: Democrats concentrated on the Trump relationship, SEC and Justice Department exposure, investor disclosure and the timeline of the affair; Republicans concentrated on China policy, diversion and remote-access controls, candor with the board and security governance. Members of both parties called for NVIDIA's board to testify.",
+   "His own tone was calm in roughly six of ten answers and defensive in about a quarter; it turned combative only with Alsobrooks, over the Singapore disclosure, and was warmest with Moreno, the one senator who invited him to make his case.",
+   "Several senators spent a large share of their time on statements: Ricketts used most of his five minutes for an uninterrupted indictment, and Warnock, Banks, Blunt Rochester, Alsobrooks, Cramer and Warren each closed with an accusation he was given no time to answer.",
+   "No questions were put to the witness by the chair in this half. Sen. Rounds presided briefly during floor votes; the chair admonished the witness once to stop talking over a senator, and closed by setting December 10 for written questions with Huang's written answers due within 30 days."
+  ]
+ }
+}

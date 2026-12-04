@@ -1,0 +1,544 @@
+{
+ "one_line": "Friendly two-and-a-half-hour Lex Fridman interview: Huang on co-design, managing 60 direct reports, CUDA, China's innovation, 'we've achieved AGI', jobs, resilience and mortality; no export-control discussion.",
+ "abstract": "In a long, admiring interview, Huang explains NVIDIA's 'extreme co-design' and says the company is organised around it: he has 60 direct reports, holds no one-on-ones, and works every problem in the full group. He recounts putting CUDA on GeForce, which he says crushed margins and cut NVIDIA's market value to about $1.5 billion, and describes deliberately 'shaping the belief systems' of his board, employees, suppliers and partners before announcing decisions. He argues intelligence scales with compute, calls the agent OpenClaw 'the iPhone of tokens', and says supply bottlenecks do not worry him because suppliers trust him and he believes them. He proposes that data centers use the grid's idle capacity. On China he is complimentary: half the world's AI researchers, fierce internal competition, 'the fastest innovating country in the world', led by engineers where America is led by lawyers; export controls, Huawei, smuggling and chip sales never come up. He says NVIDIA's growth is 'inevitable', $3 trillion in revenue is possible, and 'I think we've achieved AGI', while insisting agents could not build NVIDIA and that AI will expand employment, though task-only jobs will be disrupted. Personal passages cover pressure, low points, telling someone about every risk, humility, intelligence as a commodity, rejecting succession planning, and hoping to die on the job.",
+ "setting": "Lex Fridman Podcast #494, a one-on-one long-form conversation (about 2h26m) released on 23 March 2026 and evidently recorded around NVIDIA's GTC 2026 (Huang refers to that week's announcements and to the CEOs in his keynote audience). No audience; only Fridman and Huang speak. Fridman opens by calling NVIDIA one of the most important companies in the history of human civilisation and stays admiring throughout; the mood is relaxed, reflective and warm, and the two mention meeting again in Taiwan. Huang faced no adversarial pressure and needed nothing defensive from the appearance: it let him extend his GTC messages (AI factories, agents, token economics, open models) to a broad technical audience, present himself as a first-principles engineer-leader and humane optimist, and reassure listeners worried about jobs. No policy controversy - export controls, China sales, the administration, his personal conduct - was put to him.",
+ "categories": [
+  {
+   "name": "Technology and product architecture",
+   "share_pct": 20,
+   "what": "Extreme co-design, the four scaling laws, agentic systems and OpenClaw, agent security, DLSS 5, compute in space."
+  },
+  {
+   "name": "NVIDIA strategy, moat and growth economics",
+   "share_pct": 18,
+   "what": "From accelerator to computing platform, the CUDA-on-GeForce bet, install base as moat, token factories, 'inevitable' growth and $3 trillion revenue."
+  },
+  {
+   "name": "Personal values, resilience and mortality",
+   "share_pct": 18,
+   "what": "Handling pressure and low points, forgetting setbacks, humility, intelligence versus humanity, fear of death, hope."
+  },
+  {
+   "name": "Supply chain, TSMC and energy",
+   "share_pct": 14,
+   "what": "Persuading suppliers to invest, not worrying about bottlenecks, TSMC's trust and no contract, using idle grid power."
+  },
+  {
+   "name": "Leadership and management method",
+   "share_pct": 12,
+   "what": "60 direct reports with no one-on-ones, shaping belief systems, reasoning aloud, 'speed of light' thinking, praise of Elon Musk."
+  },
+  {
+   "name": "AGI, jobs and the future of work",
+   "share_pct": 11,
+   "what": "'We've achieved AGI', the radiologist example, purpose versus task, coding as specification, advice to learn AI."
+  },
+  {
+   "name": "China, open source and U.S. national importance",
+   "share_pct": 7,
+   "what": "Why China innovates fastest, engineer-leaders versus lawyer-leaders, open models, NVIDIA's importance to U.S. security and re-industrialisation."
+  }
+ ],
+ "marketing_pct": 25,
+ "reference_for": [
+  "Best source for how he describes his management structure: 60 direct reports, no one-on-ones, group problem-solving, reasoning aloud, deliberately under-specified strategy (lex-0007, lex-0011, lex-0201, lex-0232, lex-0253).",
+  "Best source for his own account of shaping the beliefs of his board, employees, suppliers and partners before announcing decisions (lex-0040 to lex-0045, lex-0082, lex-0090).",
+  "Baseline for later testimony about what he knew and disclosed: his claims that he tells someone about everything that could put NVIDIA, its partners or the industry in harm's way, and that nothing he learns stays on his desk (lex-0186, lex-0187, lex-0263).",
+  "His view of China's technology strength stated without any policy framing: 50% of AI researchers, 'fastest innovating country', engineer-leaders versus lawyer-leaders (lex-0127 to lex-0132). Cite also for what is absent: export controls, Huawei, smuggling, China chip sales and the Trump administration are never mentioned.",
+  "'I think we've achieved AGI' and its immediate narrowing (lex-0219, lex-0220, lex-0224).",
+  "His jobs argument: radiologists, purpose versus task, NVIDIA's software-engineer headcount will grow, and the concession that task-only jobs will be disrupted (lex-0225 to lex-0238).",
+  "Investor-relevant growth and moat claims: CUDA install base, growth 'inevitable', $3 trillion revenue possible, $1,000 per million tokens, no worry about supply bottlenecks, no contract with TSMC (lex-0150, lex-0166, lex-0170, lex-0172, lex-0092, lex-0144).",
+  "Self-described character and governance stance: humility, public statements he is 'fairly certain about', trust in people that sometimes gets him 'taken advantage of', no succession planning, hope to die on the job (lex-0199, lex-0201, lex-0268, lex-0262, lex-0263)."
+ ],
+ "chapters": [
+  {
+   "title": "Extreme co-design and a staff of 60",
+   "start_pid": "lex-0001",
+   "summary": "Why AI systems must be co-designed across chips, networking, power and cooling, and how NVIDIA's organisation mirrors that: 60 direct reports, no one-on-ones, every problem attacked by the whole group."
+  },
+  {
+   "title": "From accelerator to computing company: the CUDA bet",
+   "start_pid": "lex-0016",
+   "summary": "The step-by-step path to CUDA and the decision to put it on GeForce, which he says consumed gross profit, cut market value to about $1.5 billion and took a decade to pay off."
+  },
+  {
+   "title": "Manifesting the future and shaping belief systems",
+   "start_pid": "lex-0035",
+   "summary": "He reasons his way to a conviction, then spends every day shaping the beliefs of his board, staff and partners so that announcements meet '100% buy-in'; GTC serves the same purpose for the industry."
+  },
+  {
+   "title": "Scaling laws and why inference is hard",
+   "start_pid": "lex-0046",
+   "summary": "Pre-training, post-training, test-time and agentic scaling form a loop; data limits and 'easy inference' were false blockers, and intelligence now scales with compute."
+  },
+  {
+   "title": "Anticipating architectures; OpenClaw and agent security",
+   "start_pid": "lex-0060",
+   "summary": "How NVIDIA anticipates model architectures, why agents that use tools 'reinvent the computer', OpenClaw as the ChatGPT moment for agents, and a two-of-three-capabilities rule for agent safety."
+  },
+  {
+   "title": "Blockers: power, token cost and the supply chain",
+   "start_pid": "lex-0076",
+   "summary": "Power is a concern addressed through tokens per watt; he briefs hundreds of supplier CEOs, asks for multi-billion-dollar investments, and says he does not worry about ASML or TSMC bottlenecks."
+  },
+  {
+   "title": "Using the grid's idle power",
+   "start_pid": "lex-0093",
+   "summary": "The grid runs at about 60% of peak most of the time; he proposes flexible contracts, gracefully degrading data centers and tiered utility offers, and says customer CEOs do not know what their teams sign."
+  },
+  {
+   "title": "Elon Musk, 'speed of light' thinking and simplicity",
+   "start_pid": "lex-0107",
+   "summary": "Praise for Musk's minimalism, presence and urgency; Huang's own first-principles 'speed of light' method; 'as complex as necessary, as simple as possible'."
+  },
+  {
+   "title": "Why China innovates so fast",
+   "start_pid": "lex-0126",
+   "summary": "Half the world's AI researchers, competing provinces, a culture of sharing among schoolmates, strong education: 'the fastest innovating country in the world', a 'builder nation' led by engineers while U.S. leaders are mostly lawyers."
+  },
+  {
+   "title": "Open-source models and Nemotron",
+   "start_pid": "lex-0133",
+   "summary": "Three reasons NVIDIA builds and opens models: to inform co-design, to let every industry and country join AI, and to advance non-language AI."
+  },
+  {
+   "title": "TSMC, trust and Morris Chang's offer",
+   "start_pid": "lex-0139",
+   "summary": "TSMC's strength is orchestration, culture and trust; NVIDIA has done its business there for three decades without a contract; he confirms declining Chang's 2013 offer to lead TSMC."
+  },
+  {
+   "title": "The moat: install base, velocity, ecosystem, AI factories",
+   "start_pid": "lex-0149",
+   "summary": "CUDA's install base is the single most important asset, amplified by yearly execution and a ubiquitous ecosystem; his mental model of the product is now a gigawatt AI factory."
+  },
+  {
+   "title": "Compute in space",
+   "start_pid": "lex-0160",
+   "summary": "NVIDIA GPUs already fly on imaging satellites; space data centers face cooling limits, and he gives no timeline, preferring to use idle power on Earth first."
+  },
+  {
+   "title": "$10 trillion, token factories and the 'iPhone of tokens'",
+   "start_pid": "lex-0165",
+   "summary": "Growth is 'inevitable' because computing became generative and a revenue factory; GDP will accelerate, $3 trillion revenue is possible, and OpenClaw is the fastest-growing application in history."
+  },
+  {
+   "title": "Pressure, low points and resilience",
+   "start_pid": "lex-0181",
+   "summary": "NVIDIA's importance to U.S. security and jobs; he copes by decomposing problems, telling someone about every risk, forgetting setbacks and asking 'how hard can it be?'"
+  },
+  {
+   "title": "Humility, wealth and reasoning aloud",
+   "start_pid": "lex-0198",
+   "summary": "He denies that money and fame make humility harder, says he is circumspect in public statements and reasons aloud so staff can disagree; 'my first job was cleaning toilets'."
+  },
+  {
+   "title": "Gaming and the DLSS 5 backlash",
+   "start_pid": "lex-0205",
+   "summary": "GeForce remains the top marketing strategy; gamers' 'AI slop' worry 'makes sense' but DLSS 5 is geometry-conditioned and controlled by artists; Doom as the most influential game."
+  },
+  {
+   "title": "'We've achieved AGI', jobs and coding",
+   "start_pid": "lex-0216",
+   "summary": "He says AGI by Fridman's definition exists now, then narrows the claim; radiologists show AI grows employment; coding becomes specification open to a billion people."
+  },
+  {
+   "title": "Job anxiety, consciousness and intelligence as a commodity",
+   "start_pid": "lex-0234",
+   "summary": "Advice to become expert in AI, with a concession that task-only jobs will be disrupted; chips will not feel; intelligence is a commodity while character and humanity are the 'superhuman powers'."
+  },
+  {
+   "title": "Mortality, succession and hope",
+   "start_pid": "lex-0258",
+   "summary": "He does not want to die, rejects succession planning in favour of constantly passing on knowledge, hopes to die on the job, and voices confidence in human goodness and the end of disease."
+  }
+ ],
+ "internal_tensions": [
+  {
+   "a_pid": "lex-0219",
+   "a_quote": "I think it's now. I think we've achieved AGI.",
+   "b_pid": "lex-0224",
+   "b_quote": "now the odds of of of you know a hundred thousand of those agents um building nvidia is zero percent",
+   "explanation": "Fridman defined AGI as an AI able to do Huang's job: start, grow and run a technology company worth over $1 billion. Huang says that has been achieved now, then within two minutes narrows it to a short-lived viral app ('you didn't say forever') and says agents have zero chance of building NVIDIA.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "lex-0040",
+   "a_quote": "Oftentimes, I've already made up my mind, but I'll take every possible opportunity, external information, new insights, new discoveries, new engineering revelations, new milestones developed. I'll take those opportunities and I'll use it to shape everybody else's belief system.",
+   "b_pid": "lex-0201",
+   "b_quote": "It gives everybody the opportunity to intercept and say, I disagree with that part.",
+   "explanation": "Early on he says he has often already decided and uses his daily reasoning to shape the board's and employees' beliefs until there is '100% buy-in'; later he presents the same reasoning-aloud habit as an open process that lets employees disagree and steer him in different directions.",
+   "severity": "moderate"
+  },
+  {
+   "a_pid": "lex-0081",
+   "a_quote": "All the time. And we're working on it all the time.",
+   "b_pid": "lex-0092",
+   "b_quote": "Because I told them what I needed. They understood what I need. They told me what they're going to go do and I believe that what they're going to do.",
+   "explanation": "Asked how much supply-chain bottlenecks keep him up at night he says 'all the time'; minutes later, asked whether he worries about ASML and TSMC bottlenecks, he answers 'No' and says he believes suppliers' commitments. He partly bridges the two by saying he can sleep because he has 'checked it off' (lex-0087).",
+   "severity": "minor"
+  },
+  {
+   "a_pid": "lex-0226",
+   "a_quote": "The alarmist warning went too far And it scared people from doing this profession That is so important to society And so it did harm",
+   "b_pid": "lex-0238",
+   "b_quote": "It is the case that the technology will dislocate and will eliminate many tasks because it will automate it. If your job is the task, then you're very highly going to be disrupted.",
+   "explanation": "He calls warnings about AI job loss alarmist and harmful and predicts more radiologists and software engineers, yet after Fridman presses on the pain of displacement he concedes AI will eliminate many tasks and disrupt people whose job is the task. He bridges the two with a purpose-versus-task distinction rather than withdrawing either statement.",
+   "severity": "minor"
+  }
+ ],
+ "character_notes": [
+  {
+   "observation": "Asked what worries him, he converts the question into a record of worries already dealt with: past 'blockers' that proved false, suppliers already briefed, items 'checked off'. He never names an open, unsolved risk.",
+   "pids": [
+    "lex-0049",
+    "lex-0051",
+    "lex-0087",
+    "lex-0092"
+   ]
+  },
+  {
+   "observation": "His default mode of persuasion is to 'reason about it' aloud in numbered steps and thought experiments (the robot and the microwave, the three-way grid problem, two reasons for growth), inviting the listener to check each step.",
+   "pids": [
+    "lex-0066",
+    "lex-0067",
+    "lex-0099",
+    "lex-0168",
+    "lex-0201"
+   ]
+  },
+  {
+   "observation": "He openly describes influence as a method: shaping the belief systems of his board, employees, partners and supplier CEOs well before a decision is announced, so that it arrives with full buy-in.",
+   "pids": [
+    "lex-0040",
+    "lex-0042",
+    "lex-0043",
+    "lex-0082",
+    "lex-0090"
+   ]
+  },
+  {
+   "observation": "He pairs self-deprecation with very large claims: he is a former dishwasher and toilet cleaner, 'lower on the intelligence curve' than his staff, yet 'the most successful', living a 'once-in-a-humanity experience'.",
+   "pids": [
+    "lex-0204",
+    "lex-0253",
+    "lex-0257",
+    "lex-0261"
+   ]
+  },
+  {
+   "observation": "He returns unprompted to favoured themes: install base, idle grid power (raised again in an answer about space), and reassurance about jobs (raised himself straight after the AGI claim).",
+   "pids": [
+    "lex-0028",
+    "lex-0150",
+    "lex-0164",
+    "lex-0224"
+   ]
+  },
+  {
+   "observation": "On emotion he is blunt with himself ('stop crying about it') while admitting low points 'all the time' and 'enormous anxiety'; his stated remedies are decomposing the problem, telling someone else quickly, and deliberate forgetting.",
+   "pids": [
+    "lex-0186",
+    "lex-0188",
+    "lex-0189",
+    "lex-0237"
+   ]
+  },
+  {
+   "observation": "On China he is admiring and explanatory, attributing its strength to education, competition and a sharing culture, and contrasts its engineer-leaders with America's lawyer-leaders; he raises no policy, security or competitive concern, and none is put to him.",
+   "pids": [
+    "lex-0127",
+    "lex-0128",
+    "lex-0129",
+    "lex-0132"
+   ]
+  },
+  {
+   "observation": "Trust is a recurring value and operating assumption: no contract with TSMC, suppliers who invest because 'they trust me', believing what suppliers say they will do, and assuming people want to do good even though he 'gets taken advantage of'.",
+   "pids": [
+    "lex-0090",
+    "lex-0092",
+    "lex-0141",
+    "lex-0144",
+    "lex-0268"
+   ]
+  },
+  {
+   "observation": "He uses the language of certainty for forecasts favourable to NVIDIA: 'inevitable', 'absolutely certain', 'of course yes', 'a hundred percent', 'zero percent'.",
+   "pids": [
+    "lex-0166",
+    "lex-0172",
+    "lex-0174",
+    "lex-0224"
+   ]
+  },
+  {
+   "observation": "When criticism is put to him he concedes the critic's premise before rebutting: gamers' dislike of AI slop 'makes sense', job fears are real, tasks will be eliminated.",
+   "pids": [
+    "lex-0208",
+    "lex-0224",
+    "lex-0238"
+   ]
+  },
+  {
+   "observation": "He describes other companies' CEOs as probably unaware of contracts their operations teams sign, while describing himself as present in every staff conversation and passing on everything he learns within 'a fraction of a second'.",
+   "pids": [
+    "lex-0099",
+    "lex-0011",
+    "lex-0263"
+   ]
+  },
+  {
+   "observation": "He is generous with praise for others (Musk, TSMC and Morris Chang, his 60 'superhuman' reports, Fridman himself) and ends by thanking the host at length.",
+   "pids": [
+    "lex-0108",
+    "lex-0146",
+    "lex-0253",
+    "lex-0278"
+   ]
+  }
+ ],
+ "notable_quotes": [
+  {
+   "pid": "lex-0219",
+   "quote": "I think it's now. I think we've achieved AGI.",
+   "why": "Headline claim; note the transcript labels this paragraph 'Lex Fridman' although the words are Huang's."
+  },
+  {
+   "pid": "lex-0007",
+   "quote": "My direct staff is 60 people. You know, I don't have one-on-ones with them because it's impossible.",
+   "why": "Core description of his span of control and information flow."
+  },
+  {
+   "pid": "lex-0040",
+   "quote": "I'll take those opportunities and I'll use it to shape everybody else's belief system.",
+   "why": "His own account of how he manages his board's and employees' beliefs before decisions."
+  },
+  {
+   "pid": "lex-0186",
+   "quote": "I've made sure that everything that could put our company in harm's way, could put my partners in harm's way, put our industry in harm's way, I've told somebody.",
+   "why": "A general claim about escalating every risk, directly comparable with later sworn testimony about what he knew and disclosed."
+  },
+  {
+   "pid": "lex-0201",
+   "quote": "most of the things that I say outside, I'm fairly certain about.",
+   "why": "His own standard for the reliability of his public statements."
+  },
+  {
+   "pid": "lex-0129",
+   "quote": "And so this is the fastest innovating country in the world today.",
+   "why": "His unqualified assessment of China, made with no policy framing."
+  },
+  {
+   "pid": "lex-0132",
+   "quote": "our country's leaders incredible but they're mostly lawyers",
+   "why": "His only characterisation of U.S. political leadership in the interview."
+  },
+  {
+   "pid": "lex-0144",
+   "quote": "I don't know how many tens, hundreds of billions of dollars of business we've done through them and we don't have a contract.",
+   "why": "Checkable claim about the informality of NVIDIA's most critical supply relationship."
+  },
+  {
+   "pid": "lex-0166",
+   "quote": "I think that NVIDIA's growth is extremely likely and in my mind inevitable.",
+   "why": "Forward-looking statement relevant to investors."
+  },
+  {
+   "pid": "lex-0226",
+   "quote": "The number of software engineers at NVIDIA is going to grow, not decline.",
+   "why": "A testable prediction about his own workforce."
+  },
+  {
+   "pid": "lex-0238",
+   "quote": "If your job is the task, then you're very highly going to be disrupted.",
+   "why": "His clearest concession that AI will cost some people their jobs."
+  },
+  {
+   "pid": "lex-0262",
+   "quote": "And I'm famous in saying that I don't believe in succession planning.",
+   "why": "Governance position stated plainly."
+  },
+  {
+   "pid": "lex-0263",
+   "quote": "So that the outcome that I seek, that I hope for, is that I die on the job.",
+   "why": "His stated intention never to step down; paragraph is mislabelled 'Lex Fridman' in the transcript."
+  },
+  {
+   "pid": "lex-0268",
+   "quote": "and I get taken advantage of, but it doesn't ever cause me not to.",
+   "why": "Self-described tendency to over-trust people."
+  }
+ ],
+ "attribution_issues": [
+  "lex-0003",
+  "lex-0005",
+  "lex-0008",
+  "lex-0010",
+  "lex-0012",
+  "lex-0014",
+  "lex-0018",
+  "lex-0022",
+  "lex-0024",
+  "lex-0029",
+  "lex-0031",
+  "lex-0033",
+  "lex-0039",
+  "lex-0041",
+  "lex-0050",
+  "lex-0054",
+  "lex-0056",
+  "lex-0058",
+  "lex-0061",
+  "lex-0068",
+  "lex-0070",
+  "lex-0072",
+  "lex-0074",
+  "lex-0076",
+  "lex-0080",
+  "lex-0084",
+  "lex-0089",
+  "lex-0091",
+  "lex-0096",
+  "lex-0098",
+  "lex-0101",
+  "lex-0107",
+  "lex-0109",
+  "lex-0111",
+  "lex-0112",
+  "lex-0132",
+  "lex-0133",
+  "lex-0137",
+  "lex-0146",
+  "lex-0147",
+  "lex-0149",
+  "lex-0150",
+  "lex-0153",
+  "lex-0156",
+  "lex-0158",
+  "lex-0159",
+  "lex-0160",
+  "lex-0162",
+  "lex-0167",
+  "lex-0177",
+  "lex-0178",
+  "lex-0185",
+  "lex-0188",
+  "lex-0189",
+  "lex-0191",
+  "lex-0193",
+  "lex-0195",
+  "lex-0198",
+  "lex-0207",
+  "lex-0211",
+  "lex-0212",
+  "lex-0215",
+  "lex-0216",
+  "lex-0219",
+  "lex-0224",
+  "lex-0228",
+  "lex-0243",
+  "lex-0244",
+  "lex-0247",
+  "lex-0249",
+  "lex-0254",
+  "lex-0256",
+  "lex-0258",
+  "lex-0260",
+  "lex-0263",
+  "lex-0267",
+  "lex-0269",
+  "lex-0271",
+  "lex-0278",
+  "lex-0279"
+ ],
+ "attribution_notes": {
+  "summary": "Speaker labels flip frequently at turn boundaries: the first sentence or two of a new turn is often attached to the previous speaker's paragraph, and many short Huang continuations are labelled 'Lex Fridman'. Content, not label, was used to decide who is speaking.",
+  "lex_labelled_but_huang": [
+   "lex-0003",
+   "lex-0018",
+   "lex-0029",
+   "lex-0031",
+   "lex-0039",
+   "lex-0041",
+   "lex-0050",
+   "lex-0054",
+   "lex-0056",
+   "lex-0058",
+   "lex-0068",
+   "lex-0070",
+   "lex-0089",
+   "lex-0098",
+   "lex-0109",
+   "lex-0147",
+   "lex-0153",
+   "lex-0167",
+   "lex-0185",
+   "lex-0193",
+   "lex-0195",
+   "lex-0254",
+   "lex-0256",
+   "lex-0260",
+   "lex-0263",
+   "lex-0267",
+   "lex-0271"
+  ],
+  "lex_labelled_mixed_contains_huang": {
+   "lex-0005": "'That's why my staff is so large.' is Huang",
+   "lex-0008": "first sentence and 'You still have more.' are Huang",
+   "lex-0010": "first sentence is Huang",
+   "lex-0012": "'Yeah, exactly.' / 'Exactly.' are Huang",
+   "lex-0014": "whole line is Huang",
+   "lex-0022": "opening clause is Huang",
+   "lex-0024": "last sentence is Huang",
+   "lex-0033": "first three sentences are Huang",
+   "lex-0072": "'Because consumers could reach it.' / 'Yeah, no doubt.' are Huang",
+   "lex-0074": "OpenShell sentences are Huang; 'NVIDIA put forward NemoClaw' is Fridman",
+   "lex-0076": "opening clause is Huang",
+   "lex-0080": "'We should also get more power.' is probably Huang",
+   "lex-0084": "'Upstream, downstream' / 'GEV, Caterpillar ... downstream from us' are Huang",
+   "lex-0091": "final 'No.' is Huang's answer",
+   "lex-0096": "'It's just sitting there.' is Huang",
+   "lex-0101": "first sentences are Huang",
+   "lex-0107": "'We should go after it.' is Huang",
+   "lex-0111": "first two sentences are Huang",
+   "lex-0112": "'That's right.' is Huang",
+   "lex-0133": "opening fragment and 'i love it yeah' are Huang",
+   "lex-0137": "opening clause is Huang",
+   "lex-0149": "first sentence and 'see now i can help both companies' are Huang",
+   "lex-0156": "last three sentences are Huang",
+   "lex-0158": "first sentence and 'Entire infrastructure.' are Huang",
+   "lex-0160": "'cooling issues is not easy' and closing 'yeah we're already there uh nvidia gpus' are Huang",
+   "lex-0162": "first and last sentences are Huang",
+   "lex-0177": "'Yeah.' / 'Agents.' interjections are Huang",
+   "lex-0188": "opening sentence and 'oh yeah oh yeah sure all the time all the time' are Huang",
+   "lex-0191": "opening sentence is Huang",
+   "lex-0198": "first sentence is Huang",
+   "lex-0207": "first sentence is Huang",
+   "lex-0212": "'Doom.' is Huang",
+   "lex-0216": "second sentence and 'That's right.' are Huang",
+   "lex-0219": "'I think it's now. I think we've achieved AGI.' and 'Possible.' are Huang",
+   "lex-0228": "first two sentences are Huang",
+   "lex-0243": "'You're done.' and 'So awesome. So excited for you.' are Huang",
+   "lex-0247": "'Oh, yeah, yeah.' / 'Yeah, yeah.' are Huang",
+   "lex-0249": "'Computex. NVIDIA GTC Taiwan.' and the closing sentence about a chip getting nervous are Huang",
+   "lex-0258": "first sentence and 'That's exactly right.' are Huang",
+   "lex-0269": "first sentence is Huang",
+   "lex-0279": "'Thank you, Lex.' is Huang"
+  },
+  "jensen_labelled_contains_fridman": {
+   "lex-0061": "opening fragment is probably the tail of Fridman's question",
+   "lex-0132": "opening clause ('it connects to all the components ... it's a builder nation') is Fridman",
+   "lex-0146": "opening clause ('... and you said you already had a job is this story true') is Fridman",
+   "lex-0150": "first word 'competition' is the tail of Fridman's question",
+   "lex-0159": "closing question about Elon Musk's space idea is Fridman",
+   "lex-0178": "'Yeah.' / 'Yep.' interjections are Fridman",
+   "lex-0189": "opening 'into pieces' is the tail of Fridman's question",
+   "lex-0211": "first sentence is probably Fridman",
+   "lex-0215": "'Uh-huh.' is Fridman",
+   "lex-0224": "opening 'right now, right?' is Fridman",
+   "lex-0244": "whole line is probably Fridman",
+   "lex-0278": "'Yes.' is Fridman"
+  },
+  "records_citing_lex_labelled_paragraphs": "Statements quoted from lex-0031, lex-0188, lex-0219, lex-0260 and lex-0263 (six records) and the Q&A answer quote from lex-0219 are Huang's words inside paragraphs labelled 'Lex Fridman'; they will fail a speaker check unless those units are relabelled."
+ }
+}
