@@ -741,14 +741,16 @@ function mFit() {
   if (!dock || !mDesk()) { document.body.style.removeProperty("--m-avail"); return; }
   document.body.style.setProperty("--m-avail", `${Math.max(380, Math.round(window.innerHeight - (dock.getBoundingClientRect().top + window.scrollY) - 12))}px`);
 }
-/* an upright phone: the cards fill exactly the space left under the video and its timeline, so the page ends at the
-   bottom of the cards and they can never slide up underneath the video. A long card scrolls inside itself. */
+/* an upright phone: everything under the video is static. The cards (or a statement's page) fill exactly the space
+   left under the video and its timeline, so the page ends there and nothing can slide up underneath the video; a long
+   card, or the statement's page, scrolls inside itself. The stylesheet does the sizing from these measurements, in
+   units that follow the phone's toolbars as they hide and show. */
 function mFitCards() {
-  const car = $("#m-car"), dock = $("#dock"), body = $(".m-body");
-  if (!car || !dock || !body || mWide()) { document.body.style.removeProperty("--card-h"); document.body.classList.remove("m-fill"); return; }
-  const chips = car.getBoundingClientRect().top - body.getBoundingClientRect().top;  // the row of ticked filters, when there is one
-  const h = window.innerHeight - mStickH() - dock.offsetHeight - 12 - chips - 14 - 8;
-  document.body.style.setProperty("--card-h", `${Math.max(200, Math.round(h))}px`);
+  const car = $("#m-car"), dock = $("#dock"), body = $(".m-body"), st = document.body.style;
+  st.removeProperty("--card-h");
+  if (!dock || mWide()) { document.body.classList.remove("m-fill"); return; }
+  st.setProperty("--dock-h", `${dock.offsetHeight}px`);
+  st.setProperty("--chips-h", `${car && body ? Math.max(0, Math.round(car.getBoundingClientRect().top - body.getBoundingClientRect().top)) : 0}px`);
   document.body.classList.add("m-fill");
 }
 const mVert = (car) => getComputedStyle(car).flexDirection === "column";
@@ -830,10 +832,11 @@ function mAfterRender() {
   mTrackInit();
   mFit();
   mTrackFit();
+  mFitCards();
   if (detail) {  // a statement's page starts right under the video (beside it, on a wide screen)
     if (M.backY == null) M.backY = M.lastY ?? 0;
     M.backSid = S.route[1];
-    if (mDesk()) { window.scrollTo(0, 0); $(".md").scrollTop = 0; } else window.scrollTo(0, window.scrollY + $("#dock").getBoundingClientRect().top - mStickH());
+    if (mDesk()) { window.scrollTo(0, 0); $(".md").scrollTop = 0; } else { window.scrollTo(0, window.scrollY + $("#dock").getBoundingClientRect().top - mStickH()); $(".md").scrollTop = 0; }
     mTick(true);
     return;
   }

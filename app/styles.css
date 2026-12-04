@@ -998,3 +998,10 @@ body.m-fill .mcard-clip, body.m-fill .mcard.open .mcard-clip { overflow-y: auto;
 body.m-fill .mcard.over .mcard-clip { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
 body.m-fill .mcard.over:not(.open) .mcard-clip::after { display: none; }
 body.m-fill .mcard-more { display: none !important; }
+
+/* upright phone, everything under the video static (body.m-fill). Heights use dvh so they follow the browser's
+   toolbars; the page cannot bounce past its end, so nothing is dragged up under the video. */
+html:has(body.m-fill), body.m-fill { overscroll-behavior-y: none; }
+body.m-fill { --card-h: calc(100dvh - var(--top-h, 48px) - var(--trk-h, 46px) - var(--dock-h, 320px) - var(--chips-h, 0px) - 34px); }
+body.m-fill .m-carousel .mcard, body.m-fill .m-carousel .mcard.open { height: max(200px, var(--card-h)); }
+body.mview.m-fill .md { height: calc(100dvh - var(--top-h, 48px) - var(--trk-h, 46px) - var(--dock-h, 320px) - 32px); min-height: 200px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
