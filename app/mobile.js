@@ -658,10 +658,37 @@ function mBarTap(t) {
   else if (g.cat === "opening") mOpeningSheet(g);
   else mSenatorSheet(g.cat);
 }
-// hovering the bar: a summary of what is under the pointer
+/* Tooltips on a touch screen. With a mouse they follow the pointer and leave with it. A finger has no "leave", so
+   after a tap a tooltip would stay put: there it gets a ✕, closes on a tap anywhere else, and goes away by itself
+   after a few seconds. (app.js owns the tooltip element, TIP; this watches it for new content.) */
+let mTouch = false, mTipTimer = 0;
+document.addEventListener("pointerdown", (e) => {
+  mTouch = e.pointerType === "touch";
+  if (mTouch && !TIP.hidden && !e.target.closest(".maptip")) TIP.hidden = true;  // a tap elsewhere closes it
+}, true);
+new MutationObserver(() => {
+  TIP.classList.toggle("touch", mTouch);
+  if (!mTouch || TIP.querySelector(".tip-x")) return;
+  TIP.insertAdjacentHTML("afterbegin", `<button class="tip-x" type="button" aria-label="Close">✕</button>`);
+  clearTimeout(mTipTimer); mTipTimer = setTimeout(() => { TIP.hidden = true; }, 7000);
+}).observe(TIP, { childList: true });
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".tip-x")) { TIP.hidden = true; e.stopPropagation(); e.preventDefault(); return; }
+  // a plain tap (no finger movement) on something that has a tooltip shows it, so a phone gets them reliably
+  const src = mTouch && e.target.closest && e.target.closest("[data-tip],[data-dot]");
+  if (src) src.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: e.clientX, clientY: e.clientY, pointerType: "touch" }));
+}, true);
+
+// with a mouse, a tooltip leaves as soon as the pointer leaves what it describes (also when it moves straight onto the video)
+document.addEventListener("pointerout", (e) => {
+  const tipped = (n) => n && n.closest && n.closest("[data-tip],[data-dot],[data-mseekbar]");
+  if (!mTouch && tipped(e.target) && !tipped(e.relatedTarget)) TIP.hidden = true;
+});
+
+// hovering the bar: a summary of what is under the pointer (mouse only; on a touch screen a tap opens the panel)
 document.addEventListener("mousemove", (e) => {
   const bar = e.target.closest && e.target.closest("[data-mseekbar]");
-  if (!bar || !S.d || S.route[0] !== "mobile") return;
+  if (mTouch || !bar || !S.d || S.route[0] !== "mobile") return;
   const r = $("#m-tl").getBoundingClientRect(), g = mSegAt(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * mData().dur);
   if (!g) { TIP.hidden = true; return; }
   TIP.innerHTML = mSegTip(g);
