@@ -1003,7 +1003,7 @@ function judgeResult(r) {
       <p>${esc(R.reasoning)}</p>
       <div class="stack" style="gap:8px"><span class="eyebrow">The claim, element by element</span>
         <p class="small muted">A claim holds only if each of its parts holds. ${esc(R.claim_analysis.restated)}${q && (q.negation || /\w/.test((q.temporal + q.numeric + q.modal).replace(/none/gi, ""))) ? ` <b>Watch for:</b> ${[q.negation ? "negation" : "", /none|^$/i.test(q.temporal) ? "" : "timing — " + q.temporal, /none|^$/i.test(q.numeric) ? "" : "numbers — " + q.numeric, /^none|^$/i.test(q.modal) ? "" : "wording — " + q.modal].filter(Boolean).map(esc).join("; ")}.` : ""}</p>
-        <div class="tablewrap"><table class="t"><thead><tr><th>Element</th><th>Kind</th><th>What Huang’s words show</th><th>Evidence</th></tr></thead><tbody>${el.map((e) => { const f = R.findings.find((x) => x.element === e.id) || {}; const ss = STATUS_STYLE[f.status] || [f.status || "–", ""]; return `<tr><td><b>${esc(e.id)}</b> ${esc(e.element)}</td><td class="small">${esc(titleCase(e.kind))}</td><td><span class="chip ${ss[1]}">${esc(ss[0])}</span><div class="small" style="margin-top:4px">${esc(f.note || "")}</div></td><td><div class="metaline">${evClips(f.evidence)}</div></td></tr>`; }).join("")}</tbody></table></div></div>
+        <div class="tablewrap"><table class="t t-stack"><thead><tr><th>Element</th><th>Kind</th><th>What Huang’s words show</th><th>Evidence</th></tr></thead><tbody>${el.map((e) => { const f = R.findings.find((x) => x.element === e.id) || {}; const ss = STATUS_STYLE[f.status] || [f.status || "–", ""]; return `<tr><td data-l="Element"><b>${esc(e.id)}</b> ${esc(e.element)}</td><td class="small" data-l="Kind">${esc(titleCase(e.kind))}</td><td data-l="What Huang’s words show"><span class="chip ${ss[1]}">${esc(ss[0])}</span><div class="small" style="margin-top:4px">${esc(f.note || "")}</div></td><td data-l="Evidence"><div class="metaline">${evClips(f.evidence)}</div></td></tr>`; }).join("")}</tbody></table></div></div>
       ${R.timeline.length ? `<div class="stack" style="gap:8px"><span class="eyebrow">Timeline in the evidence</span><div class="tl">${R.timeline.map((x) => `<div class="tl-row"><div class="tl-date"><b>${esc(x.when)}</b></div><div class="tl-dot"></div><div class="tl-body"><p>${esc(x.what)}</p><div class="metaline">${evClips(x.evidence)}</div></div></div>`).join("")}</div></div>` : ""}
       <div class="grid g2">${pts("In Huang’s own words: what supports the claim", R.supports)}${pts("In Huang’s own words: what cuts against it", R.undercuts)}</div>
       <div class="caveat"><b>What Huang’s words cannot settle.</b> ${esc(R.record_gaps)}</div>
@@ -1113,6 +1113,8 @@ function render() {
   document.body.classList.toggle("watching", name === "watch");
   const wasM = document.body.classList.contains("mview");
   document.body.classList.toggle("mview", name === "mobile");
+  document.body.dataset.view = name;
+  if (name !== "mobile") document.body.classList.remove("m-fill");
   if (name === "mobile" && typeof mAfterRender === "function") mAfterRender();
   else if (wasM && Player.clip) renderNow();
   if (name === "watch") watchTick(true);

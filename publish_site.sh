@@ -4,5 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 aws s3 sync app/ s3://huangjury-ai-site/ --exclude "data/dataset/*" --exclude ".nojekyll" --exclude "*.DS_Store" --cache-control "public, max-age=300" --delete
+# the page itself is always re-checked, so a reload picks up a new version at once (its scripts and styles carry a version stamp)
+aws s3 cp app/index.html s3://huangjury-ai-site/index.html --cache-control "no-cache" --content-type "text/html; charset=utf-8" --only-show-errors
 aws cloudfront create-invalidation --distribution-id E26THLZ5600TIM --paths "/*" --query 'Invalidation.Status' --output text
 echo "Published to https://huangjury.ai (changes show within a minute or two)."
