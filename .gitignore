@@ -34,3 +34,7 @@ app/data/transcripts/*.json
 
 # the full yt-dlp metadata dump holds stream links that embed the downloader's network address; meta.public.json has the fields the pipeline needs
 data/videos/*/meta.youtube.json
+
+# local Claude Code settings stay local; the skill under .claude/skills/ is part of the repository
+.claude/settings*.json
+.claude/*.local.*

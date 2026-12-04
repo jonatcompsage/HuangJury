@@ -1120,3 +1120,14 @@ html, body { overflow-x: clip; }
 .site-foot a { color: var(--accent); }
 body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-like screen: nothing sits below it */
 @media (max-width: 1080px) { body:not(.mview) .site-foot { padding-bottom: 190px; } }  /* clear of the small player */
+
+/* GitHub link: the last button at the top right, icon only */
+.fb-btn.gh-btn { order: 5; width: 36px; padding: 0; justify-content: center; color: var(--ink); }
+/* narrow phones: three page buttons and three icon buttons on one row */
+@media (max-width: 420px) {
+  .top-in { column-gap: 4px; }
+  .top-in .modes { gap: 3px; }
+  .top-in .mode { padding: 7px 6px; font-size: 13px; }
+  .top-in .theme-btn, .top-in .fb-btn, .top-in .fb-btn.gh-btn { width: 32px; }
+}
+@media (max-width: 345px) { .top-in { column-gap: 3px; } .top-in .modes { gap: 2px; } .top-in .mode { padding: 7px 3px; font-size: 12px; } .top-in .theme-btn, .top-in .fb-btn, .top-in .fb-btn.gh-btn { width: 29px; } }
