@@ -666,6 +666,7 @@ document.addEventListener("pointerdown", (e) => {
   mTouch = e.pointerType === "touch";
   if (mTouch && !TIP.hidden && !e.target.closest(".maptip")) TIP.hidden = true;  // a tap elsewhere closes it
 }, true);
+document.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") mTouch = false; }, true);  // a laptop with a touch screen: back to the mouse
 new MutationObserver(() => {
   TIP.classList.toggle("touch", mTouch);
   if (!mTouch || TIP.querySelector(".tip-x")) return;
@@ -684,6 +685,8 @@ document.addEventListener("pointerout", (e) => {
   const tipped = (n) => n && n.closest && n.closest("[data-tip],[data-dot],[data-mseekbar]");
   if (!mTouch && tipped(e.target) && !tipped(e.relatedTarget)) TIP.hidden = true;
 });
+// …and a safety net for the cases where the browser reports no leave at all (the pointer crossing into the video's frame)
+setInterval(() => { if (!mTouch && !TIP.hidden && !document.querySelector("[data-tip]:hover, [data-dot]:hover, [data-mseekbar]:hover")) TIP.hidden = true; }, 400);
 
 // hovering the bar: a summary of what is under the pointer (mouse only; on a touch screen a tap opens the panel)
 document.addEventListener("mousemove", (e) => {
