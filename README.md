@@ -1,4 +1,4 @@
-# HuangJury — Jensen Under Oath
+# HuangJury: Jensen Under Oath - You be the Judge!
 
 **Live site:** https://huangjury.ai
 
