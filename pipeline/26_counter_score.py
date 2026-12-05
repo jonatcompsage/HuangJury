@@ -101,7 +101,20 @@ def load():
     return d, pts, fmt, src, org, links
 
 
-def classify_all(d, pts, fmt, links, mutate=None, drop_video=None, only_when=None, flat_format=False, no_groups=False):
+RANK = {"contradicts": 4, "undermines": 3, "supports": 3, "disputes": 2, "context": 1, "echo": 0, "unrelated": 0}
+
+
+def reading(row, which):
+    """Which reviewer's label to use: "final" (the rule: weaker of two, or two agreeing), "first" (the first reviewer
+    alone) or "any" (the strongest label any reviewer gave). The last two are for comparison only."""
+    if which == "final":
+        return row["final"]
+    if which == "first":
+        return row["answer"]
+    return max([row[k] for k in ("answer", "second", "b2", "b3") if row.get(k)], key=lambda f: RANK[f["relation"]])
+
+
+def classify_all(d, pts, fmt, links, mutate=None, drop_video=None, only_when=None, flat_format=False, no_groups=False, which="final"):
     """sid -> [classified links], with options used by the ablations."""
     by = {s["sid"]: s for s in d["statements"]}
     out = defaultdict(list)
@@ -112,7 +125,7 @@ def classify_all(d, pts, fmt, links, mutate=None, drop_video=None, only_when=Non
             continue
         if only_when and (p["when"] == "before") != (only_when == "before"):
             continue
-        final = mutate(row["final"], k) if mutate else row["final"]
+        final = mutate(reading(row, which), k) if mutate else reading(row, which)
         pp = dict(p, origin=None, group=f"each:{pid}") if no_groups and False else p
         c = cs.classify(final, pp, "news_report" if flat_format else fmt[p["video"]], by[sid])
         if c:
@@ -369,6 +382,12 @@ def main(write):
         abl[name] = changes(d, full, score_all(d, base, items, {**P, **mod_}))
     abl["leave one video out (largest change)"] = max([(changes(d, full, score_all(d, base, classify_all(d, pts, fmt, links, drop_video=c["key"]), P)), c["key"]) for c in COUNTER] or [(0, None)])
     rep["ablations_letter_changes_vs_measured"] = abl
+    rv = {}
+    for name, which in (("as built: second reviews applied", "final"), ("first reviewer only", "first"), ("strongest label any reviewer gave", "any")):
+        r_ = score_all(d, base, classify_all(d, pts, fmt, links, which=which), P)
+        rv[name] = {"hearing": letters(d, r_, ANCHOR), "changed_hearing": changes(d, zero, r_, ANCHOR),
+                    "lower": sum(1 for s in hearing if r_[s["sid"]]["score"] < s["score"]), "higher": sum(1 for s in hearing if r_[s["sid"]]["score"] > s["score"])}
+    rep["review_variants_measured"] = rv
     if not os.environ.get("COUNTER_LINKS"):
         cjson(CAN / "score_report.json", rep, indent=1)
     print(json.dumps({k: v for k, v in rep.items() if k not in ("top_movers", "points_by_video")}, ensure_ascii=False, indent=1))

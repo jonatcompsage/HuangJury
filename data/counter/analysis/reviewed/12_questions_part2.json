@@ -1,0 +1,886 @@
+{
+ "queue_id": "22811c0899",
+ "stage": "questions",
+ "answers": [
+  {
+   "key": "tomorrow-p002|senate-q017",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "none",
+   "note": "Different subject: causes of NVIDIA's loss of China sales versus what NVIDIA told Commerce about China's military. Huang gave no substantive answer."
+  },
+  {
+   "key": "defrancomeltdown-p003|senate-q188",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says Alice Huang was Megaspeed's former chief executive and that Megaspeed bought at least $4.8 billion of NVIDIA-based equipment; it says nothing about who owned Megaspeed or a holding company. It does not bear on Huang's statement that Huang had never heard of the holding company."
+  },
+  {
+   "key": "voidzilla-p014|senate-q161",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns whether sales still reach China through diversion; the exchange is about whether sales to China should be allowed."
+  },
+  {
+   "key": "defrancohearing-p014|senate-q268",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point contrasts Huang's earlier claims that NVIDIA carefully tracks its buyers with Huang's acknowledgement at the hearing that smuggling is real; McCormick says the evidence does not support that NVIDIA knew its customers' customers. The point is on the same matter but does not itself say whether NVIDIA knew who its customers' customers were."
+  },
+  {
+   "key": "nyt-p020|senate-q009",
+   "q_relation": "backs_premise",
+   "premise": "Some of the NVIDIA chips sold to Megaspeed were deployed to China.",
+   "echo": false,
+   "a_relation": "undermines",
+   "note": "Warren's question presupposes that some Megaspeed chips went to China; the point says New York Times reporting found some may have been sent directly to China (hedged as 'may'). That sits against Huang's stated belief that Megaspeed had not diverted chips to China, without contradicting a statement of belief."
+  },
+  {
+   "key": "atlas-p005|senate-q188",
+   "q_relation": "backs_premise",
+   "premise": "Megaspeed was owned directly by Alice Huang's holding company from around March 2023.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says a British Virgin Islands shell named Huang Lei Limited, Alice Huang's Chinese name, bought the entity that became Megaspeed in March 2023, which matches Gallego's premise. It does not bear on whether Huang had heard of the holding company."
+  },
+  {
+   "key": "defrancohearing-p024|senate-q284",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "Khanna says an investigation into what NVIDIA knew about smuggling is needed; Warren asks whether NVIDIA is part of an ongoing one. The point neither says such an investigation exists nor addresses Huang's answer that NVIDIA is conducting its own."
+  },
+  {
+   "key": "cnbc-p018|senate-q144",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says NVIDIA redesigned three chips from 2022 to 2024 to keep selling GPUs legally in China; Kim asks whether NVIDIA chips were used by DeepSeek. The point is background to Huang's answer that some NVIDIA chips are used by Chinese companies and does not address DeepSeek or distillation (the surrounding narration, not the quoted point, says DeepSeek was trained on NVIDIA chips)."
+  },
+  {
+   "key": "voidzilla-p006|senate-q002",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays that the New York Times raised the question whether Megaspeed, a large buyer in Singapore and Malaysia, was a shell for smuggling chips to China; Scott suggests Southeast Asia was where most smuggling happened. The point raises the question without asserting an answer and does not address the Singapore revenue reporting change that Huang explains."
+  },
+  {
+   "key": "nyt-p020|senate-q086",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "undermines",
+   "note": "Van Hollen asks whether Huang's testimony is that no Megaspeed chips went to companies in China; the point says New York Times reporting found some may have been sent directly to China. If so, that sits against Huang's answer that NVIDIA's investigation found no evidence substantiating the claims; the point is hedged as 'may' and does not address what NVIDIA's site visits found."
+  },
+  {
+   "key": "cnbc-p006|senate-q270",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point dates the story between Huang and Alice Huang to 2023; McCormick asks whether her approach about employment came before, during or after the relationship. The point gives no end date and does not mention the employment approach, so it does not bear on Huang's answer that it came after."
+  },
+  {
+   "key": "miller-p010|senate-q084",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA chips were sold to Megaspeed and its affiliates.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays Reuters reporting that a Malaysian Megaspeed subsidiary recorded an $804 million order for Blackwell-based equipment through an American server company in July 2025, which supports the premise that Megaspeed affiliates obtained NVIDIA chips (here through a server maker). It does not address Huang's answer about America's share of the computing market."
+  },
+  {
+   "key": "cashco-p012|senate-q007",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA said in 2025 that there was no evidence of chip diversion to China.",
+   "echo": false,
+   "a_relation": "supports",
+   "note": "The point relays NVIDIA's own December 2025 statement that spot checks at Megaspeed sites found no evidence of diversion, which matches the earlier statements Warren cites. It is consistent with Huang's answer that NVIDIA's investigations at the time did not lead it to believe Megaspeed diverted chips; the point reports what NVIDIA said, not whether diversion occurred."
+  },
+  {
+   "key": "miller-p006|senate-q112",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "none",
+   "note": "The point is about how to read Huang's acknowledgement of smuggling; the accusation is about taking security-clearance obligations seriously. Huang had no chance to respond."
+  },
+  {
+   "key": "bloomberg-p009|senate-q196",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns the board reinstating Huang at the president's encouragement; the exchange is about whether the board asked for the resignation."
+  },
+  {
+   "key": "bloomberg-p031|senate-q243",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "Kuiken says NVIDIA has argued since about 2022 that older chips can be sold to China; Cramer asks whether such sales help or harm the United States militarily. The quoted point describes how long NVIDIA has made the argument and does not address Huang's tax-revenue reasoning."
+  },
+  {
+   "key": "defrancohearing-p009|senate-q270",
+   "q_relation": "backs_premise",
+   "premise": "Alice Huang approached NVIDIA about employment.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays House members' account that Teeter told them Alice Huang asked NVIDIA for a job after leaving Megaspeed, which matches the premise of McCormick's question. It places the request after her departure from Megaspeed but says nothing about its timing relative to the relationship or about who told Teeter, which is what Huang's answer asserts."
+  },
+  {
+   "key": "voidzilla-p028|senate-q268",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "disputes",
+   "note": "The host calls Huang's earlier claim that NVIDIA checked everything and found no evidence of diversion 'obviously a lie' or a sign of incompetence; McCormick says the evidence does not support that NVIDIA knew its customers' customers. The point rejects NVIDIA's diligence claims as an opinion without giving a fact in this passage, and so disputes rather than undermines Huang's 'I do believe we knew'."
+  },
+  {
+   "key": "voidzilla-p014|senate-q251",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "none",
+   "note": "The point concerns whether NVIDIA's China revenue continues through diversion; Cramer's assertion is about whether sales to China help China compete. Huang had no chance to respond."
+  },
+  {
+   "key": "atlas-p014|senate-q209",
+   "q_relation": "backs_premise",
+   "premise": "The Commerce Department was investigating Megaspeed in 2025.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says Commerce's export enforcement arm began looking at Megaspeed in 2024 and that in 2025 Teeter emailed the investigators on the case seeking a meeting, citing a senior Commerce official's agreement. That supports the premise that Commerce was investigating in 2025 and shows NVIDIA contact with Commerce about the case, but it does not say any official cleared further sales or bear on what Huang recalls."
+  },
+  {
+   "key": "nyt-p014|senate-q162",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about the legality of selling to data centres outside China that Chinese firms use remotely; the exchange is about whether Huang believes NVIDIA should be able to sell to China."
+  },
+  {
+   "key": "miller-p009|senate-q044",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA put Megaspeed on its no-sell list in June 2025.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says NVIDIA placed Megaspeed on its internal no-sell list in June 2025, matching Rounds's premise and Huang's 'yes', and adds that this came one month after investigators requested NVIDIA's sales records. It does not address the reason Huang gives (Megaspeed's reluctance to let NVIDIA inspect boxed systems) or when Huang learned of the listing."
+  },
+  {
+   "key": "bloomberg-p020|senate-q268",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns Alice Huang's request for an NVIDIA job; the exchange is about whether NVIDIA knew its customers' customers."
+  },
+  {
+   "key": "voidzilla-p029|senate-q105",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is an accusation about how NVIDIA chips were exported; the exchange asks for Huang's view on whether AI technology should be kept out of China."
+  },
+  {
+   "key": "voidzilla-p006|senate-q237",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays that the New York Times raised the question whether Megaspeed, buying in Singapore and Malaysia, was a shell for smuggling chips to China; Alsobrooks ties NVIDIA's change in Singapore revenue reporting to such concerns. The point shows the concern was raised publicly but says nothing about the reporting change or its timing, which is what Huang's answer addresses."
+  },
+  {
+   "key": "defrancohearing-p013|senate-q161",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns chips reaching China through third parties; the exchange is about whether sales to China should be allowed."
+  },
+  {
+   "key": "cashco-p019|senate-q161",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about who profits from the grey market; the exchange is about whether sales to China should be allowed."
+  },
+  {
+   "key": "nyt-p034|senate-q176",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns Alice Huang's alleged contacts with intelligence agents; the exchange is about how and when Huang first met her."
+  },
+  {
+   "key": "defrancohearing-p013|senate-q148",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays reports that third parties such as Megaspeed funnel NVIDIA chips to China; Kim asks whether NVIDIA tracks who Megaspeed-type cloud companies rent compute to. Both concern where Megaspeed's NVIDIA compute ends up, but the point does not address rental tracking or Huang's answer about engaging a company if military use were learned of."
+  },
+  {
+   "key": "cnbc-p006|senate-q079",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says the story between Huang and Alice Huang dates to 2023; Van Hollen asks about her reportedly attributing chip access to her relationships at NVIDIA. The point does not say what she told others or whether the relationship affected chip access, so it does not bear on Huang's answer that the claim was boasting and untrue."
+  },
+  {
+   "key": "cashco-p019|senate-q251",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "none",
+   "note": "The point is about who profits from the grey market; Cramer's assertion is about whether sales help China compete. Huang had no chance to respond."
+  },
+  {
+   "key": "atlantic-p015|senate-q063",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The guest says, with 'I suppose', that the United States has been investigating Megaspeed for a long time; Warner asks about ongoing Justice Department investigations into Alice Huang and Megaspeed. The hedged remark names no agency and is consistent with Huang's answer that Huang understands there are investigations into Megaspeed but is not privy to them."
+  },
+  {
+   "key": "nyt-p034|senate-q032",
+   "q_relation": "backs_premise",
+   "premise": "The government held highly sensitive intelligence about Alice Huang that was not passed to Huang.",
+   "echo": false,
+   "a_relation": "undermines",
+   "note": "The point, citing US intelligence briefings and memos, says Alice Huang had been in contact with intelligence agents for some time; that supports the existence of the sensitive information Reed refers to, though not that it was withheld. It sits against Huang's stated belief that she is not a Chinese intelligence asset, without contradicting a statement of belief."
+  },
+  {
+   "key": "bloomberg-p030|senate-q150",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "Kuiken says the Chinese are certainly tearing down some NVIDIA chips; Kim asks whether NVIDIA chips have very likely been used for AI work by China's government or military. The point concerns teardowns by unspecified Chinese actors rather than government or military AI use, and does not address Huang's answer about the limits of supply-chain visibility."
+  },
+  {
+   "key": "voidzilla-p017|senate-q115",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "none",
+   "note": "The point concerns the wording of NVIDIA's statement on Megaspeed's ownership; the accusation concerns the timing of the relationship against the 2025 block. Huang had no chance to respond."
+  },
+  {
+   "key": "cnbc-p022|senate-q002",
+   "q_relation": "backs_premise",
+   "premise": "Southeast Asia was a main channel for smuggling NVIDIA chips to China.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays short seller Culper Research's allegation that more than 20 percent of NVIDIA's compute revenue was driven by China through illegal diversion and Southeast Asian intermediaries, which is in line with what Scott's question suggests. It is an interested party's allegation and does not address the reason Huang gives for changing the Singapore revenue reporting."
+  },
+  {
+   "key": "bloomberg-p020|senate-q280",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns Alice Huang's request for an NVIDIA job; the exchange is about Justice Department contact with NVIDIA."
+  },
+  {
+   "key": "defrancohearing-p005|senate-q271",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point describes Alice Huang's former role and the investigation of Megaspeed; the exchange is about whether she sought a job at NVIDIA."
+  },
+  {
+   "key": "miller-p031|senate-q067",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says there is no public evidence that President Trump personally directed NVIDIA share transactions or changed an export decision to benefit his investments; Warner asks whether the President ever mentioned having invested. The point takes the investments as given but says nothing about what the President told Huang."
+  },
+  {
+   "key": "defrancomeltdown-p003|senate-q192",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point describes Alice Huang and Megaspeed's purchases; the exchange is about when Huang discussed the sales ban with her."
+  },
+  {
+   "key": "voidzilla-p006|senate-q189",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays that the New York Times raised the question whether Megaspeed was a Chinese shell company; Gallego's question links Megaspeed's no-sell listing to controls on China-headquartered companies. The point reports a question being raised rather than a finding, so it does not contradict Huang's recollection that Megaspeed is a Singaporean company with Singaporean ownership."
+  },
+  {
+   "key": "tomorrow-p002|senate-q243",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point explains why NVIDIA's China sales fell to zero; the exchange is about whether sales to China help or harm the United States militarily."
+  },
+  {
+   "key": "miller-p038|senate-q278",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns the relationship and the risk of exploitation; the exchange is about whether anyone at NVIDIA was questioned by federal authorities."
+  },
+  {
+   "key": "bloomberg-p035|senate-q106",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "Katko says both parties are united by NVIDIA chips reaching the wrong hands through irresponsible behaviour or a lack of institutional controls; Cortez Masto says NVIDIA did not comply before. The point is an opinion about weak controls and does not say NVIDIA broke export control rules, which is what Huang's answer denies."
+  },
+  {
+   "key": "nyt-p014|senate-q159",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about the legality of selling to data centres outside China used remotely by Chinese firms; the exchange asks for Huang's own view on selling to China."
+  },
+  {
+   "key": "asianbossai-p016|senate-q150",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says Chinese researchers kept working with older NVIDIA GPUs stockpiled before the export bans; Kim asks whether NVIDIA chips have very likely been used by China's government or military. The point concerns researchers' lawful stockpiles, not government or military use, and does not address Huang's answer about supply-chain visibility."
+  },
+  {
+   "key": "nyt-p017|senate-q079",
+   "q_relation": "backs_premise",
+   "premise": "Alice Huang attributed her access to NVIDIA chips to her close relationships at NVIDIA.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says New York Times reporting found Alice Huang and her partner told prospective investors that her close ties to Huang would open up the flow of chips, which matches the premise of Van Hollen's question. Huang accepts that the claim was made and calls it boasting and untrue; the point does not say whether the ties in fact affected chip supply."
+  },
+  {
+   "key": "bloomberg-p031|senate-q162",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "Kuiken says NVIDIA has argued since about 2022 that older chips can be sold to China; Britt presses Huang on whether Huang believes NVIDIA should be able to sell to China. The point describes NVIDIA's longstanding position and does not address Huang's answer that it depends on US government policy."
+  },
+  {
+   "key": "miller-p006|senate-q268",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about what Huang's acknowledgement of smuggling does and does not admit; the exchange is about whether NVIDIA knew its customers' customers."
+  },
+  {
+   "key": "voidzilla-p027|senate-q042",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The host says NVIDIA should and could have known that Megaspeed was a cutout because 'everyone else knew for years'; Rounds asks when Huang first became aware of possible diversion. The point is an opinion about what NVIDIA ought to have known and does not state when Huang became aware, so it does not conflict with Huang's estimate of around 2025."
+  },
+  {
+   "key": "defrancomeltdown-p003|senate-q079",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point describes Alice Huang and Megaspeed's purchases; the exchange is about her reported claims of access through relationships at NVIDIA."
+  },
+  {
+   "key": "nyt-p019|senate-q188",
+   "q_relation": "backs_premise",
+   "premise": "Megaspeed was owned directly by Alice Huang's holding company from around March 2023.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says Alice Huang set up Megaspeed in 2023, which is consistent with Gallego's premise that her holding company owned it from that year, though the point does not mention a holding company or the ownership structure. It does not bear on whether Huang had heard of the holding company."
+  },
+  {
+   "key": "bloomberg-p019|senate-q015",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns whether NVIDIA had a compliance officer; the exchange is about what NVIDIA told Commerce about China's military."
+  },
+  {
+   "key": "defrancomeltdown-p016|senate-q040",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays a report that NVIDIA's general counsel emailed Commerce investigators about the Megaspeed probe, citing a senior official's permission; Rounds asks whether Huang would have been promptly told of a Commerce records request. Both concern NVIDIA's awareness of the Commerce investigation, but the point does not mention a records request or what Huang was told."
+  },
+  {
+   "key": "voidzilla-p003|senate-q188",
+   "q_relation": "backs_premise",
+   "premise": "Megaspeed was owned directly by Alice Huang's holding company from around March 2023.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The host asserts that Alice Huang controlled Megaspeed, which is in line with Gallego's premise that her holding company owned it, though the point gives no date and does not mention a holding company. It does not bear on whether Huang had heard of the holding company."
+  },
+  {
+   "key": "miller-p009|senate-q049",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA had stopped selling to Megaspeed before Commerce acted against the company.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says NVIDIA placed Megaspeed on its internal no-sell list in June 2025, a month after investigators requested NVIDIA's sales records, which supports the premise that NVIDIA had stopped selling. It does not say when NVIDIA told Commerce of its concerns and does not bear on Huang's statement that Huang does not know the details."
+  },
+  {
+   "key": "voidzilla-p007|senate-q209",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays NVIDIA's October 2025 statement that it had engaged with the US government regarding Megaspeed; Blunt Rochester asks whether any official told NVIDIA it could keep selling. The point shows NVIDIA says there was contact with the government but gives none of its content, and does not bear on what Huang recalls."
+  },
+  {
+   "key": "tomorrow-p020|senate-q144",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says US officials have accused DeepSeek of training its V4 model on banned NVIDIA Blackwell chips and that the question is still open; Kim asks whether Huang can say for certain whether DeepSeek used NVIDIA chips. The point raises the same open question and does not conflict with Huang's general answer that some NVIDIA chips are used by Chinese companies."
+  },
+  {
+   "key": "defrancohearing-p005|senate-q192",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point describes Alice Huang's former role and the investigation of Megaspeed; the exchange is about when Huang discussed the sales ban with her."
+  },
+  {
+   "key": "defrancohearing-p010|senate-q078",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The host infers from Huang's testimony on the relationship's dates that it continued after red flags about Megaspeed had emerged; Van Hollen asks when the relationship began and ended. The point relies on the dates Huang gave in this answer and adds an inference about their significance; it offers no independent dates."
+  },
+  {
+   "key": "asianbosshuawei-p028|senate-q150",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about Huawei Cloud supplying domestic computing power; the exchange is about use of NVIDIA chips by China's government or military."
+  },
+  {
+   "key": "atlantic-p003|senate-q191",
+   "q_relation": "backs_premise",
+   "premise": "Huang's intimate relationship with Alice Huang continued after NVIDIA had barred Megaspeed from buying chips.",
+   "echo": true,
+   "a_relation": "context",
+   "note": "The host says it seems Huang continued the relationship well after Megaspeed had been investigated and put on NVIDIA's no-sell list, which matches the premise of Gallego's question; the host draws this from the hearing testimony itself rather than from separate reporting. It does not address whether the two discussed the ban or when Huang learned of the stop-ship."
+  },
+  {
+   "key": "cashco-p010|senate-q049",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says Megaspeed's chip orders stopped in late July 2025, without saying who stopped them; Rounds asks when NVIDIA told Commerce of the concerns that led it to stop selling. The point is on the end of sales to Megaspeed but does not say NVIDIA ended them or what Commerce was told, and does not bear on Huang's statement that Huang does not know the details."
+  },
+  {
+   "key": "miller-p011|senate-q115",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA blocked sales to Megaspeed in 2025.",
+   "echo": false,
+   "a_relation": "none",
+   "note": "The point relays the House Foreign Affairs Committee's account that Teeter said he directed NVIDIA to block Megaspeed sales in October 2025, which matches the part of Cortez Masto's accusation about a 2025 block. It does not address the relationship dates, and Huang had no chance to respond."
+  },
+  {
+   "key": "cnbc-p004|senate-q196",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The broadcast clip says Huang officially resigned following reports of a second affair; Ricketts asks whether the board asked for the resignation. The point confirms the resignation and what preceded it but does not say whether the board requested it, so it does not bear on Huang's answer that Huang resigned before the board met."
+  },
+  {
+   "key": "defrancohearing-p011|senate-q001",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says the Commerce investigation of Megaspeed centres on allegations that it may have smuggled chips to China; Scott asks whether Huang believes smuggling is taking place. The point describes allegations under investigation, not a finding, and does not make Huang's stated belief that smuggling occurs more or less likely to be true."
+  },
+  {
+   "key": "nyt-p014|senate-q015",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about the legality of selling to data centres outside China used remotely by Chinese firms; the exchange is about what NVIDIA told Commerce about China's military."
+  },
+  {
+   "key": "defrancomeltdown-p008|senate-q032",
+   "q_relation": "backs_premise",
+   "premise": "President Trump did not pass on to Huang the sensitive information held about Alice Huang.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The host says it appears President Trump did not tell Huang about Alice Huang and that US officials apparently did not believe Huang knew she was gathering information for China, which matches Reed's premise that the information was withheld. The point concerns what Huang was told and knew; it presupposes rather than argues that she was gathering information, so it is treated as background to Huang's stated belief that she is not an intelligence asset."
+  },
+  {
+   "key": "defrancohearing-p007|senate-q032",
+   "q_relation": "backs_premise",
+   "premise": "President Trump was given sensitive information about Alice Huang and did not pass it on to Huang.",
+   "echo": false,
+   "a_relation": "undermines",
+   "note": "The host relays reports that US intelligence agencies determined Alice Huang was a spy and that President Trump was briefed on the findings but chose not to tell Huang, which matches Reed's premise. A reported intelligence determination that she was a spy sits against Huang's stated belief that she is not a Chinese intelligence asset, without contradicting a statement of belief."
+  },
+  {
+   "key": "tomorrow-p002|senate-q084",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point explains why NVIDIA's China sales fell to zero; the exchange is about why NVIDIA sold chips to Megaspeed."
+  },
+  {
+   "key": "voidzilla-p006|senate-q148",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays that the New York Times raised the question whether Megaspeed was a shell for smuggling chips to China; Kim asks whether NVIDIA tracks who Megaspeed-type cloud companies rent compute to. Both concern where Megaspeed's NVIDIA compute ends up, but the point does not address rental tracking or Huang's answer."
+  },
+  {
+   "key": "defrancohearing-p013|senate-q023",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA chips have been located illegally in China.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The host relays unnamed reports that high-power NVIDIA chips have been reaching China through third parties such as Megaspeed, which is in line with the premise of Crapo's question. Huang acknowledges one instance involving a system maker's employees; the point concerns reports about other channels and does not show what instances Huang knows of."
+  },
+  {
+   "key": "cnbc-p021|senate-q161",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point reports NVIDIA's disclosed share of revenue from China; the exchange is about whether sales to China should be allowed."
+  },
+  {
+   "key": "cnbc-p020|senate-q159",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point contrasts Huang's '100% out of China' remark with continued business there; the exchange asks whether NVIDIA should be permitted to sell to China."
+  },
+  {
+   "key": "nyt-p031|senate-q063",
+   "q_relation": "backs_premise",
+   "premise": "Justice Department investigations into Alice Huang and Megaspeed are ongoing.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says the Commerce investigation into whether Megaspeed was smuggling chips is ongoing and has been passed to the Department of Justice, which supports Warner's premise as to Megaspeed. It does not show what Huang or Huang's team knew, and it is consistent with Huang's statement that Huang understands there are investigations into Megaspeed."
+  },
+  {
+   "key": "defrancomeltdown-p016|senate-q279",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns NVIDIA's general counsel emailing Commerce investigators; the exchange is about whether the Justice Department contacted Huang or NVIDIA."
+  },
+  {
+   "key": "defrancohearing-p009|senate-q004",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns Alice Huang's request for an NVIDIA job; the exchange is about the general counsel's call to Commerce over her detention."
+  },
+  {
+   "key": "voidzilla-p018|senate-q040",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is the host's reasoning about NVIDIA's statement on Megaspeed's ownership; the exchange is about whether Huang would have been told of a Commerce records request."
+  },
+  {
+   "key": "cnbc-p023|senate-q106",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is that NVIDIA did not respond to CNBC's requests for comment; the exchange is about past compliance with export rules."
+  },
+  {
+   "key": "atlas-p014|senate-q279",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns NVIDIA's general counsel emailing Commerce investigators; the exchange is about whether the Justice Department contacted Huang or NVIDIA."
+  },
+  {
+   "key": "tomorrow-p018|senate-q150",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about Beijing steering Chinese labs toward Huawei chips; the exchange is about whether China's government or military has used NVIDIA chips."
+  },
+  {
+   "key": "cnbc-p006|senate-q191",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point dates the story between Huang and Alice Huang to 2023; Gallego asks whether the two discussed NVIDIA's ban on her company during the relationship. The point bears on the relationship's timeline only, not on whether it overlapped the ban, what was discussed or when Huang learned of the stop-ship."
+  },
+  {
+   "key": "tomorrow-p002|senate-q015",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point explains why NVIDIA's China sales fell to zero; the exchange is about what NVIDIA told Commerce about China's military."
+  },
+  {
+   "key": "voidzilla-p006|senate-q009",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays that the New York Times raised the question whether Megaspeed was a shell for smuggling chips to China; Warren's question presupposes that some Megaspeed chips went to China. The point reports a question being raised rather than a finding, so it does not make Huang's stated belief that Megaspeed had not diverted chips more or less likely to be true."
+  },
+  {
+   "key": "atlas-p023|senate-q263",
+   "q_relation": "backs_premise",
+   "premise": "A very large share of NVIDIA's revenue runs through Singapore.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says 22% of NVIDIA's revenue in the quarter ending July 2025 was billed to Singapore customers while under 1% of chips were delivered there, which supports McCormick's premise about the scale of Singapore revenue though not his growth figures. It does not say who ultimately used the chips and does not address Huang's answer about entity-listed companies."
+  },
+  {
+   "key": "bloomberg-p009|senate-q124",
+   "q_relation": "backs_premise",
+   "premise": "President Trump personally acted to get Huang reinstated as NVIDIA's chief executive.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "Murphy says the board reinstated Huang 'at the encouragement of the president', which matches the premise of Warnock's question that the President acted to get Huang reinstated; she gives no source. Huang's answer denies that there was a 'deal'; the point asserts encouragement and says nothing of a deal, so it does not directly conflict with that denial."
+  },
+  {
+   "key": "defrancohearing-p014|senate-q160",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point contrasts Huang's earlier denials of diversion with the acknowledgement of smuggling; the exchange is about what Huang has advocated on selling to China."
+  },
+  {
+   "key": "defrancomeltdown-p016|senate-q278",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns NVIDIA's general counsel emailing Commerce investigators; the exchange is about whether anyone at NVIDIA was questioned by federal authorities."
+  },
+  {
+   "key": "miller-p010|senate-q045",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "Rounds assumes that from around June 2025 Megaspeed was no longer to receive NVIDIA chips; the point says that in July 2025, a month after the reported no-sell listing, a Megaspeed subsidiary recorded an $804 million order for Blackwell-based equipment through an American server company. The point accepts the June listing but reports NVIDIA-based equipment still being ordered through a third party afterwards; it does not bear on when Huang learned of the listing."
+  },
+  {
+   "key": "tomorrow-p002|senate-q215",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point explains why NVIDIA's China sales fell to zero; the exchange is about NVIDIA chips reportedly used to train a Chinese satellite AI."
+  },
+  {
+   "key": "cnbc-p009|senate-q277",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says NVIDIA's board and government bodies from House committees to the FBI are investigating; Warren asks whether anyone else at NVIDIA has been questioned by federal officials. The point says investigations exist but not who has been questioned, and does not bear on Huang's statement that Huang does not know."
+  },
+  {
+   "key": "cnbc-p030|senate-q243",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about Beijing restricting imports of licensed H200 chips; the exchange is about whether sales to China help or harm the United States militarily."
+  },
+  {
+   "key": "cnbc-p002|senate-q004",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point describes Alice Huang as an alleged spy who worked with Megaspeed; the exchange is about the general counsel's call to Commerce over her detention."
+  },
+  {
+   "key": "miller-p014|senate-q153",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns Teeter's statement that he was not in charge of export-control compliance; the exchange is about input to Commerce rules before they were issued."
+  },
+  {
+   "key": "voidzilla-p009|senate-q084",
+   "q_relation": "backs_premise",
+   "premise": "NVIDIA chips were sold to Megaspeed and its affiliates in large volume.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays Bloomberg's report that Megaspeed imported $4.6 billion of NVIDIA chips, at least 136,000 of them, while NVIDIA visitors saw only a few thousand, which supports the premise that Megaspeed obtained NVIDIA chips at scale. It does not address why NVIDIA sold to Megaspeed or Huang's answer about America's share of the market."
+  },
+  {
+   "key": "nyt-p034|senate-q179",
+   "q_relation": "backs_premise",
+   "premise": "Alice Huang may have been working with Chinese military or intelligence services.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point, citing US intelligence briefings and memos, says Alice Huang had been in contact with intelligence agents for some time, which supports the premise of Gallego's question. It says nothing about when or how Huang learned of this, which is what Huang's answer addresses."
+  },
+  {
+   "key": "bloomberg-p027|senate-q196",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns the Vice President pressing the board to bring Huang back after the resignation; the exchange is about whether the board asked for the resignation."
+  },
+  {
+   "key": "cnbc-p020|senate-q160",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point contrasts Huang's '100% out of China' remark with continued business there; the exchange is about what Huang has advocated on selling to China."
+  },
+  {
+   "key": "miller-p030|senate-q066",
+   "q_relation": "backs_premise",
+   "premise": "President Trump was an investor in NVIDIA.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point relays a Washington Post analysis of financial disclosures estimating President Trump's NVIDIA holdings at between $6 million and $71 million, which supports Warner's premise as to the President (not as to family members or Secretary Lutnick). It does not show whether Huang was aware of the holdings."
+  },
+  {
+   "key": "miller-p014|senate-q004",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point concerns Teeter's statement that he was not in charge of export-control compliance; the exchange is about the general counsel's call to Commerce over Alice Huang's detention."
+  },
+  {
+   "key": "miller-p006|senate-q280",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is about what Huang's acknowledgement of smuggling does and does not admit; the exchange is about Justice Department contact with NVIDIA."
+  },
+  {
+   "key": "miller-p038|senate-q082",
+   "q_relation": "backs_premise",
+   "premise": "Huang had a sexual relationship with a person tied to a major buyer of NVIDIA chips.",
+   "echo": true,
+   "a_relation": "context",
+   "note": "The host says Huang was in a relationship with someone associated with a major customer already under government scrutiny, which matches the premise of Van Hollen's question; the host is summarising what emerged at the hearing rather than offering separate reporting. It does not address Huang's answer that the business relationship was managed by the business team throughout."
+  },
+  {
+   "key": "nyt-p020|senate-q005",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "undermines",
+   "note": "Scott asks what facts Huang knows about Megaspeed and smuggling; the point says New York Times reporting found some Megaspeed chips may have been sent directly to China (hedged as 'may'). That sits against Huang's stated belief that Megaspeed did not divert chips to China, without contradicting a statement of belief."
+  },
+  {
+   "key": "voidzilla-p018|senate-q197",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point is the host's reasoning about NVIDIA's statement on Megaspeed's ownership; the exchange is about why NVIDIA stopped sales and when Huang learned the reason."
+  },
+  {
+   "key": "defrancohearing-p024|senate-q232",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point calls for an investigation into what NVIDIA knew about smuggling; the exchange is about Huang's recollection of an SEC disclosure matter."
+  },
+  {
+   "key": "nyt-p008|senate-q178",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "context",
+   "note": "The reporter says it is not known when Alice Huang became connected to China's intelligence apparatus; Gallego asks whether Huang had been told or suspected at an earlier time that she might be compromised. The point leaves the timing open and says nothing about what Huang was told or suspected."
+  },
+  {
+   "key": "defrancohearing-p008|senate-q179",
+   "q_relation": "same_issue",
+   "premise": null,
+   "echo": false,
+   "a_relation": "echo",
+   "note": "The host restates Huang's answer in this exchange, that Huang learned of the allegation from the news along with the public, and calls it 'insane'. The remark adds no fact, and it is unclear whether it expresses disbelief or objection that Huang was not told sooner."
+  },
+  {
+   "key": "cnbc-p002|senate-q028",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point describes Alice Huang as an alleged spy who worked with Megaspeed; the exchange is about the truth of a spokesman's statement on Huang's interactions with her."
+  },
+  {
+   "key": "defrancohearing-p015|senate-q253",
+   "q_relation": "unrelated",
+   "premise": null,
+   "echo": false,
+   "a_relation": "unrelated",
+   "note": "The point characterises Huang's remarks about not realising the stakes; the exchange is an invitation to say why the public should have confidence in Huang and NVIDIA."
+  },
+  {
+   "key": "nyt-p021|senate-q209",
+   "q_relation": "backs_premise",
+   "premise": "The Commerce Department was investigating Megaspeed in 2025.",
+   "echo": false,
+   "a_relation": "context",
+   "note": "The point says New York Times reporting found the Commerce Department became concerned about chip flows to Megaspeed within a year of its founding, which supports the premise of Commerce scrutiny, though it speaks of concern rather than a 2025 investigation. It does not say any official cleared further sales or bear on what Huang recalls."
+  }
+ ]
+}

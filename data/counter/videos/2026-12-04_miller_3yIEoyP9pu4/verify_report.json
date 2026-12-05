@@ -1,13 +1,13 @@
 {
  "video": "miller",
- "extracted": 40,
- "verified": 40,
+ "extracted": 54,
+ "verified": 54,
  "dropped": [],
  "drop_reasons": {},
  "format": "explainer",
  "format_in_registry": "commentary",
  "spoken_words": 4613,
- "quoted_words": 1015,
+ "quoted_words": 1357,
  "warnings": [
   "miller-p034: voice resembles Huang (0.97) but attributed to 'host': Treasury Secretary Scott Besant publicly questioned why the company ha"
  ]

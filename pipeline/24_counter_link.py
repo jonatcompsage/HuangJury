@@ -13,7 +13,7 @@ claims sit above 0.58 of any one): nearest neighbours by meaning, keyword overla
 point reacts to, and a sweep of the three focus areas. Pairs already reviewed are never queued again; items carry
 a stable key, so answers never depend on queue numbers.
 
-Usage:  .venv/bin/python pipeline/24_counter_link.py statements|questions|judge [--cap N] [--part N]
+Usage:  .venv/bin/python pipeline/24_counter_link.py statements|questions|judge [--cap N] [--new]
 """
 import argparse
 import hashlib
@@ -44,6 +44,26 @@ def all_points():
     for c in COUNTER:
         pts += [p for p in jread(cdir(c["key"]) / "points.json", []) if cs.BASIS.get(p["basis"], ("N",))[0] != "N" and p["mode"] in cs.MODE_W]
     return pts
+
+
+ONLY = None  # with --new: the pids added since the last full statements run; other points are not queued again
+
+
+def only_new(stage):
+    """--new: restrict a stage to points added by a supplementary reading. The statements stage works the set out
+    (points with no saved embedding) and saves it; the later stages reuse it."""
+    global ONLY
+    f = CAN / "new_pids.json"
+    if stage == "statements":
+        old = set(json.loads((CAN / "point_embedding_ids.json").read_text()))
+        ONLY = {p["pid"] for p in all_points()} - old
+        if ONLY:
+            cjson(f, sorted(ONLY))
+        else:  # a second run after the embeddings were saved: keep the set worked out the first time
+            ONLY = set(jread(f, []))
+    else:
+        ONLY = set(jread(f, []))
+    print(f"--new: {len(ONLY)} new points")
 
 
 def reviewed_keys():
@@ -181,7 +201,7 @@ def stage_statements(cap):
     for (pi, si), c in cand.items():
         p, s = pts[pi], sts[si]
         key = f"{p['pid']}|{s['sid']}"
-        if key in done:
+        if key in done or (ONLY is not None and p["pid"] not in ONLY):
             continue
         pr = c["sim"] + 0.15 * ("clip" in c["why"]) + 0.05 * ("focus" in c["why"]) + 0.05 * bool(hearing[si]) + 0.03 * ("keyword" in c["why"]) + 0.01 * p["importance"] + 0.01 * (s.get("importance") or 3)
         rows.append((pr, pi, si, c))
@@ -269,7 +289,7 @@ def stage_questions(cap):
     rows = []
     for (pid, qid), c in cand.items():
         key = f"{pid}|{qid}"
-        if key in done:
+        if key in done or (ONLY is not None and pid not in ONLY):
             continue
         rows.append((c["sim"] + 0.2 * ("answer" in c["why"]) + 0.15 * ("clip" in c["why"]) + 0.01 * pby[pid]["importance"], pid, qid, c))
     rows.sort(key=lambda r: -r[0])
@@ -325,6 +345,8 @@ def stage_judge(cap):
                               "claim": {"id": cl["id"], "claim": r["claim"], "restated": R["claim_analysis"]["restated"], "element_id": e["id"], "element": e["element"],
                                         "kind": e["kind"], "huang_status": f.get("status"), "huang_note": f.get("note"), "saved_verdict": r["panel"]["verdict"]}})
     items.sort(key=lambda it: -(it["similarity"] + (0.2 if it["why"] == ["evidence"] else 0)))
+    if ONLY is not None:
+        items = [it for it in items if it["key"].split("|")[0] in ONLY]
     total, items = len(items), items[:cap]
     write_parts("judge", items)
     print(f"candidates {total}, queued {len(items)} (cap {cap}); claims covered {len({it['claim']['id'] for it in items})} of {len(claims)}")
@@ -343,9 +365,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["origins", "statements", "questions", "judge"])
     ap.add_argument("--cap", type=int)
+    ap.add_argument("--new", action="store_true", help="only points added since the last full statements run")
     a = ap.parse_args()
     pending = [f.name for f in (CAN / "review").glob("*.json")] if (CAN / "review").exists() else []
     assert not pending, f"review answers not yet collected ({pending[:3]}...): run 25_counter_collect.py first"
+    if a.new and a.stage != "origins":
+        only_new(a.stage)
     if a.stage == "origins":
         stage_origins()
     else:

@@ -21,6 +21,7 @@ Usage:  .venv/bin/python pipeline/25_counter_collect.py                collect w
         .venv/bin/python pipeline/25_counter_collect.py --borderline   queue the blind second opinions on borderline "background" calls
         .venv/bin/python pipeline/25_counter_collect.py --tiebreak     queue the third opinions where the first two disagree
         .venv/bin/python pipeline/25_counter_collect.py --second       queue the second review of reporting-class links
+        .venv/bin/python pipeline/25_counter_collect.py --second-questions   the same for reporting-class question links
 """
 import json
 import sys
@@ -112,6 +113,20 @@ def merge(stage, first, second):
         bds = [b for b in (first.get("basis_downgrade"), second.get("basis_downgrade")) if b]
         out["basis_downgrade"] = max(bds, key=BASIS_RANK.index) if bds else None
         if out["relation"] != first["relation"]:
+            out["note"] = second["note"] or first["note"]
+        return out
+    if stage == "questions":
+        out = dict(first)
+        rank = {"unrelated": 0, "same_issue": 1, "backs_premise": 2, "undercuts_premise": 2}
+        qa, qb = first["q_relation"], second["q_relation"]
+        out["q_relation"] = qa if qa == qb else (qb if rank[qb] < rank[qa] else qa) if rank[qa] != rank[qb] else "same_issue"
+        if out["q_relation"] != qa:
+            out["premise"] = None
+        out["echo"] = first["echo"] or second["echo"]
+        n = lambda a: "unrelated" if a == "none" else a
+        a = weaker_st(n(first["a_relation"]), n(second["a_relation"]))
+        out["a_relation"] = first["a_relation"] if a == n(first["a_relation"]) else a
+        if (out["q_relation"], out["a_relation"]) != (first["q_relation"], first["a_relation"]):
             out["note"] = second["note"] or first["note"]
         return out
     return dict(first)
@@ -255,8 +270,31 @@ def second_queue():
     print(f"second review: {len(items)} reporting-class links in {len(parts)} part(s)")
 
 
+def second_questions_queue():
+    """Question links where a reporting-class point backs or undercuts a premise, or undermines an answer: second review."""
+    links, P, arch = jread(CAN / "links.json", {}), points(), jread(ITEMS / "questions.json", {})
+    items = []
+    for r in links.get("question", []):
+        f, p = r["final"], P[r["key"].split("|")[0]]
+        if "second" in r or cs.BASIS[p["basis"]][0] != "H" or r["key"] not in arch:
+            continue
+        if f["q_relation"] in ("backs_premise", "undercuts_premise") or f["a_relation"] in ("contradicts", "undermines"):
+            items.append(blind(arch[r["key"]]))
+    for it in items:
+        it.pop("n", None)
+    import hashlib
+    QUEUE.mkdir(parents=True, exist_ok=True)
+    parts = [items[i:i + 110] for i in range(0, len(items), 110)]
+    for k, part in enumerate(parts, 1):
+        qid = hashlib.sha1(("secondq|" + "|".join(it["key"] for it in part)).encode()).hexdigest()[:10]
+        cjson(QUEUE / f"secondq_part{k}.json", {"stage": "questions", "second": True, "queue_id": qid, "items": part}, indent=1)
+    print(f"second review of question links: {len(items)} in {len(parts)} part(s)")
+
+
 if __name__ == "__main__":
-    if "--second" in sys.argv:
+    if "--second-questions" in sys.argv:
+        second_questions_queue()
+    elif "--second" in sys.argv:
         second_queue()
     elif "--borderline" in sys.argv:
         borderline_queue()

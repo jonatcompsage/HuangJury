@@ -1,0 +1,556 @@
+{
+ "queue_id": "ae9278a3c2",
+ "stage": "judge",
+ "answers": [
+  {
+   "key": "tomorrow-p002|c10|E2",
+   "relation": "backs",
+   "note": "The narrator says NVIDIA's fall to zero in China's AI chip market came from Washington blocking NVIDIA's best chips and then restricting the weaker China versions, which supports U.S. export controls as a cause. The narrator adds a second cause, Beijing telling Chinese firms to stop testing NVIDIA chips, so the point does not make U.S. controls the only cause."
+  },
+  {
+   "key": "voidzilla-p014|c07|E1",
+   "relation": "context",
+   "note": "The host relays a short seller's report that NVIDIA's China business continues through companies that divert chips. That is a report of where chips went, not of what NVIDIA believed about its customers when it sold to them."
+  },
+  {
+   "key": "voidzilla-p014|c07|E3",
+   "relation": "context",
+   "note": "The relayed report concerns chips reaching China through diverting companies; it does not address whether the claim covers all NVIDIA chips or only export-restricted ones."
+  },
+  {
+   "key": "asianbossai-p016|c01|E2",
+   "relation": "unrelated",
+   "note": "Stockpiled older NVIDIA GPUs used by Chinese AI researchers; nothing on military use."
+  },
+  {
+   "key": "cashco-p016|c06|E2",
+   "relation": "context",
+   "note": "The narrator describes the chain of sale, from NVIDIA to an authorised distributor to a Singapore-registered company, and each party's stance that later links are not its problem. Nothing is said about whether NVIDIA can locate chips beyond its direct customers."
+  },
+  {
+   "key": "miller-p021|c01|E4",
+   "relation": "unrelated",
+   "note": "Critics' argument about chips strengthening China's military; not about whether China already has enough computing power."
+  },
+  {
+   "key": "voidzilla-p014|c06|E2",
+   "relation": "context",
+   "note": "The relayed report says NVIDIA chips reach China through diverting companies. It concerns where chips ended up, not whether NVIDIA is able to see beyond its direct customers."
+  },
+  {
+   "key": "cashco-p016|c07|E1",
+   "relation": "context",
+   "note": "The narrator summarises NVIDIA's place in the chain: it sold to an authorised distributor, which sold to a legally registered Singapore company. That describes the form of the sale and does not say what NVIDIA believed about diversion by the buyer."
+  },
+  {
+   "key": "voidzilla-p018|c07|E2",
+   "relation": "disputes",
+   "note": "The host reasons that NVIDIA's technically correct 2025 statement about Megaspeed's ownership could only have been written by someone who knew the true details. That is offered as a reason against NVIDIA having had no adverse belief about Megaspeed in 2025, although the inference is about knowledge of Megaspeed's ownership, not of diversion."
+  },
+  {
+   "key": "bloomberg-p032|c05|E2",
+   "relation": "context",
+   "note": "Kuiken states the commission's view that no chips, old or new, should go to China because more chips mean more capability. Kuiken does not address whether the benefit Huang claims from sales is a national-security benefit as distinct from a commercial one."
+  },
+  {
+   "key": "bloomberg-p032|c01|E4",
+   "relation": "context",
+   "note": "Kuiken says more chips mean more capability and that no chips should go to China. Kuiken does not say whether China already has the computing power it needs, so any bearing on this position is indirect."
+  },
+  {
+   "key": "bloomberg-p032|c05|E1",
+   "relation": "disputes",
+   "note": "Position element: Kuiken disagrees. Kuiken says the U.S.-China commission's view is that it is better for no chips, old or new, to go to China because more chips mean more capability, which is against the position that selling NVIDIA chips to China benefits the United States."
+  },
+  {
+   "key": "nyt-p034|c04|E2",
+   "relation": "context",
+   "note": "The reporter says Alice Huang had been in contact with Chinese intelligence agents for some time. That concerns her ties, not whether the relationship with Huang resulted in harm to U.S. national security."
+  },
+  {
+   "key": "voidzilla-p027|c07|E2",
+   "relation": "disputes",
+   "note": "The host says everyone else had known for years that Megaspeed was a cutout for getting chips to China and that NVIDIA should have known and could have known. That is a reason against NVIDIA having held no such belief during the Megaspeed period, although the host stops short of saying NVIDIA actually believed it."
+  },
+  {
+   "key": "atlantic-p019|c06|E2",
+   "relation": "context",
+   "note": "Wong says it is probably true that NVIDIA's supply chain is very complex, with layers of customers. That is background to how far visibility could reach but does not say whether NVIDIA can locate chips with downstream buyers."
+  },
+  {
+   "key": "miller-p021|c01|E1",
+   "relation": "context",
+   "note": "Miller relays critics' argument that American chips could strengthen China's military. That treats China's military capability as a concern but states no view on whether China's government is a national-security threat."
+  },
+  {
+   "key": "miller-p021|c05|E2",
+   "relation": "disputes",
+   "note": "Position element: the critics Miller relays disagree. Their argument is that powerful American chips could strengthen China's military, which runs against the position that the sales benefit U.S. national security and military strength."
+  },
+  {
+   "key": "voidzilla-p014|c08|E2",
+   "relation": "context",
+   "note": "The relayed short-seller report says NVIDIA chips reach China through diverting companies and remain a large part of NVIDIA's business. It does not say NVIDIA itself broke an export-control rule at any time."
+  },
+  {
+   "key": "miller-p021|c05|E1",
+   "relation": "disputes",
+   "note": "Position element: the critics Miller relays disagree. They argue that powerful American chips could strengthen China's military, set against the case that selling chips into China works to America's advantage."
+  },
+  {
+   "key": "voidzilla-p014|c06|E3",
+   "relation": "context",
+   "note": "The relayed report concerns chips reaching China through diverting companies, not how widely NVIDIA can locate its chips after sale."
+  },
+  {
+   "key": "bloomberg-p032|c01|E1",
+   "relation": "context",
+   "note": "Kuiken says no chips should go to China because more chips mean more capability. That treats Chinese capability as a concern but does not state whether China's government is a national-security threat."
+  },
+  {
+   "key": "voidzilla-p029|c08|E1",
+   "relation": "disputes",
+   "note": "The host says chips that are national-security assets were either exported without proper controls or sent by NVIDIA knowing where they were going. Either branch is offered as a reason against NVIDIA having complied with export controls; it is the host's argument and names no specific violation."
+  },
+  {
+   "key": "atlantic-p019|c06|E3",
+   "relation": "context",
+   "note": "Wong's remark about a complex supply chain with layers of customers is background; it does not say whether NVIDIA's ability to locate chips is general or partial."
+  },
+  {
+   "key": "atlas-p007|c07|E1",
+   "relation": "context",
+   "note": "The narrator says most of Megaspeed's chips arrived inside servers sold through Aivres, not directly from NVIDIA. That bears on who NVIDIA's direct customer was, not on what NVIDIA believed about diversion."
+  },
+  {
+   "key": "voidzilla-p029|c08|E2",
+   "relation": "disputes",
+   "note": "The host argues that chips were either exported without proper controls or sent by NVIDIA knowingly. If so, compliance did not hold without exception; this is the host's argument and names no specific violation or date."
+  },
+  {
+   "key": "defrancomeltdown-p009|c03|E1",
+   "relation": "unrelated",
+   "note": "Officials' doubts about what Huang knew of Alice Huang, voiced before the hearing; not about Huang's recall answers."
+  },
+  {
+   "key": "regan-p002|c04|E2",
+   "relation": "context",
+   "note": "Regan says the State Department called Alice Huang a spy while the CIA and most others dispute that label. That concerns whether she was a spy, not whether the relationship harmed U.S. national security."
+  },
+  {
+   "key": "nyt-p029|c04|E2",
+   "relation": "context",
+   "note": "The reporter finds it plausible that Huang did not believe Alice Huang was spying. That concerns Huang's belief, not whether the relationship caused harm."
+  },
+  {
+   "key": "defrancomeltdown-p009|c03|E2",
+   "relation": "context",
+   "note": "DeFranco relays senior officials doubting that Huang remained unaware Alice Huang was gathering information for China. That concerns what Huang knew about her, not whether Huang remembered answers that Huang later said Huang could not recall."
+  },
+  {
+   "key": "defrancomeltdown-p008|c03|E1",
+   "relation": "unrelated",
+   "note": "What officials thought Huang knew about Alice Huang, before the hearing; not about Huang's recall answers."
+  },
+  {
+   "key": "tomorrow-p002|c10|E3",
+   "relation": "backs",
+   "note": "The narrator describes NVIDIA's share of China's AI chip market falling to zero and, in the same passage, Huawei ending up at the centre of China's AI boom. That supports Chinese chip makers such as Huawei taking the place NVIDIA lost, though the quoted sentence itself is about the causes of the fall."
+  },
+  {
+   "key": "defrancomeltdown-p009|c02|E4",
+   "relation": "backs",
+   "note": "DeFranco relays senior officials saying it is doubtful Huang remained unaware that Alice Huang was gathering information for China. If so, the risk was known to Huang, which supports the 'known risks' part of the element; the point does not say when Huang became aware or what Huang then did."
+  },
+  {
+   "key": "defrancohearing-p006|c04|E2",
+   "relation": "context",
+   "note": "DeFranco relays reports that U.S. intelligence agencies determined Alice Huang was a spy, and that Huang said Huang still does not believe it. Her being a spy is not the same as harm to national security from the relationship, which the point does not assert."
+  },
+  {
+   "key": "atlas-p023|c06|E1",
+   "relation": "context",
+   "note": "The narrator contrasts 22% of NVIDIA revenue billed to Singapore with under 1% of chips delivered there and asks where the chips went. That shows billing and delivery diverge but does not say whether NVIDIA has a means of locating chips after sale."
+  },
+  {
+   "key": "defrancomeltdown-p009|c04|E2",
+   "relation": "context",
+   "note": "The officials' doubt concerns whether Huang was aware of Alice Huang gathering information for China. The point is about Huang's awareness and does not say what harm, if any, resulted from the relationship."
+  },
+  {
+   "key": "atlas-p007|c06|E2",
+   "relation": "context",
+   "note": "The narrator says most of Megaspeed's chips came inside servers sold through Aivres. That describes an indirect route to a downstream buyer but not whether NVIDIA could see where those chips went."
+  },
+  {
+   "key": "nyt-p014|c07|E3",
+   "relation": "context",
+   "note": "The reporter describes sales to offshore data centres used remotely by Chinese companies as legal at the time. That does not address whether the claim covers all NVIDIA chips or only restricted ones."
+  },
+  {
+   "key": "tomorrow-p002|c10|E1",
+   "relation": "backs",
+   "note": "The narrator states that NVIDIA's share of China's AI chip market fell to zero, which asserts the loss of NVIDIA's position in that market."
+  },
+  {
+   "key": "nyt-p014|c07|E1",
+   "relation": "context",
+   "note": "The reporter says selling to offshore data centres used remotely by Chinese companies was legal, and notes a question about whether NVIDIA should sell if it knew of such use. That concerns remote use, not diversion of chips to China, and does not say what NVIDIA believed."
+  },
+  {
+   "key": "voidzilla-p006|c07|E2",
+   "relation": "context",
+   "note": "The host relays that the New York Times asked in October 2025 whether Megaspeed was a shell for smuggling chips to China. That shows the concern was public in 2025 but does not say what NVIDIA believed."
+  },
+  {
+   "key": "defrancomeltdown-p008|c04|E2",
+   "relation": "context",
+   "note": "DeFranco relays that Trump did not tell Huang of the intelligence and that officials did not think Huang knew Alice Huang was gathering information. That concerns Huang's knowledge, not whether the relationship harmed national security."
+  },
+  {
+   "key": "atlantic-p019|c01|E2",
+   "relation": "unrelated",
+   "note": "Supply-chain complexity; nothing on military use of NVIDIA chips."
+  },
+  {
+   "key": "bloomberg-p031|c05|E3",
+   "relation": "context",
+   "note": "Kuiken says NVIDIA was already making its case for selling chips to China on Capitol Hill around 2022. That shows the argument is long-standing but does not say whether Huang's position is limited to older chips or to what the government allows."
+  },
+  {
+   "key": "nyt-p014|c05|E3",
+   "relation": "unrelated",
+   "note": "Legality of offshore remote-access sales; not about the scope of Huang's position on selling to China."
+  },
+  {
+   "key": "cashco-p019|c07|E1",
+   "relation": "context",
+   "note": "The narrator says NVIDIA gains from the grey market because it sells the chips either way. That is a claim about incentive, not about what NVIDIA believed of any customer."
+  },
+  {
+   "key": "defrancomeltdown-p008|c03|E2",
+   "relation": "context",
+   "note": "The relayed view that officials did not think Huang knew Alice Huang was gathering information concerns Huang's knowledge of her activity, not Huang's memory of matters that Huang later said Huang could not recall."
+  },
+  {
+   "key": "tomorrow-p002|c07|E3",
+   "relation": "unrelated",
+   "note": "Causes of NVIDIA's lost China sales; not about diversion or the scope of the claim."
+  },
+  {
+   "key": "cnbc-p030|c10|E1",
+   "relation": "backs",
+   "note": "CNBC says Beijing has not approved large-scale H200 imports and that H200 shipments to China were under 1% of NVIDIA's data-centre revenue in the latest quarter. That supports NVIDIA's China business having shrunk to very little, though the point does not state what share NVIDIA held before."
+  },
+  {
+   "key": "nyt-p031|c02|E4",
+   "relation": "context",
+   "note": "The reporter says Commerce opened an investigation into Megaspeed in 2025 that continues and has gone to the Justice Department. That establishes that an investigation existed but not that Huang knew of it or set it aside."
+  },
+  {
+   "key": "defrancohearing-p007|c04|E2",
+   "relation": "context",
+   "note": "DeFranco relays that Trump was briefed on the finding about Alice Huang and did not tell Huang. That concerns who knew of the finding, not whether the relationship caused harm."
+  },
+  {
+   "key": "voidzilla-p007|c07|E2",
+   "relation": "backs",
+   "note": "The host reads out NVIDIA's October 2025 statement that there was no evidence its chips had been smuggled into China and that Megaspeed had no China shareholder. That is NVIDIA's own stated position at the time and is consistent with NVIDIA not then believing Megaspeed was diverting; the host relays it and adds no independent fact."
+  },
+  {
+   "key": "cashco-p019|c07|E3",
+   "relation": "context",
+   "note": "The narrator's remark that NVIDIA sells the chips either way concerns grey-market sales generally and does not address whether the claim covers all chips or only restricted ones."
+  },
+  {
+   "key": "cnbc-p030|c10|E3",
+   "relation": "context",
+   "note": "CNBC reports Beijing holding back large-scale H200 imports. That concerns NVIDIA's China sales but does not say Chinese chip makers took over the market."
+  },
+  {
+   "key": "nyt-p029|c02|E4",
+   "relation": "context",
+   "note": "The reporter finds it plausible that Huang did not believe Alice Huang was spying, since it is hard to believe a partner is betraying you. That speaks to Huang's belief; it does not settle whether warning signs were known to Huang and set aside."
+  },
+  {
+   "key": "defrancomeltdown-p009|c02|E1",
+   "relation": "unrelated",
+   "note": "Officials' doubts voiced before the hearing; not about Huang's non-answers."
+  },
+  {
+   "key": "bloomberg-p031|c05|E1",
+   "relation": "context",
+   "note": "Kuiken says NVIDIA has argued for selling chips to China since about 2022 and calls it a long-standing talking point. This point records how long the argument has been made; Kuiken's disagreement with it comes in the next sentence and is recorded as a separate point."
+  },
+  {
+   "key": "cnbc-p030|c05|E3",
+   "relation": "unrelated",
+   "note": "Beijing's import approvals for H200 chips; not about the scope of Huang's position."
+  },
+  {
+   "key": "atlas-p022|c04|E2",
+   "relation": "context",
+   "note": "The narrator relays that the Justice Department had reached no conclusion on the spy claim and that some intelligence officials thought it went too far. That concerns whether Alice Huang was a spy, not whether the relationship harmed national security."
+  },
+  {
+   "key": "tomorrow-p002|c07|E1",
+   "relation": "unrelated",
+   "note": "Causes of NVIDIA's lost China sales; not about diversion or NVIDIA's beliefs about customers."
+  },
+  {
+   "key": "nyt-p014|c07|E2",
+   "relation": "context",
+   "note": "The reporter describes offshore remote-access sales as legal at the time and notes a question about selling if NVIDIA knew of the Chinese use. That does not say NVIDIA believed any customer was diverting chips at any time."
+  },
+  {
+   "key": "defrancohearing-p013|c07|E2",
+   "relation": "context",
+   "note": "DeFranco relays widespread reports that NVIDIA chips reach China through third parties such as Megaspeed. That is a report of what happened to the chips, not of what NVIDIA believed when it sold them."
+  },
+  {
+   "key": "nyt-p014|c05|E1",
+   "relation": "unrelated",
+   "note": "Legality of offshore remote-access sales; not about whether selling to China benefits the United States."
+  },
+  {
+   "key": "cnbc-p030|c10|E2",
+   "relation": "disputes",
+   "note": "CNBC says the United States has licensed H200 sales to Chinese companies and that it is Beijing which has not approved large-scale imports. For the present period that attributes NVIDIA's lack of China sales to China's restrictions and not to U.S. export controls; it does not address how the share was first lost."
+  },
+  {
+   "key": "miller-p005|c05|E3",
+   "relation": "unrelated",
+   "note": "When Huang realised NVIDIA's national-security importance; not about the scope of Huang's position on China sales."
+  },
+  {
+   "key": "nyt-p030|c02|E4",
+   "relation": "context",
+   "note": "The reporter relays Huang's statement that Huang left a phone and computer open with Alice Huang present, and reads it as a sign Huang had no suspicions. The same fact can be read as absence of suspicion or as lack of care, so it does not point one way on whether Huang disregarded known risks."
+  },
+  {
+   "key": "miller-p002|c04|E1",
+   "relation": "context",
+   "note": "Miller relays that officials suspected Alice Huang of links to Chinese intelligence. That concerns her and does not itself state that Huang and Alice Huang had a relationship."
+  },
+  {
+   "key": "asianbosshuawei-p006|c10|E3",
+   "relation": "unrelated",
+   "note": "Huawei's pre-2020 reliance on TSMC; not about who took NVIDIA's China market."
+  },
+  {
+   "key": "cashco-p019|c10|E3",
+   "relation": "unrelated",
+   "note": "Who profits from grey-market NVIDIA chips; not about Chinese chip makers taking the market."
+  },
+  {
+   "key": "defrancomeltdown-p008|c02|E4",
+   "relation": "context",
+   "note": "DeFranco relays that Trump did not tell Huang of the intelligence and that officials did not believe Huang knew Alice Huang was gathering information for China. That bears on what Huang knew of the spying allegation, but not knowing it is compatible with other warning signs having been known to Huang and set aside, which the point does not address."
+  },
+  {
+   "key": "defrancomeltdown-p009|c02|E3",
+   "relation": "context",
+   "note": "The officials' doubt that Huang remained unaware of Alice Huang's information-gathering concerns what Huang knew. It does not say Huang was at fault for the matters Huang was later asked about."
+  },
+  {
+   "key": "bloomberg-p031|c05|E2",
+   "relation": "context",
+   "note": "Kuiken says NVIDIA's case for selling chips to China dates back to about 2022. That does not address whether the benefit Huang claims is to national security specifically."
+  },
+  {
+   "key": "bloomberg-p031|c01|E2",
+   "relation": "unrelated",
+   "note": "How long NVIDIA has argued for China sales; nothing on military use."
+  },
+  {
+   "key": "nyt-p030|c04|E2",
+   "relation": "context",
+   "note": "The reporter relays Huang's statement that Huang left a phone and computer open with Alice Huang present. That shows she had the opportunity for access, but the point does not say anything was taken or that harm to national security followed."
+  },
+  {
+   "key": "nyt-p014|c06|E2",
+   "relation": "unrelated",
+   "note": "Legality of offshore remote-access sales; not about locating chips after sale."
+  },
+  {
+   "key": "cnbc-p030|c05|E1",
+   "relation": "unrelated",
+   "note": "Beijing's import approvals for H200 chips; not about whether China sales benefit the United States."
+  },
+  {
+   "key": "cashco-p019|c10|E1",
+   "relation": "context",
+   "note": "The narrator says NVIDIA makes the sale whether or not grey-market chips end up serving China. That touches on NVIDIA chips still reaching Chinese users but says nothing about NVIDIA's share of the Chinese market."
+  },
+  {
+   "key": "asianbosshuawei-p006|c10|E1",
+   "relation": "unrelated",
+   "note": "Huawei's pre-2020 reliance on TSMC; not about NVIDIA's China market share."
+  },
+  {
+   "key": "atlantic-p002|c02|E1",
+   "relation": "backs",
+   "note": "Warzel says that at the hearing Huang said Huang did not know basic facts about NVIDIA's business or whether administration figures or the President hold NVIDIA shares. That asserts Huang gave 'don't know' non-answers on such questions; it is the host's characterisation of the testimony."
+  },
+  {
+   "key": "cashco-p019|c05|E1",
+   "relation": "unrelated",
+   "note": "Who profits from grey-market chips; not about benefit to the United States."
+  },
+  {
+   "key": "tomorrow-p002|c05|E2",
+   "relation": "unrelated",
+   "note": "Causes of NVIDIA's lost China sales; not about a national-security benefit from selling."
+  },
+  {
+   "key": "asianbosshuawei-p006|c10|E2",
+   "relation": "unrelated",
+   "note": "Huawei's pre-2020 reliance on TSMC; not about the cause of NVIDIA's loss."
+  },
+  {
+   "key": "nyt-p014|c05|E2",
+   "relation": "unrelated",
+   "note": "Legality of offshore remote-access sales; not about a national-security benefit."
+  },
+  {
+   "key": "miller-p005|c05|E2",
+   "relation": "unrelated",
+   "note": "When Huang realised NVIDIA's national-security importance; not about the benefit claimed from China sales."
+  },
+  {
+   "key": "defrancomeltdown-p008|c02|E1",
+   "relation": "unrelated",
+   "note": "What officials thought Huang knew, before the hearing; not about Huang's non-answers."
+  },
+  {
+   "key": "nyt-p014|c06|E1",
+   "relation": "unrelated",
+   "note": "Legality of offshore remote-access sales; not about locating chips after sale."
+  },
+  {
+   "key": "cashco-p019|c10|E2",
+   "relation": "unrelated",
+   "note": "Who profits from grey-market chips; not about what caused NVIDIA's loss of the China market."
+  },
+  {
+   "key": "asianbossai-p013|c01|E2",
+   "relation": "unrelated",
+   "note": "China's difficulty catching up in AI hardware; nothing on military use."
+  },
+  {
+   "key": "bloomberg-p031|c01|E4",
+   "relation": "unrelated",
+   "note": "How long NVIDIA has argued for China sales; not about whether China has enough computing power."
+  },
+  {
+   "key": "bloomberg-p015|c03|E2",
+   "relation": "context",
+   "note": "Meeks says Huang said Huang did not remember or recall several times, in public and perhaps more often behind closed doors. That confirms the answers were given but does not say Huang in fact remembered."
+  },
+  {
+   "key": "atlantic-p002|c03|E1",
+   "relation": "context",
+   "note": "Warzel says Huang told the hearing Huang did not know basic facts about the business or who holds NVIDIA shares. Those are 'don't know' answers; the point does not say Huang said Huang could not recall."
+  },
+  {
+   "key": "nyt-p034|c04|E1",
+   "relation": "context",
+   "note": "The reporter says Alice Huang had long been in contact with Chinese intelligence agents. That concerns her contacts and does not itself state that Huang had a relationship with her."
+  },
+  {
+   "key": "nyt-p014|c06|E3",
+   "relation": "unrelated",
+   "note": "Legality of offshore remote-access sales; not about how broadly NVIDIA can locate chips."
+  },
+  {
+   "key": "atlantic-p002|c02|E2",
+   "relation": "context",
+   "note": "Warzel describes Huang saying Huang did not know basic facts and adds that lawmakers did not buy it. That reports disbelief of the answers but does not argue that the non-answers are evidence of culpability."
+  },
+  {
+   "key": "nyt-p030|c02|E3",
+   "relation": "context",
+   "note": "Huang's relayed statement about leaving a phone and computer open with Alice Huang present is read by the reporter as showing no suspicion. It can be read for or against Huang and does not say Huang was at fault for the matters asked about."
+  },
+  {
+   "key": "bloomberg-p015|c03|E1",
+   "relation": "backs",
+   "note": "Meeks, who questioned Huang, says Huang said Huang did not remember or did not recall several times at the Senate hearing, and perhaps more often in the closed-door House interview. That asserts the element directly."
+  },
+  {
+   "key": "bloomberg-p031|c01|E5",
+   "relation": "unrelated",
+   "note": "How long NVIDIA has argued for China sales; not about researchers versus chips."
+  },
+  {
+   "key": "asianbossai-p013|c01|E5",
+   "relation": "context",
+   "note": "The host says China is blocked from the best chips and chip-making tools and cannot presently catch up in hardware. That is consistent with chips not being China's strength but says nothing about researchers being its real advantage."
+  },
+  {
+   "key": "cashco-p019|c06|E1",
+   "relation": "unrelated",
+   "note": "Who profits from grey-market chips; not about locating chips after sale."
+  },
+  {
+   "key": "cnbc-p014|c09|E1",
+   "relation": "context",
+   "note": "The analyst explains that NVIDIA and AMD alone survived among tens of early GPU makers because NVIDIA worked well with the software community. That is history and does not state that NVIDIA leads its competitors now."
+  },
+  {
+   "key": "nyt-p029|c02|E3",
+   "relation": "context",
+   "note": "The reporter finds it plausible that Huang did not believe Alice Huang was spying. That concerns Huang's belief about her and does not address whether Huang was at fault for the matters asked about."
+  },
+  {
+   "key": "defrancohearing-p017|c08|E3",
+   "relation": "context",
+   "note": "DeFranco says NVIDIA's lobbying succeeded and the administration eased export restrictions several times. That concerns how the rules changed, not whether NVIDIA complied with each version."
+  },
+  {
+   "key": "asianbossai-p013|c01|E3",
+   "relation": "context",
+   "note": "The host says the United States and its allies have blocked China from the best chips and tools, making hardware catch-up virtually impossible for now. That is about hardware; the host does not say here whether China's AI progress has been slowed."
+  },
+  {
+   "key": "miller-p002|c04|E2",
+   "relation": "context",
+   "note": "Miller relays that officials suspected Alice Huang of connections to Chinese intelligence. A suspicion about her ties does not say the relationship harmed U.S. national security."
+  },
+  {
+   "key": "defrancomeltdown-p008|c02|E3",
+   "relation": "context",
+   "note": "The relayed view that Huang was not told of the intelligence and was not thought to know of Alice Huang's information-gathering concerns what Huang knew. It does not address fault for the matters Huang was asked about."
+  },
+  {
+   "key": "bloomberg-p031|c01|E1",
+   "relation": "unrelated",
+   "note": "How long NVIDIA has argued for China sales; not about whether China's government is a threat."
+  },
+  {
+   "key": "bloomberg-p015|c03|E3",
+   "relation": "context",
+   "note": "Meeks reports that Huang repeatedly said Huang did not remember or recall. Meeks does not say Huang remembered and chose to withhold the answers."
+  },
+  {
+   "key": "atlantic-p013|c01|E2",
+   "relation": "unrelated",
+   "note": "Huang as the public face of the case for selling chips to China; nothing on military use."
+  },
+  {
+   "key": "cashco-p019|c06|E2",
+   "relation": "unrelated",
+   "note": "Who profits from grey-market chips; not about locating chips beyond direct customers."
+  },
+  {
+   "key": "tomorrow-p002|c01|E2",
+   "relation": "unrelated",
+   "note": "Causes of NVIDIA's lost China sales; nothing on military use."
+  },
+  {
+   "key": "bloomberg-p031|c01|E3",
+   "relation": "unrelated",
+   "note": "How long NVIDIA has argued for China sales; not about whether controls slowed China."
+  }
+ ]
+}

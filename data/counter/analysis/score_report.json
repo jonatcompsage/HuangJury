@@ -1,11 +1,11 @@
 {
- "points": 428,
+ "points": 463,
  "points_by_video": {
-  "miller": 40,
+  "miller": 54,
   "cnbc": 35,
-  "defrancohearing": 27,
+  "defrancohearing": 30,
   "defrancomeltdown": 20,
-  "bloomberg": 40,
+  "bloomberg": 57,
   "nyt": 37,
   "regan": 10,
   "cashco": 20,
@@ -15,28 +15,28 @@
   "impulse": 16,
   "tomorrow": 35,
   "voidzilla": 29,
-  "atlantic": 35
+  "atlantic": 36
  },
  "origins": 58,
  "links": {
   "statement": 900,
-  "question": 0,
-  "judge": 0
+  "question": 300,
+  "judge": 190
  },
  "link_relations": {
-  "context": 396,
-  "supports": 47,
-  "disputes": 24,
+  "context": 404,
+  "supports": 42,
+  "disputes": 25,
   "unrelated": 395,
-  "undermines": 27,
+  "undermines": 23,
   "echo": 11
  },
  "weighted_links": {
   "against:V": 21,
-  "against:H": 8,
-  "for:H": 11,
-  "for:R": 19,
-  "against:R": 22
+  "for:R": 21,
+  "against:R": 25,
+  "for:H": 4,
+  "against:H": 2
  },
  "letters_as_is": {
   "hearing": {
@@ -58,66 +58,66 @@
   "measured": {
    "hearing": {
     "A": 36,
-    "B": 146,
-    "C": 26,
-    "D": 2,
+    "B": 147,
+    "C": 24,
+    "D": 3,
     "F": 1
    },
    "all": {
     "A": 97,
-    "B": 539,
-    "C": 63,
-    "D": 4,
+    "B": 540,
+    "C": 61,
+    "D": 5,
     "F": 1
    },
-   "changed_hearing": 13,
-   "changed_all": 15
+   "changed_hearing": 9,
+   "changed_all": 11
   },
   "hard_line": {
    "hearing": {
     "A": 36,
-    "B": 145,
-    "C": 26,
+    "B": 147,
+    "C": 24,
     "D": 3,
     "F": 1
    },
    "all": {
     "A": 96,
-    "B": 539,
-    "C": 63,
+    "B": 541,
+    "C": 61,
     "D": 5,
     "F": 1
    },
-   "changed_hearing": 14,
-   "changed_all": 17
+   "changed_hearing": 9,
+   "changed_all": 12
   },
   "facts_only": {
    "hearing": {
-    "A": 38,
+    "A": 39,
     "B": 145,
-    "C": 25,
-    "D": 2,
+    "C": 23,
+    "D": 3,
     "F": 1
    },
    "all": {
-    "A": 98,
+    "A": 99,
     "B": 539,
-    "C": 62,
-    "D": 4,
+    "C": 60,
+    "D": 5,
     "F": 1
    },
-   "changed_hearing": 8,
-   "changed_all": 9
+   "changed_hearing": 3,
+   "changed_all": 4
   }
  },
  "outside_ledger": {
-  "none": 157,
-  "analysis_disputes": 16,
-  "analysis_backs": 11,
-  "reporting_backs": 9,
+  "none": 160,
+  "analysis_disputes": 18,
+  "analysis_backs": 12,
+  "reporting_backs": 4,
   "mixed": 3,
-  "reporting_undermines": 3,
-  "commentary_only": 12
+  "commentary_only": 13,
+  "reporting_undermines": 1
  },
  "report_card": {
   "as_is": {
@@ -138,88 +138,53 @@
     "C+",
     "B−",
     "B",
-    "C"
+    "C−"
    ],
    "overall": "B−",
-   "gpa": 2.67
+   "gpa": 2.62
   }
  },
  "judge": {
   "c01": "silent",
-  "c02": "silent",
-  "c03": "silent",
-  "c04": "silent",
-  "c05": "silent",
+  "c02": "partial",
+  "c03": "partial",
+  "c04": "backs",
+  "c05": "mixed",
   "c06": "silent",
-  "c07": "silent",
-  "c08": "silent",
-  "c09": "silent",
-  "c10": "silent"
+  "c07": "mixed",
+  "c08": "partial",
+  "c09": "mixed",
+  "c10": "mixed"
  },
- "fragile": 5,
+ "fragile": 3,
  "transitions_hearing": {
-  "A->B": 4,
-  "B->A": 2,
-  "B->C": 4,
-  "C->B": 3
+  "A->B": 3,
+  "B->A": 1,
+  "B->C": 2,
+  "C->B": 2,
+  "C->D": 1
  },
  "top_movers": [
   {
-   "sid": "senate-s026",
-   "from": "A 95",
-   "to": "B 68",
+   "sid": "senate-s046",
+   "from": "C 58",
+   "to": "D 43",
    "standing": "reporting_undermines",
-   "claim": "Huang says that when he made his 2025 public statements denying chip diversion, the investigations he knew of largely concerned Megaspeed, and that NV",
+   "claim": "Huang says he does not recall exactly when he was first made aware of the Commerce Department investigation into Megaspeed, but that it was sometime i",
    "points": [
-    "atlas-p013",
-    "voidzilla-p027",
-    "nyt-p020"
+    "nyt-p031"
    ]
   },
   {
    "sid": "senate-s041",
    "from": "A 89",
-   "to": "B 75",
+   "to": "B 81",
    "standing": "mixed",
    "claim": "Huang says he does not know whether the President failed him by withholding information about Alice Huang, and that he does not believe she is a Chine",
    "points": [
     "defrancomeltdown-p009",
-    "defrancohearing-p006",
-    "atlas-p022",
     "nyt-p029",
     "nyt-p034"
-   ]
-  },
-  {
-   "sid": "senate-s047",
-   "from": "B 75",
-   "to": "C 63",
-   "standing": "reporting_undermines",
-   "claim": "Huang says NVIDIA sent people to Megaspeed's data centres in Malaysia for site visits and that its teams reported back that there was no evidence the ",
-   "points": [
-    "voidzilla-p009",
-    "atlas-p010"
-   ]
-  },
-  {
-   "sid": "senate-s025",
-   "from": "B 69",
-   "to": "C 60",
-   "standing": "reporting_undermines",
-   "claim": "Huang says he does not believe Megaspeed diverted chips to China, but that NVIDIA wants to get to the bottom of recent media reports and of Megaspeed'",
-   "points": [
-    "atlas-p013"
-   ]
-  },
-  {
-   "sid": "senate-s046",
-   "from": "C 58",
-   "to": "C 51",
-   "standing": "mixed",
-   "claim": "Huang says he does not recall exactly when he was first made aware of the Commerce Department investigation into Megaspeed, but that it was sometime i",
-   "points": [
-    "miller-p008",
-    "nyt-p031"
    ]
   },
   {
@@ -327,6 +292,27 @@
    ]
   },
   {
+   "sid": "senate-s035",
+   "from": "B 82",
+   "to": "B 78",
+   "standing": "analysis_disputes",
+   "claim": "Huang says NVIDIA complies fully with export controls and requires the computer makers it sells to to comply as well, but those companies then sell th",
+   "points": [
+    "voidzilla-p014"
+   ]
+  },
+  {
+   "sid": "senate-s050",
+   "from": "C 58",
+   "to": "C 54",
+   "standing": "mixed",
+   "claim": "Huang says NVIDIA got the impression that Megaspeed did not want it to look at some boxes of equipment during site visits, that general counsel Tim Te",
+   "points": [
+    "miller-p014",
+    "miller-p011"
+   ]
+  },
+  {
    "sid": "senate-s117",
    "from": "B 73",
    "to": "B 69",
@@ -387,6 +373,16 @@
     "atlantic-p023",
     "atlantic-p021",
     "defrancohearing-p015"
+   ]
+  },
+  {
+   "sid": "senate-s076",
+   "from": "C 58",
+   "to": "C 56",
+   "standing": "analysis_disputes",
+   "claim": "Huang says NVIDIA's business relationship with Megaspeed was managed by his business team, not by him, for the entire time.",
+   "points": [
+    "atlantic-p012"
    ]
   },
   {
@@ -484,16 +480,54 @@
  "ablations_letter_changes_vs_measured": {
   "format weights all 1": 2,
   "no origin grouping": 0,
-  "pre-hearing sources only": 3,
-  "post-hearing sources only": 11,
-  "no self-corroboration discount": 3,
-  "no bonus": 7,
+  "pre-hearing sources only": 4,
+  "post-hearing sources only": 7,
+  "no self-corroboration discount": 2,
+  "no bonus": 4,
   "no one-origin guard": 0,
-  "caps +25%": 2,
+  "caps +25%": 0,
   "caps -25%": 3,
   "leave one video out (largest change)": [
    3,
    "voidzilla"
   ]
+ },
+ "review_variants_measured": {
+  "as built: second reviews applied": {
+   "hearing": {
+    "A": 36,
+    "B": 147,
+    "C": 24,
+    "D": 3,
+    "F": 1
+   },
+   "changed_hearing": 9,
+   "lower": 30,
+   "higher": 16
+  },
+  "first reviewer only": {
+   "hearing": {
+    "A": 36,
+    "B": 146,
+    "C": 26,
+    "D": 2,
+    "F": 1
+   },
+   "changed_hearing": 13,
+   "lower": 30,
+   "higher": 20
+  },
+  "strongest label any reviewer gave": {
+   "hearing": {
+    "A": 36,
+    "B": 144,
+    "C": 28,
+    "D": 2,
+    "F": 1
+   },
+   "changed_hearing": 15,
+   "lower": 36,
+   "higher": 19
+  }
  }
 }
