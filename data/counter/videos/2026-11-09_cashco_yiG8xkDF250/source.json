@@ -1,0 +1,50 @@
+{
+  "format": "explainer",
+  "format_reason": "Scripted single-voice narration that retells published reporting (Bloomberg, the New York Times, official statements) as a dated timeline, with the narrator's sardonic judgments as asides and no reporting of its own.",
+  "summary": "Cash and Companies explains the grey market in export-restricted NVIDIA AI chips through the case of Megaspeed: how the 2022 ban created a price gap, how chips or computing reach Chinese users via Southeast Asia, and what Bloomberg and the New York Times reported about Megaspeed's Chinese origins, sparse offices, purchases through Inspur's American arm and unopened servers in a Bain-owned Malaysian data centre. It gives a timeline from the September 2024 Commerce inspection to Megaspeed's quiet exit from that data centre in February 2026, including NVIDIA's and Megaspeed's denials. Its overall line is that every link in the chain, NVIDIA's included, is clean on its own ('a supply chain designed by lawyers'), that NVIDIA profits either way, and that the ban has made frontier AI expensive for China rather than impossible.",
+  "speakers": [
+    {
+      "label": "narrator",
+      "name": null,
+      "role": "narrator",
+      "affiliation": "Cash and Companies (YouTube channel)",
+      "id_basis": "not identified; channel name from meta.public.json; refers to 'this channel' at u0141"
+    }
+  ],
+  "relies_on": [
+    "Bloomberg reporting on Megaspeed (transcribed 'Blumerg' / 'Bluemerg')",
+    "New York Times reporting on Megaspeed",
+    "Reporters' visits to Megaspeed's registered addresses (outlets not separately named)",
+    "U.S. Commerce Department confirmation in October 2025 that it was actively investigating Megaspeed; account of its September 2024 site inspection",
+    "NVIDIA statement of December 2025 on spot checks at Megaspeed sites",
+    "Megaspeed statement denying the Bloomberg story",
+    "Bridge Data Centres memo to its lenders, February 2026",
+    "Singapore's 2025 charges against three men over servers allegedly worth nearly $400 million",
+    "Unnamed 'most estimates' of the number of similar companies",
+    "The channel's own earlier video on NVIDIA ('the toll booth')"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 147,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 148,
+      "u1": 149,
+      "kind": "ad_or_unrelated"
+    }
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [],
+  "name_variants": [
+    "'MegaSpeed' in the title, 'Megaspeed' and once 'mega speed' (u0126) in the transcript",
+    "'Blumerg' (u0065) and 'Bluemerg' (u0093) for Bloomberg",
+    "'IVERS' (u0068) for Aivres, the American arm of Inspur ('INSPUR'); another video in the bank has 'Averis'",
+    "'Seven Road' for the Chinese gaming company Megaspeed came out of",
+    "'Baynone' (u0096), apparently 'Bain-owned'; 'ZenLayer' for Zenlayer",
+    "'H100' named as the banned NVIDIA chip",
+    "Jensen Huang, Alice Huang and Tim Teeter are never mentioned"
+  ],
+  "notes": "Published 9 November 2026, before Huang's resignation and the hearing, and it treats Megaspeed purely as a trade and export-control story: there is no mention of Jensen Huang personally, of Alice Huang, of any intelligence allegation, or of a hearing. Its headline figure is about $2 billion of NVIDIA chips bought by Megaspeed in 2024 and 2025, where other videos in the bank say more than $4.8 billion, and it says Singapore charged three men in a roughly $400 million server case where another says five people and about $390 million. It says Megaspeed's chip orders 'stop' in late July 2025 without saying who stopped them. Tone is sardonic throughout; the repeated 'Not their problem' (u0105-u0118) is ironic, the narrator's point being that each party can disclaim responsibility. No clips, guests or sponsor read; the last two units are a subscribe prompt. Words are lost mid-sentence at u0029-u0030, u0050-u0051, u0066-u0067, u0096-u0097, u0104-u0105 (the subject, evidently NVIDIA, is missing) and u0146-u0147; no quote crosses those points. No REPLAY hints; two one-word units carry 'low transcription confidence'. Flat, evenly paced delivery; I cannot tell whether the voice is synthetic."
+}

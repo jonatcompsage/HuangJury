@@ -1225,3 +1225,29 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
   body.mview .m-rhead { padding-right: 6px; }
   body.mview .m-report { padding-left: 8px; gap: 6px; }
 }
+/* the same strip, made to fit whatever width the column has: the boxes share the space and shrink together */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.mview .m-sub { flex: 1 1 0; }
+  body.mview .m-sub-strip { justify-content: flex-end; gap: 3px; width: 100%; }
+  body.mview .m-sub-strip > span { flex: 0 1 22px; min-width: 0; }
+  body.mview .m-sub-strip .grade.sm, body.mview .m-sub-strip.six .grade.sm { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(9px, 1.5vw, 11.5px); letter-spacing: -0.03em; }
+  body.mview .m-report .m-info { width: 30px; height: 30px; }
+  body.mview .m-report { padding-right: 42px; }
+}
+/* a narrow phone on its side (iPhone SE and the like): the column is about 200px wide. The word "Overall" gives way
+   to its grade box (it stays for screen readers), and the Play button is the icon alone so the card's heading fits. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 760px) {
+  body.mview .m-rhead h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.mview .m-rhead { border-right: 0; padding-right: 2px; }
+  .m-carousel .mcard .mplay { min-width: 44px; width: 44px; padding: 0; justify-content: center; }
+  .m-carousel .mcard .mplay em { display: none; }
+}
+/* laptop: the sixth tile must not push the summary onto another line and shrink the video */
+@media (orientation: landscape) and (min-height: 601px) { :root[data-cw="on"] body.mview .m-oneline { flex-basis: 180px; } :root[data-cw="on"] body.mview .m-sub-strip { gap: 6px 9px; } }
+@media (orientation: landscape) and (min-height: 601px) {
+  :root[data-cw="on"] body.mview .m-sub-strip.six .sub-l { display: none; }
+  :root[data-cw="on"] body.mview .m-sub-strip.six .sub-s { display: inline; font-size: 12px; }
+  :root[data-cw="on"] body.mview .m-sub-strip.six { gap: 5px 8px; }
+  :root[data-cw="on"] body.mview .m-sub-strip.six > span { gap: 4px; }
+}
+@media (orientation: landscape) and (min-height: 601px) and (max-width: 1499px) { :root[data-cw="on"] body.mview .m-sub-strip.six .sub-s { display: none; } }

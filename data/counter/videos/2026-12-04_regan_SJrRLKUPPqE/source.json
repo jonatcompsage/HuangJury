@@ -1,0 +1,42 @@
+{
+  "format": "commentary",
+  "format_reason": "A solo host argues her own line throughout (that Marco Rubio's camp leaked the Alice Huang warnings as a 2028 positioning move against President Trump), using news items only as prompts and offering no reporting beyond a vague reference to 'some of my sources'.",
+  "summary": "Trish Regan comments on reports that Secretary of State Marco Rubio twice warned President Trump that Alice Huang was a Chinese spy, that Trump did not accept it, and that Jensen Huang was nonetheless picked up in Alaska for the presidential trip to China. Her line is that Rubio's team probably leaked the story to the New York Times and other papers, that this is disloyal manoeuvring comparable to a Vance tweet 'on steroids', and that Trump's question of why Huang and the tech market are being 'tortured' if nothing is wrong is a fair one. From about 3:40 the video leaves NVIDIA entirely for a Wall Street Journal story about Rubio's remarks to NATO officials on Russia and Ukraine, and the G20.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Trish Regan",
+      "role": "host",
+      "affiliation": "Trish Regan YouTube channel",
+      "id_basis": "channel name and uploader in meta.public.json; she does not introduce herself in this excerpt"
+    }
+  ],
+  "relies_on": [
+    "Unnamed press reports that Marco Rubio twice warned President Trump that Alice Huang was a spy (the host speaks of leaks to the New York Times, The Wall Street Journal and The Washington Post, and of the New York Times intelligence reporter)",
+    "President Trump's public comments about a near market collapse, not wanting to be Herbert Hoover, and the scrutiny of Jensen Huang (paraphrased, no date or venue given)",
+    "The host's own unnamed 'sources' on Rubio's team and its press relationships",
+    "Wall Street Journal exclusive of 4 December 2026 on Rubio telling NATO officials that Russia is not serious about peace in Ukraine (read aloud at length; unrelated to NVIDIA)"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 58,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 59,
+      "u1": 140,
+      "kind": "ad_or_unrelated"
+    }
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [],
+  "name_variants": [
+    "'Alice Wong' in the video title, but 'Alice Huang' in the one place the transcript names her (u0000); otherwise 'Jensen Huang's girlfriend' (u0054)",
+    "'Jensen Wall' (u0040) for Jensen Huang; elsewhere 'Jensen Huang' or 'Jensen'; 'the guy in the leather jacket'",
+    "'Little Marco' / 'Marco' for Marco Rubio; 'J.D.' for Vice President Vance",
+    "'Steve Wyckoff' / 'Steve Whitcoff' for Steve Witkoff (unrelated segment)",
+    "Megaspeed and Tim Teeter are not mentioned"
+  ],
+  "notes": "Only the first three and a half minutes or so (u0000-u0058) concern Huang; the rest (u0059-u0140) is about Rubio, Russia, Ukraine and the G20 and is segmented ad_or_unrelated, including a long read-aloud of a Wall Street Journal article (u0098-u0123). Published the day after the Senate hearing, but the hearing is never mentioned; the nearest thing is the paraphrase of President Trump asking why 'this poor guy' is being tortured (u0017-u0018). The opening (u0000-u0006) is a cold open cut together from fragments: words are lost between u0004 and u0005, and u0005 begins mid-sentence. The video looks like an excerpt of a longer show: the 'two heads up' report is treated as already known and is not sourced here. Unscripted and heavily speculative: the host says outright 'I don't know that he leaked it' (u0049) before giving her 'inclination'. The digression at u0021-u0029 about a Vance tweet on Iran is unrelated colour inside the relevant segment. Near the end a clip of President Trump on the G20 is introduced (u0139) but was not transcribed (13-second gap before u0140). No REPLAY or 'voice resembles Huang' hints anywhere; four units carry 'low transcription confidence' and are not quoted."
+}

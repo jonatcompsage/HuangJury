@@ -1,0 +1,12 @@
+{
+ "video": "cashco",
+ "extracted": 20,
+ "verified": 20,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "explainer",
+ "format_in_registry": "explainer",
+ "spoken_words": 1423,
+ "quoted_words": 436,
+ "warnings": []
+}

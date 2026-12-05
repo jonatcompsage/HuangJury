@@ -1,0 +1,12 @@
+{
+ "video": "regan",
+ "extracted": 10,
+ "verified": 10,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "commentary",
+ "format_in_registry": "commentary",
+ "spoken_words": 1590,
+ "quoted_words": 242,
+ "warnings": []
+}

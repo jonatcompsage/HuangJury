@@ -1,0 +1,12 @@
+{
+ "video": "bloomberg",
+ "extracted": 40,
+ "verified": 40,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "news_broadcast",
+ "format_in_registry": "news_broadcast",
+ "spoken_words": 8892,
+ "quoted_words": 1143,
+ "warnings": []
+}

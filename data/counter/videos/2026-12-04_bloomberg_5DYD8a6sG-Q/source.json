@@ -1,0 +1,144 @@
+{
+  "format": "news_broadcast",
+  "format_reason": "An as-live edition of Bloomberg's 'Balance of Power' from Washington: two anchors, Bloomberg reporters, a recorded interview with a congressman, studio guests and a political panel, with short clips of President Trump.",
+  "summary": "The programme leads with NVIDIA delaying its quarterly 10-Q and disclosing that its board is still investigating Jensen Huang's relationships, potential conflicts of interest and potential export-control violations, the day after his Senate Banking Committee testimony. Guests then argue over what follows: a former congresswoman on the security-clearance form and the board's exposure, Representative Gregory Meeks on differences between what Huang and general counsel Tim Teeter told the House behind closed doors, a Bloomberg Opinion columnist on the roles of President Trump, Vice President Vance and Commerce Secretary Lutnick, a China-commission vice chair on what China does with NVIDIA chips, and a bipartisan panel on the politics. The overall line is that the testimony deepened rather than settled the scrutiny, that more investigation of Huang, the board and the administration is coming, and almost no voice defends Huang apart from the president in a clip.",
+  "speakers": [
+    {
+      "label": "joe_mathieu",
+      "name": "Joe Mathieu",
+      "role": "anchor",
+      "affiliation": "Bloomberg Television / Bloomberg Radio ('Balance of Power')",
+      "id_basis": "Self-introduction at u0012 (transcribed 'Joe Matthew'); addressed as 'Joe' by guests. His lines were told apart from the co-anchor's by voice similarity to u0012 and by content (he addresses 'Kayleigh Lyons' at u0221)."
+    },
+    {
+      "label": "kailey_leinz",
+      "name": "Kailey Leinz",
+      "role": "anchor",
+      "affiliation": "Bloomberg Television / Bloomberg Radio ('Balance of Power')",
+      "id_basis": "Named by the co-anchor at u0012 and self-introduced at u0158 and u0239 (transcribed 'Kaylee Lyons', 'Kaylee Limes', 'Kaylee Lines'); addressed as 'Kayleigh' by guests. Lines assigned by voice similarity to those units."
+    },
+    {
+      "label": "mike_shepard",
+      "name": "Mike Shepard",
+      "role": "reporter",
+      "affiliation": "Bloomberg",
+      "id_basis": "Introduced by the anchors at u0003 and u0018 and thanked at u0050; speaks u0021-u0049 (with anchor questions between). Several of his units carry a false 'voice resembles Huang' hint."
+    },
+    {
+      "label": "stephanie_murphy",
+      "name": "Stephanie Murphy",
+      "role": "former_official",
+      "affiliation": "Former Democratic congresswoman from Florida; former Pentagon national security specialist; introduced as a former member of the 'January 6th commission'; says she is a certified corporate director and holds a top-secret clearance",
+      "id_basis": "Introduced by the anchor at u0052 and thanked at u0123; speaks in u0056-u0121."
+    },
+    {
+      "label": "norah_mulinda",
+      "name": "Norah Mulinda",
+      "role": "reporter",
+      "affiliation": "Bloomberg (New York)",
+      "id_basis": "Introduced by the anchor at u0129 and thanked at u0148 (transcribed 'Nora Melinda'); speaks u0131-u0145."
+    },
+    {
+      "label": "gregory_meeks",
+      "name": "Gregory Meeks",
+      "role": "official",
+      "affiliation": "U.S. Representative (Democrat, New York); ranking member and incoming chairman of the House Foreign Affairs Committee, which questioned Huang behind closed doors",
+      "id_basis": "Introduced by the anchor at u0163 and named again at u0217; recorded interview from earlier the same day, u0165-u0215."
+    },
+    {
+      "label": "donald_trump",
+      "name": "Donald Trump",
+      "role": "official",
+      "affiliation": "President of the United States",
+      "id_basis": "Identified by the anchor after the first clip (u0240) and before the second (u0523).",
+      "clip_only": true
+    },
+    {
+      "label": "tim_obrien",
+      "name": "Tim O'Brien",
+      "role": "analyst",
+      "affiliation": "Bloomberg Opinion (senior executive editor)",
+      "id_basis": "Introduced by the anchors at u0231 and u0241-u0244 and named again at u0307; speaks in u0246-u0304. Many of his units carry a false 'voice resembles Huang' hint."
+    },
+    {
+      "label": "mike_kuiken",
+      "name": "Mike Kuiken",
+      "role": "official",
+      "affiliation": "Vice chair, U.S.-China Economic and Security Review Commission; distinguished visiting fellow, Hoover Institution at Stanford University",
+      "id_basis": "Introduced by the anchor at u0007 and u0309 and named again at u0398 (transcribed 'Mike Kuyken' and 'Mike Hyken'); speaks in u0311-u0394."
+    },
+    {
+      "label": "david_gura",
+      "name": "David Gura",
+      "role": "reporter",
+      "affiliation": "Bloomberg",
+      "id_basis": "Introduced by the anchor at u0402; reports from the Reagan National Defense Forum in u0404-u0427, a segment unrelated to NVIDIA."
+    },
+    {
+      "label": "john_katko",
+      "name": "John Katko",
+      "role": "former_official",
+      "affiliation": "Former Republican congressman from New York; former ranking member of the House Homeland Security Committee",
+      "id_basis": "Introduced by the anchor at u0432 and named again at u0530 and u0581; addressed as 'Congressman' on the panel."
+    },
+    {
+      "label": "doug_farrar",
+      "name": "Doug Farrar",
+      "role": "guest",
+      "affiliation": "Democratic strategist, principal at Maywood Strategies; described by the anchor as a former FTC official",
+      "id_basis": "Introduced by the anchor at u0432 (transcribed 'Doug Ferrer') and named again at u0581 ('Doug Farer'); addressed as 'Doug' on the panel."
+    },
+    {
+      "label": "howard_lutnick",
+      "name": "Howard Lutnick",
+      "role": "official",
+      "affiliation": "U.S. Secretary of Commerce",
+      "id_basis": "Called to the stage by President Trump in the clip (u0525-u0526); the reply at u0527-u0528 is taken to be his.",
+      "clip_only": true
+    }
+  ],
+  "relies_on": [
+    "NVIDIA's notice to the SEC delaying its quarterly 10-Q (signed by the chief financial officer), disclosing a material weakness, a continuing board investigation and a review of its disclosures",
+    "The Senate Banking Committee hearing of 3 December 2026",
+    "Accounts by House members of the closed-door transcribed interviews of Jensen Huang (1 December 2026) and Tim Teeter (2 December 2026); the transcript had not been released",
+    "Bloomberg's own interview with Representative Gregory Meeks, recorded earlier the same day",
+    "The New York Times interview with President Trump",
+    "Reuters report that Huang will testify to the House Intelligence Committee on 10 December 2026",
+    "House Select Committee on China statement that the transcript will be released soon",
+    "Tim O'Brien's Bloomberg Opinion column on Huang and President Trump",
+    "President Trump's remarks to reporters and at a TSMC groundbreaking in Arizona",
+    "The U.S.-China Economic and Security Review Commission's annual report and positions"
+  ],
+  "segments": [
+    {"u0": 0, "u1": 7, "kind": "own_voice"},
+    {"u0": 8, "u1": 9, "kind": "ad_or_unrelated"},
+    {"u0": 10, "u1": 51, "kind": "own_voice"},
+    {"u0": 52, "u1": 124, "kind": "interview"},
+    {"u0": 125, "u1": 164, "kind": "own_voice"},
+    {"u0": 165, "u1": 215, "kind": "interview"},
+    {"u0": 216, "u1": 232, "kind": "own_voice"},
+    {"u0": 233, "u1": 237, "kind": "clip_of_other"},
+    {"u0": 238, "u1": 244, "kind": "own_voice"},
+    {"u0": 245, "u1": 308, "kind": "interview"},
+    {"u0": 309, "u1": 399, "kind": "interview"},
+    {"u0": 400, "u1": 430, "kind": "ad_or_unrelated"},
+    {"u0": 431, "u1": 524, "kind": "interview"},
+    {"u0": 525, "u1": 529, "kind": "clip_of_other"},
+    {"u0": 530, "u1": 563, "kind": "interview"},
+    {"u0": 564, "u1": 577, "kind": "ad_or_unrelated"},
+    {"u0": 578, "u1": 591, "kind": "own_voice"}
+  ],
+  "mentions_hearing": "analyses",
+  "huang_clips": [],
+  "name_variants": [
+    "'Alice Wong' for Alice Huang throughout (u0057, u0192, u0195, u0205, u0228, u0492); 'Alice Huang' never appears",
+    "'Jensen Huang' in most anchor and guest lines, but 'Mr. Wong' (Meeks, u0178-u0204), 'Wong' (u0241, u0243, u0248, u0446, u0492), 'Jensen Wongs' (u0173), 'Jensen-Wong' (u0589) and 'wrong' (u0242) also occur",
+    "'Mr. Tita' (u0183, u0198, u0201), 'Mr. Tito' (u0187) and 'Teeter' (u0049, u0090, u0178, u0184) for Tim Teeter",
+    "'Megaspeed' as standard (u0272, u0557)",
+    "'Lutnik' (u0203, u0282, u0462, u0518) and 'Letnick' (u0559, u0561) for Howard Lutnick",
+    "'Colette Krause' for NVIDIA's chief financial officer (u0046); 'Mr. Mass' / 'Chairman Mass' (u0167) and 'Mr. Mast' (u0227) for the House Foreign Affairs chairman; 'Kessler' called 'Deputy Secretary ... from BIS' (u0203) and 'undersecretary, Jeff Kessler' (u0544); 'Besson' (u0554) and 'Secretary Besant' (u0363); 'Jameson Greer' (u0363)",
+    "'T.I.'s' (u0175) and 'TNI' (u0184) for the House transcribed interviews; 'entities list' (u0273) for the Entity List; 'SMIC' and 'AMAT' as spoken",
+    "Programme names as transcribed: 'Joe Matthew', 'Kaylee Lyons / Limes / Lines', 'Nora Melinda', 'Mike Kuyken / Hyken', 'Doug Ferrer / Farer'; the roster uses the usual spellings, which the audio does not confirm"
+  ],
+  "notes": "Broadcast the evening after the Senate hearing; no audio of Huang or of the hearing is played, and no unit carries a REPLAY hint. The 'voice resembles Huang' hints (u0026, u0036, u0045-u0049, u0246-u0304 in part, u0404-u0407, u0417) are all false positives on Bloomberg's Mike Shepard, Tim O'Brien and David Gura. Speakers were assigned from introductions and content; the two anchors were told apart by voice similarity, which is not certain for short lines. Bloomberg reporters' reports are segmented as own_voice and the guest conversations (including Bloomberg Opinion's Tim O'Brien) as interview. Unrelated stretches: the jobs-report tease (u0008-u0009), the Reagan National Defense Forum report (u0400-u0430) and the government-shutdown question (u0564-u0577); the opening and several teases mention a weak jobs report, OpenAI missing a revenue goal, a G20 summit and an election that Democrats won. The strongest new claims come from Representative Meeks describing closed-door House testimony whose transcript had not been released: they are a questioner's first-hand account, not a public record, and were coded own_reporting for want of a better category. The anchor's statement that Mast and Meeks 'suggest that Jensen Huang may have perjured himself' (u0227) is a paraphrase of lawmakers, not a quotation. Stephanie Murphy says Huang 'said that his lawyers advised him that he didn't need to disclose his relationship' (u0057), which is her retelling. Anchors paraphrase Huang's testimony at u0328-u0329 and u0498-u0499 and read from Tim O'Brien's column at u0242-u0243; none of that is quoted. Words are lost at several joins (u0027-u0029, u0035, u0043-u0044, u0070-u0071, u0106, u0206-u0207, u0211-u0212, u0215, u0266, u0388, u0445, u0453-u0461, u0556-u0557), and u0134-u0143 and u0415-u0427 are transcribed in capitals with some garbling ('DELEAED'). At u0183 Meeks appears to say 'Mr. Tita' where the context (u0180-u0182) shows he means Huang. A second senior NVIDIA executive is named in garbled form at u0027-u0028 and is not named in the points. A clip of President Trump praising Lutnick (u0525-u0529) was not used; one point is taken from the earlier Trump clip (u0236-u0237) as the only voice in Huang's favour."
+}

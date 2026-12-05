@@ -102,7 +102,7 @@ at most 45, in order: `extract.points.1.json` (and `.2.json` if needed) in the v
   "speaker": "label from the roster above",
   "party": "independent | subject_side | questioner_side | government | other_interested",
   "point": "Megaspeed, an NVIDIA customer that bought about $4.8 billion of chips, listed two employees in its Singapore filings.",
-  "basis": "cites_record | own_reporting | relayed_reporting | expert_analysis | inference | opinion | rhetorical | prediction | speculation",
+  "basis": "cites_record | own_reporting | relayed_reporting | stated_fact | expert_analysis | inference | opinion | rhetorical | prediction | speculation",
   "basis_detail": "what the speaker says the assertion rests on, in a few words, or null",
   "mode": "asserts | reports | alleges | speculates | asks",
   "stance": "adverse | favourable | neutral",

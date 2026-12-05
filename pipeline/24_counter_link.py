@@ -38,9 +38,11 @@ ST_ALLOWED = ["contradicts", "undermines", "disputes", "supports", "context", "e
 
 
 def all_points():
+    """Verified points that could carry weight. Rhetoric, predictions, speculation and open questions never count
+    (counter_scoring.BASIS, MODE_W), so no reviewer's time is spent on them."""
     pts = []
     for c in COUNTER:
-        pts += jread(cdir(c["key"]) / "points.json", [])
+        pts += [p for p in jread(cdir(c["key"]) / "points.json", []) if cs.BASIS.get(p["basis"], ("N",))[0] != "N" and p["mode"] in cs.MODE_W]
     return pts
 
 
