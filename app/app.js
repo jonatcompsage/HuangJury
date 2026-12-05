@@ -125,7 +125,7 @@ const CW_TONE_TITLE = { adv: "Play these seconds of the outside video. Red: the 
 const MODES = [
   ["mobile", "Hearing", "the video, the timeline and Huang’s statements under oath", [["mobile", "The hearing"]]],
   ["analyze", "Analyze", "the evidence behind what Huang said", [
-    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["counter", "Counterpoints"], ["help", "Counterweights guide"], ["positions", "Positions over time"], ["map", "Topic map"],
+    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["counter", "Counterpoints"], ["positions", "Positions over time"], ["map", "Topic map"],
     ["statements", "All statements"], ["qa", "Questions & answers"], ["interactions", "Interactions"], ["talks", "The five talks"], ["profile", "What makes Huang tick"], ["method", "Method"]]],
   ["judge", "Judge", "different claims put to the test", [["judge", "The Judge"]]],
 ];
@@ -1372,11 +1372,13 @@ function cwPointCard(pid, extra) {
   return p ? `<div class="rel-item cw ${cwTone(p)}"><div class="metaline">${cwTagFor(cwTone(p))}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
     ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p><div class="metaline">${cwPlay(pid)}${extra || ""}</div></div>` : "";
 }
+/* the pages under the Counterpoints tab: the outside record, and the guide to counterweights */
+const cwSub = (cur) => (cwOn() ? `<nav class="cw-sub" aria-label="Under Counterpoints">${[["counter", "The outside record"], ["help", "Guide: how to use counterweights"]].map(([k, t]) => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ""}>${k === "help" ? '<span aria-hidden="true">?</span>' : CW_ICON}${t}</a>`).join("")}</nav>` : "");
 function cwSourcePage(key) {
   const C = S.cw.d, s = C.sources.find((x) => x.k === key), back = {};
   Object.keys(C.links.st).forEach((sid) => C.links.st[sid].forEach((l) => { (back[l.p] = back[l.p] || []).push(sid); }));
   const pids = Object.keys(C.points).filter((p) => C.points[p].v === key).sort((p, q) => C.points[p].t[0] - C.points[q].t[0]);
-  return `<div class="page-h"><a class="linkbtn" href="#counter">← All outside sources</a><span class="eyebrow">${esc(cwLab("format", s.format))} · ${fmtDate(s.date)} · ${s.when === "before" ? "before the hearing" : s.when === "after" ? "after the hearing" : "the day of the hearing"}</span><h1>${esc(s.channel)}: ${esc(s.title)}</h1>
+  return `${cwSub("counter")}<div class="page-h"><a class="linkbtn" href="#counter">← All outside sources</a><span class="eyebrow">${esc(cwLab("format", s.format))} · ${fmtDate(s.date)} · ${s.when === "before" ? "before the hearing" : s.when === "after" ? "after the hearing" : "the day of the hearing"}</span><h1>${esc(s.channel)}: ${esc(s.title)}</h1>
     <p>${esc(s.summary || "")}</p><p class="small muted">Speakers: ${s.speakers.map((x) => esc(x.name || "") + (x.role ? ` (${esc(titleCase(x.role))})` : "")).join(", ")}. <a href="https://www.youtube.com/watch?v=${s.id}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></div>
   <section class="panel stack"><h2>${pids.length} points from this video that bear on the record</h2><div class="cw-list">${pids.map((p) => cwPointCard(p, (back[p] || []).slice(0, 4).map((sid) => `<a class="sid" href="#s/${sid}">${sid}</a>`).join(""))).join("")}</div></section>`;
 }
@@ -1391,7 +1393,7 @@ Views.counter = (key) => {
   const b = C.meta.bank, L = C.agg.outside_ledger, n = L.reduce((t, x) => t + x.n, 0), card = C.agg.report_card, G = C.digest;
   const lim = (k, d) => S.lim[k] || d;
   const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"], ["measured_strict", "Measured, background not counted"]].filter(([k]) => C.strengths[k]);
-  return `
+  return `${cwSub("counter")}
   <div class="page-h"><span class="eyebrow">Counterweights · ${b.videos} outside videos · ${b.points} points · ${b.links} reviewed links</span><h1>What outside sources say, set against the sworn record</h1>
     <p>${esc(b.selection)} Each point below is something a named speaker asserted, quoted from the audio and reviewed against the statements it bears on. They are reporting and argument, not findings. <a href="#help">How to read all this: the counterweights guide</a></p></div>
   <section class="panel stack">
@@ -1466,7 +1468,7 @@ Views.help = () => {
     ["Analyze", "Overview", "A panel is added under the sworn ledger: all sworn statements sorted by how they stand outside. Click a segment to list them. Grade bars are recounted.", "#overview"],
     ["Analyze", "The hearing", "Counterweighted grades, standing chips and outside points on each card. Beside the chips, a count in red, green or grey says how many outside points are set against the statement. A new filter, “Outside record”.", "#hearing"],
     ["Analyze", "Contradictions", "Each side of a conflict shows its counterweighted grade, with the badge where the letter changed, and a count of the outside points set against it. The conflicts themselves come from Huang’s own record and do not change.", "#conflicts"],
-    ["Analyze", "Counterpoints", "Exists only with counterweights on. The outside record as a whole: the ledger, the three strengths, the three focus areas, the statements moved most, the questions, points raised outside that no senator asked about, and a page for each of the videos.", "#counter"],
+    ["Analyze", "Counterpoints", "Exists only with counterweights on. Two pages: this guide, and the outside record as a whole: the ledger, the three strengths, the three focus areas, the statements moved most, the questions, points raised outside that no senator asked about, and a page for each of the videos.", "#counter"],
     ["Analyze", "Positions over time, Topic map", "Statement cards opened on these pages carry the counterweighted grade and outside points, and each row of a position counts the outside points set against its statements. The charts are unchanged.", "#positions"],
     ["Analyze", "All statements", "As on The hearing, for all five appearances, with the “Outside record” filter. Outside points are matched mostly to the sworn testimony.", "#statements"],
     ["Analyze", "Questions &amp; answers", "Question grades are re-rated where outside reporting backs or contradicts a premise. Each exchange gains “Against the outside record” and, at the top, a count of the outside points set against it. A new filter, “Outside record”.", "#qa"],
@@ -1487,7 +1489,7 @@ Views.help = () => {
     ["Who chose the videos?", `${esc(b.selection)} That is why the outside record leans against Huang, and why this site says so wherever its totals are shown.`],
     ["Is my choice remembered?", "Yes, in this browser. The page opens the way you left it. Nothing is sent anywhere."],
   ];
-  return `
+  return `${cwSub("help")}
   <div class="page-h"><span class="eyebrow">Guide · counterweights are ${on ? "on" : "off"}</span><h1>How to use counterweights</h1>
     <p>Every grade on this site normally rests on one kind of evidence: Huang’s own words, set against each other. <b>Counterweights</b> add a second kind: what ${b.videos} outside videos (news reports, analysis and commentary) assert about the same matters. Switch them on and each grade is worked out again with that outside record weighed in. Switch them off and the site is exactly as it was.</p>
     <div class="row"><button class="btn primary" type="button" data-cwset="${on ? "off" : "on"}">${on ? "Switch counterweights off" : "Switch counterweights on"}</button><span class="small muted">The same as the scales button at the top right of every page.</span></div>
@@ -1533,7 +1535,7 @@ Views.help = () => {
       <div><span class="play" aria-hidden="true">0:00</span><span><b>Blue</b> Huang’s own recordings: the hearing and the four earlier appearances. Never an outside voice. These buttons stay outlined, with a blue dot.</span></div>
     </div>
     <p class="small muted">Colour is never the only signal: every outside point also carries a tag in words (${cwTagFor("adv")} ${cwTagFor("sup")} ${cwTagFor("ctx")}) and the scales sign, and every outside play button names its outlet.</p>
-    <p><b>Finding them.</b> The Counterpoints and Counterweights guide tabs and the scales button are red. On the Analyze pages, a card that has outside points carries a count beside its chips: <span class="cw-tag adv">${CW_ICON}2 counterpoints</span> is solid when at least one of them carries weight in that card’s grade, and <span class="cw-tag soft adv">${CW_ICON}1 counterpoint</span> is outlined when they are all background there. Green and grey counts work the same way. Click a count to open the statement or question and read the points.</p></section>
+    <p><b>Finding them.</b> The Counterpoints tab (this guide sits under it) and the scales button are red. On the Analyze pages, a card that has outside points carries a count beside its chips: <span class="cw-tag adv">${CW_ICON}2 counterpoints</span> is solid when at least one of them carries weight in that card’s grade, and <span class="cw-tag soft adv">${CW_ICON}1 counterpoint</span> is outlined when they are all background there. Green and grey counts work the same way. Click a count to open the statement or question and read the points.</p></section>
 
   <section class="panel stack" id="help-grade"><h2>How a grade moves</h2>
     <p class="lede">A statement starts from its grade as is: 72 points, plus credit where Huang has said the same elsewhere, minus a penalty where Huang’s own statements conflict. Counterweights then do three things.</p>
@@ -1606,8 +1608,9 @@ Views.help = () => {
 /* ------------------------------------------------------------------ router + events */
 function paintNav(tabName, mode) {
   $("#modes").innerHTML = MODES.map(([k, label, sub, tabs]) => `<a class="mode" href="#${tabs[0][0]}" title="${label}: ${sub}" ${k === mode ? 'aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></a>`).join("");
-  // the Counterpoints tab exists only while counterweights are switched on
-  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].filter(([k]) => (k !== "counter" && k !== "help") || cwOn()).map(([k, t]) => `<a class="tab${k === "counter" || k === "help" ? " cw" : ""}" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  // the Counterpoints tab exists only while counterweights are switched on; the guide (#help) is a page under it
+  if (tabName === "help") tabName = "counter";
+  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].filter(([k]) => k !== "counter" || cwOn()).map(([k, t]) => `<a class="tab${k === "counter" ? " cw" : ""}" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
   const cur = $('#tabs [aria-current="page"]');
   if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
 }

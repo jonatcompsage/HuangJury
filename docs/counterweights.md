@@ -17,8 +17,8 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
 
 ## Help inside the app
 
-- **The guide** is at `#help` (Analyze › Counterweights guide, shown while counterweights are on; the address also works
-  with them off). It covers a quick start, what changes on every page, how to read an outside point, the colours, how
+- **The guide** is at `#help`, under the Counterpoints tab (Analyze › Counterpoints › "Guide: how to use
+  counterweights"; the tab shows while counterweights are on, and the address also works with them off). It covers a quick start, what changes on every page, how to read an outside point, the colours, how
   a grade moves with a worked example from the data, questions, the Judge, every term, the three strengths, limits and
   common questions. Its numbers come from the overlay, so it stays right after a rebuild.
 - **Tooltips**: hover, or on a phone tap, any coloured chip (the link between a point and a statement, the source, the
@@ -31,7 +31,7 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
   (Counterpoint in red, Backs Huang in green, Outside background in grey); its play button is solid in the same colour
   and names the outlet, where Huang's own clips keep an outlined button with a blue dot. The evidence player and the
   pop-up player show the same tag while an outside clip plays.
-- **Finding them**: the Counterpoints and Counterweights guide tabs and the scales button are red. On the Analyze pages
+- **Finding them**: the Counterpoints tab and the scales button are red. On the Analyze pages
   (statement cards, each side of a contradiction, each row of a position, question cards and question groups) a count
   beside the chips says how many outside points are set against that statement or question: solid when at least one
   carries weight there, outlined when all are background to that card. It links to the statement or question.
