@@ -1372,6 +1372,34 @@ function cwPointCard(pid, extra) {
   return p ? `<div class="rel-item cw ${cwTone(p)}"><div class="metaline">${cwTagFor(cwTone(p))}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
     ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p><div class="metaline">${cwPlay(pid)}${extra || ""}</div></div>` : "";
 }
+/* Overall with counterweights on: the number behind the letter, what it was, and how topics are counted */
+const cwImp = () => S.cw.d.agg.importance || null;
+const cwTopicLabel = (slug) => S.T[slug]?.label || titleCase(slug);
+function cwOverallLine(G) {
+  const card = S.cw.d.agg.report_card, I = cwImp();
+  return `With counterweights on it is worked out again: ${G.gp.toFixed(2)} of 4 (${G.overall}), against ${card.as_is.gpa.toFixed(2)} (${card.as_is.overall}) as is. A sixth grade, the outside record, joins the average${I && I.on ? `, and within every grade a sworn statement or an exchange counts by the importance of its topic: ${I.tiers.map((t) => `${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"} for ${t.label.charAt(0).toLowerCase() + t.label.slice(1)}`).join(", ")}` : ""}.`;
+}
+const cwOverallTip = (G) => `<b>Overall ${G.overall}: ${G.gp.toFixed(2)} of 4, was ${S.cw.d.agg.report_card.as_is.gpa.toFixed(2)}</b><span>${esc(cwOverallLine(G))} A letter covers a band, so the number can move while the letter stays.</span>`;
+function cwImportancePanel() {
+  const I = cwImp(), card = S.cw.d.agg.report_card;
+  if (!I || !I.on || !card.weighted) return "";
+  const V = I.variants, row = (lab, c, note) => `<tr><td>${lab}<br><span class="small muted">${note}</span></td>${c.tiles.concat(Array(6).fill("–")).slice(0, 6).map((g) => `<td class="num">${g}</td>`).join("")}<td class="num"><b>${c.overall}</b> ${c.gpa.toFixed(2)}</td></tr>`;
+  return `<section class="panel stack" id="cw-importance"><div class="spread"><h2>Overall, weighted by the importance of the topic</h2><a class="linkbtn" href="#help/importance">How this works</a></div>
+    <p>With counterweights on, the hearing’s report card counts each sworn statement and each exchange by how much its topic matters. It changes the report card only; no single statement or question is graded differently because of its topic.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Counts</th><th>Topics</th><th class="num">Sworn statements</th><th class="num">Exchanges</th></tr></thead><tbody>
+      ${I.tiers.map((t) => `<tr><td><b>× ${t.w}</b><br><span class="small muted">${esc(t.label)}</span></td><td>${t.topics.map((k) => `<a class="chip" href="#positions/${k}">${esc(cwTopicLabel(k))}</a>`).join(" ")}</td><td class="num">${t.statements}</td><td class="num">${t.exchanges}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Report card</th><th class="num">Questions</th><th class="num">Answers</th><th class="num">Interactions</th><th class="num">Consistency</th><th class="num">Vs. record</th><th class="num">Outside</th><th class="num">Overall</th></tr></thead><tbody>
+      ${row("As is", card.as_is, "Huang’s own record only, every topic counted once")}
+      ${row("With counterweights, every topic counted once", V.unweighted, "the outside record weighed in")}
+      ${row("<b>With counterweights, weighted by importance</b>", card.weighted, "what the toggle shows")}
+      ${row("Top tier counted 5 times", V.top_x5, "for comparison")}
+      ${row("Top tier counted 10 times", V.top_x10, "for comparison")}
+      ${row("Top tier alone", V.top_only, "for comparison: the other topics left out")}</tbody></table></div>
+    <p class="note">The weighting moves the overall little because the hearing was already about the weightiest matters: ${I.tiers[0].statements} of ${I.tiers.reduce((n, t) => n + t.statements, 0)} sworn statements are in the top tier. Overall is the average of six letters (A 4, B 3, C 2, D 1, F 0, with a third of a point for plus and minus); B− covers 2.50 to 2.84.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Topic</th><th class="num">Counts</th><th class="num">Statements</th><th class="num">C or lower</th><th class="num">Answers</th><th class="num">Stand outside</th></tr></thead><tbody>
+      ${I.by_topic.filter((r) => r.statements).map((r) => `<tr><td><a href="#positions/${r.slug}">${esc(cwTopicLabel(r.slug))}</a></td><td class="num">× ${r.w}</td><td class="num">${r.statements}</td><td class="num">${r.low}</td><td class="num">${r.answers || "–"}</td><td class="num">${r.addressed ? `${r.stands % 1 ? r.stands.toFixed(1) : r.stands} of ${r.addressed}` : "–"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">Sworn statements only, graded with counterweights. “Answers” is the grade for how directly Huang answered the questions on that topic (shown where there are at least five). “Stand outside” counts the statements that outside reporting or analysis addresses: backed counts in full, split counts half.</p></section>`;
+}
 /* the pages under the Counterpoints tab: the outside record, and the guide to counterweights */
 const cwSub = (cur) => (cwOn() ? `<nav class="cw-sub" aria-label="Under Counterpoints">${[["counter", "The outside record"], ["help", "Guide: how to use counterweights"]].map(([k, t]) => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ""}>${k === "help" ? '<span aria-hidden="true">?</span>' : CW_ICON}${t}</a>`).join("")}</nav>` : "");
 function cwSourcePage(key) {
@@ -1403,8 +1431,9 @@ Views.counter = (key) => {
     <div class="tablewrap"><table class="t"><thead><tr><th>Strength</th>${"ABCDF".split("").map((g) => `<th class="num">${g}</th>`).join("")}<th class="num">Letters changed</th></tr></thead><tbody>
       <tr><td>As is (Huang’s own record only)</td>${"ABCDF".split("").map((g) => `<td class="num">${S.cw.base.v[S.d.meta.anchor].grades[g] || 0}</td>`).join("")}<td class="num">–</td></tr>
       ${strengths.map(([k, lab]) => `<tr><td><span class="cw-term"${cwTip(`<b>${lab}</b><span>${CW_HELP.strength[k]}</span>`)}>${lab}</span>${k === C.meta.strength ? " <b>(shown by the toggle)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small muted">Report card: as is ${card.as_is.tiles.join(", ")} (overall ${card.as_is.overall}); with counterweights ${card.counter.tiles.join(", ")} (overall ${card.counter.overall}).</p>
+    <p class="small muted">Report card: as is ${card.as_is.tiles.join(", ")} (overall ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)} of 4); with counterweights ${(card.weighted || card.counter).tiles.join(", ")} (overall ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4).</p>
   </section>
+  ${cwImportancePanel()}
   ${G.focus.map((f) => `<section class="panel stack"><h2>${esc(f.title)}</h2><p class="note">${esc(f.line)}</p><div class="stack">${f.sids.slice(0, lim("cwf-" + f.key, 3)).map((sid) => stmtCard(S.ST[sid], { rel: false, maxRel: 3 })).join("")}</div>${more("cwf-" + f.key, f.sids.length, lim("cwf-" + f.key, 3))}</section>`).join("")}
   <section class="panel stack"><h2>Most moved by the outside record</h2><div class="stack">${G.top_contested.slice(0, lim("cwtop", 6)).map((sid) => stmtCard(S.ST[sid], { rel: false, maxRel: 3 })).join("")}</div>${more("cwtop", G.top_contested.length, lim("cwtop", 6))}</section>
   <section class="panel stack"><h2>The senators’ questions against the outside record</h2>
@@ -1458,9 +1487,9 @@ Views.help = () => {
   const ex = C.statements[exSid], exS = S.ST[exSid], exBase = S.cw.base.st[exSid];
   const exLinks = (C.links.st[exSid] || []).slice().sort((x, z) => CW_ORDER[x.r] - CW_ORDER[z.r] || z.w - x.w);
   const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"], ["measured_strict", "Measured, background not counted"]].filter(([k]) => C.strengths[k]);
-  const toc = [["start", "Quick start"], ["where", "Where it works"], ["read", "Reading an outside point"], ["colours", "Colours"], ["grade", "How a grade moves"], ["questions", "Questions"], ["judge", "The Judge"], ["terms", "Every term"], ["strengths", "Three strengths"], ["areas", "The three focus areas"], ["limits", "Limits"], ["faq", "Common questions"]];
+  const toc = [["start", "Quick start"], ["where", "Where it works"], ["read", "Reading an outside point"], ["colours", "Colours"], ["grade", "How a grade moves"], ["questions", "Questions"], ["judge", "The Judge"], ["terms", "Every term"], ["strengths", "Three strengths"], ["importance", "Overall and topic importance"], ["areas", "The three focus areas"], ["limits", "Limits"], ["faq", "Common questions"]];
   const where = [
-    ["Hearing", "Report card", `Questions, Huang’s answers and The interaction are recomputed. A sixth grade appears, “Outside” (now ${card.counter.tiles[5] || "–"}), and Overall becomes the average of six (now ${card.counter.overall}; as is ${card.as_is.overall}). The <b>i</b> button explains each grade.`, "#mobile"],
+    ["Hearing", "Report card", `Questions, Huang’s answers and The interaction are recomputed. A sixth grade appears, “Outside” (now ${card.counter.tiles[5] || "–"}), and Overall is worked out again as the average of six, with each statement and exchange counted by the importance of its topic (now ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4; as is ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}). The number sits under the letter on a wide screen and in the tip on the Overall box. The <b>i</b> button explains each grade.`, "#mobile"],
     ["Hearing", "Statement cards", "The grade is the counterweighted one, with a small badge showing the grade as is if the letter changed. A coloured chip says how the statement stands outside, and the foot of the card counts the outside points.", "#mobile"],
     ["Hearing", "A statement’s own page", "“Why it has this grade” gains the arithmetic. “What outside voices say” lists every outside point with its clip. The question that drew the statement is rated against the outside record.", `#mobile/${exSid}`],
     ["Hearing", "Timeline and colour lens", "The third progress bar becomes “Outside record”. The menu that sets what the timeline shows gains “Vs. outside sources”, which colours the bar under the video by how each statement stands outside.", "#mobile"],
@@ -1504,7 +1533,7 @@ Views.help = () => {
       <li><b>Hover over, or on a phone tap, any coloured chip</b> for a one-line explanation of what it means and how much it counts.</li>
       <li><b>Open <a href="#counter">Analyze › Counterpoints</a></b> for the whole outside record in one place.</li>
     </ol>
-    <p class="small muted">Right now, with counterweights on, ${cwChanged()} of ${nSworn} sworn statements change letter and the overall grade for the hearing is ${card.counter.overall} (as is: ${card.as_is.overall}).</p></section>
+    <p class="small muted">Right now, with counterweights on, ${cwChanged()} of ${nSworn} sworn statements change letter and the overall grade for the hearing is ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4 (as is: ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}).</p></section>
 
   <section class="panel stack" id="help-where"><h2>Where it works</h2>
     <p class="lede">Counterweights reach every page that shows a grade. This is what changes on each while they are on.</p>
@@ -1593,6 +1622,11 @@ Views.help = () => {
     <p class="small muted">Counts are the ${nSworn} sworn statements at the hearing.</p>
     <dl class="help-terms"><div><dt>As is</dt><dd>Huang’s own record only: what the site shows with counterweights off.</dd></div>${strengths.map(([k, lab]) => `<div><dt>${lab}</dt><dd>${CW_HELP.strength[k]}</dd></div>`).join("")}</dl></section>
 
+  <section class="panel stack" id="help-importance"><h2>Overall and topic importance</h2>
+    <p>The hearing’s Overall grade is the average of the grades on the report card. With counterweights on it is worked out again in three ways: the grades for the questions, Huang’s answers and the interactions use the re-rated exchanges; a sixth grade, “Against the outside record”, joins the average; and within every grade a sworn statement or an exchange counts by the importance of its topic.</p>
+    ${cwImp() && cwImp().on ? `<ul class="clean">${cwImp().tiers.map((t) => `<li><b>Counted ${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"}: ${esc(t.label)}.</b> ${t.topics.map((k) => esc(cwTopicLabel(k))).join("; ")}.</li>`).join("")}</ul>
+    <p>Right now Overall is <b>${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4</b> with counterweights, against ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)} as is. A letter covers a band (B− is 2.50 to 2.84), so the number can move while the letter stays. Counting topics by importance changes little by itself, because ${cwImp().tiers[0].statements} of the ${nSworn} sworn statements are already in the top tier; <a href="#counter">the Counterpoints page</a> shows the report card with heavier weights and topic by topic.</p>
+    <p class="small muted">The ranking of topics is the site owner’s judgment. It changes the report card only: no statement or question gets a different grade because of its topic.</p>` : ""}</section>
   <section class="panel stack" id="help-areas"><h2>The three focus areas</h2>
     <p class="lede">The Counterpoints page gives these their own sections. This is where each stands now.</p>
     <ul class="clean">${G.focus.map((f) => `<li><b>${esc(f.title)}.</b> ${esc(f.line)}</li>`).join("")}</ul>

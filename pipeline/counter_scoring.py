@@ -325,5 +325,53 @@ def report_card(d, grades, extra=None):
     return {"tiles": tiles, "overall": from_gp(gpa), "gpa": round(gpa, 2)}
 
 
+# ------------------------------------------------------------------ importance of the matter
+# With counterweights on, the hearing's report card counts each sworn statement and each exchange by how much its topic
+# matters: counter-intelligence, national security, smuggling and China most, company and personal background least.
+# The ranking is the owner's (5 December 2026: "counter intelligence and geopolitical and smuggling weighted higher than
+# nvidia company info"). It changes the report card only, never the grade of a single statement or question.
+IMPORTANCE_RULE = True
+IMPORTANCE = {
+    "national-security": 3, "personal-conduct-scandal": 3, "knowledge-recollection": 3,     # counter-intelligence: the clearance, the relationship, what Huang knew
+    "chip-smuggling-diversion": 3, "export-controls": 3,                                     # smuggling and the export rules
+    "china-chip-sales": 3, "china-government-relations": 3,                                  # geopolitics: China
+    "trump-administration": 2, "us-ai-leadership": 2, "board-governance": 2,                 # politics at home, the AI race, how the board handled it
+}                                                                                            # every other topic counts once
+IMPORTANCE_TIERS = {3: "Counter-intelligence, national security, smuggling and China", 2: "Politics at home, the AI race and the board", 1: "The company, its products and personal background"}
+STANDS = {"reporting_backs": 1, "analysis_backs": 1, "background_for": 1, "mixed": 0.5, "background_against": 0.5,
+          "reporting_contradicts": 0, "reporting_undermines": 0, "analysis_disputes": 0}
+PRIOR = {"matches_prior": 1, "shifted_prior": 0.5, "contradicts_prior": 0}
+
+
+def importance(topic):
+    return IMPORTANCE.get(topic, 1)
+
+
+def weighted_card(d, xs, standing, w):
+    """The hearing's six tiles and Overall with every exchange and sworn statement counted w(topic) times.
+    `xs`: the hearing's exchanges as regraded; `standing`: sid -> outside standing. With w = 1 it equals report_card()."""
+    key = d["meta"]["anchor"]
+    sts = [s for s in d["statements"] if s["video"] == key]
+    by = {s["sid"]: s for s in d["statements"]}
+    W = lambda items: sum(w(i.get("topic")) for i in items)
+    ins = sum(w(x.get("topic")) * x["insight"] for x in xs) / W(xs)
+    ans = [x for x in xs if x["a_score"] is not None]
+    a = sum(w(x.get("topic")) * (x.get("q_challenge") or 3) * x["a_score"] for x in ans) / sum(w(x.get("topic")) * (x.get("q_challenge") or 3) for x in ans)
+    inter = sum(w(x.get("topic")) * x["x_score"] for x in xs) / W(xs)
+    hard = sum(1 for c in d["conflicts"] if c.get("scope") == "hearing" and c["kind"] in ("contradiction", "reversal"))
+    clean = 1 - W([s for s in sts if any(r["kind"] in CONFLICT_BASE and by[r["sid"]]["video"] == key for r in s.get("rel") or [])]) / W(sts)
+    comp = [s for s in sts if s.get("ledger") in PRIOR]
+    prior = sum(w(s["topic"]) * PRIOR[s["ledger"]] for s in comp) / W(comp) if comp else 0
+    adr = [s for s in sts if standing.get(s["sid"]) in STANDS]
+    tiles = [five(ins), share(a), share(inter), STEPS[min(len(STEPS) - 1, STEPS.index(share(clean)) + (1 if hard else 0))], share(prior)]
+    scores = [round(ins, 2), round(a, 3), round(inter, 3), round(clean, 3), round(prior, 3)]
+    if len(adr) >= 5:
+        out = sum(w(s["topic"]) * STANDS[standing[s["sid"]]] for s in adr) / W(adr)
+        tiles.append(share(out))
+        scores.append(round(out, 3))
+    gpa = sum(M_GP[t] for t in tiles) / len(tiles)
+    return {"tiles": tiles, "scores": scores, "overall": from_gp(gpa), "gpa": round(gpa, 2)}
+
+
 def letter_counts(grades):
     return dict(Counter(grades))

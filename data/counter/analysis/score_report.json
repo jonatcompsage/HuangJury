@@ -143,6 +143,131 @@
    ],
    "overall": "B−",
    "gpa": 2.62
+  },
+  "weighted": {
+   "tiles": [
+    "B+",
+    "B−",
+    "C+",
+    "B−",
+    "B",
+    "C−"
+   ],
+   "scores": [
+    3.84,
+    0.641,
+    0.59,
+    0.711,
+    0.715,
+    0.433
+   ],
+   "overall": "B−",
+   "gpa": 2.62
+  }
+ },
+ "importance": {
+  "weights": {
+   "national-security": 3,
+   "personal-conduct-scandal": 3,
+   "knowledge-recollection": 3,
+   "chip-smuggling-diversion": 3,
+   "export-controls": 3,
+   "china-chip-sales": 3,
+   "china-government-relations": 3,
+   "trump-administration": 2,
+   "us-ai-leadership": 2,
+   "board-governance": 2
+  },
+  "tiers": [
+   {
+    "w": 3,
+    "statements": 156,
+    "exchanges": 205
+   },
+   {
+    "w": 2,
+    "statements": 41,
+    "exchanges": 57
+   },
+   {
+    "w": 1,
+    "statements": 14,
+    "exchanges": 25
+   }
+  ],
+  "variants": {
+   "unweighted": {
+    "tiles": [
+     "B+",
+     "B−",
+     "C+",
+     "B−",
+     "B",
+     "C−"
+    ],
+    "overall": "B−",
+    "gpa": 2.62
+   },
+   "top_x5": {
+    "tiles": [
+     "B+",
+     "B−",
+     "C+",
+     "C+",
+     "B−",
+     "C−"
+    ],
+    "scores": [
+     3.85,
+     0.634,
+     0.59,
+     0.7,
+     0.69,
+     0.419
+    ],
+    "overall": "B−",
+    "gpa": 2.5
+   },
+   "top_x10": {
+    "tiles": [
+     "B+",
+     "B−",
+     "C+",
+     "C+",
+     "B−",
+     "C−"
+    ],
+    "scores": [
+     3.87,
+     0.629,
+     0.589,
+     0.69,
+     0.666,
+     0.409
+    ],
+    "overall": "B−",
+    "gpa": 2.5
+   },
+   "top_only": {
+    "tiles": [
+     "B+",
+     "B−",
+     "C+",
+     "C+",
+     "B−",
+     "D"
+    ],
+    "scores": [
+     3.89,
+     0.623,
+     0.588,
+     0.679,
+     0.636,
+     0.397
+    ],
+    "overall": "C+",
+    "gpa": 2.38
+   }
   }
  },
  "judge": {

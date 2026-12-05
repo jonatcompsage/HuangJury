@@ -74,9 +74,12 @@ function hearingGrades() {  // with counterweights on: the first three tiles rea
   ];
   const six = cwOn() ? S.cw.d.agg.sixth_tile : null;
   if (six) tiles.push({ label: "Against the outside record", short: "Outside", long: "Against the outside record", grade: six.grade, line: six.line, href: "#counter", rule: six.rule, out: true });
+  // with counterweights on, every grade counts a statement or an exchange by the importance of its topic (worked out with the overlay)
+  const W = cwOn() ? S.cw.d.agg.report_card.weighted : null;
+  if (W && W.tiles.length === tiles.length) tiles.forEach((t, i) => { t.grade = W.tiles[i]; });
   const graded = tiles.filter((t) => M_GP[t.grade] != null);
-  const overall = mFromGP(graded.reduce((n, t) => n + M_GP[t.grade], 0) / Math.max(graded.length, 1));
-  return { tiles, overall, nNoPrior: L.no_prior || 0 };
+  const gp = graded.reduce((n, t) => n + M_GP[t.grade], 0) / Math.max(graded.length, 1);
+  return { tiles, overall: mFromGP(gp), gp, nNoPrior: L.no_prior || 0 };
 }
 
 function mReport() {
@@ -84,8 +87,8 @@ function mReport() {
   return `<section class="m-report">
     <div class="m-rtop"><span class="eyebrow">U.S. Senate · ${fmtDate(D.v.date)} · ${ts(D.dur)} · under oath</span>
       <button class="m-info" data-minfo aria-haspopup="dialog" aria-label="About this report card: what happened, the best questions and how the grades are worked out"><span aria-hidden="true">i</span></button></div>
-    <div class="m-rhead"><h1>Overall</h1>
-      <div class="m-overall grade ${mTone(G.overall)}"${cwOn() && S.cw.d.agg.report_card.as_is.overall !== G.overall ? ` data-was="${S.cw.d.agg.report_card.as_is.overall}"` : ""} title="Average of the grades below"><b>${G.overall}</b></div></div>
+    <div class="m-rhead"><h1>Overall${cwOn() ? `<small class="m-ogp">${G.gp.toFixed(2)} of 4 · was ${S.cw.d.agg.report_card.as_is.gpa.toFixed(2)}</small>` : ""}</h1>
+      <div class="m-overall grade ${mTone(G.overall)}"${cwOn() && S.cw.d.agg.report_card.as_is.overall !== G.overall ? ` data-was="${S.cw.d.agg.report_card.as_is.overall}"` : ""}${cwOn() ? cwTip(cwOverallTip(G)) : ' title="Average of the grades below"'}><b>${G.overall}</b></div></div>
     <p class="m-oneline">${esc(s.one_line || "")}</p>
     <div class="m-sub"><span class="m-sub-strip${G.tiles.length > 5 ? " six" : ""}">${G.tiles.map((t) => `<span title="${esc(t.label)}: ${esc(t.line)}"><span class="grade sm ${mTone(t.grade)}${t.out ? " out" : ""}">${t.grade}</span><span class="sub-s">${t.short}</span><span class="sub-l">${t.long}</span></span>`).join("")}</span></div>
   </section>`;
@@ -106,7 +109,7 @@ const Info = {
       <section><h3>What happened, in a paragraph</h3><p>${esc(s.abstract || "")}</p>${s.setting ? `<p><b>Background.</b> ${esc(s.setting)}</p>` : ""}${O.temperature ? `<p><b>The room.</b> ${esc(O.temperature)}</p>` : ""}</section>
       ${best.length ? `<section><h3>The ${best.length === 3 ? "three " : ""}best questions</h3>${best.map(({ b, x }) => `<div class="mrel-item"><p><b>${esc(x.questioner)}:</b> ${esc(x.question)}</p>${b.why ? `<p class="small muted">${esc(b.why)}</p>` : ""}<div class="metaline"><button class="play" data-mseek="${Math.max(0, x.q_start - 0.5)}" aria-label="Play this question in the hearing from ${ts(x.q_start)}">${ts(x.q_start)}</button><span class="small muted">plays in the hearing</span></div></div>`).join("")}</section>` : ""}
       <section><h3>How the grades are worked out</h3>${G.tiles.map((t) => `<div class="sheet-rule">${letterBox(t.grade, "", true)}<p><b>${t.label}.</b> ${esc(t.rule)}</p></div>`).join("")}
-        <div class="sheet-rule">${letterBox(G.overall, "", true)}<p><b>Overall.</b> The average of the grades above. Tap a grade on the card to see the evidence behind it.</p></div></section>`;
+        <div class="sheet-rule">${letterBox(G.overall, "", true)}<p><b>Overall.</b> The average of the grades above.${cwOn() ? ` ${cwOverallLine(G)}` : ""} Tap a grade on the card to see the evidence behind it.</p></div></section>`;
     $("#minfo").hidden = false;
     document.body.classList.add("sheet-open");
     $("#minfo .popup-card").scrollTop = 0;

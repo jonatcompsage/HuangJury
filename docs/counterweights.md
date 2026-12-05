@@ -62,6 +62,13 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
 - Questions are rated against the outside record three ways: whether the question puts a counterpoint to Huang,
   whether outside reporting backs or contradicts its premise (this moves the question's grade), and whether a
   senator pressed or passed after an answer that sources from before the hearing contest (counted, not scored).
+- **Overall is worked out again, and topics count by importance.** With counterweights on, the hearing's Overall is the
+  average of six grades (the sixth is the outside record), and within each grade a sworn statement or an exchange counts
+  three times, twice or once according to its topic: counter-intelligence, national security, smuggling and China most;
+  politics at home, the AI race and the board next; the company and personal background least. The ranking is the
+  owner's and lives in `IMPORTANCE` in `pipeline/counter_scoring.py` (`IMPORTANCE_RULE = False` turns it off). It
+  changes the report card only, never a single statement's or question's grade. The report card shows the number
+  behind the letter ("2.62 of 4 · was 2.80").
 - The Judge's saved verdicts do not change; each gains a panel saying what outside sources assert about each element.
 
 The constants and rules are in `pipeline/counter_scoring.py`; `pipeline/counter_selftest.py` checks them.
@@ -126,3 +133,12 @@ Both readers said "neither" on 148; they agreed on a side for 4 (three against, 
 rule on, those 4 links move three scores by a few points and no letter: the count stays at 9 at Measured and
 Hard-line, 3 at Facts only. The rule stays on because it is the more complete reading, and the Counterpoints page
 shows the result without it.
+
+### Importance of the topic, tested (5 December 2026)
+
+Overall as is: B−, 2.80. With counterweights and every topic counted once: B−, 2.62. With the 3/2/1 weighting: still
+2.62, every one of the six grades unchanged, because 156 of the 211 sworn statements (and 205 of 287 exchanges) are
+already in the top tier, so there is little lesser material to weigh down. Top tier counted 5 or 10 times: 2.50
+(consistency falls to C+, the earlier-record grade to B−). Top tier alone: C+, 2.38 (the outside-record grade falls to
+D). The Counterpoints page shows this table and a topic-by-topic one. What holds the Overall up is not the mix of
+topics: it is an average of six letters, one of which grades the senators' questions (B+), not Huang.

@@ -1335,3 +1335,8 @@ body[data-view="help"] ol.clean { margin: 0; padding-left: 22px; display: flex; 
   .help-where td:first-child { font: 600 10.5px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
   #cw-toast { top: 54px; }
 }
+
+/* Overall with counterweights on: the number behind the letter and what it was, under the word. The one-line strip of a
+   phone on its side has no room for it; there it is in the tip on the grade box and behind the (i). */
+.m-ogp { display: block; margin-top: 4px; font: 600 11px/1.3 var(--mono); letter-spacing: 0; color: var(--ink-3); white-space: nowrap; }
+@media (orientation: landscape) and (max-height: 600px) { body.mview .m-ogp { display: none; } }

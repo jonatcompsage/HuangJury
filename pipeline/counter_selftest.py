@@ -54,6 +54,12 @@ def regression():
     key = d["meta"]["anchor"]
     senate = next(v for v in d["videos"] if v["key"] == key)
     card = cs.report_card(d, senate["metrics"]["grades"])
+    # the weighted card with every weight 1 is the plain card; heavier weights never touch a statement's own grade
+    hx = [x for x in d["qa"] if x["video"] == d["meta"]["anchor"]]
+    flat = cs.weighted_card(d, hx, {}, lambda t: 1)
+    assert flat["tiles"] == card["tiles"] and flat["gpa"] == card["gpa"], "weighted card at weight 1 differs from the report card"
+    assert set(cs.IMPORTANCE) <= {t["slug"] for t in d["topics"]}, "an importance weight names a topic that does not exist"
+    assert all(v in cs.IMPORTANCE_TIERS for v in cs.IMPORTANCE.values()) and 1 in cs.IMPORTANCE_TIERS
     ex_of, by_q = cs.exchange_map(d, key)
     n = sum(1 for s in d["statements"] if s["video"] == key)
     return {"statements": len(d["statements"]), "exchanges": len(d["qa"]), "grade_blocks": blocks, "report_card": card,

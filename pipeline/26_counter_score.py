@@ -374,6 +374,30 @@ def main(write):
     senate = next(v for v in d["videos"] if v["key"] == ANCHOR)
     card_as_is = cs.report_card(d, senate["metrics"]["grades"])
     card_cw = cs.report_card(d, agg[ANCHOR]["grades"], sixth["grade"] if sixth else None)
+    # ---- importance of the topic: the report card with each statement and exchange counted by how much its topic matters
+    standing = {s["sid"]: st[s["sid"]]["standing"] for s in hearing}
+    hx = [regraded[x["qid"]] for x in d["qa"] if x["video"] == ANCHOR]
+    flat = cs.weighted_card(d, hx, standing, lambda t: 1)
+    assert flat["tiles"] == card_cw["tiles"] and flat["gpa"] == card_cw["gpa"], "the weighted card with every weight 1 must equal the plain card"
+    card_w = cs.weighted_card(d, hx, standing, cs.importance) if cs.IMPORTANCE_RULE else None
+    top = max(cs.IMPORTANCE.values())
+    tlabel = {t["slug"]: t["label"] for t in d["topics"]}
+    by_topic = []
+    for slug in sorted({s["topic"] for s in hearing} | {x.get("topic") for x in hx if x.get("topic") in tlabel}, key=lambda t: (-cs.importance(t), -sum(1 for s in hearing if s["topic"] == t))):
+        ss = [s for s in hearing if s["topic"] == slug]
+        ans = [x for x in hx if x.get("topic") == slug and x["a_score"] is not None]
+        adr = [s for s in ss if standing[s["sid"]] in cs.STANDS]
+        by_topic.append({"slug": slug, "w": cs.importance(slug), "statements": len(ss), "exchanges": sum(1 for x in hx if x.get("topic") == slug),
+                         "low": sum(1 for s in ss if st[s["sid"]]["grade"] in "CDF"),
+                         "answers": cs.share(sum((x.get("q_challenge") or 3) * x["a_score"] for x in ans) / sum((x.get("q_challenge") or 3) for x in ans)) if len(ans) >= 5 else None,
+                         "addressed": len(adr), "stands": sum(cs.STANDS[standing[s["sid"]]] for s in adr)})
+    imp = {"on": cs.IMPORTANCE_RULE, "tiers": [{"w": w_, "label": cs.IMPORTANCE_TIERS[w_], "topics": [r["slug"] for r in by_topic if r["w"] == w_],
+                                               "statements": sum(r["statements"] for r in by_topic if r["w"] == w_), "exchanges": sum(r["exchanges"] for r in by_topic if r["w"] == w_)} for w_ in sorted(cs.IMPORTANCE_TIERS, reverse=True)],
+           "by_topic": by_topic,
+           "variants": {"unweighted": {k: card_cw[k] for k in ("tiles", "overall", "gpa")},
+                        "top_x5": cs.weighted_card(d, hx, standing, lambda t: 5 if cs.importance(t) == top else cs.importance(t)),
+                        "top_x10": cs.weighted_card(d, hx, standing, lambda t: 10 if cs.importance(t) == top else cs.importance(t)),
+                        "top_only": cs.weighted_card(d, hx, standing, lambda t: 1 if cs.importance(t) == top else 1e-9)}}
     # ---- report
     rep = {"points": len(pts), "points_by_video": dict(Counter(p["video"] for p in pts.values())), "origins": len(org["origins"]),
            "links": {k: len(links[k]) for k in ("statement", "question", "judge")},
@@ -381,7 +405,8 @@ def main(write):
            "weighted_links": dict(Counter(f"{c[0]}:{c[1]}" for its in items.values() for c in its)),
            "letters_as_is": {"hearing": letters(d, zero, ANCHOR), "all": letters(d, zero)},
            "letters": {name: {"hearing": letters(d, r, ANCHOR), "all": letters(d, r), "changed_hearing": changes(d, zero, r, ANCHOR), "changed_all": changes(d, zero, r)} for name, r in res.items()},
-           "outside_ledger": dict(ledger), "report_card": {"as_is": card_as_is, "counter": card_cw},
+           "outside_ledger": dict(ledger), "report_card": {"as_is": card_as_is, "counter": card_cw, **({"weighted": card_w} if card_w else {})},
+           "importance": {"weights": cs.IMPORTANCE, "tiers": [{k: t[k] for k in ("w", "statements", "exchanges")} for t in imp["tiers"]], "variants": imp["variants"]},
            "judge": {k: v["outside"] for k, v in judge.items()},
            "fragile": sum(1 for v in frag.values() if v < 0.8)}
     trans = Counter((s["grade"], st[s["sid"]]["grade"]) for s in hearing)
@@ -559,7 +584,7 @@ def main(write):
         "links": {"st": dict(l_st), "qa": dict(l_qa), "judge": {k: dict(v) for k, v in l_j.items()}},
         "statements": o_st, "qa": o_qa, "ex": ex_of,
         "agg": {"videos": {k: v for k, v in agg.items()}, "outside_ledger": [{"key": k, "label": STANDING[k][0], "short": STANDING[k][1], "n": ledger.get(k, 0)} for k in STANDING],
-                "sixth_tile": sixth, "report_card": {"as_is": card_as_is, "counter": card_cw}},
+                "sixth_tile": sixth, "report_card": {"as_is": card_as_is, "counter": card_cw, **({"weighted": card_w} if card_w else {})}, "importance": imp},
         "judge": judge, "digest": digest,
         "strengths": {**{name: {"hearing": rep["letters"][name]["hearing"], "changed": rep["letters"][name]["changed_hearing"],
                                 "grades": {sid: [r["grade"], r["score"]] for sid, r in res[name].items() if r["score"] != r["base"]}} for name in cs.PRESETS},
