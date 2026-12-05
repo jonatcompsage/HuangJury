@@ -148,6 +148,8 @@ p { margin: 0; }
 }
 .tab:hover { color: var(--ink); }
 .tab[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab.cw, .tab.cw:hover { color: var(--adv); }
+.tab.cw[aria-current="page"] { color: var(--adv); border-bottom-color: var(--adv); }
 .tab .n { font: 500 11px var(--mono); color: var(--ink-3); margin-left: 5px; }
 
 /* ---------- shell ---------- */
@@ -1155,7 +1157,8 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
 
 /* the header toggle; every rule that makes room for it applies only when an overlay has loaded (:root[data-cw]) */
 .cw-btn { flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); font: 600 13px/1 var(--sans); cursor: pointer; }
-.cw-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+.cw-btn { color: var(--adv); }  /* the counterweights label is red whether the scale is off or on */
+.cw-btn:hover { border-color: var(--adv); color: var(--adv); }
 .cw-btn[aria-pressed="true"] { background: var(--adv-soft); border-color: var(--adv); color: var(--adv); }
 :root[data-cw] .theme-btn { margin-left: 0; }
 :root[data-cw] .top-in { flex-wrap: nowrap; }
@@ -1201,6 +1204,13 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
 .cw-tag.adv { background: var(--adv-btn); }
 .cw-tag.sup { background: var(--sup-btn); }
 .cw-tag.ctx { background: var(--ctx-btn); }
+/* the count at the top of a card: solid when a point carries weight there, soft when all are background to that card */
+a.cw-tag { text-decoration: none; cursor: pointer; }
+a.cw-tag:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .cw-tag.tight .cw-w { display: none; } }  /* narrow rows on a phone: the scales sign and the count; the words are in the tip */
+.cw-tag.soft.adv { background: var(--surface); color: var(--adv); box-shadow: inset 0 0 0 1px var(--adv); }
+.cw-tag.soft.sup { background: var(--surface); color: var(--sup); box-shadow: inset 0 0 0 1px var(--sup); }
+.cw-tag.soft.ctx { background: var(--surface); color: var(--ctx); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ctx) 55%, transparent); }
 .popup-head .cw-tag, .now-label .cw-tag { color: #fff; font-size: 10px; vertical-align: 1px; }
 .chip.cw-st { display: inline-flex; align-items: center; gap: 4px; }
 .eyebrow.cw-eye { display: inline-flex; align-items: center; gap: 5px; }
@@ -1214,6 +1224,7 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
 /* "was B": the as-is grade, as a small badge on the corner of the grade box (takes no room in the layout) */
 .grade[data-was] { position: relative; }
 .grade[data-was]::after { content: attr(data-was); position: absolute; top: -7px; right: -9px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-3); font: 600 10px/14px var(--sans); text-align: center; text-decoration: line-through; }
+.grade.sm[data-was]::after { top: -8px; right: -10px; min-width: 10px; height: 14px; padding: 0 2px; font-size: 9px; line-height: 12px; }  /* on a small box the badge sits on the corner, clear of the letter */
 
 /* outside points, wherever they are listed: a coloured left edge says which way the point cuts */
 .cw-list { display: flex; flex-direction: column; gap: 8px; }

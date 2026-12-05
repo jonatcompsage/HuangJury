@@ -31,6 +31,10 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
   (Counterpoint in red, Backs Huang in green, Outside background in grey); its play button is solid in the same colour
   and names the outlet, where Huang's own clips keep an outlined button with a blue dot. The evidence player and the
   pop-up player show the same tag while an outside clip plays.
+- **Finding them**: the Counterpoints and Counterweights guide tabs and the scales button are red. On the Analyze pages
+  (statement cards, each side of a contradiction, each row of a position, question cards and question groups) a count
+  beside the chips says how many outside points are set against that statement or question: solid when at least one
+  carries weight there, outlined when all are background to that card. It links to the statement or question.
 - Small **?** marks beside "What outside voices say", "Against the outside record" and the Judge panel open the
   matching part of the guide.
 
