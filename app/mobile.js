@@ -38,6 +38,7 @@ function mData() {
       grade: s.grade, kind: M_KIND[s.type] ? s.type : "other", record: s.ledger, theme: S.T[s.topic]?.theme || "other",
       podcast: (s.rel || []).filter((r) => isConflict(r) && S.ST[r.sid] && S.ST[r.sid].video !== key).map((r) => S.ST[r.sid].video).sort((p, q) => (S.V[q].date > S.V[p].date ? 1 : -1))[0] || "none",
     };
+    if (cwOn()) attr[s.sid].outside = (S.cw.d.statements[s.sid] || {}).standing || "none";
   });
   // when a card becomes "the current one": at its question, if it is the first statement of the answer, otherwise when Huang says it
   const cstart = {};
@@ -53,7 +54,7 @@ const mShare = (p) => (p >= 0.85 ? "A" : p >= 0.78 ? "B+" : p >= 0.7 ? "B" : p >
 const mScore = (x) => (x >= 86 ? "A" : x >= 80 ? "A−" : x >= 75 ? "B+" : x >= 68 ? "B" : x >= 62 ? "B−" : x >= 56 ? "C+" : x >= 50 ? "C" : x >= 44 ? "C−" : x >= 30 ? "D" : "F");
 const mTone = (g) => (/^A/.test(g) ? "A" : /^B/.test(g) ? "B" : /^C/.test(g) ? "C" : g);
 
-function hearingGrades() {
+function hearingGrades() {  // with counterweights on: the first three tiles read the recomputed aggregates, and a sixth tile is added
   const D = mData(), m = D.v.metrics || {}, VG = m.grades || {}, L = Object.fromEntries((S.d.meta.ledger || []).map((x) => [x.key, x.n]));
   const inHearing = S.d.conflicts.filter((c) => c.scope === "hearing");
   const nContra = inHearing.filter((c) => c.kind === "contradiction").length, nRev = inHearing.filter((c) => c.kind === "reversal").length;
@@ -71,6 +72,8 @@ function hearingGrades() {
     { label: "Consistency within the hearing", short: "Consistency", long: "Consistency within the hearing", grade: within, line: `${clash} of ${D.sts.length} sworn statements conflict with another answer that day: ${nContra} contradiction${nContra === 1 ? "" : "s"}, ${nRev} reversal${nRev === 1 ? "" : "s"}.`, href: "#conflicts", set: { c_scope: "hearing" }, rule: `Share of sworn statements not in conflict with any other answer given the same day (${Math.round(cleanShare * 100)}%), on the same scale as straight answers, then one step lower because the conflicts include a direct contradiction or a reversal.` },
     { label: "Against what Huang said before", short: "Vs. record", long: "Against earlier statements", grade: mShare(priorShare), line: `Of ${comparable} with an earlier counterpart: ${L.matches_prior || 0} match, ${L.shifted_prior || 0} shifted, ${L.contradicts_prior || 0} contradict.`, href: "#hearing", set: { h_ledger: "shifted_prior" }, rule: "A match counts in full and a shift or tension counts half, as a share of the sworn statements that have an earlier counterpart; graded on the same scale as straight answers." },
   ];
+  const six = cwOn() ? S.cw.d.agg.sixth_tile : null;
+  if (six) tiles.push({ label: "Against the outside record", short: "Outside", long: "Against the outside record", grade: six.grade, line: six.line, href: "#counter", rule: six.rule, out: true });
   const graded = tiles.filter((t) => M_GP[t.grade] != null);
   const overall = mFromGP(graded.reduce((n, t) => n + M_GP[t.grade], 0) / Math.max(graded.length, 1));
   return { tiles, overall, nNoPrior: L.no_prior || 0 };
@@ -82,9 +85,9 @@ function mReport() {
     <div class="m-rtop"><span class="eyebrow">U.S. Senate · ${fmtDate(D.v.date)} · ${ts(D.dur)} · under oath</span>
       <button class="m-info" data-minfo aria-haspopup="dialog" aria-label="About this report card: what happened, the best questions and how the grades are worked out"><span aria-hidden="true">i</span></button></div>
     <div class="m-rhead"><h1>Overall</h1>
-      <div class="m-overall grade ${mTone(G.overall)}" title="Average of the grades below"><b>${G.overall}</b></div></div>
+      <div class="m-overall grade ${mTone(G.overall)}"${cwOn() && S.cw.d.agg.report_card.as_is.overall !== G.overall ? ` data-was="${S.cw.d.agg.report_card.as_is.overall}"` : ""} title="Average of the grades below"><b>${G.overall}</b></div></div>
     <p class="m-oneline">${esc(s.one_line || "")}</p>
-    <div class="m-sub"><span class="m-sub-strip">${G.tiles.map((t) => `<span title="${esc(t.label)}: ${esc(t.line)}"><span class="grade sm ${mTone(t.grade)}">${t.grade}</span><span class="sub-s">${t.short}</span><span class="sub-l">${t.long}</span></span>`).join("")}</span></div>
+    <div class="m-sub"><span class="m-sub-strip${G.tiles.length > 5 ? " six" : ""}">${G.tiles.map((t) => `<span title="${esc(t.label)}: ${esc(t.line)}"><span class="grade sm ${mTone(t.grade)}${t.out ? " out" : ""}">${t.grade}</span><span class="sub-s">${t.short}</span><span class="sub-l">${t.long}</span></span>`).join("")}</span></div>
   </section>`;
 }
 
@@ -137,11 +140,11 @@ function mCard(s) {
   const tone = x ? (x.q_tone_score <= -1.5 ? "neg" : x.q_tone_score < 0 ? "warn" : x.q_tone_score > 0 ? "pos" : "") : "";
   const open = S.m.open.has(s.sid);
   return `<article class="mcard ${open ? "open" : ""}" data-sid="${s.sid}" data-start="${D.cstart[s.sid]}">
-    <div class="mcard-top">${gradeBox(s.grade)}
+    <div class="mcard-top">${gradeBox(s.grade, false, cwWas(s))}
       <div class="mcard-meta"><b>${esc(GRADE_WORD[s.grade] || "")}</b><span>${s.score ?? "–"} of 100 · ${esc(titleCase(s.type))} · ${ts(s.start)}</span></div>
       <button class="mplay" data-mplay="${s.sid}" aria-label="Play this exchange from ${ts(mFrom(s))}"><span aria-hidden="true">▶</span><em>Play</em></button></div>
     <div class="mcard-clip">
-      ${pod !== "none" ? `<span class="chip warn mcard-flag">At odds with ${esc(S.V[pod].short)}, ${monthYear(S.V[pod].date)}</span>` : ""}
+      ${pod !== "none" ? `<span class="chip warn mcard-flag">At odds with ${esc(S.V[pod].short)}, ${monthYear(S.V[pod].date)}</span>` : ""}${cwOn() ? cwStandChip(s.sid).replace('class="chip ', 'class="chip mcard-flag ') : ""}
       <div class="quote">${esc(s.quote)}</div>
       ${x ? `<div class="mq"><span class="eyebrow">${esc(x.questioner)}${who?.affiliation ? " · " + esc(who.affiliation) : ""} asked</span><p>${esc(x.question)}</p>
         <div class="metaline">${x.q_grade ? `${letterBox(x.q_grade, "Insight of this question", true)}<span class="small muted">question</span>` : ""}<span class="chip ${tone}">${esc(titleCase(x.q_tone))}</span><span class="small muted">difficulty ${dots(x.q_challenge)}</span></div></div>`
@@ -152,7 +155,7 @@ function mCard(s) {
         <span class="chip">${esc(S.T[s.topic]?.label || titleCase(s.topic))}</span></div>
     </div>
     <button class="mcard-more" data-mexpand="${s.sid}" aria-expanded="${open}">${open ? "Show less ▴" : "Show the rest ▾"}</button>
-    <a class="mcard-open" href="#mobile/${s.sid}"><span>${[nConf ? `${nConf} conflict${nConf > 1 ? "s" : ""}` : "", nSup ? `${nSup} corroborating` : ""].filter(Boolean).join(" · ") || "Nothing else matched to it"}</span><b>Everything about this statement ›</b></a>
+    <a class="mcard-open" href="#mobile/${s.sid}"><span>${[nConf ? `${nConf} conflict${nConf > 1 ? "s" : ""}` : "", nSup ? `${nSup} corroborating` : ""].filter(Boolean).concat(cwLinks(s.sid).length ? [`${cwLinks(s.sid).length} outside point${cwLinks(s.sid).length > 1 ? "s" : ""}`] : []).join(" · ") || "Nothing else matched to it"}</span><b>Everything about this statement ›</b></a>
   </article>`;
 }
 
@@ -175,18 +178,18 @@ function mDetail(s) {
   return `<div class="md">
     <nav class="md-nav" aria-label="Statement pages"><a class="btn" href="#mobile">‹ All cards</a><span class="mono small">${i + 1} of ${list.length}</span>
       <span class="row">${prev ? `<a class="btn" href="#mobile/${prev.sid}" aria-label="Previous statement">‹</a>` : ""}${next ? `<a class="btn" href="#mobile/${next.sid}" aria-label="Next statement">›</a>` : ""}</span></nav>
-    <section class="md-sec md-main"><div class="mcard-top">${gradeBox(s.grade)}
+    <section class="md-sec md-main"><div class="mcard-top">${gradeBox(s.grade, false, cwWas(s))}
         <div class="mcard-meta"><b>${esc(GRADE_WORD[s.grade] || "")}</b><span>${s.score ?? "–"} of 100 · ${esc(titleCase(s.type))} · ${ts(s.start)}–${ts(s.end)}</span></div></div>
       <div class="quote">${esc(s.quote)}</div>
       <p class="claim"><b>In plain terms:</b> ${esc(s.claim)}</p>
       ${s.context ? `<p class="small muted">${esc(s.context)}</p>` : ""}
       <div class="row"><button class="mplay" data-mplay="${s.sid}" aria-label="Play this exchange from ${ts(mFrom(s))}"><span aria-hidden="true">▶</span><em>Play</em></button></div></section>
     ${sec("Why it has this grade", `<p>${esc(s.why || "")}</p>${led ? `<p><b>Against the rest of the record:</b> ${esc(led.label)}.</p>` : ""}
-      <p class="small muted">${conf.length} statement${conf.length === 1 ? "" : "s"} in conflict with it, ${sup.length} in support. The grade measures how consistent it is with Huang’s other statements, not whether it is true.</p>`)}
+      <p class="small muted">${conf.length} statement${conf.length === 1 ? "" : "s"} in conflict with it, ${sup.length} in support. The grade measures how consistent it is with Huang’s other statements, not whether it is true.</p>${cwOn() ? cwWhy(s) : ""}`)}${cwOn() ? sec("What outside voices say", cwOutside(s.sid, "mrel-item"), cwLinks(s.sid).length || null) : ""}
     ${x ? sec("The question", `<p class="eyebrow">${esc(x.questioner)}${who?.affiliation ? " · " + esc(who.affiliation) : ""}${who?.role ? " · " + esc(who.role) : ""}</p>
       <p><b>${esc(x.question)}</b></p>${x.q_quote ? `<div class="quote q">${esc(x.q_quote)}</div>` : ""}
       <dl class="md-facts">${fact("Question grade", x.q_grade ? `${letterBox(x.q_grade, "", true)} insight ${(x.insight ?? 0).toFixed(1)} of 5` : "")}${fact("Tone", esc(titleCase(x.q_tone)))}${fact("Form", esc(titleCase(x.q_type)))}${fact("Difficulty", dots(x.q_challenge))}${fact("Quality", dots(x.q_quality))}</dl>
-      ${qg ? `<p class="small muted">${esc(x.questioner)} overall: questions ${qg.questions}, Huang’s answers ${qg.answers || "–"}, the interaction ${qg.interaction}; ${qg.answered} of ${qg.answerable} questions answered.</p>` : ""}`) : ""}
+      ${qg ? `<p class="small muted">${esc(x.questioner)} overall: questions ${qg.questions}, Huang’s answers ${qg.answers || "–"}, the interaction ${qg.interaction}; ${qg.answered} of ${qg.answerable} questions answered.</p>` : ""}${cwQBlock(x, "mrel-item")}`) : ""}
     ${x ? sec("How Huang answered", `<p>${r ? `<span class="chip" style="background:color-mix(in srgb, ${r[1]} 24%, transparent);color:var(--ink)">${esc(r[0])}</span> ` : ""}${esc(x.answer || "")}</p>
       ${x.a_quote ? `<div class="quote q">${esc(x.a_quote)}</div>` : ""}
       <dl class="md-facts">${fact("Tone of the answer", esc(titleCase(x.a_tone)))}${fact("Pause before answering", x.latency != null ? `${x.latency.toFixed(1)} s` : "")}${fact("Answer score", x.a_score != null ? `${x.a_score} of 1` : "no chance to answer")}</dl>
@@ -210,6 +213,7 @@ function mDetail(s) {
    Tapping a chip, or the bar, picks a category; every deck below then shows only the statements that match
    all picks. Picks in different lenses combine (Kennedy + denials). The same three pieces - bar, legend chips,
    picks - work identically for every lens. */
+const mLensDefs = () => (cwOn() ? [...M_LENSES, ["outside", "Vs. outside sources", "Outside record", "How each statement stands against outside reporting and analysis (counterweights)"]] : M_LENSES);
 const M_LENSES = [
   ["senator", "Senators", "Senator", "Who is asking: one block for each senator’s questions"],
   ["qgrade", "Question grades", "Question grade", "How insightful each question was, A to F"],
@@ -252,13 +256,14 @@ function mLens(key) {
     const cats = key === "grade" ? "ABCDF".split("").map((g) => ({ key: g, label: `${g} ${GRADE_WORD[g]}`, color: `var(--g${g})`, full: `Grade ${g}: ${GRADE_WORD[g]}` }))
       : key === "kind" ? Object.entries(M_KIND).map(([k, [label, color]]) => ({ key: k, label, color }))
       : key === "podcast" ? [...S.d.videos.filter((v) => v.key !== D.key).sort((p, q) => (q.date > p.date ? 1 : -1)).map((v, i) => ({ key: v.key, label: v.short, sub: monthYear(v.date), color: `var(--s${[2, 1, 3, 7][i] || 4})`, full: `At odds with ${v.short}` })), { key: "none", label: "Not at odds with them", color: "var(--s8)" }]
+      : key === "outside" ? S.cw.d.agg.outside_ledger.map((l) => ({ key: l.key, label: l.short, color: CW_STAND_COLOR[l.key], full: l.label }))
       : key === "record" ? (S.d.meta.ledger || []).map((l) => ({ key: l.key, label: M_RECORD[l.key] || l.label, color: LEDGER_COLOR[l.key], full: l.label }))
       : (S.d.themes || []).map((th, i) => ({ key: th.key, label: th.label, color: `var(--s${i + 1})` }));
     L = { kind: "tick", segs, cats, at: lastAt(segs, 20) };
   }
   const used = new Set(L.segs.map((g) => g.cat));
   L.cats = L.cats.filter((c) => used.has(c.key));
-  L.label = (M_LENSES.find((l) => l[0] === key) || [key, key])[1];
+  L.label = (mLensDefs().find((l) => l[0] === key) || [key, key])[1];
   return (D.lens[key] = L);
 }
 
@@ -307,7 +312,7 @@ const Menu = {
     let list, clear = "";
     if (kind === "lens") {  // one category at a time: choosing it closes the menu
       return `<div class="m-menu-list"><p class="m-menu-cap">What the timeline shows. The second menu lists its colours.</p>`
-        + M_LENSES.map(([k, l, , d]) => `<button class="m-opt plain ${M.lenses[0] === k ? "on" : ""}" role="option" aria-selected="${M.lenses[0] === k}" data-mopt="lens" data-lens="${k}" data-val=""><span>${l}<small>${d}</small></span><b>${mPicked(k).length ? `${mPicked(k).length} ticked` : M.lenses[0] === k ? "✓" : ""}</b></button>`).join("") + `</div>`;
+        + mLensDefs().map(([k, l, , d]) => `<button class="m-opt plain ${M.lenses[0] === k ? "on" : ""}" role="option" aria-selected="${M.lenses[0] === k}" data-mopt="lens" data-lens="${k}" data-val=""><span>${l}<small>${d}</small></span><b>${mPicked(k).length ? `${mPicked(k).length} ticked` : M.lenses[0] === k ? "✓" : ""}</b></button>`).join("") + `</div>`;
     } else {
       list = `<p class="m-menu-cap">The colours on the timeline. Tick any number to see only those cards${M.lenses.includes("senator") ? ". Ticking a senator also jumps to their questions" : ""}.</p>`
         + M.lenses.map((key) => {
@@ -430,7 +435,7 @@ function mPaintBar() {
   }
   if (b) {
     const ticked = mPicked(M.lenses[0]).map((v) => Ls[0].cats.find((c) => c.key === v)).filter(Boolean), n = mList().length;
-    b.querySelector("small").textContent = Ls.length === 1 ? (M_LENSES.find((l) => l[0] === M.lenses[0]) || [])[2] || "Value" : "Values";
+    b.querySelector("small").textContent = Ls.length === 1 ? (mLensDefs().find((l) => l[0] === M.lenses[0]) || [])[2] || "Value" : "Values";
     b.querySelector("span").innerHTML = ticked.length ? `<i style="background:${ticked[0].color}"></i>${esc(ticked[0].label)}${ticked.length > 1 ? ` +${ticked.length - 1}` : ticked[0].sub ? ` <em>${esc(ticked[0].sub)}</em>` : ""} <b>${n}</b>` : `All <b>${n}</b>`;
     b.classList.toggle("on", ticked.length > 0);
     b.setAttribute("aria-expanded", Menu.kind === "cat");
@@ -501,11 +506,12 @@ const mTopH = () => { const el = $(".top"); return el ? el.offsetHeight : 0; };
 const mStickH = () => [$(".top"), $("#m-trk")].reduce((h, el) => h + (el && getComputedStyle(el).position === "sticky" ? el.offsetHeight : 0), 0);
 /* every category is its own progress bar: an empty track that fills as the video reaches each one of its items,
    and is full when the last one has gone by */
+const mTrkDefs = () => (cwOn() ? [M_TRK[0], M_TRK[1], { key: "r", label: "Outside record", about: "what outside reporting and analysis say about each statement", cats: () => S.cw.d.agg.outside_ledger.map((l) => [l.key, l.label, CW_STAND_COLOR[l.key], l.short]), items: (D) => D.sts.map((s) => [s.start, D.attr[s.sid].outside]) }] : M_TRK);
 function mTrackInit() {
   const D = mData(), el = $("#m-trk");
-  if (!el || el.dataset.ready) return;
+  if (!el || (el.dataset.ready && D.trk)) return;  // rebuilt whenever the data cache has been reset (counterweights toggle)
   el.dataset.ready = "1";
-  D.trk = M_TRK.map((T) => { const items = T.items(D), tot = {}; items.forEach(([, k]) => { tot[k] = (tot[k] || 0) + 1; }); return { ...T, items, tot, cats: T.cats().filter(([k]) => tot[k]), n: items.length }; });
+  D.trk = mTrkDefs().map((T) => { const items = T.items(D), tot = {}; items.forEach(([, k]) => { tot[k] = (tot[k] || 0) + 1; }); return { ...T, items, tot, cats: T.cats().filter(([k]) => tot[k]), n: items.length }; });
   el.innerHTML = D.trk.map((T) => `<div class="trk" role="img" id="trk-${T.key}"><div class="trk-l"><span><b>${T.label}</b><em>: ${T.about}</em></span><i class="trk-n"></i></div>
     <div class="trk-cats">${T.cats.map(([k, , color, short]) => `<div class="cat" style="--c:${color};--w:${T.tot[k]}" data-k="${k}"><span class="cat-l">${esc(short)}</span><span class="cat-bar"><u></u><b class="cat-n"></b></span></div>`).join("")}</div></div>`).join("");
 }
@@ -608,13 +614,14 @@ const Seg = {
   },
   close() { $("#mseg").hidden = true; },
 };
-const mStRow = (s) => `<a class="mseg-st" href="#mobile/${s.sid}">${gradeBox(s.grade)}<span><b>${ts(s.start)} · ${esc(titleCase(s.type))}</b>“${esc(s.quote.length > 150 ? s.quote.slice(0, 150) + "…" : s.quote)}”</span></a>`;
+const mStRow = (s) => `<a class="mseg-st" href="#mobile/${s.sid}">${gradeBox(s.grade, false, cwWas(s))}<span><b>${ts(s.start)} · ${esc(titleCase(s.type))}</b>“${esc(s.quote.length > 150 ? s.quote.slice(0, 150) + "…" : s.quote)}”</span></a>`;
 function mExRow(x) {
   const a = M_ANSWER[mAnswerKey(x)], tone = x.q_tone_score <= -1.5 ? "neg" : x.q_tone_score < 0 ? "warn" : x.q_tone_score > 0 ? "pos" : "";
-  return `<div class="mrel-item"><div class="metaline"><button class="play" data-mseek="${Math.max(0, x.q_start - 0.5)}" aria-label="Play from ${ts(x.q_start)}">${ts(x.q_start)}</button>${x.q_grade ? letterBox(x.q_grade, "Insight of the question", true) : ""}<span class="chip ${tone}">${esc(titleCase(x.q_tone))}</span><span class="chip" style="background:color-mix(in srgb, ${a[1]} 26%, transparent);color:var(--ink)">${esc(a[0])}</span></div>
+  return `<div class="mrel-item"><div class="metaline"><button class="play" data-mseek="${Math.max(0, x.q_start - 0.5)}" aria-label="Play from ${ts(x.q_start)}">${ts(x.q_start)}</button>${x.q_grade ? letterBox(x.q_grade, "Insight of the question", true, cwWasQ(x)) : ""}<span class="chip ${tone}">${esc(titleCase(x.q_tone))}</span><span class="chip" style="background:color-mix(in srgb, ${a[1]} 26%, transparent);color:var(--ink)">${esc(a[0])}</span></div>
     <p><b>${esc(x.question)}</b></p>${x.answer ? `<p class="note">${esc(x.answer)}</p>` : ""}</div>`;
 }
 function mSenatorSheet(name) {
+  Seg.re = () => mSenatorSheet(name);
   const D = mData(), q = D.who[name] || {}, G = mSenGrades(name), xs = D.qa.filter((x) => x.questioner === name), sts = D.sts.filter((s) => D.attr[s.sid].senator === name);
   const runs = mLens("senator").segs.filter((r) => r.cat === name), c = {};
   xs.forEach((x) => { const k = mAnswerKey(x); c[k] = (c[k] || 0) + 1; });
@@ -633,17 +640,19 @@ function mSenatorSheet(name) {
     ${sts.length ? `<section><h3>Huang’s statements here (${sts.length})</h3>${sts.map(mStRow).join("")}</section>` : ""}`, { t: runs[0] ? runs[0].seek : 0, tip: "Play from first question" });
 }
 function mTurnSheet(x) {
+  Seg.re = () => mTurnSheet(S.QA[x.qid]);
   const D = mData(), q = D.who[x.questioner] || {}, a = M_ANSWER[mAnswerKey(x)], sts = D.byQ[x.qid] || [];
   const fact = (k, v) => (v == null || v === "" ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`);
   Seg.open(`${x.questioner}${q.affiliation ? " · " + q.affiliation : ""} · ${ts(x.q_start)}`, `
     <div class="row"><button class="btn" data-mseg-sen="${esc(x.questioner)}">Everything from this senator</button></div>
     <section><h3>The question</h3><p><b>${esc(x.question)}</b></p>${x.q_quote ? `<div class="quote q">${esc(x.q_quote)}</div>` : ""}
-      <dl class="md-facts">${fact("Question grade", x.q_grade ? `${letterBox(x.q_grade, "", true)} insight ${(x.insight ?? 0).toFixed(1)} of 5` : "")}${fact("Tone", esc(titleCase(x.q_tone)))}${fact("Form", esc(titleCase(x.q_type)))}${fact("Difficulty", dots(x.q_challenge))}${fact("Quality", dots(x.q_quality))}</dl></section>
+      <dl class="md-facts">${fact("Question grade", x.q_grade ? `${letterBox(x.q_grade, "", true)} insight ${(x.insight ?? 0).toFixed(1)} of 5` : "")}${fact("Tone", esc(titleCase(x.q_tone)))}${fact("Form", esc(titleCase(x.q_type)))}${fact("Difficulty", dots(x.q_challenge))}${fact("Quality", dots(x.q_quality))}</dl>${cwQBlock(x, "mrel-item")}</section>
     <section><h3>How Huang answered</h3><p><span class="chip" style="background:color-mix(in srgb, ${a[1]} 26%, transparent);color:var(--ink)">${esc(a[2])}</span> ${esc(x.answer || "")}</p>${x.a_quote ? `<div class="quote q">${esc(x.a_quote)}</div>` : ""}
       <dl class="md-facts">${fact("Tone of the answer", esc(titleCase(x.a_tone)))}${fact("Pause before answering", x.latency != null ? `${x.latency.toFixed(1)} s` : "")}${fact("Answer score", x.a_score != null ? `${x.a_score} of 1` : "no chance to answer")}</dl>${x.notable ? `<p class="note">${esc(x.notable)}</p>` : ""}</section>
     ${sts.length ? `<section><h3>Huang’s statements in this answer (${sts.length})</h3>${sts.map(mStRow).join("")}</section>` : ""}`, { t: Math.max(0, x.q_start - 0.5), tip: "Play this exchange" });
 }
 function mOpeningSheet(g) {
+  Seg.re = null;
   Seg.open("Huang’s opening statement", `<div class="row"><button class="btn" data-mseg-filter="opening">Show only these ${g.sts.length} cards</button></div>
     <p class="small muted">${ts(g.s)}–${ts(g.e)} · prepared remarks, before any question</p><section><h3>Statements (${g.sts.length})</h3>${g.sts.map(mStRow).join("")}</section>`, { t: g.seek, tip: "Play from the start" });
 }
@@ -875,6 +884,39 @@ function mAfterRender() {
   if (M.backY != null) { window.scrollTo(0, M.backY); M.backY = null; }
 }
 
+/* ---------------------------------------------------------------- counterweights toggle: reset and redraw in place */
+function mCardInView() {
+  const car = $("#m-car");
+  if (!car) return null;
+  const vert = mVert(car), at = vert ? car.scrollTop : car.scrollLeft + car.clientWidth / 2;
+  let best = null, bd = Infinity;
+  car.querySelectorAll(".mcard").forEach((c) => { const d = Math.abs((vert ? c.offsetTop : c.offsetLeft + c.clientWidth / 2) - at); if (d < bd) { bd = d; best = c; } });
+  return best ? best.dataset.sid : null;
+}
+/* everything the hearing view derived from the grades is thrown away; lens choices that exist only with counterweights go too */
+function mCwReset() {
+  const M = S.m;
+  M.data = null;
+  M.nowCat = undefined;
+  if (!cwOn()) {
+    M.lenses = M.lenses.filter((k) => k !== "outside");
+    if (!M.lenses.length) M.lenses = ["senator"];
+    delete M.pick.outside;
+  }
+}
+function mCwRedraw() {
+  const M = S.m, md = $(".md"), y = window.scrollY, mdTop = md ? md.scrollTop : 0, inView = mCardInView();
+  const seg = !$("#mseg").hidden && Seg.re ? { re: Seg.re, top: $("#mseg .popup-card").scrollTop } : null;
+  const info = !$("#minfo").hidden;
+  if (inView && inView !== M.cur) M.backSid = inView;  // a card the reader had swiped to stays in view
+  Seg.close();
+  render();  // -> mAfterRender: no player call is made while the hearing video is loaded
+  window.scrollTo(0, y);
+  if ($(".md")) $(".md").scrollTop = mdTop;
+  if (seg) { seg.re(); $("#mseg .popup-card").scrollTop = seg.top; }
+  if (info) Info.open();
+}
+
 /* ---------------------------------------------------------------- pop-up player for references */
 document.body.insertAdjacentHTML("beforeend", `<div id="popup" class="popup" hidden role="dialog" aria-modal="true" aria-label="Reference clip">
   <div class="popup-card">
@@ -888,7 +930,9 @@ const Popup = {
   play(clip) {
     this.clip = clip;
     try { if (Player.yt && Player.yt.pauseVideo) Player.yt.pauseVideo(); } catch (e) { /* main player not ready */ }
-    const v = S.V[clip.video];
+    const v = vidOf(clip.video);
+    if (!v) return;
+    if (clip.tone) $("#popup").dataset.tone = clip.tone; else $("#popup").removeAttribute("data-tone");
     $("#popup").hidden = false;
     $("#popup-title").textContent = `${clip.who || "Jensen Huang"} · ${v.label}`;
     $("#popup-sub").textContent = `${fmtDate(v.date)} · ${ts(clip.start)}${clip.end ? "–" + ts(clip.end) : ""}`;
@@ -898,7 +942,7 @@ const Popup = {
     const id = v.id, opts = { videoId: id, startSeconds: Math.max(0, clip.start) };
     if (!this.yt) {
       this.loadedId = id;
-      this.yt = new YT.Player("yt2", { videoId: id, playerVars: { autoplay: 1, start: Math.floor(opts.startSeconds), rel: 0, playsinline: 1, modestbranding: 1 }, events: { onReady: (e) => { e.target.loadVideoById(opts); this.arm(); } } });
+      this.yt = new YT.Player("yt2", { videoId: id, playerVars: { autoplay: 1, start: Math.floor(opts.startSeconds), rel: 0, playsinline: 1, modestbranding: 1 }, events: { onReady: (e) => { e.target.loadVideoById(opts); this.arm(); }, onError: () => { $("#popup-quote").textContent = `${$("#popup-quote").textContent} (This clip cannot be played here; use “Open on YouTube”.)`; } } });
     } else if (typeof this.yt.loadVideoById === "function") {
       if (this.loadedId === id) { this.yt.seekTo(opts.startSeconds, true); this.yt.playVideo(); } else { this.loadedId = id; this.yt.loadVideoById(opts); }
       this.arm();

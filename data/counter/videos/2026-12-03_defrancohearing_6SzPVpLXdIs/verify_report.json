@@ -1,0 +1,12 @@
+{
+ "video": "defrancohearing",
+ "extracted": 27,
+ "verified": 27,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "explainer",
+ "format_in_registry": "commentary",
+ "spoken_words": 7235,
+ "quoted_words": 737,
+ "warnings": []
+}

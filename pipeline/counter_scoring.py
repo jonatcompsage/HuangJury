@@ -28,7 +28,7 @@ CONFLICT_BASE, SEV_FACTOR, SUPPORT_KINDS = m09.CONFLICT_BASE, m09.SEV_FACTOR, m0
 
 REL_W = {"contradicts": 1.0, "undermines": 0.6, "disputes": 0.35, "supports": 1.0}
 DIRECT_W = {3: 1.0, 2: 0.8, 1: 0.5}  # contradicts / supports only
-BASIS = {"cites_record": ("H", 1.0), "own_reporting": ("H", 0.85), "relayed_reporting": ("H", 0.6),
+BASIS = {"cites_record": ("H", 1.0), "own_reporting": ("H", 0.85), "relayed_reporting": ("H", 0.6), "stated_fact": ("H", 0.6),
          "expert_analysis": ("R", 0.8), "inference": ("R", 0.5), "opinion": ("V", 1.0),
          "rhetorical": ("N", 0.0), "prediction": ("N", 0.0), "speculation": ("N", 0.0)}
 FORMAT_W = {"news_report": 1.0, "news_broadcast": 1.0, "documentary": 0.9, "explainer": 0.7, "commentary": 0.6}
@@ -89,6 +89,8 @@ def classify(link, point, fmt, st):
         cls, bw = "V", 1.0  # a senator speaking outside the room is argument, not evidence
     if cls == "H" and basis == "own_reporting" and fmt not in REPORTING_FORMATS:
         cls = "R"  # "our reporting" from a channel that does no reporting is analysis at best
+    if basis == "stated_fact" and fmt not in REPORTING_FORMATS:
+        cls, bw = "R", 0.4  # a fact stated without a source by a channel that does no reporting: weak, and never reporting-class
     if cls == "H" and basis == "relayed_reporting" and not point.get("origin"):
         cls, bw = "V", 1.0  # "reports say", with no report anyone can name
     if cls == "H" and rel == "disputes":
@@ -99,7 +101,7 @@ def classify(link, point, fmt, st):
     w = REL_W[rel] * (DIRECT_W.get(direct, 0.8) if rel in ("contradicts", "supports") else 1.0) * bw * FORMAT_W.get(fmt, 0.6) * MODE_W[mode]
     if rel == "supports" and cls == "V":
         return None  # applause is not support
-    group = point.get("origin") or f"voice:{point.get('channel', point.get('video', '?'))}"
+    group = point.get("origin") or point.get("group") or f"voice:{point.get('channel', point.get('video', '?'))}"
     return ("for" if rel == "supports" else "against", cls, w, group, rel)
 
 

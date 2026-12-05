@@ -1,0 +1,141 @@
+{
+ "points": 0,
+ "points_by_video": {},
+ "origins": 0,
+ "links": {
+  "statement": 0,
+  "question": 0,
+  "judge": 0
+ },
+ "link_relations": {},
+ "weighted_links": {},
+ "letters_as_is": {
+  "hearing": {
+   "A": 38,
+   "B": 145,
+   "C": 25,
+   "D": 2,
+   "F": 1
+  },
+  "all": {
+   "A": 98,
+   "B": 540,
+   "C": 61,
+   "D": 4,
+   "F": 1
+  }
+ },
+ "letters": {
+  "measured": {
+   "hearing": {
+    "A": 38,
+    "B": 145,
+    "C": 25,
+    "D": 2,
+    "F": 1
+   },
+   "all": {
+    "A": 98,
+    "B": 540,
+    "C": 61,
+    "D": 4,
+    "F": 1
+   },
+   "changed_hearing": 0,
+   "changed_all": 0
+  },
+  "hard_line": {
+   "hearing": {
+    "A": 38,
+    "B": 145,
+    "C": 25,
+    "D": 2,
+    "F": 1
+   },
+   "all": {
+    "A": 98,
+    "B": 540,
+    "C": 61,
+    "D": 4,
+    "F": 1
+   },
+   "changed_hearing": 0,
+   "changed_all": 0
+  },
+  "facts_only": {
+   "hearing": {
+    "A": 38,
+    "B": 145,
+    "C": 25,
+    "D": 2,
+    "F": 1
+   },
+   "all": {
+    "A": 98,
+    "B": 540,
+    "C": 61,
+    "D": 4,
+    "F": 1
+   },
+   "changed_hearing": 0,
+   "changed_all": 0
+  }
+ },
+ "outside_ledger": {
+  "none": 211
+ },
+ "report_card": {
+  "as_is": {
+   "tiles": [
+    "B+",
+    "B−",
+    "C+",
+    "B−",
+    "B"
+   ],
+   "overall": "B−",
+   "gpa": 2.8
+  },
+  "counter": {
+   "tiles": [
+    "B+",
+    "B−",
+    "C+",
+    "B−",
+    "B"
+   ],
+   "overall": "B−",
+   "gpa": 2.8
+  }
+ },
+ "judge": {
+  "c01": "silent",
+  "c02": "silent",
+  "c03": "silent",
+  "c04": "silent",
+  "c05": "silent",
+  "c06": "silent",
+  "c07": "silent",
+  "c08": "silent",
+  "c09": "silent",
+  "c10": "silent"
+ },
+ "fragile": 0,
+ "transitions_hearing": {},
+ "top_movers": [],
+ "ablations_letter_changes_vs_measured": {
+  "format weights all 1": 0,
+  "no origin grouping": 0,
+  "pre-hearing sources only": 0,
+  "post-hearing sources only": 0,
+  "no self-corroboration discount": 0,
+  "no bonus": 0,
+  "no one-origin guard": 0,
+  "caps +25%": 0,
+  "caps -25%": 0,
+  "leave one video out (largest change)": [
+   0,
+   "voidzilla"
+  ]
+ }
+}

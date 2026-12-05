@@ -16,12 +16,18 @@ const titleCase = (s) => String(s || "").replace(/[-_]/g, " ").replace(/^\w/, (c
 const by = (k, dir = 1) => (a, b) => (a[k] > b[k] ? dir : a[k] < b[k] ? -dir : 0);
 
 const S = { d: null, V: {}, ST: {}, QA: {}, T: {}, clips: [], f: {}, lim: {}, tr: {}, route: ["overview"] };
+/* Counterweights (see the block further down): outside videos are kept in S.CV, never in S.d.videos, and the
+   overlay with its two sets of grades in S.cw. With no overlay, or the toggle off, the app is as it always was. */
+S.CV = {};
+S.cw = { ready: false, on: false, d: null, base: null, alt: null };
+const cwOn = () => S.cw.ready && S.cw.on;
+const vidOf = (key) => S.V[key] || S.CV[key] || null;
 
 // Three doors: watch the hearing, analyze the evidence, put a claim to the Judge.
 const MODES = [
   ["mobile", "Hearing", "the video, the timeline and Huang’s statements under oath", [["mobile", "The hearing"]]],
   ["analyze", "Analyze", "the evidence behind what Huang said", [
-    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["positions", "Positions over time"], ["map", "Topic map"],
+    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["counter", "Counterpoints"], ["positions", "Positions over time"], ["map", "Topic map"],
     ["statements", "All statements"], ["qa", "Questions & answers"], ["interactions", "Interactions"], ["talks", "The five talks"], ["profile", "What makes Huang tick"], ["method", "Method"]]],
   ["judge", "Judge", "different claims put to the test", [["judge", "The Judge"]]],
 ];
@@ -53,6 +59,7 @@ const Player = {
     window.onYouTubeIframeAPIReady = () => { this.api = true; if (this.pending) this.play(this.pending); else if (this.pendingCue) { const c = this.pendingCue; this.pendingCue = null; this.cue(c[0], c[1]); } };
   },
   play(clip) {
+    if (!vidOf(clip.video)) return;
     this.clip = { ...clip };
     this.failed = false;
     $("#dock").classList.remove("idle");
@@ -60,7 +67,7 @@ const Player = {
     renderNow();
     if (!this.api) { this.pending = clip; return; }
     this.pending = null;
-    const id = S.V[clip.video].id;
+    const id = vidOf(clip.video).id;
     const opts = { videoId: id, startSeconds: Math.max(0, clip.start) };
     if (!this.yt) {
       this.loadedId = id;
@@ -86,8 +93,8 @@ const Player = {
   },
   // Load a video paused at a moment, without autoplay (phones only start playback from a tap).
   cue(video, start) {
-    const id = S.V[video].id;
-    this.clip = { video, start, end: null, baseStart: start, baseEnd: null, who: S.V[video].label, quote: "" };
+    const id = vidOf(video).id;
+    this.clip = { video, start, end: null, baseStart: start, baseEnd: null, who: vidOf(video).label, quote: "" };
     this.failed = false;
     $("#dock").classList.remove("idle");
     $("#player-empty").hidden = true;
@@ -123,21 +130,23 @@ const Player = {
   keep() { clearInterval(this.watch); if (this.clip) this.clip.end = null; try { this.yt.playVideo(); } catch (e) {} },
 };
 
-function clipBtn(c, label) {
+function clipBtn(c, label, tone) {  // tone: "adv" | "sup" | "ctx" for a clip from an outside video (counterweights); none for Huang's own recordings
   if (c.start == null) return "";
   const clip = { ...c, baseStart: c.start, baseEnd: c.end };
   S.clips.push(clip);
   const range = label || (c.end ? `${ts(c.start)}–${ts(c.end).slice(-5)}` : ts(c.start));
-  return `<button class="play" data-clip="${S.clips.length - 1}" title="Play these seconds from the source video">${range}</button>`;
+  return `<button class="play${tone ? " " + tone : ""}" data-clip="${S.clips.length - 1}" title="Play these seconds from the source video">${range}</button>`;
 }
-const ytLink = (video, start) => `https://www.youtube.com/watch?v=${S.V[video].id}&t=${Math.floor(start)}s`;
+const ytLink = (video, start) => `https://www.youtube.com/watch?v=${vidOf(video).id}&t=${Math.floor(start)}s`;
 
 function renderNow() {
   if (document.body.classList.contains("mview") && typeof mRenderNow === "function") return mRenderNow();
   const c = Player.clip;
   const el = $("#now");
   if (!c) return;
-  const v = S.V[c.video];
+  const v = vidOf(c.video);
+  if (!v) return;
+  if (c.tone) el.dataset.tone = c.tone; else el.removeAttribute("data-tone");
   const vm = c.vm != null ? `<div title="How closely the voice in this clip matches Jensen Huang's voiceprint"><div class="spread small muted"><span>Voice match to Huang</span><span class="mono">${pct(c.vm)}</span></div><div class="meter"><i style="width:${Math.round(c.vm * 100)}%"></i></div></div>` : "";
   el.innerHTML = `
     <div class="now-label"><span>${c.end ? "Now playing" : "Playing on"}</span><span>${ts(c.baseStart)}${c.baseEnd ? "–" + ts(c.baseEnd) : ""}</span></div>
@@ -159,8 +168,9 @@ function srcChips(video) {
   const v = S.V[video];
   return `<a class="chip src" href="#talks/${video}">${esc(v.short || v.label)} · ${monthYear(v.date)}</a>${video === S.d.meta.anchor ? `<span class="chip oath">under oath</span>` : ""}`;
 }
-const gradeBox = (g, sm) => `<span class="grade ${g || ""} ${sm ? "sm" : ""}" title="${esc(GRADE_WORD[g] || "Not graded")} — consistency with Huang’s own record">${g || "–"}</span>`;
-const letterBox = (g, title, sm) => `<span class="grade ${g ? g[0] : ""} ${sm ? "sm" : ""}" title="${esc(title || "")}">${g || "–"}</span>`;
+// `was`: the as-is grade, shown as a small badge when counterweights are on and changed it
+const gradeBox = (g, sm, was) => `<span class="grade ${g || ""} ${sm ? "sm" : ""}"${was ? ` data-was="${was}"` : ""} title="${esc(GRADE_WORD[g] || "Not graded")} — ${cwOn() ? `consistency with Huang’s own record, adjusted for what outside sources say${was ? ` (as is: ${was})` : ""}` : "consistency with Huang’s own record"}">${g || "–"}</span>`;
+const letterBox = (g, title, sm, was) => `<span class="grade ${g ? g[0] : ""} ${sm ? "sm" : ""}"${was ? ` data-was="${was}"` : ""} title="${esc(title || "")}">${g || "–"}</span>`;
 const dots = (n, max = 5) => `<span class="dots" aria-label="${n} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < Math.round(n) ? "f" : ""}"></i>`).join("")}</span>`;
 const stmtClip = (s) => ({ video: s.video, start: s.start, end: s.end, quote: s.quote, who: "Jensen Huang", vm: s.vm, pid: s.pid });
 
@@ -185,7 +195,7 @@ function stmtCard(s, o = {}) {
   const nSup = (s.rel || []).filter((r) => ["consistent", "support", "refinement"].includes(r.kind)).length;
   return `<article class="card ${o.hl ? "hl" : ""}" id="c-${s.sid}">
     <div class="card-top">
-      ${gradeBox(s.grade)}
+      ${gradeBox(s.grade, false, cwWas(s))}
       <div class="card-body">
         <div class="quote">${esc(s.quote)}</div>
         <div class="claim"><b>In plain terms:</b> ${esc(s.claim)}</div>
@@ -198,13 +208,13 @@ function stmtCard(s, o = {}) {
           ${s.certainty === "hedged" || s.certainty === "uncertain" ? `<span class="chip warn">${esc(s.certainty)}</span>` : ""}
           ${s.self_interest === "against" ? `<span class="chip pos" title="This position cuts against NVIDIA's or Huang’s own interest">against interest</span>` : ""}
           ${nConf ? `<span class="chip neg">${nConf} conflict${nConf > 1 ? "s" : ""}</span>` : ""}
-          ${nSup ? `<span class="chip pos">${nSup} corroborating</span>` : ""}
+          ${nSup ? `<span class="chip pos">${nSup} corroborating</span>` : ""}${cwOn() ? cwStandChip(s.sid) : ""}
           <a class="sid" href="#s/${s.sid}">${s.sid}</a>
         </div>
         ${s.context ? `<div class="small muted">Context: ${esc(s.context)}</div>` : ""}
       </div>
     </div>
-    ${o.rel === false ? "" : relItems(s, o.maxRel || 3)}
+    ${o.rel === false ? "" : relItems(s, o.maxRel || 3)}${cwOn() ? cwItems(s.sid, o.maxRel || 3) : ""}
   </article>`;
 }
 
@@ -419,7 +429,7 @@ function threadCard(th) {
 function sideHtml(x) {
   const s = typeof x === "string" ? S.ST[x] : x;
   if (!s) return "";
-  return `<div class="side"><div class="metaline">${srcChips(s.video)}${s.sid ? gradeBox(s.grade, true) : ""}</div>
+  return `<div class="side"><div class="metaline">${srcChips(s.video)}${s.sid ? gradeBox(s.grade, true, cwWas(s)) : ""}</div>
     <div class="quote">${esc(s.quote)}</div>
     ${s.claim ? `<div class="claim">${esc(s.claim)}</div>` : ""}
     <div class="metaline">${clipBtn(s.sid ? stmtClip(s) : { video: s.video, start: s.start, end: s.end, quote: s.quote, pid: s.pid })}${s.sid ? `<a class="sid" href="#s/${s.sid}">${s.sid}</a>` : ""}</div></div>`;
@@ -588,14 +598,14 @@ function qaCard(x) {
   const toneCls = x.q_tone_score <= -1.5 ? "neg" : x.q_tone_score < 0 ? "warn" : x.q_tone_score > 0 ? "pos" : "";
   return `<article class="card" id="c-${x.qid}">
     <div class="metaline"><b>${esc(x.questioner)}</b>${srcChips(x.video)}<span class="chip ${toneCls}">${esc(titleCase(x.q_tone))}</span>
-      ${x.q_grade ? `<span class="row" style="gap:5px">${letterBox(x.q_grade, "Insight of this question: 65% quality, 35% difficulty", true)}<span class="small muted">question</span></span>` : ""}
+      ${x.q_grade ? `<span class="row" style="gap:5px">${letterBox(x.q_grade, "Insight of this question: 65% quality, 35% difficulty", true, cwWasQ(x))}<span class="small muted">question</span></span>` : ""}
       <span class="small muted">challenge ${dots(x.q_challenge)}</span><span class="small muted">quality ${dots(x.q_quality)}</span><span class="sid">${x.qid}</span></div>
     <div><span class="eyebrow">Question</span><p style="font-weight:600;margin-top:3px">${esc(x.question)}</p>
       <div class="metaline" style="margin-top:6px">${clipBtn({ video: x.video, start: x.q_start, end: x.q_end, quote: x.q_quote, who: x.questioner, pid: x.q_pid })}<span class="small muted">“${esc((x.q_quote || "").slice(0, 150))}${(x.q_quote || "").length > 150 ? "…" : ""}”</span></div></div>
     <div><span class="eyebrow">Huang’s answer</span> <span class="chip" style="background:color-mix(in srgb, ${r[1]} 22%, transparent);color:var(--ink)">${esc(r[0])}</span> <span class="chip">${esc(titleCase(x.a_tone))}</span>
       <p style="margin-top:4px">${esc(x.answer || "No answer given.")}</p>
       ${x.a_quote ? `<div class="quote" style="font-size:15.5px;margin-top:6px">${esc(x.a_quote)}</div><div class="metaline" style="margin-top:6px">${clipBtn({ video: x.video, start: x.a_start, end: x.a_end, quote: x.a_quote, who: "Jensen Huang", vm: x.a_vm, pid: x.a_pid })}</div>` : ""}</div>
-    ${x.notable ? `<div class="note"><b>Why it matters:</b> ${esc(x.notable)}</div>` : ""}
+    ${x.notable ? `<div class="note"><b>Why it matters:</b> ${esc(x.notable)}</div>` : ""}${cwQBlock(x, "rel-item")}
   </article>`;
 }
 
@@ -1000,7 +1010,7 @@ function judgeResult(r) {
   return `<article class="card" style="gap:16px">
     <div><span class="eyebrow">The claim</span><p style="font:500 19px/1.4 var(--serif);margin-top:4px">${esc(r.claim)}</p></div>
     ${R ? `<div class="verdict-banner" style="border-color:${vs[1]}"><div class="spread"><b style="font-size:18px">${esc(vs[0])}</b><div class="row"><span class="chip">${P.votes.length > 1 ? `bench: ${esc(P.agreement)} agree` : "single judge"}</span><span class="chip">confidence: ${esc(P.confidence)}</span></div></div><p style="font:500 17px/1.45 var(--serif)">${esc(R.ruling)}</p>${P.split ? `<p class="note"><b>Split bench:</b> the judges did not agree; the full ruling is shown and confidence is low.</p>` : ""}</div>
-      <p>${esc(R.reasoning)}</p>
+      <p>${esc(R.reasoning)}</p>${cwOn() ? cwJudgePanel(r.id) : ""}
       <div class="stack" style="gap:8px"><span class="eyebrow">The claim, element by element</span>
         <p class="small muted">A claim holds only if each of its parts holds. ${esc(R.claim_analysis.restated)}${q && (q.negation || /\w/.test((q.temporal + q.numeric + q.modal).replace(/none/gi, ""))) ? ` <b>Watch for:</b> ${[q.negation ? "negation" : "", /none|^$/i.test(q.temporal) ? "" : "timing — " + q.temporal, /none|^$/i.test(q.numeric) ? "" : "numbers — " + q.numeric, /^none|^$/i.test(q.modal) ? "" : "wording — " + q.modal].filter(Boolean).map(esc).join("; ")}.` : ""}</p>
         <div class="tablewrap"><table class="t t-stack"><thead><tr><th>Element</th><th>Kind</th><th>What Huang’s words show</th><th>Evidence</th></tr></thead><tbody>${el.map((e) => { const f = R.findings.find((x) => x.element === e.id) || {}; const ss = STATUS_STYLE[f.status] || [f.status || "–", ""]; return `<tr><td data-l="Element"><b>${esc(e.id)}</b> ${esc(e.element)}</td><td class="small" data-l="Kind">${esc(titleCase(e.kind))}</td><td data-l="What Huang’s words show"><span class="chip ${ss[1]}">${esc(ss[0])}</span><div class="small" style="margin-top:4px">${esc(f.note || "")}</div></td><td data-l="Evidence"><div class="metaline">${evClips(f.evidence)}</div></td></tr>`; }).join("")}</tbody></table></div></div>
@@ -1017,7 +1027,7 @@ function judgeResult(r) {
             <div class="small muted">Evidence was retrieved by BM25 keyword match and sentence-embedding similarity (rank-fused), then every statement was scored against the claim by an entailment model.</div></div></div>
         </div></div>` : `<div class="caveat"><b>No written ruling.</b> ${esc(r.note || r.error || "")}</div>`}
     <details><summary>The ${sts.length} statements${(r.evidence?.qa || []).length ? ` and ${r.evidence.qa.length} exchanges` : ""} the judges were shown, with the machine entailment score for each</summary>
-      <div class="stack" style="margin-top:10px">${sts.map((s) => { const g = sig[s.sid] || {}; return `<div class="rel-item">${gradeBox(s.grade, true)}<div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote)}</div><div class="metaline">${clipBtn(stmtClip(s))}${srcChips(s.video)}<a class="sid" href="#s/${s.sid}">${s.sid}</a>${nliChip(g)}${g.expanded ? `<span class="small muted">added because it conflicts with a retrieved statement</span>` : `<span class="small muted mono">embedding #${g.rank_dense} · keyword #${g.rank_bm25}</span>`}</div></div></div>`; }).join("")}
+      <div class="stack" style="margin-top:10px">${sts.map((s) => { const g = sig[s.sid] || {}; return `<div class="rel-item">${gradeBox(s.grade, true, cwWas(s))}<div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote)}</div><div class="metaline">${clipBtn(stmtClip(s))}${srcChips(s.video)}<a class="sid" href="#s/${s.sid}">${s.sid}</a>${nliChip(g)}${g.expanded ? `<span class="small muted">added because it conflicts with a retrieved statement</span>` : `<span class="small muted mono">embedding #${g.rank_dense} · keyword #${g.rank_bm25}</span>`}</div></div></div>`; }).join("")}
       ${(r.evidence?.qa || []).map((id) => S.QA[id]).filter(Boolean).map((x) => `<div class="rel-item"><span class="chip">Q&amp;A</span><div class="stack" style="gap:4px"><p class="small"><b>${esc(x.questioner)}:</b> ${esc(x.question)}</p><p class="small"><b>Huang answered:</b> ${esc(x.answer || "")}</p><div class="metaline">${evClips([x.qid])}${srcChips(x.video)}</div></div></div>`).join("")}</div></details>
     ${r.usage ? `<div class="small muted">${r.usage.calls} ruling${r.usage.calls > 1 ? "s" : ""} by ${esc(r.usage.model)}, from the evidence shown above only (${r.usage.input_tokens.toLocaleString()} tokens read, ${r.usage.output_tokens.toLocaleString()} written).</div>` : ""}
   </article>`;
@@ -1079,7 +1089,7 @@ Views.method = () => {
       <tr><td>“Contradiction” flag vs pairs reviewers found in conflict</td><td class="num">${m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.predicted}</td><td class="num">${pct(m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.precision)}</td><td class="num">${pct(m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.recall)}</td><td class="num">${m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.f1.toFixed(2)}</td></tr>
       <tr><td>“Entailment” flag vs pairs reviewers found supporting</td><td class="num">${m.benchmark.nli.entailment_flag_vs_reviewed_support.predicted}</td><td class="num">${pct(m.benchmark.nli.entailment_flag_vs_reviewed_support.precision)}</td><td class="num">${pct(m.benchmark.nli.entailment_flag_vs_reviewed_support.recall)}</td><td class="num">${m.benchmark.nli.entailment_flag_vs_reviewed_support.f1.toFixed(2)}</td></tr></tbody></table></div>
     <p class="note">Three-way accuracy of the entailment model is ${pct(m.benchmark.nli.three_way_accuracy)}, below the ${pct(m.benchmark.nli.majority_baseline_accuracy)} you would get by always answering “unrelated”. Its contradiction flag is right about one time in twenty. That is why no conflict in this app rests on the model alone: every one was reviewed in context, and the Judge uses a language model with a three-way vote and a negation test on top of retrieval.</p></section>` : ""}
-  <section class="panel stack"><h2>What to keep in mind</h2><ul class="clean">${(M.limits || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>
+  <section class="panel stack"><h2>What to keep in mind</h2><ul class="clean">${(M.limits || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>${cwOn() ? cwMethod() : ""}
   <section class="panel stack"><h2>Attribution checks, by appearance</h2>
     <p class="lede">Speakers were assigned in two independent ways — by voiceprint and by a line-by-line reading of who is asking, answering and being addressed — and the reading has the final say. A statement is kept only if its quote is found in the audio transcript and the speaker in that span is Huang.</p>
     <div class="tablewrap"><table class="t"><thead><tr><th>Appearance</th><th class="num">Sentences</th><th class="num">Corrected by reading</th><th class="num">Split (two speakers)</th><th class="num">Quotes extracted</th><th class="num">Verified</th><th class="num">Dropped</th></tr></thead><tbody>${S.d.videos.map((v) => `<tr><td><a href="#talks/${v.key}">${esc(v.label)}</a></td><td class="num">${v.review?.units ?? "–"}</td><td class="num">${v.review?.overrides ?? "–"}</td><td class="num">${v.review?.units_split ?? "–"}</td><td class="num">${v.align?.extracted ?? "–"}</td><td class="num"><a href="#statements" ${setf("s", { s_video: v.key })}>${v.align?.verified ?? "–"}</a></td><td class="num">${v.align?.dropped ?? "–"}</td></tr>`).join("")}</tbody></table></div></section>`;
@@ -1093,11 +1103,202 @@ Views.s = (sid) => {
   return `
   <div class="page-h"><a class="linkbtn" href="javascript:history.back()">← Back</a><span class="eyebrow">${s.sid} · ${esc(S.V[s.video].label)} · ${fmtDate(S.V[s.video].date)}</span><h1>${esc(s.claim)}</h1></div>
   ${stmtCard(s, { hl: true, maxRel: 50 })}
-  <section class="panel stack"><h2>Why this grade</h2><p class="note">${esc(s.why || `Score ${s.score ?? "–"} of 100. ${GRADE_WORD[s.grade] || ""}.`)}</p></section>
+  <section class="panel stack"><h2>Why this grade</h2><p class="note">${esc(s.why || `Score ${s.score ?? "–"} of 100. ${GRADE_WORD[s.grade] || ""}.`)}</p>${cwOn() ? cwWhy(s) : ""}</section>
   ${near.length ? `<section class="panel stack"><h2>Closest statements by meaning</h2><div class="stack">${near.map((x) => stmtCard(x, { rel: false })).join("")}</div></section>` : ""}`;
 };
 
+
+/* ------------------------------------------------------------------ counterweights
+   An optional overlay, data/counter.json, holds what outside videos (news reports, commentary) assert about the same
+   matters, each point reviewed against Huang's statements, and a second set of grades computed with those links taken
+   into account. The header toggle chooses which set the whole app shows. Rather than touch every place a grade is read,
+   the chosen values are written onto the live objects (cwApply) from two snapshots kept on the side, so with the toggle
+   off S.d is exactly the data as loaded. A missing, stale or malformed overlay hides the feature completely. */
+const cwFetch = () => fetch("data/counter.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+function cwInit(o) {
+  if (!o || !o.meta || o.meta.schema !== 1 || !o.statements || !o.points) return;
+  if (o.meta.base.data_built !== S.d.meta.built) return;              // computed for a different build of the data
+  if ((o.sources || []).some((s) => S.V[s.k])) return;                // an outside video may never shadow one of Huang's
+  const C = S.cw, st = S.d.statements, agg = (o.agg && o.agg.videos) || {};
+  C.d = o;
+  o.sources.forEach((s) => { S.CV[s.k] = { key: s.k, id: s.id, label: s.label, short: s.short, date: s.date, channel: s.channel, title: s.title, format: s.format, when: s.when, outside: true }; });
+  C.base = { st: {}, qa: {}, v: {} };
+  C.alt = { st: {}, qa: {}, v: {} };
+  st.forEach((s) => { const a = o.statements[s.sid]; C.base.st[s.sid] = [s.grade, s.score]; C.alt.st[s.sid] = a ? [a.grade, a.score] : [s.grade, s.score]; });
+  S.d.qa.forEach((x) => { const a = (o.qa || {})[x.qid]; C.base.qa[x.qid] = [x.insight, x.q_grade, x.a_score, x.x_score]; C.alt.qa[x.qid] = a ? [a.insight, a.q_grade, a.a_score, a.x_score] : C.base.qa[x.qid]; });
+  S.d.videos.forEach((v) => {
+    const m = v.metrics || {}, bq = m.by_questioner || {}, a = agg[v.key] || {}, counts = {};
+    st.forEach((s) => { if (s.video === v.key) { const g = C.alt.st[s.sid][0]; counts[g] = (counts[g] || 0) + 1; } });
+    C.base.v[v.key] = { grades: v.grades, mg: m.grades, bq: Object.fromEntries(Object.keys(bq).map((n) => [n, bq[n].grades])) };
+    C.alt.v[v.key] = { grades: counts, mg: a.grades && m.grades ? Object.assign({}, m.grades, a.grades) : m.grades,
+      bq: Object.fromEntries(Object.keys(bq).map((n) => [n, (a.by_questioner || {})[n] ? Object.assign({}, bq[n].grades, a.by_questioner[n]) : bq[n].grades])) };
+  });
+  C.ready = true;
+  try { C.on = localStorage.getItem("cw-v1") === "on"; } catch (err) { C.on = false; }
+  const b = $("#cw");
+  if (b) b.hidden = false;
+  cwApply();
+}
+/* write the as-is values or the counterweighted ones onto the live objects (assigns from the snapshots; never swaps) */
+function cwApply() {
+  const C = S.cw;
+  if (!C.ready) return;
+  const src = C.on ? C.alt : C.base;
+  S.d.statements.forEach((s) => { const a = src.st[s.sid]; s.grade = a[0]; s.score = a[1]; });
+  S.d.qa.forEach((x) => { const a = src.qa[x.qid]; x.insight = a[0]; x.q_grade = a[1]; x.a_score = a[2]; x.x_score = a[3]; });
+  S.d.videos.forEach((v) => {
+    const a = src.v[v.key];
+    v.grades = a.grades;
+    if (!v.metrics) return;
+    if ("grades" in v.metrics) v.metrics.grades = a.mg;
+    Object.keys(a.bq).forEach((n) => { v.metrics.by_questioner[n].grades = a.bq[n]; });
+  });
+  document.documentElement.dataset.cw = C.on ? "on" : "off";
+  const b = $("#cw");
+  if (b) { b.setAttribute("aria-pressed", String(C.on)); b.title = C.on ? "Counterweights are on: grades take outside sources into account. Click for the grades as is." : "Counterweights are off: grades use Huang’s own record only. Click to weigh in outside sources."; }
+}
+function cwSet(on) {
+  const C = S.cw;
+  if (!C.ready) return;
+  C.on = !!on;
+  try { localStorage.setItem("cw-v1", C.on ? "on" : "off"); } catch (err) {}
+  cwApply();
+  if (typeof mCwReset === "function") mCwReset();
+  cwRedraw();
+}
+/* redraw whatever is on screen without moving it: the video keeps playing, the page keeps its place */
+function cwRedraw() {
+  TIP.hidden = true;
+  const name = S.route[0];
+  if (name === "counter" && !cwOn()) { location.hash = "#overview"; return; }
+  if (name === "mobile" && typeof mCwRedraw === "function") return mCwRedraw();
+  if (name === "talks" || name === "profile") { paintNav(name, modeOf(name)); return; }  // no grades on these pages; keep what is typed and open
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+const cwD = () => S.cw.d;
+const cwBaseOf = (s) => (S.cw.ready ? S.cw.base.st[s.sid] : null);
+/* the as-is grade, only when counterweights are on and it differs from the one now shown */
+const cwWas = (s) => (cwOn() && S.cw.base.st[s.sid][0] !== s.grade ? S.cw.base.st[s.sid][0] : "");
+const cwWasQ = (x) => (cwOn() && S.cw.base.qa[x.qid][1] !== x.q_grade ? S.cw.base.qa[x.qid][1] : "");
+
+/* ---- counterweights: what the pages show when the toggle is on */
+const CW_REL_TONE = { contradicts: "adv", undermines: "adv", disputes: "adv", supports: "sup", context: "ctx", backs: "sup", backs_premise: "adv", undercuts_premise: "sup", same_issue: "ctx" };
+const CW_STAND_TONE = { reporting_contradicts: "adv", reporting_undermines: "adv", analysis_disputes: "adv", mixed: "ctx", reporting_backs: "sup", analysis_backs: "sup", commentary_only: "ctx" };
+const CW_STAND_COLOR = { reporting_contradicts: "var(--adv)", reporting_undermines: "color-mix(in srgb, var(--adv) 70%, var(--surface-2))", analysis_disputes: "color-mix(in srgb, var(--adv) 45%, var(--surface-2))",
+  mixed: "var(--gC)", reporting_backs: "var(--sup)", analysis_backs: "color-mix(in srgb, var(--sup) 60%, var(--surface-2))", commentary_only: "color-mix(in srgb, var(--ctx) 55%, var(--surface-2))", none: "var(--s8)" };
+const cwLab = (group, key) => { const l = ((S.cw.d.meta.labels || {})[group] || {})[key]; return Array.isArray(l) ? l[0] : l || titleCase(key); };
+const cwStOf = (sid) => (cwOn() ? S.cw.d.statements[sid] || null : null);
+const cwP = (pid) => S.cw.d.points[pid];
+/* colour follows the point, not the place it is shown: red if it cuts against Huang's account, green if it backs it */
+const cwTone = (p) => (p.stance === "adverse" ? "adv" : p.stance === "favourable" ? "sup" : "ctx");
+const cwPlay = (pid) => { const p = cwP(pid); return p ? clipBtn({ video: p.v, start: p.t[0], end: p.t[1], quote: p.q || p.pt, who: p.sp || "Outside speaker", tone: cwTone(p) }, null, cwTone(p)) : ""; };
+const cwSrc = (p) => `<a class="chip ${cwTone(p)}" href="#counter/${p.v}">${esc(S.CV[p.v].short)} · ${monthYear(S.CV[p.v].date)}</a>`;
+function cwStandChip(sid) {
+  const o = cwStOf(sid);
+  return o && CW_STAND_TONE[o.standing] ? `<span class="chip ${CW_STAND_TONE[o.standing]}" title="How this statement stands against the outside videos">${esc(cwLab("standing", o.standing))}</span>` : "";
+}
+/* one outside point set against a statement (l.r), a question (l.q) or a claim element */
+function cwRow(l, cls) {
+  const p = cwP(l.p);
+  if (!p) return "";
+  const rel = l.r ? cwLab("relation", l.r) : l.q ? titleCase(cwLab("q_relation", l.q)) : "";
+  return `<div class="${cls} cw ${cwTone(p)}"><div class="metaline">${rel ? `<span class="chip ${CW_REL_TONE[l.r || l.q] || "ctx"}">${esc(rel)}</span>` : ""}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
+    ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p>${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
+    <div class="metaline">${cwPlay(l.p)}<span class="small muted">${esc(cwLab("format", S.CV[p.v].format))} · ${fmtDate(S.CV[p.v].date)}</span></div></div>`;
+}
+const cwLinks = (sid) => (cwOn() ? S.cw.d.links.st[sid] || [] : []);
+const CW_ORDER = { contradicts: 0, undermines: 1, disputes: 2, supports: 3, context: 4 };
+/* everything outside sources say about one statement, strongest first; `max` cuts the list for cards */
+function cwOutside(sid, cls, max) {
+  const ls = cwLinks(sid).slice().sort((x, z) => CW_ORDER[x.r] - CW_ORDER[z.r] || z.w - x.w);
+  if (!ls.length) return "";
+  return ls.slice(0, max || ls.length).map((l) => cwRow(l, cls)).join("") + (max && ls.length > max ? `<div class="small muted">+ ${ls.length - max} more outside points — <a href="#s/${sid}">open ${sid}</a></div>` : "");
+}
+const cwItems = (sid, max) => { const h = cwOutside(sid, "rel-item", max); return h ? `<div class="cw-list"><span class="eyebrow">What outside voices say</span>${h}</div>` : ""; };
+/* the arithmetic behind a counterweighted grade */
+function cwWhy(s) {
+  const o = cwStOf(s.sid), b = cwBaseOf(s);
+  if (!o) return `<p class="cw-why"><b>With counterweights:</b> unchanged. No outside reporting or analysis in the fifteen videos was matched to this statement.</p>`;
+  return `<div class="cw-why"><p><b>With counterweights:</b> ${esc(o.why)}${o.fragile ? " The letter is sensitive to how individual links were labelled." : ""}</p>
+    <ul>${o.parts.map((p) => `<li><span>${esc(p.label)}</span><b>${p.v != null ? `${b[0]} ${p.v}` : `${p.delta > 0 ? "+" : "−"}${Math.abs(p.delta).toFixed(1)}`}</b></li>`).join("")}<li class="tot"><span>With counterweights</span><b>${o.grade} ${o.score}</b></li></ul>
+    <p class="small muted">A counterweighted grade says how the statement stands once these outside videos are weighed in. It is not a finding of fact.</p></div>`;
+}
+/* a question rated against the outside record */
+function cwQBlock(x, cls) {
+  if (!cwOn()) return "";
+  const o = S.cw.d.qa[x.qid], ls = S.cw.d.links.qa[x.qid] || [];
+  if (!o) return "";
+  const chips = [o.bank && o.bank !== "none" ? `<span class="chip ${o.bank === "puts_counterpoint" ? "adv" : "sup"}">${esc(cwLab("bank", o.bank))}</span>` : "", o.premise ? `<span class="chip ${o.premise === "grounded" ? "adv" : o.premise === "off_base" ? "sup" : "ctx"}">${esc(cwLab("premise", o.premise))}</span>` : "",
+    ...(o.tags || []).map((t) => `<span class="chip ctx">${esc(cwLab("tag", t))}</span>`)].join("");
+  const adj = (o.adj || []).map((a) => `<li><span>${esc(a.label)}. ${esc(a.why)}</span><b>${a.delta > 0 ? "+" : "−"}${Math.abs(a.delta).toFixed(2)}</b></li>`).join("");
+  if (!chips && !adj && !ls.length) return "";
+  return `<div class="cw-q"><span class="eyebrow">Against the outside record</span><div class="metaline">${chips || `<span class="small muted">No outside point bears on this question.</span>`}</div>${adj ? `<ul class="cw-adj">${adj}</ul>` : ""}${ls.slice(0, 4).map((l) => cwRow(l, cls)).join("")}</div>`;
+}
+function cwJudgePanel(id) {
+  const o = S.cw.d.judge[id], L = (S.cw.d.links.judge || {})[id] || {};
+  if (!o) return "";
+  const tone = { backs: "sup", disputes: "adv", mixed: "ctx", partial: "ctx", silent: "" }[o.outside];
+  const rows = Object.keys(L).map((e) => L[e].filter((l) => l.r !== "context").map((l) => cwRow({ p: l.p, note: `Element ${e}: ${l.r === "backs" ? "backs it" : "disputes it"}. ${l.note || ""}` }, "rel-item")).join("")).join("");
+  return `<div class="cw-judge"><div class="spread"><b>With counterweights</b><span class="chip ${tone}">${esc(cwLab("judge", o.outside))}</span></div>
+    <p>${esc(o.line || "The fifteen outside videos do not bear on this claim as worded. The ruling above stands on Huang’s words alone.")}</p>
+    <p class="small muted">The ruling above uses only what Huang said. This panel adds what outside sources assert about each element; it does not change the verdict and is not a finding of fact.</p>
+    ${Object.keys(o.elements).some((e) => o.elements[e].outside !== "silent") ? `<div class="metaline">${Object.keys(o.elements).map((e) => `<span class="chip ${{ backed: "sup", disputed: "adv", mixed: "ctx", voiced: "ctx" }[o.elements[e].outside] || ""}">${e}: ${esc(o.elements[e].outside)}${o.elements[e].cls ? ` (${o.elements[e].cls})` : ""}</span>`).join("")}</div>` : ""}
+    ${rows ? `<details><summary>The outside points behind this</summary><div class="cw-list">${rows}</div></details>` : ""}</div>`;
+}
+/* the Counterpoints page (Analyze): the outside record as a whole */
+function cwPointCard(pid, extra) {
+  const p = cwP(pid);
+  return p ? `<div class="rel-item cw ${cwTone(p)}"><div class="metaline">${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
+    ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p><div class="metaline">${cwPlay(pid)}${extra || ""}</div></div>` : "";
+}
+function cwSourcePage(key) {
+  const C = S.cw.d, s = C.sources.find((x) => x.k === key), back = {};
+  Object.keys(C.links.st).forEach((sid) => C.links.st[sid].forEach((l) => { (back[l.p] = back[l.p] || []).push(sid); }));
+  const pids = Object.keys(C.points).filter((p) => C.points[p].v === key).sort((p, q) => C.points[p].t[0] - C.points[q].t[0]);
+  return `<div class="page-h"><a class="linkbtn" href="#counter">← All outside sources</a><span class="eyebrow">${esc(cwLab("format", s.format))} · ${fmtDate(s.date)} · ${s.when === "before" ? "before the hearing" : s.when === "after" ? "after the hearing" : "the day of the hearing"}</span><h1>${esc(s.channel)}: ${esc(s.title)}</h1>
+    <p>${esc(s.summary || "")}</p><p class="small muted">Speakers: ${s.speakers.map((x) => esc(x.name || "") + (x.role ? ` (${esc(titleCase(x.role))})` : "")).join(", ")}. <a href="https://www.youtube.com/watch?v=${s.id}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></div>
+  <section class="panel stack"><h2>${pids.length} points from this video that bear on the record</h2><div class="cw-list">${pids.map((p) => cwPointCard(p, (back[p] || []).slice(0, 4).map((sid) => `<a class="sid" href="#s/${sid}">${sid}</a>`).join(""))).join("")}</div></section>`;
+}
+Views.counter = (key) => {
+  const C = S.cw.d;
+  if (key && S.CV[key]) return cwSourcePage(key);
+  const b = C.meta.bank, L = C.agg.outside_ledger, n = L.reduce((t, x) => t + x.n, 0), card = C.agg.report_card, G = C.digest;
+  const lim = (k, d) => S.lim[k] || d;
+  const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"]];
+  return `
+  <div class="page-h"><span class="eyebrow">Counterweights · ${b.videos} outside videos · ${b.points} points · ${b.links} reviewed links</span><h1>What outside sources say, set against the sworn record</h1>
+    <p>${esc(b.selection)} Each point below is something a named speaker asserted, quoted from the audio and reviewed against the statements it bears on. They are reporting and argument, not findings.</p></div>
+  <section class="panel stack">
+    <div class="spread"><h2>The sworn statements against the outside record</h2></div>
+    <div class="bar tall">${L.map((x) => (x.n ? `<span style="width:${(x.n / n) * 100}%;background:${CW_STAND_COLOR[x.key]}" title="${esc(x.label)}: ${x.n}"></span>` : "")).join("")}</div>
+    <div class="legend">${L.filter((x) => x.n).map((x) => `<span><i style="background:${CW_STAND_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></span>`).join("")}</div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Strength</th>${"ABCDF".split("").map((g) => `<th class="num">${g}</th>`).join("")}<th class="num">Letters changed</th></tr></thead><tbody>
+      <tr><td>As is (Huang’s own record only)</td>${"ABCDF".split("").map((g) => `<td class="num">${S.cw.base.v[S.d.meta.anchor].grades[g] || 0}</td>`).join("")}<td class="num">–</td></tr>
+      ${strengths.map(([k, lab]) => `<tr><td>${lab}${k === C.meta.strength ? " <b>(shown by the toggle)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">Report card: as is ${card.as_is.tiles.join(", ")} (overall ${card.as_is.overall}); with counterweights ${card.counter.tiles.join(", ")} (overall ${card.counter.overall}).</p>
+  </section>
+  ${G.focus.map((f) => `<section class="panel stack"><h2>${esc(f.title)}</h2><p class="note">${esc(f.line)}</p><div class="stack">${f.sids.slice(0, lim("cwf-" + f.key, 3)).map((sid) => stmtCard(S.ST[sid], { rel: false, maxRel: 3 })).join("")}</div>${more("cwf-" + f.key, f.sids.length, lim("cwf-" + f.key, 3))}</section>`).join("")}
+  <section class="panel stack"><h2>Most moved by the outside record</h2><div class="stack">${G.top_contested.slice(0, lim("cwtop", 6)).map((sid) => stmtCard(S.ST[sid], { rel: false, maxRel: 3 })).join("")}</div>${more("cwtop", G.top_contested.length, lim("cwtop", 6))}</section>
+  <section class="panel stack"><h2>The senators’ questions against the outside record</h2>
+    <p class="note">${G.questions.grounded.length} questions rest on a premise outside reporting backs; ${G.questions.off_base.length} on a premise it contradicts; ${G.questions.mixed.length} are disputed both ways. After an answer that sources from before the hearing contest, senators pressed ${G.questions.pressed.length} times and let it pass ${G.questions.passed.length} times.</p>
+    <div class="stack">${[...G.questions.off_base, ...G.questions.grounded].slice(0, lim("cwq", 4)).map((q) => qaCard(S.QA[q])).join("")}</div>${more("cwq", G.questions.off_base.length + G.questions.grounded.length, lim("cwq", 4))}</section>
+  ${G.unasked.length ? `<section class="panel stack"><h2>Raised outside, not asked at the hearing</h2><p class="note">Points from reporting or analysis that cut against Huang’s account and that no senator’s question was matched to.</p><div class="cw-list">${G.unasked.slice(0, lim("cwun", 6)).map((p) => cwPointCard(p)).join("")}</div>${more("cwun", G.unasked.length, lim("cwun", 6))}</section>` : ""}
+  <section class="panel stack"><h2>The ${C.sources.length} outside videos</h2><div class="grid g2">${C.sources.map((s) => `<a class="card src-card" href="#counter/${s.k}" style="text-decoration:none;color:inherit"><span class="eyebrow">${esc(cwLab("format", s.format))} · ${fmtDate(s.date)} · ${s.when === "before" ? "before the hearing" : "after the hearing"}</span>
+      <b>${esc(s.channel)}</b><span>${esc(s.title)}</span><div class="metaline"><span class="chip">${s.n} points</span>${s.stance.adverse ? `<span class="chip adv">${s.stance.adverse} against</span>` : ""}${s.stance.favourable ? `<span class="chip sup">${s.stance.favourable} for</span>` : ""}${s.stance.neutral ? `<span class="chip ctx">${s.stance.neutral} background</span>` : ""}</div></a>`).join("")}</div></section>
+  ${cwMethod()}`;
+};
+const cwMethod = () => { const M = S.cw.d.meta.method; return `<section class="panel stack"><h2>How counterweights work</h2><ol class="clean">${M.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ol><h2>What to keep in mind about them</h2><ul class="clean">${M.limits.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>`; };
+
 /* ------------------------------------------------------------------ router + events */
+function paintNav(tabName, mode) {
+  $("#modes").innerHTML = MODES.map(([k, label, sub, tabs]) => `<a class="mode" href="#${tabs[0][0]}" title="${label}: ${sub}" ${k === mode ? 'aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></a>`).join("");
+  // the Counterpoints tab exists only while counterweights are switched on
+  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].filter(([k]) => k !== "counter" || cwOn()).map(([k, t]) => `<a class="tab" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  const cur = $('#tabs [aria-current="page"]');
+  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
 function render() {
   const [name, a, b] = S.route;
   S.clips = [];
@@ -1105,10 +1306,7 @@ function render() {
   S.page = null;  // the view says what data it shows (pageSet), for the Download dataset sheet
   $("#view").innerHTML = view(a, b);
   const tabName = name === "s" ? "statements" : Views[name] ? name : "overview", mode = modeOf(tabName);
-  $("#modes").innerHTML = MODES.map(([k, label, sub, tabs]) => `<a class="mode" href="#${tabs[0][0]}" title="${label}: ${sub}" ${k === mode ? 'aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></a>`).join("");
-  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].map(([k, t]) => `<a class="tab" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
-  const cur = $('#tabs [aria-current="page"]');
-  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  paintNav(tabName, mode);
   if (name === "qa" && a) { const el = $("#c-" + a); if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); } }
   document.body.classList.toggle("watching", name === "watch");
   const wasM = document.body.classList.contains("mview");
@@ -1125,6 +1323,7 @@ function go() {
   S.route = h.split("/");
   if (S.route[0] === "watch") S.route = ["mobile"];  // the Watch view was folded into the hearing view
   if (S.route[0] === "ask") S.route = ["judge"];  // "Ask the record" was removed; old links land on the Judge
+  if (S.route[0] === "counter" && !cwOn()) S.route = ["overview"];  // the Counterpoints page exists only with counterweights on
   render();
   const withinMobile = S.route[0] === "mobile" && prev.split("/")[0] === "mobile";  // the mobile view places itself (card ↔ its page)
   if (prev !== S.route.join("/") && !withinMobile && !(S.route[0] === "talks" && S.route[2]) && !(S.route[0] === "qa" && S.route[1])) window.scrollTo(0, 0);
@@ -1180,6 +1379,7 @@ $("#theme").addEventListener("click", () => {
   root.dataset.theme = dark ? "light" : "dark";
   try { localStorage.setItem("theme-v2", root.dataset.theme); } catch (err) {}
 });
+if ($("#cw")) $("#cw").addEventListener("click", () => cwSet(!S.cw.on));
 // the starting theme (light unless the reader has chosen dark) is set by a one-line script in index.html, before the page is drawn
 window.addEventListener("hashchange", go);
 
@@ -1268,6 +1468,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
 
 (async function boot() {
   try {
+    const overlay = cwFetch();  // optional; started alongside the main data
     const d = await (await fetch("data/data.json")).json();
     S.d = d;
     d.videos.forEach((v) => (S.V[v.key] = v));
@@ -1277,6 +1478,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
     const named = (x) => x.replace(/\bhis\b/g, "Huang’s").replace(/\bHis\b/g, "Huang’s").replace(/\b[Hh]e\b/g, "Huang").replace(/\bhim\b/g, "Huang");
     d.topics.forEach((t) => { t.label = named(t.label); S.T[t.slug] = t; });
     (d.themes || []).forEach((th) => { th.label = named(th.label); });
+    try { cwInit(await overlay); } catch (err) { console.warn("counterweights overlay ignored:", err); }
     Player.init();
     if (!location.hash) location.hash = "#mobile";  // the hearing view is the front page; it lays itself out for an upright phone, a phone on its side or a laptop
     go();
