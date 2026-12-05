@@ -1232,7 +1232,11 @@ function cwInit(o) {
       bq: Object.fromEntries(Object.keys(bq).map((n) => [n, (a.by_questioner || {})[n] ? Object.assign({}, bq[n].grades, a.by_questioner[n]) : bq[n].grades])) };
   });
   C.ready = true;
-  try { C.on = localStorage.getItem("cw-v1") === "on"; } catch (err) { C.on = false; }
+  // on unless the reader switched them off: the site opens with the outside record weighed in
+  let stored = null;
+  try { stored = localStorage.getItem("cw-v1"); } catch (err) {}
+  C.on = stored !== "off";
+  C.first = stored == null;
   const b = $("#cw");
   if (b) b.hidden = false;
   cwApply();
@@ -1467,11 +1471,12 @@ function cwToast(show) {
   const on = S.cw.on, n = cwChanged();
   el.dataset.on = on ? "1" : "0";
   el.innerHTML = !on ? `<p><b>Counterweights off.</b> Grades as is: Huang’s own record only.</p>`
+    : show === "first" ? `<p><b>Counterweights are on.</b> Grades weigh in ${S.cw.d.meta.bank.videos} outside videos as well as Huang’s own record; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. The scales button at the top gives the grades as is. <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`
     : quiet ? `<p><b>Counterweights on.</b> Grades weigh in the outside videos. <a href="#help" data-cwtoast="go">Guide</a></p>`
     : `<p><b>Counterweights on.</b> Grades now weigh in ${S.cw.d.meta.bank.videos} outside videos; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. Look for the small “was” badges and the red, green and grey clips. <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`;
   el.hidden = false;
   clearTimeout(cwToastTimer);
-  cwToastTimer = setTimeout(() => { el.hidden = true; }, on && !quiet ? 9000 : 3000);
+  cwToastTimer = setTimeout(() => { el.hidden = true; }, show === "first" ? 12000 : on && !quiet ? 9000 : 3000);
 }
 
 /* The guide. It can be read with the scale off (it explains how to turn it on); it needs only the overlay. */
@@ -1492,7 +1497,7 @@ Views.help = () => {
     ["Hearing", "Report card", `Questions, Huang’s answers and The interaction are recomputed. A sixth grade appears, “Outside” (now ${card.counter.tiles[5] || "–"}), and Overall is worked out again as the average of six, with each statement and exchange counted by the importance of its topic (now ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4; as is ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}). The number sits under the letter on a wide screen and in the tip on the Overall box. The <b>i</b> button explains each grade.`, "#mobile"],
     ["Hearing", "Statement cards", "The grade is the counterweighted one, with a small badge showing the grade as is if the letter changed. A coloured chip says how the statement stands outside, and the foot of the card counts the outside points.", "#mobile"],
     ["Hearing", "A statement’s own page", "“Why it has this grade” gains the arithmetic. “What outside voices say” lists every outside point with its clip. The question that drew the statement is rated against the outside record.", `#mobile/${exSid}`],
-    ["Hearing", "Timeline and colour lens", "The third progress bar becomes “Outside record”. The menu that sets what the timeline shows gains “Vs. outside sources”, which colours the bar under the video by how each statement stands outside.", "#mobile"],
+    ["Hearing", "Timeline and colour lens", "The third progress bar becomes “Outside record”. The Category menu under the video gains “Disputed” (which sworn statements outside reporting, analysis or commentary dispute) and “Vs. outside sources” (how each statement stands outside, backed as well as disputed); either colours the bar under the video and can be used to pick statements.", "#mobile"],
     ["Hearing", "Outside clips", "A red, green or grey play button opens the outside video over the hearing at the quoted seconds. “Back to the hearing” returns you to the moment you left.", "#mobile"],
     ["Analyze", "Overview", "A panel is added under the sworn ledger: all sworn statements sorted by how they stand outside. Click a segment to list them. Grade bars are recounted.", "#overview"],
     ["Analyze", "The hearing", "Counterweighted grades, standing chips and outside points on each card. Beside the chips, a count in red, green or grey says how many outside points are set against the statement. A new filter, “Outside record”.", "#hearing"],
@@ -1516,17 +1521,17 @@ Views.help = () => {
     ["Does a senator’s remark outside the hearing count as reporting?", "No. A lawmaker who questioned Huang, or anyone else with a stake such as a short seller, counts as analysis at most."],
     ["Does this decide who is telling the truth?", "No. A counterweighted grade says how a statement stands once these videos are weighed in. A report can be wrong, and a statement nobody has contested can still be untrue. Each link shows its reason and its clip so that you can judge it yourself."],
     ["Who chose the videos?", `${esc(b.selection)} That is why the outside record leans against Huang, and why this site says so wherever its totals are shown.`],
-    ["Is my choice remembered?", "Yes, in this browser. The page opens the way you left it. Nothing is sent anywhere."],
+    ["Is my choice remembered?", "Yes, in this browser. Counterweights are on the first time; after that the page opens the way you left it. Nothing is sent anywhere."],
   ];
   return `${cwSub("help")}
   <div class="page-h"><span class="eyebrow">Guide · counterweights are ${on ? "on" : "off"}</span><h1>How to use counterweights</h1>
-    <p>Every grade on this site normally rests on one kind of evidence: Huang’s own words, set against each other. <b>Counterweights</b> add a second kind: what ${b.videos} outside videos (news reports, analysis and commentary) assert about the same matters. Switch them on and each grade is worked out again with that outside record weighed in. Switch them off and the site is exactly as it was.</p>
+    <p>Every grade on this site normally rests on one kind of evidence: Huang’s own words, set against each other. <b>Counterweights</b> add a second kind: what ${b.videos} outside videos (news reports, analysis and commentary) assert about the same matters. The site opens with them on: each grade is worked out with that outside record weighed in. Switch them off and every grade rests on Huang’s own record alone.</p>
     <div class="row"><button class="btn primary" type="button" data-cwset="${on ? "off" : "on"}">${on ? "Switch counterweights off" : "Switch counterweights on"}</button><span class="small muted">The same as the scales button at the top right of every page.</span></div>
     <nav class="help-toc" aria-label="On this page">${toc.map(([k, t]) => `<a class="chip" href="#help/${k}">${t}</a>`).join("")}</nav></div>
 
   <section class="panel stack" id="help-start"><h2>Quick start</h2>
     <ol class="clean help-steps">
-      <li><b>Press the scales button</b> at the top right. It turns red while counterweights are on. Press it again to go back. The video keeps playing and the page keeps its place.</li>
+      <li><b>Counterweights are on when the site opens.</b> The scales button at the top right is filled red while they are on. Press it for the grades as is, and again to come back. The video keeps playing and the page keeps its place.</li>
       <li><b>Look for the small badge on a grade.</b> A statement graded <span class="help-demo">${gradeBox(ex.grade, false, exBase[0] !== ex.grade ? exBase[0] : "")}</span> with a small “${exBase[0]}” was ${exBase[0]} as is and is ${ex.grade} once the outside record is weighed in. No badge means the letter did not change.</li>
       <li><b>Open a statement</b> to see why: “Why this grade” shows the arithmetic and “What outside voices say” lists each outside point.</li>
       <li><b>Press a solid coloured play button</b> to hear the outside speaker say it. It names the outlet. Red cuts against Huang’s account, green backs it, grey is background. Blue is always Huang.</li>
@@ -1840,6 +1845,8 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
     Player.init();
     if (!location.hash) location.hash = "#mobile";  // the hearing view is the front page; it lays itself out for an upright phone, a phone on its side or a laptop
     go();
+    // a first visit opens with counterweights on: say so once, and where to switch them off
+    if (S.cw.ready && S.cw.first && S.cw.on) { cwToast("first"); try { localStorage.setItem("cw-v1", "on"); } catch (err) {} }
   } catch (err) {
     $("#view").innerHTML = `<div class="panel"><h2>Could not load the data</h2><p class="lede">This app needs to be served over http so it can read <span class="mono">data/data.json</span>. From the project folder run <span class="mono">./run_app.sh</span> and open the address it prints.</p><p class="small muted">${esc(err.message)}</p></div>`;
   }

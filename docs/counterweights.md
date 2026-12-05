@@ -1,7 +1,9 @@
 # Counterweights (development branch `feature/counterweights`)
 
 A second set of grades that weighs in what outside videos say, behind a toggle in the header (the scales
-button). Off: the app is exactly what is live. On: every grade takes the outside record into account, and each
+button). They are **on by default** (owner's decision, 5 December 2026): a first visit opens with them on and a
+one-time notice saying so; after that the browser remembers the reader's choice. Off: the app is exactly what is
+live. On: every grade takes the outside record into account, and each
 statement shows the outside points behind its grade, with red play buttons for clips that cut against Huang's
 account, green for clips that back it and grey for background.
 
@@ -10,7 +12,7 @@ This branch is not merged into `main`, not pushed and not deployed. `publish_sit
 ## Run it
 
 ```sh
-./run_app.sh            # http://localhost:8777, then press the scales button at the top right
+./run_app.sh            # http://localhost:8777; counterweights are on, the scales button at the top right switches them off
 ```
 
 The app reads one extra file, `app/data/counter.json`. Without it the toggle does not appear.
@@ -35,6 +37,9 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
   (statement cards, each side of a contradiction, each row of a position, question cards and question groups) a count
   beside the chips says how many outside points are set against that statement or question: solid when at least one
   carries weight there, outlined when all are background to that card. It links to the statement or question.
+- **In the player**: the Category menu under the hearing video gains "Disputed" (sworn statements disputed by
+  reporting, by analysis, with sources split, in commentary only, or not disputed) and "Vs. outside sources" (the full
+  standing, backed as well as disputed). Either colours the bar under the video and can be used to pick statements.
 - Small **?** marks beside "What outside voices say", "Against the outside record" and the Judge panel open the
   matching part of the guide.
 

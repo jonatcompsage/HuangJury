@@ -38,7 +38,7 @@ function mData() {
       grade: s.grade, kind: M_KIND[s.type] ? s.type : "other", record: s.ledger, theme: S.T[s.topic]?.theme || "other",
       podcast: (s.rel || []).filter((r) => isConflict(r) && S.ST[r.sid] && S.ST[r.sid].video !== key).map((r) => S.ST[r.sid].video).sort((p, q) => (S.V[q].date > S.V[p].date ? 1 : -1))[0] || "none",
     };
-    if (cwOn()) attr[s.sid].outside = (S.cw.d.statements[s.sid] || {}).standing || "none";
+    if (cwOn()) { attr[s.sid].outside = (S.cw.d.statements[s.sid] || {}).standing || "none"; attr[s.sid].disputed = mDisputeKey(attr[s.sid].outside); }
   });
   // when a card becomes "the current one": at its question, if it is the first statement of the answer, otherwise when Huang says it
   const cstart = {};
@@ -216,7 +216,11 @@ function mDetail(s) {
    Tapping a chip, or the bar, picks a category; every deck below then shows only the statements that match
    all picks. Picks in different lenses combine (Kennedy + denials). The same three pieces - bar, legend chips,
    picks - work identically for every lens. */
-const mLensDefs = () => (cwOn() ? [...M_LENSES, ["outside", "Vs. outside sources", "Outside record", "How each statement stands against outside reporting and analysis (counterweights)"]] : M_LENSES);
+/* "Disputed": the outside record reduced to one question, whether anyone outside disputes a sworn statement, and on what footing */
+const M_DISPUTED = { reporting: ["By reporting", "var(--adv)", "Disputed by outside reporting or records"], analysis: ["By analysis", "color-mix(in srgb, var(--adv) 55%, var(--surface-2))", "Disputed by outside analysis, or outside reporting sits against it"],
+  split: ["Sources split", "var(--gC)", "Outside sources split: some dispute it, some back it"], commentary: ["Commentary only", "color-mix(in srgb, var(--ctx) 55%, var(--surface-2))", "Questioned in commentary only, with no stated basis"], no: ["Not disputed", "var(--s8)", "Not disputed by any outside source"] };
+const mDisputeKey = (st) => (/^reporting_(contradicts|undermines)$/.test(st) ? "reporting" : st === "analysis_disputes" || st === "background_against" ? "analysis" : st === "mixed" ? "split" : st === "commentary_only" ? "commentary" : "no");
+const mLensDefs = () => (cwOn() ? [...M_LENSES, ["disputed", "Disputed", "Disputed", "Sworn statements that outside reporting, analysis or commentary dispute (counterweights)"], ["outside", "Vs. outside sources", "Outside record", "How each statement stands against outside reporting and analysis (counterweights)"]] : M_LENSES);
 const M_LENSES = [
   ["senator", "Senators", "Senator", "Who is asking: one block for each senator’s questions"],
   ["qgrade", "Question grades", "Question grade", "How insightful each question was, A to F"],
@@ -259,6 +263,7 @@ function mLens(key) {
     const cats = key === "grade" ? "ABCDF".split("").map((g) => ({ key: g, label: `${g} ${GRADE_WORD[g]}`, color: `var(--g${g})`, full: `Grade ${g}: ${GRADE_WORD[g]}` }))
       : key === "kind" ? Object.entries(M_KIND).map(([k, [label, color]]) => ({ key: k, label, color }))
       : key === "podcast" ? [...S.d.videos.filter((v) => v.key !== D.key).sort((p, q) => (q.date > p.date ? 1 : -1)).map((v, i) => ({ key: v.key, label: v.short, sub: monthYear(v.date), color: `var(--s${[2, 1, 3, 7][i] || 4})`, full: `At odds with ${v.short}` })), { key: "none", label: "Not at odds with them", color: "var(--s8)" }]
+      : key === "disputed" ? Object.entries(M_DISPUTED).map(([k, [label, color, full]]) => ({ key: k, label, color, full }))
       : key === "outside" ? S.cw.d.agg.outside_ledger.map((l) => ({ key: l.key, label: l.short, color: CW_STAND_COLOR[l.key], full: l.label }))
       : key === "record" ? (S.d.meta.ledger || []).map((l) => ({ key: l.key, label: M_RECORD[l.key] || l.label, color: LEDGER_COLOR[l.key], full: l.label }))
       : (S.d.themes || []).map((th, i) => ({ key: th.key, label: th.label, color: `var(--s${i + 1})` }));
@@ -902,9 +907,10 @@ function mCwReset() {
   M.data = null;
   M.nowCat = undefined;
   if (!cwOn()) {
-    M.lenses = M.lenses.filter((k) => k !== "outside");
+    M.lenses = M.lenses.filter((k) => k !== "outside" && k !== "disputed");
     if (!M.lenses.length) M.lenses = ["senator"];
     delete M.pick.outside;
+    delete M.pick.disputed;
   }
 }
 function mCwRedraw() {
