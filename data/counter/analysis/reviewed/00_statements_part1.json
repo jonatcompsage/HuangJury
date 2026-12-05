@@ -1,0 +1,996 @@
+{
+ "queue_id": "48be900be3",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "defrancomeltdown-p008|senate-s041",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays that US officials apparently did not think Huang knew Alice Huang was gathering information for China, and that Trump apparently did not tell Huang about her. Huang's statement is that Huang does not know whether the President failed Huang and does not now believe she is an intelligence asset; the officials' view concerns Huang's earlier knowledge and bears on neither part."
+  },
+  {
+   "key": "defrancohearing-p009|senate-s198",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays House members' account that Teeter said Alice Huang asked NVIDIA for a job after leaving Megaspeed. Huang's statement concerns when that approach came relative to the relationship and who told Teeter; the point confirms an approach but addresses neither."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s015",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point cites unnamed reports that US intelligence agencies determined Alice Huang was a spy and repeats Huang's hearing answer. Huang's statement is about what Huang believed during the interactions and about not receiving a briefing; an agency determination does not show what Huang believed then."
+  },
+  {
+   "key": "defrancomeltdown-p008|senate-s015",
+   "relation": "supports",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays, hedged with 'apparently' and 'it appears', that US officials did not think Huang knew Alice Huang was gathering information for China and that Trump did not tell Huang about her. Both parts back Huang's statement of not believing she was a spy and of receiving no briefing."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s041",
+   "relation": "disputes",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays unnamed senior officials saying it is doubtful Huang remained unaware that Alice Huang was gathering information for China. That is doubt, with no fact or reason given, about the unawareness behind Huang's stated disbelief that she is an intelligence asset; the source predates the hearing."
+  },
+  {
+   "key": "miller-p012|senate-s050",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports that Teeter said NVIDIA's Megaspeed restrictions may not have reached every assembler and distributor. Huang's statement is about why and by whom Megaspeed was put on the no-ship list and when Huang learned of it; how widely the restriction was communicated does not bear on that."
+  },
+  {
+   "key": "bloomberg-p028|senate-s066",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The analyst asserts, naming no source, that Vance told NVIDIA's directors Huang had not broken the law and national security was not compromised. That backs Huang's account that Vance offered the board administration assurances on national security, though the analyst describes Vance pressing the board rather than making an offer through Huang."
+  },
+  {
+   "key": "bloomberg-p020|senate-s039",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request by Alice Huang that Huang did not mention to House interviewers; the statement is about what Huang told NVIDIA's spokesman."
+  },
+  {
+   "key": "nyt-p016|senate-s141",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The reporter relays Huang's own closed-door account of meeting Alice Huang through NVIDIA's sales team around 2023. It matches the Senate account of a late-2023 sales dinner, but it is Huang's own earlier telling, not independent confirmation."
+  },
+  {
+   "key": "defrancohearing-p009|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request to NVIDIA; the statement is about calls made when Alice Huang was detained in Singapore."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s089",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point cites unnamed reports that US intelligence agencies determined Alice Huang was a spy. Huang's statement is that Huang did not believe she was a spy and saw no red flag at the time; the reported determination does not show what Huang believed or noticed."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s015",
+   "relation": "disputes",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays unnamed senior officials saying it is doubtful Huang remained unaware that Alice Huang was gathering information for China. That doubts the unawareness Huang asserts in the opening statement, but gives no fact or reason; the source predates the hearing."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s041",
+   "relation": "undermines",
+   "directness": 3,
+   "fact_premise": true,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang states a present belief that Alice Huang is not a Chinese intelligence asset. The point sets that answer against unnamed reports that US intelligence agencies determined she was a spy; if the reports are right, the factual premise of the belief is wrong, though they do not show what Huang believes."
+  },
+  {
+   "key": "defrancomeltdown-p010|senate-s015",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays China's denial that Alice Huang was a spy and notes Huang had not yet addressed the allegations. Huang's statement is about what Huang believed during the interactions and about not being briefed; China's denial bears on neither."
+  },
+  {
+   "key": "voidzilla-p008|senate-s032",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host paraphrases NVIDIA's own earlier statement that it visited Megaspeed's facility, saw the chips and found no evidence of diversion. This is the same claim Huang makes, from the same company; it shows the claim was made before the hearing but is not independent confirmation."
+  },
+  {
+   "key": "atlantic-p003|senate-s052",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host infers from the testimony that Huang's relationship with Alice Huang continued after Megaspeed was put on the no-sell list. Huang's statement is only about how Huang learned of the listing (from Teeter); the point does not bear on that."
+  },
+  {
+   "key": "nyt-p030|senate-s092",
+   "relation": "undermines",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The reporter relays Huang as having said the phone and computer were left open with Alice Huang around while Huang was out. At the hearing Huang denied giving her unsupervised access to those devices; the two accounts sit badly together, though the relayed remark describes opportunity rather than access being given, and where Huang said it is not specified."
+  },
+  {
+   "key": "bloomberg-p020|senate-s090",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request Huang did not mention; the statement is about whether anyone vetted Alice Huang."
+  },
+  {
+   "key": "bloomberg-p020|senate-s152",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request by Alice Huang; the statement is about Huang not disclosing affairs to the board."
+  },
+  {
+   "key": "atlantic-p003|senate-s150",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host infers that Huang's relationship with Alice Huang continued well after Megaspeed was put on the no-sell list. Huang's statement is of not recalling when Huang was told of the stop-ship; the point gives no fact about when or what Huang was told."
+  },
+  {
+   "key": "miller-p006|senate-s020",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host comments on this answer, saying Huang's acknowledgement that computers with NVIDIA chips are being smuggled is not an admission that NVIDIA deliberately sold to smugglers. That is a reading of the scope of Huang's words, not a fact bearing on whether they are true."
+  },
+  {
+   "key": "defrancohearing-p011|senate-s048",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang places first awareness that Megaspeed might be diverting chips at around 2025. The point says the Commerce investigation, which Huang testified to learning of in 2024, centres on chip-smuggling allegations; if so, the 2025 date holds only if Huang did not know what the investigation was about for some time. The host adds that Huang indicated not knowing its focus then."
+  },
+  {
+   "key": "nyt-p029|senate-s089",
+   "relation": "supports",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The reporter gives a reason for crediting Huang's claim of not suspecting Alice Huang: it is hard to believe a romantic partner is betraying you, and Huang reportedly left devices open around her. That is the reporter's judgment in favour of the statement, not a new fact about what Huang believed."
+  },
+  {
+   "key": "defrancohearing-p009|senate-s199",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays House members' account that Teeter said Alice Huang asked NVIDIA for a job after leaving Megaspeed. That backs Huang's account of an approach to Huang's team after she resigned; Teeter's reported version calls it a job request, while Huang describes a meeting about her interests."
+  },
+  {
+   "key": "defrancohearing-p011|senate-s046",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point repeats Huang's answer about learning of the Commerce investigation in 2024 and adds that the investigation centres on smuggling allegations. The added fact concerns the investigation's subject, not when Huang learned of it."
+  },
+  {
+   "key": "cnbc-p006|senate-s141",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "CNBC's narration dates the story between Huang and Alice Huang to 2023. That matches the year Huang gives for their first meeting; it says nothing about the dinner or how they met."
+  },
+  {
+   "key": "defrancomeltdown-p011|senate-s083",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays reports that Huang and a senior NVIDIA executive were filmed being affectionate at a hotel in March and that a bystander was asked to sign an NDA. If true, that backs Huang's admission of a sexual affair with a senior employee."
+  },
+  {
+   "key": "miller-p011|senate-s052",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports, via the House committee, that Teeter said Teeter directed NVIDIA to block Megaspeed sales in October 2025. Huang's statement is that Huang learned of the no-sell listing in a conversation with Teeter; the point does not address how Huang learned."
+  },
+  {
+   "key": "defrancomeltdown-p008|senate-s040",
+   "relation": "supports",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host says it appears Trump did not tell Huang about Alice Huang. That backs Huang's answer that the President never raised the allegations in their discussions; the host hedges it and names no source."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s142",
+   "relation": "disputes",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays unnamed senior officials saying it is doubtful Huang remained unaware that Alice Huang was gathering information for China. That expresses doubt about Huang's answer of recalling no warning and no suspicion, without a fact or reason; it predates the hearing and names no time period."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s065",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Huang's awareness of alleged spying; the statement is about awareness of Justice Department investigations."
+  },
+  {
+   "key": "nyt-p028|senate-s015",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays Huang's own closed-door testimony of not believing Alice Huang was spying in their interactions. It matches the opening statement but is Huang's own earlier account, not independent confirmation."
+  },
+  {
+   "key": "nyt-p023|senate-s065",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Alice Huang's answers to Singapore police and Commerce in 2025; the statement is about Huang's awareness of Justice Department investigations."
+  },
+  {
+   "key": "defrancomeltdown-p010|senate-s089",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays China's denial that Alice Huang was a spy. Huang's statement is about what Huang believed and noticed at the time; the denial does not bear on that."
+  },
+  {
+   "key": "nyt-p028|senate-s041",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays Huang's own closed-door testimony of not believing Alice Huang was spying in their interactions. It is consistent with Huang's present-tense answer to Reed but is Huang's own earlier account about the past, not independent confirmation."
+  },
+  {
+   "key": "miller-p014|senate-s054",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Teeter supervises, with other leaders, a large compliance team and is Huang's direct contact on export control. The point reports, citing Reuters and House members, that Teeter told lawmakers Teeter was not in charge of NVIDIA's export-control compliance operation. That sits badly with Huang's description, though 'along with other leaders' and 'direct contact' stop short of saying Teeter was in charge."
+  },
+  {
+   "key": "miller-p006|senate-s192",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host says Huang's acknowledgement of smuggling is not an admission that NVIDIA deliberately sold to smugglers. That is a reading of Huang's testimony on the same subject as this statement (not selling to customers who divert), with no fact that makes it more or less likely."
+  },
+  {
+   "key": "bloomberg-p020|senate-s153",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request by Alice Huang; the statement is about when the board asked Huang about relationships."
+  },
+  {
+   "key": "atlantic-p018|senate-s153",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about the chief security officer's reporting line; the statement is about when the board asked Huang about relationships."
+  },
+  {
+   "key": "miller-p014|senate-s198",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about who ran export-control compliance; the statement is about the timing of Alice Huang's approach to NVIDIA."
+  },
+  {
+   "key": "bloomberg-p017|senate-s130",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about who was responsible for export compliance; the statement is about whether Teeter complied with export-control law when sharing information."
+  },
+  {
+   "key": "atlantic-p002|senate-s067",
+   "relation": "disputes",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host recounts Huang saying Huang did not know whether the President or administration members are NVIDIA shareholders, calls the testimony 'bumbling' and says lawmakers did not buy it. That ridicules the answer by contrast with Huang's standing in the company, without a fact about what Huang knew."
+  },
+  {
+   "key": "miller-p009|senate-s049",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point gives the dates of the Commerce records request (May 2025) and the no-sell listing (June 2025), dates Rounds also put to Huang. Huang's statement is that the June listing came long after Huang first heard the concerns; the dates do not show when that was."
+  },
+  {
+   "key": "atlantic-p018|senate-s152",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about the chief security officer's reporting line; the statement is about Huang not disclosing affairs to the board."
+  },
+  {
+   "key": "bloomberg-p027|senate-s066",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The analyst asserts, naming no source, that Vance pressured NVIDIA's board and convinced it to bring Huang back. Huang describes a call in which Vance offered the board access and assurances; the point concerns Vance's dealings with the board and does not show what was said in the call to Huang."
+  },
+  {
+   "key": "atlas-p003|senate-s124",
+   "relation": "supports",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narrator cites several unnamed reports that Alibaba was Megaspeed's biggest customer. That backs Huang's statement that Megaspeed had Alibaba as a customer."
+  },
+  {
+   "key": "defrancomeltdown-p008|senate-s042",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host says it appears Trump did not tell Huang about the intelligence on Alice Huang. That backs Huang's answer of having no conversation with the President about her before the matter became public; it is hedged and unsourced."
+  },
+  {
+   "key": "miller-p014|senate-s050",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports that Teeter told lawmakers Teeter was not in charge of export-control compliance. Huang's statement is that Teeter put Megaspeed on the no-ship list after learning about the boxes; the point does not address who made that decision or why."
+  },
+  {
+   "key": "defrancohearing-p020|senate-s067",
+   "relation": "disputes",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host restates as fact that Trump and Lutnick were NVIDIA investors who stood to gain from the stock rebound, recounts Huang's claim of not knowing, and mocks it. That the investments existed does not show what Huang knew, so the point amounts to doubt without a fact about Huang's knowledge."
+  },
+  {
+   "key": "atlas-p016|senate-s090",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about what Teeter knew when contacting investigators; the statement is about whether anyone vetted Alice Huang."
+  },
+  {
+   "key": "nyt-p028|senate-s089",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays Huang's own closed-door testimony of not believing Alice Huang was spying in their interactions. It matches Huang's answer to Kennedy but is Huang's own earlier account, not independent confirmation."
+  },
+  {
+   "key": "miller-p012|senate-s052",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about whether the Megaspeed restrictions reached NVIDIA's assemblers and distributors; Huang's statement is about how Huang learned of the listing. Same listing, no bearing."
+  },
+  {
+   "key": "miller-p027|senate-s163",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host, citing Rep. Moolenaar's account of what NVIDIA's lawyer disclosed, says NVIDIA agreed to keep certain technology outside the United States as a condition of China approving the Mellanox deal. That is the agreement Huang acknowledges; the point does not bear on whether it was 'secret' or 'non-public', or on Huang's stated reason of keeping engineers in Israel."
+  },
+  {
+   "key": "cnbc-p002|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point describes who Alice Huang is alleged to be; the statement is about phone calls after her detention."
+  },
+  {
+   "key": "voidzilla-p017|senate-s076",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about NVIDIA's statement on Megaspeed's ownership; the statement is about who managed the business relationship."
+  },
+  {
+   "key": "atlantic-p032|senate-s061",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "The host cites Huang's own hearing testimony that Trump called twice. The description of the relationship as very close is the host's characterisation and adds no fact about the calls."
+  },
+  {
+   "key": "defrancohearing-p004|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point says Teeter gave unspecified information contradicting Huang's closed-door interview; nothing ties it to Huang's account of the detention calls."
+  },
+  {
+   "key": "miller-p006|senate-s011",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host says Huang's smuggling acknowledgement is not an admission that NVIDIA deliberately sold to smugglers. That is a reading of what Huang admitted, on the same subject as the stated belief, and adds no fact for or against it."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s185",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Huang's awareness of alleged spying; the statement is about whether Huang still holds a security clearance."
+  },
+  {
+   "key": "defrancomeltdown-p010|senate-s140",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "China's later denial does not concern whether anyone had raised an intelligence link with Huang by May 2025."
+  },
+  {
+   "key": "atlantic-p003|senate-s076",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host infers that Huang's personal relationship with Alice Huang continued after Megaspeed went on the no-sell list. Huang's statement is about who managed the business relationship with Megaspeed; the point does not address that."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s034",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host contrasts Huang's earlier public denials of diversion with the hearing acknowledgement that smuggling is real. Huang's statement describes the one instance Huang knows of; the contrast is background and does not bear on that account."
+  },
+  {
+   "key": "defrancomeltdown-p010|senate-s041",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays China's denial that Alice Huang was a spy. That is on the same question as Huang's stated disbelief, but a denial by China does not show what Huang believes or whether the belief is well founded."
+  },
+  {
+   "key": "miller-p009|senate-s101",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point gives the same dates Cortez Masto put to Huang: a records request in May 2025 and the no-sell listing one month later, in June. Huang said the senator's sequence was not correct; the point backs the chronology, which sits badly with that answer, but does not say the listing was made because of the request."
+  },
+  {
+   "key": "atlantic-p003|senate-s050",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host infers that Huang's relationship with Alice Huang continued after the no-sell listing. Huang's statement is about why Megaspeed was listed, who listed it and when Huang learned; the point does not bear on those."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s011",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host contrasts Huang's earlier denials that chips were reaching China with the hearing acknowledgement that smuggling is real. Huang's statement is narrower (no sales to customers NVIDIA believed would divert); the contrast does not bear on it."
+  },
+  {
+   "key": "miller-p013|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Teeter's role in export compliance; the statement is about calls made when Alice Huang was detained."
+  },
+  {
+   "key": "defrancomeltdown-p012|senate-s102",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host describes NVIDIA's flat structure with more than 60 direct reports and says it puts Huang at the centre of daily operations. That confirms the structure Huang defends but says nothing on whether it explains NVIDIA's breakthroughs."
+  },
+  {
+   "key": "defrancohearing-p010|senate-s074",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host takes the dates Huang gave for the relationship and infers it continued after red flags about Megaspeed had emerged. That builds on the statement rather than bearing on whether the dates are right."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s075",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Huang's past denials of diversion; the statement is about Alice Huang's boast of guaranteed chip supply."
+  },
+  {
+   "key": "atlantic-p011|senate-s065",
+   "relation": "disputes",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The reporter says Huang's answers were self-contradictory: at times 'not aware', at times seeming to know Megaspeed was under investigation. No specific exchange is identified; it is a general charge of inconsistency on the subject of this answer, with no outside fact."
+  },
+  {
+   "key": "nyt-p028|senate-s065",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Huang's closed-door denials on spying and diversion; the statement is about awareness of Justice Department investigations."
+  },
+  {
+   "key": "nyt-p008|senate-s089",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The reporter says it is not known when Alice Huang became connected to Chinese intelligence. That is background on the spying allegation; it does not show what Huang believed or whether there were red flags."
+  },
+  {
+   "key": "atlantic-p018|senate-s076",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about the chief security officer's reporting line; the statement is about who managed the Megaspeed relationship."
+  },
+  {
+   "key": "defrancohearing-p009|senate-s052",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request by Alice Huang; the statement is about how Huang learned of the no-sell listing."
+  },
+  {
+   "key": "voidzilla-p018|senate-s080",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host reasons that NVIDIA's carefully worded statement on Megaspeed's ownership implies NVIDIA knew the true details of Megaspeed's structure. If so, Huang's statement that NVIDIA is only now learning of Megaspeed's affiliates from media reports is harder to credit. The inference is drawn from wording alone and concerns ownership, not the affiliates by name."
+  },
+  {
+   "key": "miller-p013|senate-s054",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays a report of Huang's own closed-door answer naming Teeter as the executive responsible for export compliance. It is Huang's own earlier account on the same subject, broadly in line with the Senate description, and not independent confirmation."
+  },
+  {
+   "key": "miller-p004|senate-s208",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host reports that NVIDIA acknowledged senior government officials had provided input to its board. That backs Huang's understanding that the administration engaged with the board, without confirming the access 'to the highest levels' or the assurances Huang describes."
+  },
+  {
+   "key": "miller-p012|senate-s054",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about whether the Megaspeed restrictions were passed on to assemblers and distributors. Huang's statement is about Teeter's role and Huang's recollection of why Megaspeed was listed; the point bears on neither."
+  },
+  {
+   "key": "miller-p006|senate-s027",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host's reading of the smuggling acknowledgement concerns what Huang admitted; the statement is about whether an earlier claim to have counted every chip was a lie. Related subject, no bearing."
+  },
+  {
+   "key": "bloomberg-p020|senate-s015",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request Huang did not mention; the statement is about Huang's belief regarding spying and the absence of a briefing."
+  },
+  {
+   "key": "miller-p004|senate-s066",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host reports that Trump encouraged Huang's return and that NVIDIA acknowledged senior officials gave input to its board. That is the same episode as the Vance call Huang describes, but the point does not mention Vance, the call or the offer of assurances."
+  },
+  {
+   "key": "miller-p014|senate-s076",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about who ran export-control compliance; the statement is about who managed the Megaspeed business relationship."
+  },
+  {
+   "key": "defrancomeltdown-p008|senate-s065",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about what Huang was told or knew of alleged spying; the statement is about awareness of Justice Department investigations."
+  },
+  {
+   "key": "bloomberg-p019|senate-s162",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about export-compliance staffing; the statement is about counterintelligence policies and training."
+  },
+  {
+   "key": "voidzilla-p008|senate-s079",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host paraphrases NVIDIA's own earlier statement that it visited Megaspeed's facility, saw the chips and found no evidence of diversion. It is the same claim Huang makes, from the same company, and is not independent confirmation of the inventory check or its result."
+  },
+  {
+   "key": "cashco-p012|senate-s032",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narrator relays NVIDIA's own December 2025 statement that spot checks at Megaspeed sites found no evidence of diversion. It is the same claim Huang makes, from the same company; it shows the claim was made earlier but is not independent confirmation."
+  },
+  {
+   "key": "voidzilla-p010|senate-s034",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host cites a Southern District of New York indictment over $2.5 billion of NVIDIA chips routed into China. Huang's statement describes one known instance that ended in an indictment; the two texts do not show whether this is the same case, so the point neither confirms nor conflicts with Huang's account."
+  },
+  {
+   "key": "cnbc-p002|senate-s124",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point describes the allegations about Alice Huang; the statement is about Alibaba being a Megaspeed customer."
+  },
+  {
+   "key": "nyt-p023|senate-s024",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point describes how Singapore police and Commerce received Alice Huang's answers in 2025. Huang's statement is about Teeter contacting Commerce over her detention and what Huang recalls afterwards; same episode, no bearing."
+  },
+  {
+   "key": "miller-p038|senate-s111",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host summarises Huang's own situation: a relationship with someone tied to a customer under government scrutiny. Huang's statement is about how Huang would treat a subordinate in that position; the summary does not bear on it."
+  },
+  {
+   "key": "nyt-p016|senate-s198",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about how Huang and Alice Huang met; the statement is about the timing of her later approach to NVIDIA."
+  },
+  {
+   "key": "miller-p002|senate-s146",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays reports that US officials suspected Alice Huang of links to Chinese intelligence. Huang's statement is about when Huang first heard such a suggestion; that officials held the suspicion does not show Huang was told."
+  },
+  {
+   "key": "miller-p002|senate-s142",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays reports that US officials suspected Alice Huang of links to Chinese intelligence. Huang's answer is of recalling no warning and no suspicion; that officials held the suspicion does not show Huang was told or suspected."
+  },
+  {
+   "key": "bloomberg-p020|senate-s150",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about a job request by Alice Huang; the statement is about when Huang was told of the stop-ship."
+  },
+  {
+   "key": "atlantic-p003|senate-s200",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about how long the relationship lasted relative to the no-sell listing; the statement is about what NVIDIA did with Alice Huang's ideas."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s173",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Huang's past denials of diversion; the statement is about recalling a 2022 SEC settlement."
+  },
+  {
+   "key": "miller-p011|senate-s050",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host relays the House committee's account that Teeter said Teeter directed NVIDIA to block Megaspeed sales. That backs Huang's statement that Teeter was the one who put Megaspeed on the no-ship list. Teeter's reported date is October 2025, while the listing Rounds asked about was June 2025, and the point gives no reason for the decision."
+  },
+  {
+   "key": "atlantic-p023|senate-s110",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about when Huang understood NVIDIA's geopolitical importance; the statement is about succession and whether Huang is irreplaceable."
+  },
+  {
+   "key": "atlas-p014|senate-s052",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about Teeter's email to Commerce investigators; the statement is about how Huang learned of the no-sell listing."
+  },
+  {
+   "key": "atlas-p016|senate-s054",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about what Teeter knew of the personal relationship; the statement is about Teeter's compliance role and the reason for the no-sell decision."
+  },
+  {
+   "key": "miller-p014|senate-s152",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about who ran export-control compliance; the statement is about Huang not disclosing affairs to the board."
+  },
+  {
+   "key": "miller-p038|senate-s075",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host notes Huang was in a relationship with someone tied to a major customer under scrutiny. Huang's statement is that her claim of guaranteed chip supply was boasting; the point says nothing about chip supply."
+  },
+  {
+   "key": "atlas-p022|senate-s015",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narrator relays that the Attorney General said the Justice Department had reached no conclusion on the spy claim and that some intelligence officials thought it went too far. That concerns whether the allegation is established, not what Huang believed during the interactions or whether Huang was briefed."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s057",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host says Huang acknowledged for the first time that chip smuggling is real after months of denials. Huang's statement declines to acknowledge that NVIDIA violated export-control law; acknowledging that smuggling occurs is a different question."
+  },
+  {
+   "key": "atlantic-p002|senate-s174",
+   "relation": "disputes",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host characterises Huang's hearing answers generally as 'bumbling' claims not to know basic facts about the business and says lawmakers did not buy it. The SEC answer is not mentioned; this is a general dismissal of the 'don't know' answers with no fact about the SEC matter."
+  },
+  {
+   "key": "bloomberg-p001|senate-s153",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports NVIDIA's filing that its board is still investigating Huang's relationships. Huang's statement is about when the board first asked about them; the ongoing investigation does not bear on that."
+  },
+  {
+   "key": "bloomberg-p019|senate-s090",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about export-compliance staffing; the statement is about whether anyone vetted Alice Huang."
+  },
+  {
+   "key": "miller-p014|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point is about who ran export-control compliance; the statement is about calls made when Alice Huang was detained."
+  },
+  {
+   "key": "bloomberg-p003|senate-s086",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says the resignation was Huang's own decision and the board did not ask for it. The reporter, answering a question about a possible dismissal, refers to the board 'pushing' Huang to resign on 12 November. If the board pushed for the resignation, Huang's account is harder to credit; the remark is made in passing with no source given."
+  }
+ ]
+}

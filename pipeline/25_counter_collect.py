@@ -12,10 +12,15 @@ Rules applied here, each one logged on the row it changed:
   * a relation the item did not allow is weakened (a "don't recall" cannot be contradicted; a source from before
     the hearing cannot be an echo of it);
   * a basis may be downgraded by the reviewer, never upgraded;
-  * a second review of the same pair is merged by taking the weaker label of the two.
+  * a second review of a reporting-class link is merged by taking the weaker label of the two;
+  * a pair first judged "background" although the point bears directly on the statement gets a blind second opinion,
+    and a third if the two disagree: it is upgraded only when two independent reviewers say it cuts the same way,
+    and then to the weaker of their two labels.
 
-Usage:  .venv/bin/python pipeline/25_counter_collect.py            collect what is waiting
-        .venv/bin/python pipeline/25_counter_collect.py --second   write the second-review queue for reporting-class links
+Usage:  .venv/bin/python pipeline/25_counter_collect.py                collect what is waiting
+        .venv/bin/python pipeline/25_counter_collect.py --borderline   queue the blind second opinions on borderline "background" calls
+        .venv/bin/python pipeline/25_counter_collect.py --tiebreak     queue the third opinions where the first two disagree
+        .venv/bin/python pipeline/25_counter_collect.py --second       queue the second review of reporting-class links
 """
 import json
 import sys
@@ -49,8 +54,12 @@ def weaker_basis(a, b):
 
 def points():
     out = {}
+    org = jread(CAN / "origins.json", {"origins": [], "assign": {}})
+    oparty = {o["id"]: o.get("party") for o in org["origins"]}
     for c in COUNTER:
         for p in jread(cdir(c["key"]) / "points.json", []):
+            p["origin"] = org["assign"].get(p["pid"])
+            p["origin_party"] = oparty.get(p["origin"])
             out[p["pid"]] = p
     return out
 
@@ -121,10 +130,11 @@ def collect():
     wave = 1 + max([r.get("wave", 0) for r in by_key.values()] or [0])
     for f in files:
         j = json.loads(f.read_text())
-        stage, second = j["stage"], bool(j.get("second"))
         qf = next((q for q in QUEUE.glob("*.json") if json.loads(q.read_text())["queue_id"] == j["queue_id"]), None)
         assert qf, f"{f.name}: no queue part with queue_id {j['queue_id']}"
-        items = {it["key"]: it for it in json.loads(qf.read_text())["items"]}
+        qj = json.loads(qf.read_text())
+        stage, second, purpose = qj["stage"], bool(qj.get("second")), qj.get("purpose")
+        items = {it["key"]: it for it in qj["items"]}
         seen = set()
         n_auto = 0
         for ans in j["answers"]:
@@ -134,7 +144,20 @@ def collect():
             seen.add(key)
             final, auto = normalise(stage, ans, items[key], P)
             n_auto += bool(auto)
-            if second:
+            if purpose in ("borderline", "tiebreak"):
+                row = by_key[key]
+                row["b2" if purpose == "borderline" else "b3"] = final
+                row["auto"] = row.get("auto", []) + auto
+                if purpose == "tiebreak":
+                    a, b = row["b2"], final
+                    same_side = (a["relation"] in AGAINST_RANK and b["relation"] in AGAINST_RANK) or (a["relation"] == b["relation"] == "supports")
+                    if same_side:
+                        up = dict(a if weaker_st(a["relation"], b["relation"]) == a["relation"] else b)
+                        up["directness"] = min(a["directness"], b["directness"], row["answer"]["directness"])
+                        up["fact_premise"] = a["fact_premise"] and b["fact_premise"]
+                        row["final"] = up
+                        row["auto"].append("first judged background; two independent reviewers then judged that it bears on the statement")
+            elif second:
                 row = by_key[key]
                 row["second"] = final
                 row["final"] = merge(stage, row["answer"], final)
@@ -155,7 +178,7 @@ def collect():
         cwrite(DONE / f"{n:02d}_{f.name}", f.read_text())
         f.unlink()
         qf.unlink()
-        print(f"{f.name}: {len(seen)} answers ({'second review' if second else stage}), {n_auto} adjusted automatically")
+        print(f"{f.name}: {len(seen)} answers ({purpose or ('second review' if second else stage)}), {n_auto} adjusted automatically")
     cjson(CAN / "links.json", links, indent=1)
     for k in ("statement", "question", "judge"):
         key = "q_relation" if k == "question" else "relation"
@@ -163,6 +186,44 @@ def collect():
         for r in links[k]:
             c[r["final"][key]] = c.get(r["final"][key], 0) + 1
         print(f"  {k:9s} {len(links[k]):4d} links: {dict(sorted(c.items(), key=lambda kv: -kv[1]))}")
+
+
+def write_queue(name, items, extra, per=110):
+    import hashlib
+    QUEUE.mkdir(parents=True, exist_ok=True)
+    parts = [items[i:i + per] for i in range(0, len(items), per)]
+    for k, part in enumerate(parts, 1):
+        for n, it in enumerate(part):
+            it["n"] = n
+        qid = hashlib.sha1((name + "|" + "|".join(it["key"] for it in part)).encode()).hexdigest()[:10]
+        cjson(QUEUE / f"{name}_part{k}.json", {"stage": "statements", **extra, "queue_id": qid, "items": part}, indent=1)
+    print(f"{name}: {len(items)} items in {len(parts)} part(s)")
+
+
+def blind(it):
+    return {k: v for k, v in it.items() if k not in ("n", "nli_contradiction", "nli_entailment", "why", "similarity")}
+
+
+def borderline_queue():
+    """Pairs first judged "background" where the point is about the same matter (directness 2 or 3), rests on reporting
+    or analysis, and takes a side. A second reviewer judges them afresh, without seeing the first answer."""
+    links, P, arch = jread(CAN / "links.json", {}), points(), jread(ITEMS / "statements.json", {})
+    items = []
+    for r in links.get("statement", []):
+        p = P[r["key"].split("|")[0]]
+        if "b2" in r or r["answer"]["relation"] != "context" or r["answer"]["directness"] < 2:
+            continue
+        if p["stance"] == "neutral" or cs.BASIS[p["basis"]][0] not in ("H", "R") or r["key"] not in arch:
+            continue
+        items.append(blind(arch[r["key"]]))
+    write_queue("borderline", items, {"purpose": "borderline"})
+
+
+def tiebreak_queue():
+    links, arch = jread(CAN / "links.json", {}), jread(ITEMS / "statements.json", {})
+    items = [blind(arch[r["key"]]) for r in links.get("statement", [])
+             if "b2" in r and "b3" not in r and (r["b2"]["relation"] in AGAINST_RANK or r["b2"]["relation"] == "supports")]
+    write_queue("tiebreak", items, {"purpose": "tiebreak"})
 
 
 def second_queue():
@@ -173,7 +234,7 @@ def second_queue():
     fmt = {c["key"]: (jread(cdir(c["key"]) / "source.json") or {}).get("format", c["format"]) for c in COUNTER}
     items = []
     for r in links.get("statement", []):
-        if "second" in r:
+        if "second" in r or "b3" in r:  # already seen by two reviewers who agreed
             continue
         p = P[r["key"].split("|")[0]]
         it = arch.get(r["key"])
@@ -195,4 +256,11 @@ def second_queue():
 
 
 if __name__ == "__main__":
-    second_queue() if "--second" in sys.argv else collect()
+    if "--second" in sys.argv:
+        second_queue()
+    elif "--borderline" in sys.argv:
+        borderline_queue()
+    elif "--tiebreak" in sys.argv:
+        tiebreak_queue()
+    else:
+        collect()

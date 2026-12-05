@@ -119,7 +119,7 @@ def rules():
     assert link("contradicts", "cites_record", type="position")[1] == "R"                      # a position is not contradicted by a report...
     assert link("contradicts", "cites_record", type="position", fact_premise=True)[1] == "H"   # ...unless it rests on a factual premise
     assert link("supports", "own_reporting", party="subject_side") is None                     # Huang's own side cannot back Huang
-    assert link("contradicts", "own_reporting", party="questioner_side")[1] == "V"             # a senator outside the room is opinion
+    assert link("contradicts", "own_reporting", party="questioner_side")[1:3] == ("R", 0.5)    # an interested party's account is never reporting-class
     assert link("contradicts", "own_reporting", fmt="commentary")[1] == "R"                    # "our reporting" from a commentary channel
     assert link("contradicts", "relayed_reporting", origin=None)[1] == "V"                     # "reports say", unnamed
     assert link("contradicts", "prediction") is None and link("contradicts", "own_reporting", mode="speculates") is None

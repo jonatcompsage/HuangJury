@@ -1,14 +1,43 @@
 {
- "points": 0,
- "points_by_video": {},
- "origins": 0,
+ "points": 428,
+ "points_by_video": {
+  "miller": 40,
+  "cnbc": 35,
+  "defrancohearing": 27,
+  "defrancomeltdown": 20,
+  "bloomberg": 40,
+  "nyt": 37,
+  "regan": 10,
+  "cashco": 20,
+  "atlas": 23,
+  "asianbossai": 27,
+  "asianbosshuawei": 34,
+  "impulse": 16,
+  "tomorrow": 35,
+  "voidzilla": 29,
+  "atlantic": 35
+ },
+ "origins": 58,
  "links": {
-  "statement": 0,
+  "statement": 900,
   "question": 0,
   "judge": 0
  },
- "link_relations": {},
- "weighted_links": {},
+ "link_relations": {
+  "context": 396,
+  "supports": 47,
+  "disputes": 24,
+  "unrelated": 395,
+  "undermines": 27,
+  "echo": 11
+ },
+ "weighted_links": {
+  "against:V": 21,
+  "against:H": 8,
+  "for:H": 11,
+  "for:R": 19,
+  "against:R": 22
+ },
  "letters_as_is": {
   "hearing": {
    "A": 38,
@@ -28,39 +57,39 @@
  "letters": {
   "measured": {
    "hearing": {
-    "A": 38,
-    "B": 145,
-    "C": 25,
+    "A": 36,
+    "B": 146,
+    "C": 26,
     "D": 2,
     "F": 1
    },
    "all": {
-    "A": 98,
-    "B": 540,
-    "C": 61,
+    "A": 97,
+    "B": 539,
+    "C": 63,
     "D": 4,
     "F": 1
    },
-   "changed_hearing": 0,
-   "changed_all": 0
+   "changed_hearing": 13,
+   "changed_all": 15
   },
   "hard_line": {
    "hearing": {
-    "A": 38,
+    "A": 36,
     "B": 145,
-    "C": 25,
-    "D": 2,
+    "C": 26,
+    "D": 3,
     "F": 1
    },
    "all": {
-    "A": 98,
-    "B": 540,
-    "C": 61,
-    "D": 4,
+    "A": 96,
+    "B": 539,
+    "C": 63,
+    "D": 5,
     "F": 1
    },
-   "changed_hearing": 0,
-   "changed_all": 0
+   "changed_hearing": 14,
+   "changed_all": 17
   },
   "facts_only": {
    "hearing": {
@@ -72,17 +101,23 @@
    },
    "all": {
     "A": 98,
-    "B": 540,
-    "C": 61,
+    "B": 539,
+    "C": 62,
     "D": 4,
     "F": 1
    },
-   "changed_hearing": 0,
-   "changed_all": 0
+   "changed_hearing": 8,
+   "changed_all": 9
   }
  },
  "outside_ledger": {
-  "none": 211
+  "none": 157,
+  "analysis_disputes": 16,
+  "analysis_backs": 11,
+  "reporting_backs": 9,
+  "mixed": 3,
+  "reporting_undermines": 3,
+  "commentary_only": 12
  },
  "report_card": {
   "as_is": {
@@ -102,10 +137,11 @@
     "B−",
     "C+",
     "B−",
-    "B"
+    "B",
+    "C"
    ],
    "overall": "B−",
-   "gpa": 2.8
+   "gpa": 2.67
   }
  },
  "judge": {
@@ -120,21 +156,343 @@
   "c09": "silent",
   "c10": "silent"
  },
- "fragile": 0,
- "transitions_hearing": {},
- "top_movers": [],
+ "fragile": 5,
+ "transitions_hearing": {
+  "A->B": 4,
+  "B->A": 2,
+  "B->C": 4,
+  "C->B": 3
+ },
+ "top_movers": [
+  {
+   "sid": "senate-s026",
+   "from": "A 95",
+   "to": "B 68",
+   "standing": "reporting_undermines",
+   "claim": "Huang says that when he made his 2025 public statements denying chip diversion, the investigations he knew of largely concerned Megaspeed, and that NV",
+   "points": [
+    "atlas-p013",
+    "voidzilla-p027",
+    "nyt-p020"
+   ]
+  },
+  {
+   "sid": "senate-s041",
+   "from": "A 89",
+   "to": "B 75",
+   "standing": "mixed",
+   "claim": "Huang says he does not know whether the President failed him by withholding information about Alice Huang, and that he does not believe she is a Chine",
+   "points": [
+    "defrancomeltdown-p009",
+    "defrancohearing-p006",
+    "atlas-p022",
+    "nyt-p029",
+    "nyt-p034"
+   ]
+  },
+  {
+   "sid": "senate-s047",
+   "from": "B 75",
+   "to": "C 63",
+   "standing": "reporting_undermines",
+   "claim": "Huang says NVIDIA sent people to Megaspeed's data centres in Malaysia for site visits and that its teams reported back that there was no evidence the ",
+   "points": [
+    "voidzilla-p009",
+    "atlas-p010"
+   ]
+  },
+  {
+   "sid": "senate-s025",
+   "from": "B 69",
+   "to": "C 60",
+   "standing": "reporting_undermines",
+   "claim": "Huang says he does not believe Megaspeed diverted chips to China, but that NVIDIA wants to get to the bottom of recent media reports and of Megaspeed'",
+   "points": [
+    "atlas-p013"
+   ]
+  },
+  {
+   "sid": "senate-s046",
+   "from": "C 58",
+   "to": "C 51",
+   "standing": "mixed",
+   "claim": "Huang says he does not recall exactly when he was first made aware of the Commerce Department investigation into Megaspeed, but that it was sometime i",
+   "points": [
+    "miller-p008",
+    "nyt-p031"
+   ]
+  },
+  {
+   "sid": "senate-s179",
+   "from": "B 78",
+   "to": "B 71",
+   "standing": "analysis_disputes",
+   "claim": "Asked whether selling NVIDIA chips to China helps or harms the U.S. in the military race, Huang says that more sales around the world generate more ta",
+   "points": [
+    "bloomberg-p032",
+    "miller-p021"
+   ]
+  },
+  {
+   "sid": "senate-s180",
+   "from": "B 81",
+   "to": "B 74",
+   "standing": "analysis_disputes",
+   "claim": "Huang says the U.S. should not sell China its best weapons systems, but that letting previous-generation chip technology, far inferior to what the U.S",
+   "points": [
+    "miller-p021",
+    "bloomberg-p032"
+   ]
+  },
+  {
+   "sid": "senate-s037",
+   "from": "B 83",
+   "to": "B 77",
+   "standing": "analysis_disputes",
+   "claim": "Huang says he has learned over the past couple of years that the U.S. government wants NVIDIA's support and partnership in enforcing national security",
+   "points": [
+    "atlantic-p020",
+    "miller-p005"
+   ]
+  },
+  {
+   "sid": "senate-s054",
+   "from": "B 66",
+   "to": "C 60",
+   "standing": "analysis_disputes",
+   "claim": "Huang says general counsel Tim Teeter, his direct contact on export control, supervises a fairly large compliance team with other leaders, and that hi",
+   "points": [
+    "miller-p014",
+    "bloomberg-p017"
+   ]
+  },
+  {
+   "sid": "senate-s086",
+   "from": "B 83",
+   "to": "B 77",
+   "standing": "analysis_disputes",
+   "claim": "Huang says he violated NVIDIA's code of conduct, took it very seriously and submitted his resignation for that reason, and that the board did not ask ",
+   "points": [
+    "bloomberg-p003"
+   ]
+  },
+  {
+   "sid": "senate-s092",
+   "from": "B 83",
+   "to": "B 77",
+   "standing": "analysis_disputes",
+   "claim": "Huang denies giving Alice Huang unsupervised access to his phone and computer, while saying he needed to be more careful.",
+   "points": [
+    "nyt-p030"
+   ]
+  },
+  {
+   "sid": "senate-s100",
+   "from": "D 46",
+   "to": "D 40",
+   "standing": "analysis_disputes",
+   "claim": "Huang says his understanding, on his attorneys' advice, is that he did not have to disclose Alice Huang on his security-clearance form.",
+   "points": [
+    "bloomberg-p005"
+   ]
+  },
+  {
+   "sid": "senate-s080",
+   "from": "B 79",
+   "to": "B 74",
+   "standing": "analysis_disputes",
+   "claim": "Huang says NVIDIA is learning about Megaspeed's affiliates through media reports and does not yet know all of them, or whether their existence or thei",
+   "points": [
+    "voidzilla-p018"
+   ]
+  },
+  {
+   "sid": "senate-s011",
+   "from": "A 89",
+   "to": "B 85",
+   "standing": "analysis_disputes",
+   "claim": "Huang says it is his belief that NVIDIA has not sold restricted chips to any customer that NVIDIA believed was diverting or would divert chips to Chin",
+   "points": [
+    "voidzilla-p014"
+   ]
+  },
+  {
+   "sid": "senate-s033",
+   "from": "A 89",
+   "to": "B 85",
+   "standing": "analysis_disputes",
+   "claim": "Huang says NVIDIA is still learning about Megaspeed's affiliate companies, which may be holding companies or financial entities, and that he does not ",
+   "points": [
+    "voidzilla-p018"
+   ]
+  },
+  {
+   "sid": "senate-s117",
+   "from": "B 73",
+   "to": "B 69",
+   "standing": "analysis_disputes",
+   "claim": "Huang says his perception of himself and of NVIDIA as a startup has needed to evolve, and that over the last several years he has come to deeply inter",
+   "points": [
+    "atlantic-p023"
+   ]
+  },
+  {
+   "sid": "senate-s134",
+   "from": "A 93",
+   "to": "A 89",
+   "standing": "analysis_disputes",
+   "claim": "Huang says NVIDIA does not believe Megaspeed had affiliates when NVIDIA first dealt with it, and that NVIDIA has been learning about the affiliates on",
+   "points": [
+    "voidzilla-p018"
+   ]
+  },
+  {
+   "sid": "senate-s192",
+   "from": "B 66",
+   "to": "C 62",
+   "standing": "analysis_disputes",
+   "claim": "Huang says he still has great confidence that NVIDIA chips are not being diverted, because NVIDIA knows its customers and does not sell to customers w",
+   "points": [
+    "voidzilla-p014"
+   ]
+  },
+  {
+   "sid": "senate-s065",
+   "from": "B 79",
+   "to": "B 76",
+   "standing": "analysis_disputes",
+   "claim": "Huang says that to his knowledge he is not aware of ongoing Justice Department investigations into Alice Huang and Megaspeed; he understands there are",
+   "points": [
+    "atlantic-p011"
+   ]
+  },
+  {
+   "sid": "senate-s116",
+   "from": "B 72",
+   "to": "B 69",
+   "standing": "analysis_disputes",
+   "claim": "Huang says that around the 2024–2025 timeframe NVIDIA began to realise there was a fundamental disconnect between how the U.S. government sees NVIDIA'",
+   "points": [
+    "miller-p005"
+   ]
+  },
+  {
+   "sid": "senate-s018",
+   "from": "C 62",
+   "to": "C 60",
+   "standing": "mixed",
+   "claim": "Huang says that, having devoted himself to engineering and building a business, he did not see NVIDIA's place in geopolitics clearly enough until rece",
+   "points": [
+    "atlantic-p020",
+    "atlantic-p023",
+    "atlantic-p021",
+    "defrancohearing-p015"
+   ]
+  },
+  {
+   "sid": "senate-s148",
+   "from": "A 89",
+   "to": "A 87",
+   "standing": "analysis_disputes",
+   "claim": "Huang says NVIDIA's stop on sales to Megaspeed was not because of its ownership and that, as far as he recalls, Megaspeed was a Singaporean company wi",
+   "points": [
+    "voidzilla-p017"
+   ]
+  },
+  {
+   "sid": "senate-s027",
+   "from": "A 93",
+   "to": "A 92",
+   "standing": "commentary_only",
+   "claim": "Huang says his earlier public statement that NVIDIA had studied all deployments of its GPUs and counted every one was not a lie, and that it is his be",
+   "points": [
+    "voidzilla-p027"
+   ]
+  },
+  {
+   "sid": "senate-s067",
+   "from": "B 72",
+   "to": "B 71",
+   "standing": "commentary_only",
+   "claim": "Huang says he was not aware that President Trump, members of the President's family, Commerce Secretary Lutnick and members of Lutnick's family were i",
+   "points": [
+    "atlantic-p002",
+    "defrancohearing-p020"
+   ]
+  },
+  {
+   "sid": "senate-s101",
+   "from": "B 72",
+   "to": "B 71",
+   "standing": "commentary_only",
+   "claim": "Huang disputes Senator Cortez Masto's sequence of events, in which NVIDIA put Megaspeed on its no-sell list in June 2025 because Commerce had contacte",
+   "points": [
+    "miller-p009"
+   ]
+  },
+  {
+   "sid": "senate-s142",
+   "from": "B 79",
+   "to": "B 78",
+   "standing": "commentary_only",
+   "claim": "Huang says he does not recall anyone telling him, or having any suspicion himself, that Alice Huang might be compromised by Chinese intelligence or th",
+   "points": [
+    "defrancomeltdown-p009"
+   ]
+  },
+  {
+   "sid": "senate-s146",
+   "from": "B 83",
+   "to": "B 82",
+   "standing": "commentary_only",
+   "claim": "Huang confirms, as his recollection, that the first time he heard any suggestion that Alice Huang might be compromised by the Chinese military was fro",
+   "points": [
+    "defrancomeltdown-p009"
+   ]
+  },
+  {
+   "sid": "senate-s173",
+   "from": "B 72",
+   "to": "B 71",
+   "standing": "commentary_only",
+   "claim": "Huang says he does not recall whether NVIDIA settled with the SEC in 2022 over inadequate disclosures, saying a lot has happened at NVIDIA and he does",
+   "points": [
+    "atlantic-p002"
+   ]
+  },
+  {
+   "sid": "senate-s174",
+   "from": "B 73",
+   "to": "B 72",
+   "standing": "commentary_only",
+   "claim": "Huang says he is aware of 'SEC discussions' involving NVIDIA but does not know the details.",
+   "points": [
+    "atlantic-p002"
+   ]
+  },
+  {
+   "sid": "senate-s188",
+   "from": "B 82",
+   "to": "B 81",
+   "standing": "commentary_only",
+   "claim": "Huang says he has made deep personal mistakes and learned painful lessons, and that over the last couple of years he has reflected on how NVIDIA has g",
+   "points": [
+    "defrancohearing-p015"
+   ]
+  }
+ ],
  "ablations_letter_changes_vs_measured": {
-  "format weights all 1": 0,
+  "format weights all 1": 2,
   "no origin grouping": 0,
-  "pre-hearing sources only": 0,
-  "post-hearing sources only": 0,
-  "no self-corroboration discount": 0,
-  "no bonus": 0,
+  "pre-hearing sources only": 3,
+  "post-hearing sources only": 11,
+  "no self-corroboration discount": 3,
+  "no bonus": 7,
   "no one-origin guard": 0,
-  "caps +25%": 0,
-  "caps -25%": 0,
+  "caps +25%": 2,
+  "caps -25%": 3,
   "leave one video out (largest change)": [
-   0,
+   3,
    "voidzilla"
   ]
  }

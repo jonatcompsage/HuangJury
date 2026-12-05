@@ -85,8 +85,11 @@ def classify(link, point, fmt, st):
         rel = "undermines"  # a tangential point, or a "don't recall", can be undermined but not contradicted
     if rel == "supports" and party == "subject_side":
         return None  # Huang's own side cannot count as outside support
-    if party == "questioner_side":
-        cls, bw = "V", 1.0  # a senator speaking outside the room is argument, not evidence
+    origin_party = point.get("origin_party")
+    if rel == "supports" and origin_party == "subject_side":
+        return None  # NVIDIA's own statements, relayed by someone else, are still Huang's side
+    if cls == "H" and ({party, origin_party} & {"questioner_side", "other_interested"}):
+        cls, bw = "R", min(bw, 0.5)  # an interested party's account (a lawmaker who questioned Huang, a short seller) is never reporting-class
     if cls == "H" and basis == "own_reporting" and fmt not in REPORTING_FORMATS:
         cls = "R"  # "our reporting" from a channel that does no reporting is analysis at best
     if basis == "stated_fact" and fmt not in REPORTING_FORMATS:

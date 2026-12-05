@@ -1,0 +1,72 @@
+# Counterweights (development branch `feature/counterweights`)
+
+A second set of grades that weighs in what outside videos say, behind a toggle in the header (the scales
+button). Off: the app is exactly what is live. On: every grade takes the outside record into account, and each
+statement shows the outside points behind its grade, with red play buttons for clips that cut against Huang's
+account, green for clips that back it and grey for background.
+
+This branch is not merged into `main`, not pushed and not deployed. `publish_site.sh` refuses to run from it.
+
+## Run it
+
+```sh
+./run_app.sh            # http://localhost:8777, then press the scales button at the top right
+```
+
+The app reads one extra file, `app/data/counter.json`. Without it the toggle does not appear.
+
+## What "with counterweights" means
+
+- A **counterpoint** is one assertion by a named speaker in an outside video, quoted from the audio and timed.
+  Its class comes from what the speaker rests it on: **reporting and records**, **analysis**, or **opinion**.
+- A reviewer set each counterpoint against the statements it bears on: contradicts, undermines, disputes,
+  supports, background, echo, unrelated. Every reporting-class link was reviewed twice; the weaker label is kept.
+- An interested party's account (a lawmaker who questioned Huang, a short seller) counts as analysis at most, never as
+  reporting; NVIDIA's own statements cannot count as outside support.
+- Sources that retell one original report count once. Replays of the hearing inside a video count for nothing.
+- Strength "Measured" (what the toggle shows): one independent source costs at most one letter; two independent
+  reports or records can cost two; outside evidence alone cannot produce an F; opinion alone never changes a
+  letter; repetition by Huang stops lifting a statement that outside reporting contests; outside support raises a
+  grade the same way; a "don't recall" can be undermined but not contradicted. "Hard-line" and "Facts only" are
+  computed for comparison and shown on the Counterpoints page.
+- Questions are rated against the outside record three ways: whether the question puts a counterpoint to Huang,
+  whether outside reporting backs or contradicts its premise (this moves the question's grade), and whether a
+  senator pressed or passed after an answer that sources from before the hearing contest (counted, not scored).
+- The Judge's saved verdicts do not change; each gains a panel saying what outside sources assert about each element.
+
+The constants and rules are in `pipeline/counter_scoring.py`; `pipeline/counter_selftest.py` checks them.
+
+## Rebuild
+
+```sh
+.venv/bin/python pipeline/counter_selftest.py              # scoring rules; reproduces every as-is grade with no links
+.venv/bin/python pipeline/20_counter_fetch.py all          # audio and public metadata
+.venv/bin/python pipeline/21_counter_transcribe.py all     # Whisper, word timestamps
+.venv/bin/python pipeline/22_counter_units.py all          # sentence units, replay and voice hints
+#   reading pass: pipeline/prompts/counter_extract.md, one reader per video -> source.json, extract.points.N.json
+.venv/bin/python pipeline/23_counter_verify.py all         # every quote checked against the audio -> points.json
+.venv/bin/python pipeline/24_counter_link.py origins       # input for the origin registry
+#   reading pass: pipeline/prompts/counter_origins.md -> data/counter/analysis/origins.json
+.venv/bin/python pipeline/24_counter_link.py statements    # review queue
+#   reading pass: pipeline/prompts/counter_adjudicate.md (A) -> data/counter/analysis/review/*.json
+.venv/bin/python pipeline/25_counter_collect.py
+.venv/bin/python pipeline/24_counter_link.py questions && .venv/bin/python pipeline/24_counter_link.py judge
+#   reading pass: counter_adjudicate.md (B and C); then 25 again
+.venv/bin/python pipeline/25_counter_collect.py --second   # second review of reporting-class links; then 25 again
+.venv/bin/python pipeline/26_counter_score.py              # report only
+.venv/bin/python pipeline/26_counter_score.py --write      # writes app/data/counter.json
+.venv/bin/python pipeline/counter_validate.py              # production data untouched; overlay sound
+```
+
+Nothing here writes to `app/data/data.json`, `data/analysis/` or `data/videos/`. Audio, transcripts, units and
+voiceprints of the outside videos stay on this machine (`.gitignore`); only source cards, verified points with
+short quotes, the review answers, the links and the overlay are committed.
+
+## Limits
+
+- Counterweights show how a statement stands once these fifteen videos are weighed in. They are not findings of
+  fact: a report can be wrong, and a statement nobody has contradicted can be untrue.
+- The fifteen videos were chosen as counter-opinion, so the outside record leans against Huang by construction.
+- Whether a counterpoint contradicts or merely disputes a statement is a reviewer's judgment; each link shows its
+  reason and its clip.
+- Outside transcripts are automatic; names in particular are often misheard. Play the clip before relying on a quote.

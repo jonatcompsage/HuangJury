@@ -271,7 +271,7 @@ Views.overview = () => {
     <p class="lede">Each of Huang’s ${anchor.n_statements} statements under oath, set against everything said in the four earlier appearances and against the rest of the testimony. Where a sworn statement conflicts with an earlier one, both cannot stand: either the testimony is accurate and the earlier statement was not, or the reverse. Where it matches, the account has been the same all along. Click a segment to read those statements.</p>
     <div class="bar tall">${(m.ledger || []).map((x) => x.n ? `<a href="#hearing" ${setf("h", { h_ledger: x.key })} style="width:${(x.n / anchor.n_statements) * 100}%;background:${LEDGER_COLOR[x.key]}" title="${esc(x.label)}: ${x.n} statements — click to read them">${x.n / anchor.n_statements > 0.05 ? `<span>${x.n}</span>` : ""}</a>` : "").join("")}</div>
     <div class="legend">${(m.ledger || []).map((x) => `<a href="#hearing" ${setf("h", { h_ledger: x.key })} style="color:inherit;text-decoration:none"><i style="background:${LEDGER_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></a>`).join("")}</div>
-  </section>
+  </section>${cwOn() ? cwLedgerPanel() : ""}
   <section class="panel stack">
     <div class="spread"><h2>The short version</h2><a class="linkbtn" href="#profile">Full profile and evidence →</a></div>
     <div class="grid g2">${(P.verdicts || []).map((v) => `
@@ -460,7 +460,7 @@ Views.hearing = () => {
   const all = S.d.statements.filter((s) => s.video === a);
   const topics = [...new Set(all.map((s) => s.topic))].map((t) => [t, S.T[t]?.label || titleCase(t)]).sort(by(1));
   const types = [...new Set(all.map((s) => s.type))].map((t) => [t, titleCase(t)]);
-  let list = all.filter((s) => (!f.h_topic || s.topic === f.h_topic) && (!f.h_type || s.type === f.h_type) && (!f.h_grade || s.grade === f.h_grade) && (!f.h_ledger || s.ledger === f.h_ledger)
+  let list = all.filter((s) => (!f.h_topic || s.topic === f.h_topic) && (!f.h_type || s.type === f.h_type) && (!f.h_grade || s.grade === f.h_grade) && (!f.h_ledger || s.ledger === f.h_ledger) && cwOutPass(f.h_out, s.sid)
     && (!f.h_rel || (f.h_rel === "conflict" ? (s.rel || []).some((r) => ["contradiction", "reversal", "shift", "tension"].includes(r.kind)) : (s.rel || []).some((r) => S.ST[r.sid]?.video !== a))));
   if (f.h_sort === "importance") list = list.slice().sort((x, y) => (y.importance || 0) - (x.importance || 0) || x.start - y.start);
   const n = limit("hearing", 25);
@@ -478,7 +478,7 @@ Views.hearing = () => {
       ${selectF("h_type", "Kind", types, f.h_type)}
       ${selectF("h_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.h_grade)}
       ${selectF("h_rel", "Show", [["conflict", "Only statements with a conflict"], ["prior", "Only statements with earlier receipts"]], f.h_rel)}
-      ${selectF("h_sort", "Order", [["importance", "Most important first"]], f.h_sort)}
+      ${selectF("h_sort", "Order", [["importance", "Most important first"]], f.h_sort)}${cwOn() ? selectF("h_out", "Outside record", cwOutOpts(), f.h_out) : ""}
     </div>
     <div class="stack">${list.slice(0, n).map((s) => stmtCard(s, { maxRel: 4 })).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
     ${more("hearing", list.length, n)}
@@ -563,7 +563,7 @@ Views.statements = () => {
   const f = S.f, d = S.d;
   const q = f.q || "";
   let list = d.statements.filter((s) => (!f.s_video || s.video === f.s_video) && (!f.s_topic || s.topic === f.s_topic) && (!f.s_domain || s.domain === f.s_domain)
-    && (!f.s_type || s.type === f.s_type) && (!f.s_grade || s.grade === f.s_grade) && (!f.s_int || s.self_interest === f.s_int) && (!f.s_theme || S.T[s.topic]?.theme === f.s_theme) && (!f.s_cert || s.certainty === f.s_cert) && matches(s.quote + " " + s.claim + " " + (s.context || ""), q));
+    && (!f.s_type || s.type === f.s_type) && (!f.s_grade || s.grade === f.s_grade) && (!f.s_int || s.self_interest === f.s_int) && (!f.s_theme || S.T[s.topic]?.theme === f.s_theme) && (!f.s_cert || s.certainty === f.s_cert) && cwOutPass(f.s_out, s.sid) && matches(s.quote + " " + s.claim + " " + (s.context || ""), q));
   const sort = f.s_sort || "importance";
   if (sort === "importance") list = list.slice().sort((a, b) => (b.importance || 0) - (a.importance || 0) || (S.V[b.video].weight - S.V[a.video].weight));
   if (sort === "worst") list = list.slice().sort((a, b) => (a.score ?? 99) - (b.score ?? 99));
@@ -584,7 +584,7 @@ Views.statements = () => {
       ${selectF("s_type", "Kind", uniq("type").map((x) => [x, titleCase(x)]), f.s_type)}
       ${selectF("s_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.s_grade)}
       ${selectF("s_cert", "Certainty", CERT.map(([k, l]) => [k, l]), f.s_cert)}
-      ${selectF("s_int", "Interest", [["aligned", "Aligned with NVIDIA / self"], ["neutral", "Neutral"], ["against", "Against interest"]], f.s_int)}
+      ${selectF("s_int", "Interest", [["aligned", "Aligned with NVIDIA / self"], ["neutral", "Neutral"], ["against", "Against interest"]], f.s_int)}${cwOn() ? selectF("s_out", "Outside record", cwOutOpts(), f.s_out) : ""}
       <select data-f="s_sort" id="f-s_sort" aria-label="Sort"><option value="importance" ${sort === "importance" ? "selected" : ""}>Most important first</option><option value="worst" ${sort === "worst" ? "selected" : ""}>Lowest consistency first</option><option value="recent" ${sort === "recent" ? "selected" : ""}>Most recent first</option></select>
       <span class="count" id="s-count">${list.length} shown</span>
     </div>
@@ -615,7 +615,7 @@ Views.qa = () => {
   const pool = d.qa.filter((x) => !f.q_video || x.video === f.q_video);
   const who = [...new Set(pool.map((x) => x.questioner))].sort();
   const list = pool.filter((x) => (!f.q_who || x.questioner === f.q_who) && (!f.q_topic || x.topic === f.q_topic) && (!f.q_resp || x.a_responsiveness === f.q_resp)
-    && (!f.q_tone || x.q_tone === f.q_tone) && (!f.q_hard || x.q_challenge >= +f.q_hard) && matches(x.question + " " + x.answer + " " + (x.q_quote || "") + " " + (x.a_quote || ""), q));
+    && (!f.q_tone || x.q_tone === f.q_tone) && (!f.q_hard || x.q_challenge >= +f.q_hard) && cwQPass(f.q_out, x.qid) && matches(x.question + " " + x.answer + " " + (x.q_quote || "") + " " + (x.a_quote || ""), q));
   const n = limit("qa", 25);
   pageSet("The exchanges listed on this page, with the filters you have set, and the questions Huang was asked more than once.", [["questions_answers", { ids: list.map((x) => x.qid) }], ["question_groups"]]);
   const groups = d.qa_groups || [];
@@ -637,7 +637,7 @@ Views.qa = () => {
       ${selectF("q_topic", "Topic", d.topics.map((t) => [t.slug, t.label]), f.q_topic)}
       ${selectF("q_resp", "Answer", Object.entries(RESP).map(([k, v]) => [k, v[0]]), f.q_resp)}
       ${selectF("q_tone", "Question tone", ["hostile", "adversarial", "skeptical", "neutral", "friendly", "admiring"].map((x) => [x, titleCase(x)]), f.q_tone)}
-      ${selectF("q_hard", "Difficulty", [["4", "Hard questions only (4–5)"], ["5", "Hardest only (5)"]], f.q_hard)}
+      ${selectF("q_hard", "Difficulty", [["4", "Hard questions only (4–5)"], ["5", "Hardest only (5)"]], f.q_hard)}${cwOn() ? selectF("q_out", "Outside record", cwQOpts(), f.q_out) : ""}
     </div>
     <div class="stack" id="list">${list.slice(0, n).map(qaCard).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
     ${more("qa", list.length, n)}</section>`;
@@ -1189,6 +1189,11 @@ const CW_STAND_TONE = { reporting_contradicts: "adv", reporting_undermines: "adv
 const CW_STAND_COLOR = { reporting_contradicts: "var(--adv)", reporting_undermines: "color-mix(in srgb, var(--adv) 70%, var(--surface-2))", analysis_disputes: "color-mix(in srgb, var(--adv) 45%, var(--surface-2))",
   mixed: "var(--gC)", reporting_backs: "var(--sup)", analysis_backs: "color-mix(in srgb, var(--sup) 60%, var(--surface-2))", commentary_only: "color-mix(in srgb, var(--ctx) 55%, var(--surface-2))", none: "var(--s8)" };
 const cwLab = (group, key) => { const l = ((S.cw.d.meta.labels || {})[group] || {})[key]; return Array.isArray(l) ? l[0] : l || titleCase(key); };
+const cwStandOf = (sid) => (S.cw.d.statements[sid] || {}).standing || "none";
+const cwOutPass = (v, sid) => !v || !cwOn() || (v === "any" ? cwStandOf(sid) !== "none" : v === "against" ? /contradicts|undermines|disputes/.test(cwStandOf(sid)) : cwStandOf(sid) === v);
+const cwOutOpts = () => [["any", "Any outside source addresses it"], ["against", "Contested outside (reporting or analysis)"], ...Object.keys(CW_STAND_COLOR).map((k) => [k, cwLab("standing", k)])];
+const cwQPass = (v, qid) => { if (!v || !cwOn()) return true; const q = S.cw.d.qa[qid] || {}; return v === "puts_counterpoint" || v === "favourable" ? q.bank === v : v === "grounded" || v === "off_base" ? q.premise === v : (q.tags || []).includes(v); };
+const cwQOpts = () => [["puts_counterpoint", cwLab("bank", "puts_counterpoint")], ["favourable", cwLab("bank", "favourable")], ["grounded", cwLab("premise", "grounded")], ["off_base", cwLab("premise", "off_base")], ["elicited_contested", cwLab("tag", "elicited_contested")], ["pressed", cwLab("tag", "pressed")], ["passed", cwLab("tag", "passed")]];
 const cwStOf = (sid) => (cwOn() ? S.cw.d.statements[sid] || null : null);
 const cwP = (pid) => S.cw.d.points[pid];
 /* colour follows the point, not the place it is shown: red if it cuts against Huang's account, green if it backs it */
@@ -1261,6 +1266,11 @@ function cwSourcePage(key) {
     <p>${esc(s.summary || "")}</p><p class="small muted">Speakers: ${s.speakers.map((x) => esc(x.name || "") + (x.role ? ` (${esc(titleCase(x.role))})` : "")).join(", ")}. <a href="https://www.youtube.com/watch?v=${s.id}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></div>
   <section class="panel stack"><h2>${pids.length} points from this video that bear on the record</h2><div class="cw-list">${pids.map((p) => cwPointCard(p, (back[p] || []).slice(0, 4).map((sid) => `<a class="sid" href="#s/${sid}">${sid}</a>`).join(""))).join("")}</div></section>`;
 }
+const cwLedgerPanel = () => { const L = S.cw.d.agg.outside_ledger, n = L.reduce((t, x) => t + x.n, 0) || 1, b = S.cw.d.meta.bank;
+  return `<section class="panel stack"><div class="spread"><h2>The sworn statements against the outside record</h2><a class="linkbtn" href="#counter">Open the counterpoints →</a></div>
+    <p class="lede">With counterweights on, each sworn statement is also set against ${b.videos} outside videos: news reports, analysis and commentary. These are what named speakers assert, not findings. Click a segment to read the statements.</p>
+    <div class="bar tall">${L.map((x) => (x.n ? `<a href="#hearing" ${setf("h", { h_out: x.key })} style="width:${(x.n / n) * 100}%;background:${CW_STAND_COLOR[x.key]}" title="${esc(x.label)}: ${x.n} statements — click to read them">${x.n / n > 0.05 ? `<span>${x.n}</span>` : ""}</a>` : "")).join("")}</div>
+    <div class="legend">${L.filter((x) => x.n).map((x) => `<a href="#hearing" ${setf("h", { h_out: x.key })} style="color:inherit;text-decoration:none"><i style="background:${CW_STAND_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></a>`).join("")}</div></section>`; };
 Views.counter = (key) => {
   const C = S.cw.d;
   if (key && S.CV[key]) return cwSourcePage(key);

@@ -22,7 +22,7 @@ import sys
 from collections import Counter, defaultdict
 
 import counter_scoring as cs
-from counter_common import ANCHOR, CAN, CBY, COUNTER, OVERLAY, ROOT, cdir, cjson, jread
+from counter_common import ANCHOR, CAN, CBY, COUNTER, OVERLAY, ROOT, cdir, cjson, jread, when
 
 STRENGTH = "measured"
 QUOTE_WORDS, VIDEO_SHARE, VIDEO_WORDS = 30, 0.10, 600
@@ -90,8 +90,10 @@ def load():
         for p in jread(cdir(c["key"]) / "points.json", []):
             pts[p["pid"]] = p
     org = jread(CAN / "origins.json", {"origins": [], "assign": {}})
+    oparty = {o["id"]: o.get("party") for o in org["origins"]}
     for pid, p in pts.items():
         p["origin"] = org["assign"].get(pid)
+        p["origin_party"] = oparty.get(p["origin"])
         if not p["origin"] and p["basis"] == "expert_analysis" and p.get("speaker_name"):
             p["group"] = f"expert:{p['speaker_name']}"
     # COUNTER_LINKS / COUNTER_OUT: a made-up links file and a scratch output, for building test overlays only
@@ -477,7 +479,7 @@ def main(write):
         mine = [p for pid, p in pts.items() if pid in shown and p["video"] == c["key"]]
         title = c["title"].split("|")[0].strip()
         sources.append({"k": c["key"], "id": c["id"], "date": c["date"], "channel": c["channel"], "title": c["title"], "label": f"{c['channel']}: {title}"[:60], "short": c["channel"],
-                        "format": fmt[c["key"]], "when": {"before": "before", "after": "after", "same_day": "same_day"}[pts and next((p["when"] for p in pts.values() if p["video"] == c["key"]), "after") or "after"],
+                        "format": fmt[c["key"]], "when": when(c["key"]),
                         "summary": s.get("summary"), "speakers": [{"name": x.get("name") or nice(x.get("role") or x.get("label") or "speaker"), "role": x.get("role") if x.get("name") else None} for x in s.get("speakers", []) if not x.get("clip_only")][:8],
                         "n": len(mine), "stance": dict(Counter(p["stance"] for p in mine))})
     data_sha = hashlib.sha256((ROOT / "app" / "data" / "data.json").read_bytes()).hexdigest()
