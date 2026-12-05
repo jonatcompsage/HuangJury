@@ -19,17 +19,17 @@
  },
  "origins": 58,
  "links": {
-  "statement": 900,
-  "question": 300,
-  "judge": 190
+  "statement": 1059,
+  "question": 370,
+  "judge": 193
  },
  "link_relations": {
-  "context": 404,
+  "context": 441,
   "supports": 42,
   "disputes": 25,
-  "unrelated": 395,
+  "unrelated": 505,
   "undermines": 23,
-  "echo": 11
+  "echo": 23
  },
  "weighted_links": {
   "against:V": 21,
@@ -156,7 +156,7 @@
   "c09": "mixed",
   "c10": "mixed"
  },
- "fragile": 3,
+ "fragile": 4,
  "transitions_hearing": {
   "A->B": 3,
   "B->A": 1,

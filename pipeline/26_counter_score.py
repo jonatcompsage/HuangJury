@@ -101,6 +101,20 @@ def load():
     return d, pts, fmt, src, org, links
 
 
+# Wording corrections for text shown in the app (the site says "Huang", never "he" or "his", of Huang): reviewed
+# rewrites of point sentences and notes, keyed by id. Meaning is never changed here; the originals stay in the data.
+WORDING = {"points": {}, "notes": {}, **jread(CAN / "wording.json", {})}
+
+
+def tidy(note):
+    """A reviewer's note, never ending mid-word: one cut short by a length limit is trimmed back to its last full sentence."""
+    note = (note or "").strip()
+    if not note or note[-1] in ".!?'\"”’)":
+        return note
+    k = max(note.rfind(". "), note.rfind("; "))
+    return note[:k + 1].rstrip(";") + ("" if note[k] == "." else ".") if k > 80 else note + "…"
+
+
 RANK = {"contradicts": 4, "undermines": 3, "supports": 3, "disputes": 2, "context": 1, "echo": 0, "unrelated": 0}
 
 
@@ -417,7 +431,7 @@ def main(write):
                 quotes[p["pid"]] = q
                 budget -= min(len(w), QUOTE_WORDS)
     o_points = {pid: {"v": p["video"], "t": [p["start"], p["end"]], "sp": p.get("speaker_name") or nice(p.get("role") or p.get("speaker") or "speaker"), "role": p.get("role"),
-                      "pt": p["point"], **({"q": quotes[pid]} if pid in quotes else {}), "basis": p["basis"], "detail": p.get("basis_detail"),
+                      "pt": WORDING["points"].get(pid, p["point"]), **({"q": quotes[pid]} if pid in quotes else {}), "basis": p["basis"], "detail": p.get("basis_detail"),
                       "stance": p["stance"], "mode": p["mode"], "origin": p.get("origin"), "when": p["when"], "imp": p["importance"]} for pid, p in sorted(pts.items()) if pid in shown}
     l_st = defaultdict(list)
     for sid, its in items.items():
@@ -429,18 +443,18 @@ def main(write):
         f = r["final"]
         if pid in shown and f["relation"] not in ("unrelated", "echo"):
             c = cls_of.get((sid, pid))
-            l_st[sid].append({"p": pid, "r": c[4] if c else f["relation"], "d": f["directness"], "cls": c[1] if c else None, "w": round(c[2], 2) if c else 0, "note": f["note"]})
+            l_st[sid].append({"p": pid, "r": c[4] if c else f["relation"], "d": f["directness"], "cls": c[1] if c else None, "w": round(c[2], 2) if c else 0, "note": tidy(WORDING["notes"].get(f"{pid}|{sid}", f["note"]))})
     l_qa = defaultdict(list)
     for r in links["question"]:
         pid, qid = r["key"].split("|")
         f = r["final"]
         if pid in shown and (f["q_relation"] != "unrelated" or f["a_relation"] in cs.REL_W):
-            l_qa[qid].append({"p": pid, "q": f["q_relation"], "a": f["a_relation"], "premise": f.get("premise"), "note": f["note"]})
+            l_qa[qid].append({"p": pid, "q": f["q_relation"], "a": f["a_relation"], "premise": f.get("premise"), "note": tidy(WORDING["notes"].get(f"{pid}|{qid}", f["note"]))})
     l_j = defaultdict(lambda: defaultdict(list))
     for r in links["judge"]:
         pid, cid, eid = r["key"].split("|")
         if pid in shown and r["final"]["relation"] in ("backs", "disputes", "context"):
-            l_j[cid][eid].append({"p": pid, "r": r["final"]["relation"], "note": r["final"]["note"]})
+            l_j[cid][eid].append({"p": pid, "r": r["final"]["relation"], "note": tidy(r["final"]["note"])})
     o_st = {}
     for s in d["statements"]:
         r = st[s["sid"]]

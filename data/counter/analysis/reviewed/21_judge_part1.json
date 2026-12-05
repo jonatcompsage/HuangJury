@@ -1,0 +1,21 @@
+{
+ "queue_id": "ef56ede4ac",
+ "stage": "judge",
+ "answers": [
+  {
+   "key": "atlantic-p036|c04|E1",
+   "relation": "backs",
+   "note": "The narration states as fact that Huang had an affair with the woman it calls an alleged Chinese asset, whom the host names elsewhere as Alice Huang. That asserts the relationship the element describes."
+  },
+  {
+   "key": "atlantic-p036|c04|E2",
+   "relation": "context",
+   "note": "The point says Huang testified about the affair and about whether NVIDIA jeopardised national security through chip access. It poses the security question about the company and labels Alice Huang an 'alleged' asset; it does not assert that the relationship harmed national security."
+  },
+  {
+   "key": "atlantic-p036|c04|E3",
+   "relation": "context",
+   "note": "The point describes the affair and the subject of the testimony. It makes no assertion that the relationship harmed, or did not harm, wider U.S. interests."
+  }
+ ]
+}

@@ -21,6 +21,8 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
   Its class comes from what the speaker rests it on: **reporting and records**, **analysis**, or **opinion**.
 - A reviewer set each counterpoint against the statements it bears on: contradicts, undermines, disputes,
   supports, background, echo, unrelated. Every reporting-class link was reviewed twice; the weaker label is kept.
+  A pair first judged "background" although the point is directly about the statement got a blind second opinion,
+  and counts only if two independent reviewers agreed it cuts the same way.
 - An interested party's account (a lawmaker who questioned Huang, a short seller) counts as analysis at most, never as
   reporting; NVIDIA's own statements cannot count as outside support.
 - Sources that retell one original report count once. Replays of the hearing inside a video count for nothing.
@@ -52,7 +54,12 @@ The constants and rules are in `pipeline/counter_scoring.py`; `pipeline/counter_
 .venv/bin/python pipeline/25_counter_collect.py
 .venv/bin/python pipeline/24_counter_link.py questions && .venv/bin/python pipeline/24_counter_link.py judge
 #   reading pass: counter_adjudicate.md (B and C); then 25 again
-.venv/bin/python pipeline/25_counter_collect.py --second   # second review of reporting-class links; then 25 again
+.venv/bin/python pipeline/25_counter_collect.py --borderline        # blind second opinion on direct "background" calls; then 25
+.venv/bin/python pipeline/25_counter_collect.py --tiebreak          # third opinion where the first two disagree; then 25
+.venv/bin/python pipeline/25_counter_collect.py --second            # second review of reporting-class statement links; then 25
+.venv/bin/python pipeline/25_counter_collect.py --second-questions  # the same for question links; then 25
+#   a supplementary reading adds extract.points.2.json to a video; then 23 for it, and 24 <stage> --new for the new points only
+#   data/counter/analysis/wording.json: reviewed rewordings so shown text says "Huang", never "he" or "his"
 .venv/bin/python pipeline/26_counter_score.py              # report only
 .venv/bin/python pipeline/26_counter_score.py --write      # writes app/data/counter.json
 .venv/bin/python pipeline/counter_validate.py              # production data untouched; overlay sound
@@ -70,3 +77,12 @@ short quotes, the review answers, the links and the overlay are committed.
 - Whether a counterpoint contradicts or merely disputes a statement is a reviewer's judgment; each link shows its
   reason and its clip.
 - Outside transcripts are automatic; names in particular are often misheard. Play the clip before relying on a quote.
+
+## What the first full run found (5 December 2026)
+
+463 points from 15 videos; 1,059 statement pairs, 370 question pairs and 193 Judge pairs reviewed. Of the statement
+pairs, 505 were unrelated, 441 background, 42 support a statement, 23 undermine one, 25 dispute one, 23 only echo the
+hearing, and none contradicts one. At Measured strength 9 of 211 sworn statements change letter and the overall
+grade stays B−. The outside videos mostly report what happened around Huang, or express disbelief; they seldom
+assert a fact that conflicts with a sworn statement, and they say almost nothing about the security clearance
+(three sentences, all in one broadcast). `data/counter/analysis/score_report.json` has the comparisons.

@@ -85,7 +85,7 @@ def normalise(stage, ans, item, P):
                 auto.append(f"basis change {P[pid]['basis']} -> {bd} ignored (not a downgrade)")
                 bd = None
         return {"relation": rel, "directness": d, "fact_premise": bool(ans.get("fact_premise")), "echo_of": ans.get("echo_of"),
-                "basis_downgrade": bd, "note": " ".join((ans.get("note") or "").split())[:400]}, auto
+                "basis_downgrade": bd, "note": " ".join((ans.get("note") or "").split())[:700]}, auto
     if stage == "questions":
         q = ans.get("q_relation")
         assert q in Q_REL, (ans["key"], q)
@@ -98,10 +98,10 @@ def normalise(stage, ans, item, P):
             a = "context"
             auto.append("a source from before the hearing cannot echo it -> context")
         return {"q_relation": q, "premise": ans.get("premise"), "echo": bool(ans.get("echo")), "a_relation": a,
-                "note": " ".join((ans.get("note") or "").split())[:400]}, auto
+                "note": " ".join((ans.get("note") or "").split())[:700]}, auto
     rel = ans.get("relation")
     assert rel in J_REL, (ans["key"], rel)
-    return {"relation": rel, "note": " ".join((ans.get("note") or "").split())[:400]}, auto
+    return {"relation": rel, "note": " ".join((ans.get("note") or "").split())[:700]}, auto
 
 
 def merge(stage, first, second):

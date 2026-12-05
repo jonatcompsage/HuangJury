@@ -1,0 +1,996 @@
+{
+ "queue_id": "d9c7dc75a5",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "bloomberg-p047|senate-s143",
+   "relation": "echo",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "Murphy retells Huang's own account that Huang's lawyers advised the relationship with Alice Huang did not need to be disclosed. The statement is Huang's answer that this advice came after the article; the point repeats the advice and says nothing about when it was given."
+  },
+  {
+   "key": "bloomberg-p047|senate-s100",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "Murphy retells Huang's own account that Huang's lawyers advised the relationship with Alice Huang did not need to be disclosed, which is what this statement says. The point as recorded adds no fact of its own."
+  },
+  {
+   "key": "bloomberg-p047|senate-s144",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy retells Huang's account of legal advice, framed as a security-clearance matter. The statement concerns what the lawyers advised about telling NVIDIA's board; the point does not address the board and adds no fact bearing on that advice."
+  },
+  {
+   "key": "defrancohearing-p029|senate-s199",
+   "relation": "echo",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco summarises Huang's hearing answer about Alice Huang approaching NVIDIA after leaving Megaspeed, reading it as a job request that Huang appeared to consider. This restates the same answer in the host's words and adds no outside fact."
+  },
+  {
+   "key": "defrancohearing-p029|senate-s198",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco reports that Huang confirmed at the hearing that Alice Huang sought a job at NVIDIA and said this came after the relationship ended. That repeats this statement; the remark that Huang appeared to consider bringing her on is the host's gloss on the same testimony."
+  },
+  {
+   "key": "bloomberg-p044|senate-s111",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports that NVIDIA's board is investigating Huang for possible breaches of U.S. law and the code of conduct. The statement is Huang's account of how a subordinate's comparable conduct would be handled; the board's investigation of Huang does not bear on that."
+  },
+  {
+   "key": "bloomberg-p057|senate-s066",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "O'Brien takes it as given that Vance gave NVIDIA's board assurances about Huang and infers that Trump knew of them. The statement is that Vance called Huang and offered such assurances; the inference about Trump's knowledge does not bear on whether that call and offer took place."
+  },
+  {
+   "key": "defrancohearing-p029|senate-s150",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point concerns Alice Huang's job approach to NVIDIA; statement concerns when Huang was told Megaspeed was put on stop-ship."
+  },
+  {
+   "key": "miller-p049|senate-s054",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller relays that lawmakers were left unsure who at NVIDIA had ultimate responsibility for export-control compliance. The statement describes Teeter's supervisory role and Huang's recollection of the Megaspeed decision; the lawmakers' uncertainty does not show that description to be accurate or inaccurate."
+  },
+  {
+   "key": "bloomberg-p044|senate-s086",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports a board investigation into possible violations of U.S. law and the code of conduct by Huang. The statement is Huang's admission of a code-of-conduct violation and account of resigning without being asked; an investigation into possible violations neither confirms nor conflicts with either part."
+  },
+  {
+   "key": "bloomberg-p044|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about a board investigation of Huang; statement is about questions put to NVIDIA by the Department of Justice."
+  },
+  {
+   "key": "bloomberg-p041|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA reviewing its disclosures after the hearings; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "miller-p049|senate-s130",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about lawmakers' uncertainty over who was responsible for compliance; statement is about whether Teeter complied with export law and whether Commerce knew."
+  },
+  {
+   "key": "miller-p049|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about who was responsible for export compliance; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "atlantic-p036|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is a general summary of what the hearing was about; statement is about the phone calls made when Alice Huang was detained in Singapore."
+  },
+  {
+   "key": "defrancohearing-p028|senate-s077",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco recounts, as something learned at the hearing, that Alice Huang contacted Huang directly when held in Singapore. This repeats Huang's testimony; the description of an arrest for alleged chip smuggling is the host's own wording and does not address why she called."
+  },
+  {
+   "key": "miller-p053|senate-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point lists Congress's inquiries into NVIDIA; statement is about new compliance roles and a board committee NVIDIA created."
+  },
+  {
+   "key": "bloomberg-p056|senate-s141",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the timing of a job request by Alice Huang; statement is about when and where Huang first met her."
+  },
+  {
+   "key": "miller-p049|senate-s023",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about who was responsible for export compliance; statement is about phone calls made when Alice Huang was detained in Singapore."
+  },
+  {
+   "key": "bloomberg-p047|senate-s145",
+   "relation": "echo",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "Murphy retells Huang's own account that Huang's lawyers advised the relationship did not need to be disclosed. The statement is Huang's related answer that the lawyers advised the clearance forms were properly completed and did not advise withholding; the point adds nothing beyond Huang's account."
+  },
+  {
+   "key": "bloomberg-p041|senate-s206",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA reviewing its disclosures after the hearings; statement is about NVIDIA having conversations with the DOJ and the SEC."
+  },
+  {
+   "key": "bloomberg-p056|senate-s199",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks says Alice Huang solicited Huang for a government-relations job in China, around the time of the President's China trip when both were there. Huang describes her asking Huang's team to host a meeting about her interests after she left Megaspeed. The point adds a timing and a different description of the approach without showing Huang's account to be accurate or inaccurate."
+  },
+  {
+   "key": "miller-p051|senate-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is the host's view of who should have caught problems earlier; statement is about new compliance roles and a board committee."
+  },
+  {
+   "key": "atlantic-p036|senate-s075",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is a general summary of the hearing; statement is about Alice Huang's reported boast that she could always get NVIDIA chips."
+  },
+  {
+   "key": "atlantic-p036|senate-s090",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is a general summary of the hearing; statement is about whether anyone at NVIDIA vetted Alice Huang."
+  },
+  {
+   "key": "atlantic-p036|senate-s039",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is a general summary of the hearing; statement is about what Huang told NVIDIA's spokesman."
+  },
+  {
+   "key": "miller-p044|senate-s152",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about what Huang said regarding the criminal investigation and administration assurances; statement is about not telling the board of the affairs."
+  },
+  {
+   "key": "miller-p053|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point lists congressional inquiries into NVIDIA; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "miller-p042|senate-s124",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller describes Megaspeed as a Singapore company that bought large amounts of equipment containing NVIDIA processors. The statement is that Megaspeed had Alibaba among its customers when NVIDIA vetted it; the point says nothing about Megaspeed's customers."
+  },
+  {
+   "key": "miller-p041|senate-s074",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller states that Huang resigned on 12 November after revelations of affairs, including one with Alice Huang. The statement gives when that relationship began and ended; the point does not address those dates."
+  },
+  {
+   "key": "bloomberg-p044|senate-s209",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports a board investigation of Huang for possible violations of U.S. law and company policy, announced after the hearing. The statement is that NVIDIA is part of, supports and conducts smuggling-related investigations; the point does not say the board's investigation concerns smuggling."
+  },
+  {
+   "key": "bloomberg-p044|senate-s085",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point reports that the board is investigating possible legal and code-of-conduct violations by Huang. The statement is that Huang does not know whether a senior employee took leave and that a code-of-conduct violation prompted the resignation; the point bears on neither."
+  },
+  {
+   "key": "atlantic-p036|senate-s034",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is a general summary of the hearing; statement is about one specific diversion case involving a system maker's employees."
+  },
+  {
+   "key": "miller-p042|senate-s199",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller says Alice Huang had been involved with Megaspeed, a large buyer of equipment containing NVIDIA processors. The statement describes what she asked of NVIDIA after resigning from Megaspeed; the point is background and does not address that request."
+  },
+  {
+   "key": "miller-p053|senate-s206",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point lists congressional inquiries into NVIDIA; statement is about NVIDIA's conversations with the DOJ and the SEC."
+  },
+  {
+   "key": "bloomberg-p044|senate-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about a board investigation of Huang; statement is about new compliance roles and a board oversight committee."
+  },
+  {
+   "key": "atlantic-p036|senate-s083",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point refers to the affair with Alice Huang; statement is about an affair with a senior NVIDIA employee."
+  },
+  {
+   "key": "bloomberg-p041|senate-s208",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA reviewing its disclosures; statement is about administration assurances given to NVIDIA's board."
+  },
+  {
+   "key": "miller-p051|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is the host's view of who should have caught problems earlier; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "miller-p042|senate-s122",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller says Megaspeed bought large amounts of equipment containing NVIDIA processors. Huang says Megaspeed is a customer of NVIDIA's customers, the computer makers. The point does not say from whom Megaspeed bought, so it does not bear on that description or on NVIDIA's vetting."
+  },
+  {
+   "key": "bloomberg-p044|senate-s193",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about a board investigation of Huang; statement is about teams assigned to study reports of Blackwell chips in China."
+  },
+  {
+   "key": "bloomberg-p050|senate-s057",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is an opinion about the government's willingness to enforce security standards; statement is Huang declining to say NVIDIA violated export-control law."
+  },
+  {
+   "key": "bloomberg-p050|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is an opinion about the reinstatement and government enforcement; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "bloomberg-p054|senate-s086",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Huang's House account of who handled compliance; statement is about the code-of-conduct violation and resignation."
+  },
+  {
+   "key": "miller-p049|senate-s055",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about who was responsible for export compliance; statement is about when Commerce was told of NVIDIA's concerns over Megaspeed."
+  },
+  {
+   "key": "miller-p051|senate-s111",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is the host's view of who should have caught problems around Huang; statement is about how a subordinate's conduct would be handled."
+  },
+  {
+   "key": "bloomberg-p057|senate-s208",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "O'Brien takes it as given that Vance gave NVIDIA's board a guarantee about Huang and infers that Trump knew of it. The statement is Huang's understanding that the administration gave the board access and assurances; the inference about Trump's knowledge does not bear on whether those assurances were given."
+  },
+  {
+   "key": "defrancohearing-p028|senate-s023",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco recounts, as something learned at the hearing, that Alice Huang contacted Huang directly when held in Singapore and that Huang's team then contacted the administration. This repeats Huang's testimony, played next in the video; the wording about an arrest for alleged chip smuggling is the host's own."
+  },
+  {
+   "key": "miller-p042|senate-s034",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller says Megaspeed bought large amounts of NVIDIA-based equipment it was not supposed to have and that U.S. officials were investigating possible illegal transfers. The statement is about the one diversion case Huang cites, involving a system maker's employees; the point does not address that case or what Huang knew."
+  },
+  {
+   "key": "bloomberg-p041|senate-s209",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA reviewing its disclosures; statement is about smuggling-related investigations."
+  },
+  {
+   "key": "defrancohearing-p028|senate-s024",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco recounts from the hearing that Huang's team contacted the Trump administration after Alice Huang was held in Singapore. This repeats Huang's testimony that Huang believes Teeter contacted the Commerce Department; it adds nothing on what happened afterwards or on Huang's recollection."
+  },
+  {
+   "key": "defrancohearing-p030|senate-s061",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco reports that Huang admitted at the hearing that Trump called twice between the resignation and reinstatement. This repeats the statement and adds no outside fact; it does not mention what was said on the first call."
+  },
+  {
+   "key": "bloomberg-p057|senate-s192",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about whether Trump knew of Vance's assurances to the board; statement is about confidence that chips are not diverted."
+  },
+  {
+   "key": "bloomberg-p041|senate-s173",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA reviewing its current disclosures; statement is about recalling a 2022 SEC settlement."
+  },
+  {
+   "key": "bloomberg-p047|senate-s183",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about legal advice on disclosure; statement is about whether Huang and Alice Huang were in love."
+  },
+  {
+   "key": "miller-p049|senate-s031",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about who was responsible for export compliance; statement is about a question on licence applications."
+  },
+  {
+   "key": "miller-p046|senate-s205",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about board and White House communications; statement is about DOJ contact and document preservation."
+  },
+  {
+   "key": "miller-p051|senate-s017",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller argues that NVIDIA's executives, lawyers and board were also supposed to catch problems and that Congress is examining whether they did. The statement is Huang's acceptance of personal responsibility for the affairs; the point concerns others' duties and does not bear on that."
+  },
+  {
+   "key": "miller-p052|senate-s104",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the reinstatement during the Megaspeed investigation; statement is about board membership and succession planning."
+  },
+  {
+   "key": "miller-p044|senate-s066",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "Miller characterises Huang's hearing answers: Huang did not claim the criminal investigation had ended and described what the administration was willing to tell the board. This restates the testimony in this statement and adds no outside fact."
+  },
+  {
+   "key": "miller-p053|senate-s037",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point lists congressional inquiries into NVIDIA; statement is Huang's view of what the government expects of NVIDIA beyond legal compliance."
+  },
+  {
+   "key": "atlantic-p036|senate-s198",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is a general summary of the hearing; statement is about when Alice Huang approached NVIDIA about a role."
+  },
+  {
+   "key": "bloomberg-p054|senate-s076",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks relays Huang's own House account that Huang was not the compliance officer and relied on people hired to carry that responsibility. The statement is that the Megaspeed business relationship was run by Huang's business team; the point is Huang's own earlier account on a different function and adds no outside fact."
+  },
+  {
+   "key": "miller-p054|senate-s206",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about whether NVIDIA's directors should testify; statement is about conversations with the DOJ and the SEC."
+  },
+  {
+   "key": "bloomberg-p050|senate-s066",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy gives the opinion that the board reinstating Huang at the President's encouragement calls the government's enforcement of security standards into question. The statement is that Vance called and offered assurances to the board; the opinion concerns the same episode but does not bear on whether that offer was made."
+  },
+  {
+   "key": "bloomberg-p050|senate-s070",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy gives the opinion that the reinstatement at the President's encouragement calls the government's enforcement of security standards into question. The statement is Huang's belief that the President expects nothing in return; the opinion does not address what the President expects."
+  },
+  {
+   "key": "bloomberg-p054|senate-s152",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Huang's House account of who handled compliance; statement is about not telling the board of the affairs."
+  },
+  {
+   "key": "miller-p042|senate-s211",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller describes Megaspeed as a large buyer of equipment containing NVIDIA processors. The statement is that NVIDIA was pleased, when Megaspeed was onboarded, that it had a good customer for its capacity; the point does not address that."
+  },
+  {
+   "key": "miller-p042|senate-s121",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Alice Huang and Megaspeed in Singapore; statement is a general remark that Chinese companies use NVIDIA chips."
+  },
+  {
+   "key": "miller-p044|senate-s174",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the criminal investigation and administration assurances; statement is about SEC discussions."
+  },
+  {
+   "key": "miller-p046|senate-s174",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about board and White House communications; statement is about SEC discussions."
+  },
+  {
+   "key": "miller-p054|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about whether NVIDIA's directors should testify; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "miller-p044|senate-s145",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the criminal investigation and administration assurances; statement is about legal advice on clearance forms."
+  },
+  {
+   "key": "miller-p044|senate-s045",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the criminal investigation and administration assurances; statement is about whether the President's financial gain was discussed."
+  },
+  {
+   "key": "miller-p044|senate-s205",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about administration assurances to the board; statement is about DOJ contact and document preservation."
+  },
+  {
+   "key": "miller-p053|senate-s136",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point lists congressional inquiries into NVIDIA; statement is about NVIDIA's process for affiliates of no-sell customers."
+  },
+  {
+   "key": "miller-p051|senate-s193",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is the host's view of who should have caught problems around Huang; statement is about teams studying reports of Blackwell chips in China."
+  },
+  {
+   "key": "bloomberg-p054|senate-s039",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Huang's House account of who handled compliance; statement is about what Huang told NVIDIA's spokesman."
+  },
+  {
+   "key": "bloomberg-p057|senate-s108",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "O'Brien infers that Trump knew of the assurances Vance gave NVIDIA's board. The statement is Huang's account of why the President backed the return; whether the President knew of the assurances does not bear on the reasons Huang gives."
+  },
+  {
+   "key": "miller-p046|senate-s153",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about board and White House communications over the return; statement is about when the board asked Huang about relationships."
+  },
+  {
+   "key": "miller-p049|senate-s116",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about who was responsible for export compliance; statement is about when NVIDIA realised the government expected more than legal compliance."
+  },
+  {
+   "key": "bloomberg-p055|senate-s054",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks relays Teeter's House account that Teeter was not the one person responsible for export compliance and that some 50 people were part of a team. Huang says Teeter supervises a fairly large compliance team with other leaders and is Huang's direct contact on export control. The point is an NVIDIA officer's own account of the same arrangement and does not address the Megaspeed recollection."
+  },
+  {
+   "key": "bloomberg-p052|senate-s173",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the delayed 10-Q filing; statement is about recalling a 2022 SEC settlement."
+  },
+  {
+   "key": "bloomberg-p044|senate-s121",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about a board investigation of Huang; statement is a general remark that Chinese companies use NVIDIA chips."
+  },
+  {
+   "key": "miller-p041|senate-s199",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Huang's resignation; statement is about Alice Huang's request for a meeting after she left Megaspeed."
+  },
+  {
+   "key": "bloomberg-p056|senate-s002",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the timing of a job request by Alice Huang; statement is a description of NVIDIA as an American company."
+  },
+  {
+   "key": "miller-p042|senate-s123",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller describes Megaspeed as a large buyer of equipment containing NVIDIA processors and says it was not supposed to have them. The statement is that NVIDIA vetted new cloud providers such as Megaspeed on engineering capability and customer demand; the point does not address what vetting was done."
+  },
+  {
+   "key": "bloomberg-p043|senate-s204",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA checking its past financial reporting; statement is about questions from the Department of Justice."
+  },
+  {
+   "key": "bloomberg-p046|senate-s198",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about why the 10-Q was delayed; statement is about when Alice Huang approached NVIDIA about a role."
+  },
+  {
+   "key": "defrancohearing-p030|senate-s060",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco reports that Huang admitted at the hearing to calls from Trump and from Vance between the resignation and reinstatement. This repeats the statement that Huang spoke with both during that period and adds no outside fact."
+  },
+  {
+   "key": "bloomberg-p043|senate-s135",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA checking its past financial reporting; statement is about steps to keep chips from affiliates of no-sell customers."
+  },
+  {
+   "key": "miller-p053|senate-s197",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point lists congressional inquiries into NVIDIA; statement is about NVIDIA's awareness of its customers' customers."
+  },
+  {
+   "key": "miller-p041|senate-s141",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Huang's resignation in November 2026; statement is about first meeting Alice Huang in 2023."
+  },
+  {
+   "key": "bloomberg-p047|senate-s154",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about legal advice on disclosure; statement is about whether the board asked for the resignation."
+  },
+  {
+   "key": "miller-p052|senate-s076",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the reinstatement during the Megaspeed investigation; statement is about who managed the Megaspeed business relationship."
+  },
+  {
+   "key": "bloomberg-p046|senate-s052",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about why the 10-Q was delayed; statement is about how Huang learned Megaspeed was on the no-sell list."
+  },
+  {
+   "key": "defrancohearing-p030|senate-s206",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about calls from Trump and Vance; statement is about conversations with the DOJ and the SEC."
+  },
+  {
+   "key": "bloomberg-p043|lex-s012",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA's 2026 financial reporting; statement is about explaining the CUDA bet to the board years earlier."
+  },
+  {
+   "key": "miller-p049|senate-s058",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about who was responsible for export compliance; statement is about why a sentence was left out of the opening statement."
+  },
+  {
+   "key": "miller-p043|senate-s199",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the interim CEO and Huang's return; statement is about Alice Huang's request for a meeting."
+  },
+  {
+   "key": "bloomberg-p055|senate-s076",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks relays Teeter's House account that about 50 people were part of a team and that Huang conducted some negotiations without Teeter present. The statement is that the Megaspeed business relationship was run by Huang's business team throughout; the point does not say what the negotiations concerned or mention Megaspeed."
+  },
+  {
+   "key": "bloomberg-p049|senate-s130",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is an opinion on Huang's judgment; statement is about whether Teeter complied with export law."
+  },
+  {
+   "key": "miller-p042|senate-s163",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about Alice Huang and Megaspeed; statement is about an agreement tied to the Mellanox acquisition."
+  },
+  {
+   "key": "defrancohearing-p030|senate-s062",
+   "relation": "echo",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": "huang",
+   "basis_downgrade": null,
+   "note": "DeFranco reports that Huang admitted at the hearing that Vance called once between the resignation and reinstatement. This repeats the statement and adds no outside fact."
+  },
+  {
+   "key": "bloomberg-p052|senate-s055",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the delayed 10-Q filing; statement is about when Commerce was told of concerns over Megaspeed."
+  },
+  {
+   "key": "bloomberg-p052|senate-s135",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about the delayed 10-Q filing; statement is about steps to keep chips from affiliates of no-sell customers."
+  },
+  {
+   "key": "bloomberg-p042|senate-s209",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about investor risk disclosure; statement is about smuggling-related investigations."
+  },
+  {
+   "key": "bloomberg-p049|senate-s089",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy restates Huang's account of not realising Alice Huang might be a spy and gives the opinion that the judgment shown should be evaluated. The statement is that Huang did not believe she was a spy and saw no red flag; the point accepts that account for argument's sake and offers no fact for or against it."
+  },
+  {
+   "key": "bloomberg-p043|senate-s134",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Point is about NVIDIA checking its past financial reporting; statement is about learning of Megaspeed's affiliates."
+  },
+  {
+   "key": "atlantic-p036|senate-s041",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Warzel describes Alice Huang as an alleged Chinese asset in a summary of the hearing, without asserting that she is one. The statement is that Huang does not believe she is a Chinese intelligence asset; that an allegation exists does not bear on what Huang believes or on whether it is true."
+  }
+ ]
+}

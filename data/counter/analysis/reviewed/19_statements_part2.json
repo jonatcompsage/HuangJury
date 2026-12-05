@@ -1,0 +1,447 @@
+{
+ "queue_id": "dacffea618",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "bloomberg-p055|senate-s136",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks relays Tim Teeter's account that about 50 people were part of an export-compliance team. Huang says a large team is investigating affiliates of no-sell customers. The point is NVIDIA's own account of a team whose remit is not stated and does not bear on whether a process for affiliates exists."
+  },
+  {
+   "key": "bloomberg-p050|senate-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Opinion on what Huang's reinstatement says about government enforcement; the statement is about new compliance roles and a board committee."
+  },
+  {
+   "key": "miller-p043|senate-s076",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Interim CEO and Huang's return after 11 days; the statement is about who managed the Megaspeed business relationship."
+  },
+  {
+   "key": "miller-p052|senate-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reinstatement while the Megaspeed investigation continued; the statement is about new compliance roles and a board committee."
+  },
+  {
+   "key": "miller-p053|senate-s054",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller says Congress has examined NVIDIA's export-compliance procedures and questioned its top lawyer. Huang describes Teeter's role over the compliance team and his own recollection of the no-sell decision. The point is background on the same inquiry and says nothing about either."
+  },
+  {
+   "key": "bloomberg-p042|senate-s188",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Investor risk disclosure after the 10-Q delay; the statement is Huang's admission of personal mistakes and reflection on NVIDIA's role."
+  },
+  {
+   "key": "bloomberg-p048|senate-s097",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy explains that the SF-86 is the form needed for a security clearance and that she has completed many. Huang says he received a clearance in the past. The point is background on the clearance process and does not bear on whether Huang held one."
+  },
+  {
+   "key": "bloomberg-p049|senate-s185",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Opinion that Huang's judgment should be evaluated; the statement is about whether Huang still holds a clearance."
+  },
+  {
+   "key": "bloomberg-p042|senate-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Investor risk disclosure after the 10-Q delay; the statement is about new compliance roles and a board committee."
+  },
+  {
+   "key": "atlantic-p036|senate-s084",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Narration that Huang testified about an affair with an alleged Chinese asset; the statement is about a different person, a senior NVIDIA employee, and her employment status."
+  },
+  {
+   "key": "bloomberg-p049|senate-s016",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy says Huang's judgment should be evaluated, referring in passing to the woman Huang had a sexual relationship with. Huang admits being unfaithful. The point takes the relationship as given from Huang's own account and adds an opinion on judgment, not a fact bearing on the admission."
+  },
+  {
+   "key": "miller-p044|senate-s154",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Host's reading of what Huang said about the criminal investigation; the statement is about whether the board asked for Huang's resignation."
+  },
+  {
+   "key": "bloomberg-p054|senate-s154",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang's House account of who was responsible for compliance; the statement is about whether the board asked for Huang's resignation."
+  },
+  {
+   "key": "bloomberg-p049|senate-s041",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy retells Huang's account that Huang did not realize the woman might be a Chinese spy and says that judgment should be evaluated. Huang says he does not believe she is an intelligence asset. The point offers an opinion on Huang's judgment and no fact on whether she is an asset or what Huang believes."
+  },
+  {
+   "key": "bloomberg-p057|senate-s060",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "O'Brien infers that Vance's assurances to NVIDIA's board were not made without Trump's knowledge. Huang says he spoke with Vance and with Trump during the 11 days. The point concerns what Trump knew of Vance's assurances to the board, not whether or what Huang discussed with either."
+  },
+  {
+   "key": "bloomberg-p042|lex-s012",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Investor risk disclosure in December 2026; the statement is about explaining the CUDA bet to the board."
+  },
+  {
+   "key": "miller-p054|senate-s056",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Congress discussing testimony from NVIDIA's directors; the statement is a commitment to report when Commerce was notified about Megaspeed."
+  },
+  {
+   "key": "bloomberg-p053|senate-s153",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reason for a missed filing deadline in 2006; the statement is about when the board asked Huang about his relationships."
+  },
+  {
+   "key": "bloomberg-p043|senate-s037",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Review of whether recent events affected past financial reporting; the statement is about Huang's view of national-security partnership versus export-control compliance."
+  },
+  {
+   "key": "bloomberg-p049|senate-s015",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy retells Huang's account that Huang did not realize the woman might be a Chinese spy and says that judgment should be evaluated. Huang says he did not believe she was a spy and received no defensive briefing. The point accepts the account for argument and adds an opinion, giving no fact on what Huang believed or was told."
+  },
+  {
+   "key": "defrancohearing-p030|senate-s169",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Calls from Trump and Vance during the 11 days; the statement is about meetings with Chinese officials."
+  },
+  {
+   "key": "bloomberg-p053|senate-s173",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reason for a missed filing deadline in 2006; the statement is about recalling a 2022 SEC settlement."
+  },
+  {
+   "key": "bloomberg-p055|senate-s130",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks relays Teeter's account that about 50 people were on a team and that Teeter was not the one person responsible for export compliance. Huang says he is sure Teeter complied with export-control law. The point concerns who held responsibility, not whether Teeter complied or what Commerce knew."
+  },
+  {
+   "key": "bloomberg-p046|lex-s012",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "House closed-door sessions and the 10-Q delay; the statement is about explaining the CUDA bet to the board."
+  },
+  {
+   "key": "bloomberg-p042|lex-s008",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Investor risk disclosure in December 2026; the statement is about the cost of putting CUDA on GeForce."
+  },
+  {
+   "key": "bloomberg-p054|senate-s107",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang's House account of who was responsible for compliance; the statement denies a deal by the President to restore Huang as CEO."
+  },
+  {
+   "key": "bloomberg-p056|senate-s042",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Meeks says he thinks Alice Huang's job request came at the time of the President's China trip, when she and Huang were both in China. Huang says he had no conversation with the President about her until the matter came to light. The point places them in China then but asserts no conversation with the President about her."
+  },
+  {
+   "key": "miller-p043|jre-s070",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Events of November 2026; the statement is about a 1995 meeting with Sega's chief executive."
+  },
+  {
+   "key": "bloomberg-p053|senate-s150",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reason for a missed filing deadline in 2006; the statement is about recalling when Megaspeed was put on stop-ship."
+  },
+  {
+   "key": "miller-p054|senate-s114",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Congress discussing testimony from NVIDIA's directors; the statement is about a chief security officer and an intelligence team."
+  },
+  {
+   "key": "bloomberg-p056|jre-s001",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Timing of Alice Huang's job request during a China trip; the statement is about a phone call to Joe Rogan from the White House."
+  },
+  {
+   "key": "bloomberg-p048|senate-s098",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy says the SF-86 is the form needed for a clearance and that she has completed many herself. Huang says he does not recall filling out the form and believes somebody in the company did. In this passage the point describes the form and her experience; it does not say who must complete it or address Huang's recollection."
+  },
+  {
+   "key": "bloomberg-p048|senate-s185",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Murphy describes the SF-86 clearance form and says she holds a top-secret clearance. Huang says he is not sure whether he still holds a clearance. The point is background on clearances and says nothing about Huang's current status or what Huang knows of it."
+  },
+  {
+   "key": "bloomberg-p054|senate-s061",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang's House account of who was responsible for compliance; the statement is about two calls from the President."
+  },
+  {
+   "key": "bloomberg-p053|dwarkesh-s052",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reason for a missed filing deadline in 2006; the statement is about why NVIDIA invests in companies such as OpenAI."
+  },
+  {
+   "key": "miller-p052|jre-s071",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reinstatement during the Megaspeed investigation; the statement is about a 1995 meeting with Sega's chief executive."
+  },
+  {
+   "key": "miller-p044|jre-s071",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Host's reading of Huang's hearing answers on the investigation; the statement is about a 1995 meeting with Sega's chief executive."
+  },
+  {
+   "key": "bloomberg-p046|senate-s130",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "What informed the decision to delay the 10-Q; the statement is about whether Teeter complied with export-control law."
+  },
+  {
+   "key": "bloomberg-p053|jre-s126",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reason for a missed filing deadline in 2006; the statement is about CUDA's reception and NVIDIA's valuation."
+  },
+  {
+   "key": "miller-p043|gtc-s009",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Interim CEO and Huang's return; the statement is about Moore's Law and accelerated computing."
+  },
+  {
+   "key": "miller-p043|jre-s073",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Events of November 2026; the statement is about Sega's 1995 investment."
+  },
+  {
+   "key": "miller-p054|jre-s122",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Congress discussing testimony from NVIDIA's directors in 2026; the statement is a 2025 remark crediting friends on the board for Huang's success."
+  },
+  {
+   "key": "miller-p046|senate-s207",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller says the full communications between NVIDIA's board and the White House are not public and Congress wants them. Huang says the President's and Attorney General's public statements are their own assessment. The point is background on the same reinstatement and does not bear on Huang's characterisation."
+  },
+  {
+   "key": "bloomberg-p052|senate-s157",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "10-Q due date and lack of a filing timeline; the statement is about Huang's old phone and laptop."
+  },
+  {
+   "key": "miller-p041|jre-s073",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang's resignation in November 2026; the statement is about Sega's 1995 investment."
+  },
+  {
+   "key": "bloomberg-p042|gtc-s024",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Investor risk disclosure in December 2026; the statement is a prediction about new AI-era companies."
+  },
+  {
+   "key": "miller-p052|jre-s073",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Reinstatement during the Megaspeed investigation; the statement is about Sega's 1995 investment."
+  },
+  {
+   "key": "bloomberg-p049|dwarkesh-s038",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Opinion on Huang's judgment in the scandal; the statement is about NVIDIA's past outside investments."
+  },
+  {
+   "key": "miller-p051|gtc-s030",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Responsibility of NVIDIA's executives and board; the statement is about the progress of AI capabilities."
+  }
+ ]
+}
