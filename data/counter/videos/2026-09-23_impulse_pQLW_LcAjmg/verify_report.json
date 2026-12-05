@@ -1,0 +1,12 @@
+{
+ "video": "impulse",
+ "extracted": 16,
+ "verified": 16,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "commentary",
+ "format_in_registry": "commentary",
+ "spoken_words": 2427,
+ "quoted_words": 370,
+ "warnings": []
+}

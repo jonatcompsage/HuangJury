@@ -1,0 +1,21 @@
+{
+ "video": "voidzilla",
+ "extracted": 29,
+ "verified": 29,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "commentary",
+ "format_in_registry": "commentary",
+ "spoken_words": 2674,
+ "quoted_words": 779,
+ "warnings": [
+  "voidzilla-p005: voice resembles Huang (0.83) but attributed to 'host': She suddenly turns around and you'll see her stop here as Jensen goes ",
+  "voidzilla-p014: voice resembles Huang (0.93) but attributed to 'host': they say, no, it's just been moved and it is still a substantial part ",
+  "voidzilla-p015: voice resembles Huang (1.00) but attributed to 'host': Megaspeed, for example, has a nearly identical website to a Chinese co",
+  "voidzilla-p016: voice resembles Huang (0.96) but attributed to 'host': even though Alice Huang was noted to have been dropped, they say, acco",
+  "voidzilla-p020: voice resembles Huang (1.00) but attributed to 'host': we already know, by the way, that, you know, Jensen Huang is kind of i",
+  "voidzilla-p025: voice resembles Huang (0.80) but attributed to 'host': while the board has no reason to believe that either national security",
+  "voidzilla-p027: voice resembles Huang (0.81) but attributed to 'host': Nvidia should have known could have known basically everyone else knew",
+  "voidzilla-p029: voice resembles Huang (0.89) but attributed to 'host': US national security assets were being sort of flagrantly either expor"
+ ]
+}

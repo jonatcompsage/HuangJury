@@ -1,0 +1,12 @@
+{
+ "video": "tomorrow",
+ "extracted": 35,
+ "verified": 35,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "explainer",
+ "format_in_registry": "explainer",
+ "spoken_words": 3516,
+ "quoted_words": 1002,
+ "warnings": []
+}

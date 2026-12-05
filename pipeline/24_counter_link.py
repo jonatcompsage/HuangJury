@@ -330,11 +330,23 @@ def stage_judge(cap):
     print(f"candidates {total}, queued {len(items)} (cap {cap}); claims covered {len({it['claim']['id'] for it in items})} of {len(claims)}")
 
 
+def stage_origins():
+    """Input for the origin registry (pipeline/prompts/counter_origins.md): every point that rests on reporting or a record."""
+    rows = [{"pid": p["pid"], "video": p["video"], "channel": p["channel"], "date": CBY[p["video"]]["date"], "speaker": p.get("speaker_name") or p.get("speaker"),
+             "point": p["point"], "quote": p["quote"], "basis": p["basis"], "basis_detail": p.get("basis_detail"), "context": context_of(p, words=70)}
+            for p in all_points() if p["basis"] in ("cites_record", "own_reporting", "relayed_reporting")]
+    cjson(CAN / "points_for_origins.json", rows, indent=1)
+    print(f"{len(rows)} reporting-based points written for the origin registry")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["statements", "questions", "judge"])
+    ap.add_argument("stage", choices=["origins", "statements", "questions", "judge"])
     ap.add_argument("--cap", type=int)
     a = ap.parse_args()
     pending = [f.name for f in (CAN / "review").glob("*.json")] if (CAN / "review").exists() else []
     assert not pending, f"review answers not yet collected ({pending[:3]}...): run 25_counter_collect.py first"
-    {"statements": stage_statements, "questions": stage_questions, "judge": stage_judge}[a.stage](a.cap or {"statements": 900, "questions": 300, "judge": 200}[a.stage])
+    if a.stage == "origins":
+        stage_origins()
+    else:
+        {"statements": stage_statements, "questions": stage_questions, "judge": stage_judge}[a.stage](a.cap or {"statements": 900, "questions": 300, "judge": 200}[a.stage])
