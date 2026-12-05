@@ -15,6 +15,21 @@ This branch is not merged into `main`, not pushed and not deployed. `publish_sit
 
 The app reads one extra file, `app/data/counter.json`. Without it the toggle does not appear.
 
+## Help inside the app
+
+- **The guide** is at `#help` (Analyze › Counterweights guide, shown while counterweights are on; the address also works
+  with them off). It covers a quick start, what changes on every page, how to read an outside point, the colours, how
+  a grade moves with a worked example from the data, questions, the Judge, every term, the three strengths, limits and
+  common questions. Its numbers come from the overlay, so it stays right after a rebuild.
+- **Tooltips**: hover, or on a phone tap, any coloured chip (the link between a point and a statement, the source, the
+  speaker's basis, how a statement stands, question labels, Judge elements), a grade with a "was" badge, a segment of
+  the outside-record bar, or the scales button. One glossary (`CW_HELP` in `app/app.js`) feeds both the tooltips and
+  the guide.
+- **A short notice** appears when the scales button is pressed, saying what changed and linking to the guide. Its ✕
+  keeps later notices to one line.
+- Small **?** marks beside "What outside voices say", "Against the outside record" and the Judge panel open the
+  matching part of the guide.
+
 ## What "with counterweights" means
 
 - A **counterpoint** is one assertion by a named speaker in an outside video, quoted from the audio and timed.
