@@ -1178,12 +1178,32 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
 }
 
 /* play buttons for clips from outside videos */
-.play.adv::before { background-color: var(--adv-fill); }
-.play.sup::before { background-color: var(--sup-fill); }
-.play.ctx::before { background-color: var(--ctx-fill); }
-.play.adv:hover, .play.adv.is-playing, .play.adv.on { border-color: var(--adv); background: var(--adv-soft); }
-.play.sup:hover, .play.sup.is-playing, .play.sup.on { border-color: var(--sup); background: var(--sup-soft); }
-.play.ctx:hover, .play.ctx.is-playing, .play.ctx.on { border-color: var(--ctx); background: var(--ctx-soft); }
+/* play buttons for outside videos: a solid background (red against Huang's account, green for it, grey neutral), so
+   they can never be taken for Huang's own recordings, whose buttons stay outlined with a blue dot. The solid colours
+   are the same in light and dark: white text on each is at least 5:1. */
+:root { --adv-btn: #c62828; --sup-btn: #157a55; --ctx-btn: #566174; }
+.play.adv, .play.sup, .play.ctx { color: #fff; font-weight: 600; max-width: 100%; }
+.play.adv { background: var(--adv-btn); border-color: var(--adv-btn); }
+.play.sup { background: var(--sup-btn); border-color: var(--sup-btn); }
+.play.ctx { background: var(--ctx-btn); border-color: var(--ctx-btn); }
+.play.adv::before, .play.sup::before, .play.ctx::before { background-color: rgba(255, 255, 255, 0.24); flex: none; }
+.play.adv b, .play.sup b, .play.ctx b { font: 700 12px/1 var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.play.adv:hover, .play.sup:hover, .play.ctx:hover { filter: brightness(1.12); }
+.play.adv:hover, .play.adv.is-playing, .play.adv.on { background: var(--adv-btn); border-color: var(--adv-btn); }
+.play.sup:hover, .play.sup.is-playing, .play.sup.on { background: var(--sup-btn); border-color: var(--sup-btn); }
+.play.ctx:hover, .play.ctx.is-playing, .play.ctx.on { background: var(--ctx-btn); border-color: var(--ctx-btn); }
+.play.adv.is-playing, .play.adv.on { box-shadow: 0 0 0 3px var(--adv-soft); }
+.play.sup.is-playing, .play.sup.on { box-shadow: 0 0 0 3px var(--sup-soft); }
+.play.ctx.is-playing, .play.ctx.on { box-shadow: 0 0 0 3px var(--ctx-soft); }
+/* the tag that names an outside voice and the side it takes, and the scales sign */
+.cw-ico { flex: none; vertical-align: -1.5px; }
+.cw-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px 4px 6px; border-radius: 5px; color: #fff; font: 700 10.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: help; }
+.cw-tag.adv { background: var(--adv-btn); }
+.cw-tag.sup { background: var(--sup-btn); }
+.cw-tag.ctx { background: var(--ctx-btn); }
+.popup-head .cw-tag, .now-label .cw-tag { color: #fff; font-size: 10px; vertical-align: 1px; }
+.chip.cw-st { display: inline-flex; align-items: center; gap: 4px; }
+.eyebrow.cw-eye { display: inline-flex; align-items: center; gap: 5px; }
 .chip.adv { background: var(--adv-soft); color: var(--adv); }
 .chip.sup { background: var(--sup-soft); color: var(--sup); }
 .chip.ctx { background: var(--ctx-soft); color: var(--ctx); }

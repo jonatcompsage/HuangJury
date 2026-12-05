@@ -27,6 +27,10 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
   the guide.
 - **A short notice** appears when the scales button is pressed, saying what changed and linking to the guide. Its ✕
   keeps later notices to one line.
+- **Marking outside voices**: every outside point starts with a solid tag carrying the scales sign and a word
+  (Counterpoint in red, Backs Huang in green, Outside background in grey); its play button is solid in the same colour
+  and names the outlet, where Huang's own clips keep an outlined button with a blue dot. The evidence player and the
+  pop-up player show the same tag while an outside clip plays.
 - Small **?** marks beside "What outside voices say", "Against the outside record" and the Judge panel open the
   matching part of the guide.
 

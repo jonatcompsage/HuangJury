@@ -110,6 +110,15 @@ const CW_HELP = {
     ctx: ["Grey", "Grey: neutral background."],
   },
 };
+/* The scales mark everything that comes from an outside video (the same sign as the header button). The tag puts
+   which way the point cuts into a word, so colour is never the only signal. */
+const CW_ICON = `<svg class="cw-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.2 3.2 0 0 0 6 0L5 7zm14 0l-3 7a3.2 3.2 0 0 0 6 0l-3-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CW_TAG = {
+  adv: ["Counterpoint", "An outside voice, not Huang. This point cuts against Huang’s account."],
+  sup: ["Backs Huang", "An outside voice, not Huang. This point backs Huang’s account."],
+  ctx: ["Outside background", "An outside voice, not Huang. Neutral background: it takes neither side."],
+};
+const cwTagFor = (tone) => `<span class="cw-tag ${tone}"${cwTip(`<b>${CW_TAG[tone][0]}</b><span>${CW_TAG[tone][1]} The chip after it says how the point bears on this particular statement, and whether it counts.</span>`)}>${CW_ICON}${CW_TAG[tone][0]}</span>`;
 const CW_TONE_TITLE = { adv: "Play these seconds of the outside video. Red: the point cuts against Huang’s account", sup: "Play these seconds of the outside video. Green: the point backs Huang’s account", ctx: "Play these seconds of the outside video. Grey: neutral background" };
 
 // Three doors: watch the hearing, analyze the evidence, put a claim to the Judge.
@@ -238,7 +247,7 @@ function renderNow() {
   if (c.tone) el.dataset.tone = c.tone; else el.removeAttribute("data-tone");
   const vm = c.vm != null ? `<div title="How closely the voice in this clip matches Jensen Huang's voiceprint"><div class="spread small muted"><span>Voice match to Huang</span><span class="mono">${pct(c.vm)}</span></div><div class="meter"><i style="width:${Math.round(c.vm * 100)}%"></i></div></div>` : "";
   el.innerHTML = `
-    <div class="now-label"><span>${c.end ? "Now playing" : "Playing on"}</span><span>${ts(c.baseStart)}${c.baseEnd ? "–" + ts(c.baseEnd) : ""}</span></div>
+    <div class="now-label"><span>${c.tone ? cwTagFor(c.tone) + " " : ""}${c.end ? "Now playing" : "Playing on"}</span><span>${ts(c.baseStart)}${c.baseEnd ? "–" + ts(c.baseEnd) : ""}</span></div>
     <div class="now-src">${c.who === v.label ? "" : esc(c.who || "Jensen Huang") + " · "}${esc(v.label)} <span class="muted">· ${fmtDate(v.date)}</span></div>
     ${c.quote ? `<div class="now-quote">${esc(c.quote)}</div>` : ""}
     ${vm}
@@ -1288,11 +1297,11 @@ const cwStOf = (sid) => (cwOn() ? S.cw.d.statements[sid] || null : null);
 const cwP = (pid) => S.cw.d.points[pid];
 /* colour follows the point, not the place it is shown: red if it cuts against Huang's account, green if it backs it */
 const cwTone = (p) => (p.stance === "adverse" ? "adv" : p.stance === "favourable" ? "sup" : "ctx");
-const cwPlay = (pid) => { const p = cwP(pid); return p ? clipBtn({ video: p.v, start: p.t[0], end: p.t[1], quote: p.q || p.pt, who: p.sp || "Outside speaker", tone: cwTone(p) }, null, cwTone(p)) : ""; };
+const cwPlay = (pid) => { const p = cwP(pid); return p ? clipBtn({ video: p.v, start: p.t[0], end: p.t[1], quote: p.q || p.pt, who: p.sp || "Outside speaker", tone: cwTone(p) }, `<b>${esc(S.CV[p.v].short)}</b> ${ts(p.t[0])}–${ts(p.t[1]).slice(-5)}`, cwTone(p)) : ""; };
 const cwSrc = (p) => `<a class="chip ${cwTone(p)}" href="#counter/${p.v}"${cwTip(`<b>${esc(S.CV[p.v].title || S.CV[p.v].label)}</b><span>${esc(cwLab("format", S.CV[p.v].format))} from ${esc(S.CV[p.v].channel || S.CV[p.v].short)}, ${fmtDate(S.CV[p.v].date)}, ${p.when === "before" ? "published before the hearing" : "published on or after the day of the hearing"}. ${CW_HELP.tone[cwTone(p)][1]} Click for every point taken from this video.</span>`)}>${esc(S.CV[p.v].short)} · ${monthYear(S.CV[p.v].date)}</a>`;
 function cwStandChip(sid) {
   const o = cwStOf(sid);
-  return o && CW_STAND_TONE[o.standing] ? `<span class="chip ${CW_STAND_TONE[o.standing]}"${cwTip(`<b>${esc(cwLab("standing", o.standing))}</b><span>How this statement stands against the outside videos. ${CW_HELP.standing[o.standing] || ""} Independent sources behind it: ${o.origins[0]} against, ${o.origins[1]} for${o.origins[2] ? `, ${o.origins[2]} voicing opinion only` : ""}.</span>`)}>${esc(cwLab("standing", o.standing))}</span>` : "";
+  return o && CW_STAND_TONE[o.standing] ? `<span class="chip cw-st ${CW_STAND_TONE[o.standing]}"${cwTip(`<b>${esc(cwLab("standing", o.standing))}</b><span>How this statement stands against the outside videos. ${CW_HELP.standing[o.standing] || ""} Independent sources behind it: ${o.origins[0]} against, ${o.origins[1]} for${o.origins[2] ? `, ${o.origins[2]} voicing opinion only` : ""}.</span>`)}>${CW_ICON}${esc(cwLab("standing", o.standing))}</span>` : "";
 }
 /* one outside point set against a statement (l.r), a question (l.q) or a claim element */
 function cwRow(l, cls) {
@@ -1301,7 +1310,7 @@ function cwRow(l, cls) {
   const rel = l.r ? cwLab("relation", l.r) : l.q ? titleCase(cwLab("q_relation", l.q)) : "";
   const relTip = l.r ? `<b>${esc(rel)}</b><span>${CW_HELP.relation[l.r] || ""}${l.cls ? ` Here it counts as ${esc(cwLab("class", l.cls))}, weight ${l.w.toFixed(2)} of 1.` : l.r === "context" || l.w === 0 ? " It carries no weight in the grade." : ""}</span>` : l.q ? `<b>${esc(rel)}</b><span>${CW_HELP.q_relation[l.q] || ""}</span>` : "";
   const basisTip = `<b>${esc(titleCase(cwLab("basis", p.basis)))}</b><span>What the speaker rests the point on. ${CW_HELP.basis[p.basis] || ""}${p.detail ? ` In this case: ${esc(p.detail)}.` : ""}</span>`;
-  return `<div class="${cls} cw ${cwTone(p)}"><div class="metaline">${rel ? `<span class="chip ${CW_REL_TONE[l.r || l.q] || "ctx"}"${cwTip(relTip)}>${esc(rel)}</span>` : ""}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · <span class="cw-term"${cwTip(basisTip)}>${esc(cwLab("basis", p.basis))}</span>${p.when === "before" ? " · said before the hearing" : ""}</span></div>
+  return `<div class="${cls} cw ${cwTone(p)}"><div class="metaline">${cwTagFor(cwTone(p))}${rel ? `<span class="chip ${CW_REL_TONE[l.r || l.q] || "ctx"}"${cwTip(relTip)}>${esc(rel)}</span>` : ""}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · <span class="cw-term"${cwTip(basisTip)}>${esc(cwLab("basis", p.basis))}</span>${p.when === "before" ? " · said before the hearing" : ""}</span></div>
     ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p>${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
     <div class="metaline">${cwPlay(l.p)}<span class="small muted">${esc(cwLab("format", S.CV[p.v].format))} · ${fmtDate(S.CV[p.v].date)}</span></div></div>`;
 }
@@ -1313,7 +1322,7 @@ function cwOutside(sid, cls, max) {
   if (!ls.length) return "";
   return ls.slice(0, max || ls.length).map((l) => cwRow(l, cls)).join("") + (max && ls.length > max ? `<div class="small muted">+ ${ls.length - max} more outside points — <a href="#s/${sid}">open ${sid}</a></div>` : "");
 }
-const cwItems = (sid, max) => { const h = cwOutside(sid, "rel-item", max); return h ? `<div class="cw-list"><span class="eyebrow">What outside voices say <a class="cw-q-mark" href="#help/read" aria-label="How to read an outside point"${cwTip("<b>What outside voices say</b><span>Points made in the outside videos that reviewers set against this statement, strongest first. Red cuts against Huang’s account, green backs it, grey is background. Click for the guide.</span>")}>?</a></span>${h}</div>` : ""; };
+const cwItems = (sid, max) => { const h = cwOutside(sid, "rel-item", max); return h ? `<div class="cw-list"><span class="eyebrow cw-eye">${CW_ICON}What outside voices say <a class="cw-q-mark" href="#help/read" aria-label="How to read an outside point"${cwTip("<b>What outside voices say</b><span>Points made in the outside videos that reviewers set against this statement, strongest first. Red cuts against Huang’s account, green backs it, grey is background. Click for the guide.</span>")}>?</a></span>${h}</div>` : ""; };
 /* the arithmetic behind a counterweighted grade */
 function cwWhy(s) {
   const o = cwStOf(s.sid), b = cwBaseOf(s);
@@ -1348,7 +1357,7 @@ function cwJudgePanel(id) {
 /* the Counterpoints page (Analyze): the outside record as a whole */
 function cwPointCard(pid, extra) {
   const p = cwP(pid);
-  return p ? `<div class="rel-item cw ${cwTone(p)}"><div class="metaline">${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
+  return p ? `<div class="rel-item cw ${cwTone(p)}"><div class="metaline">${cwTagFor(cwTone(p))}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
     ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p><div class="metaline">${cwPlay(pid)}${extra || ""}</div></div>` : "";
 }
 function cwSourcePage(key) {
@@ -1477,7 +1486,7 @@ Views.help = () => {
       <li><b>Press the scales button</b> at the top right. It turns red while counterweights are on. Press it again to go back. The video keeps playing and the page keeps its place.</li>
       <li><b>Look for the small badge on a grade.</b> A statement graded <span class="help-demo">${gradeBox(ex.grade, false, exBase[0] !== ex.grade ? exBase[0] : "")}</span> with a small “${exBase[0]}” was ${exBase[0]} as is and is ${ex.grade} once the outside record is weighed in. No badge means the letter did not change.</li>
       <li><b>Open a statement</b> to see why: “Why this grade” shows the arithmetic and “What outside voices say” lists each outside point.</li>
-      <li><b>Press a coloured play button</b> to hear the outside speaker say it. Red cuts against Huang’s account, green backs it, grey is background. Blue is always Huang.</li>
+      <li><b>Press a solid coloured play button</b> to hear the outside speaker say it. It names the outlet. Red cuts against Huang’s account, green backs it, grey is background. Blue is always Huang.</li>
       <li><b>Hover over, or on a phone tap, any coloured chip</b> for a one-line explanation of what it means and how much it counts.</li>
       <li><b>Open <a href="#counter">Analyze › Counterpoints</a></b> for the whole outside record in one place.</li>
     </ol>
@@ -1493,24 +1502,25 @@ Views.help = () => {
     <p class="lede">Each row under “What outside voices say” is one assertion by a named speaker in one outside video, set against one statement by Huang. This is a real one, from <a href="#s/${exSid}">${exSid}</a>: “${esc(exS.claim)}”</p>
     ${exLinks.length ? `<div class="cw-list">${cwRow(exLinks[0], "rel-item")}</div>` : ""}
     <ol class="clean help-steps">
-      <li><b>The first chip is the link</b> between the point and the statement: contradicts, undermines, disputes, supports, or background. A reviewer chose it and wrote the reason. This is what decides whether the grade moves.</li>
-      <li><b>The second chip is the source</b>: the channel and the month. Its colour follows the point (red against Huang’s account, green for it, grey neutral). Click it for every point taken from that video.</li>
+      <li><b>The solid tag comes first</b> and says whose voice this is and which way it cuts: ${cwTagFor("adv")} is an outside voice against Huang’s account, ${cwTagFor("sup")} is one in its favour, ${cwTagFor("ctx")} takes neither side. The scales mark everything taken from an outside video.</li>
+      <li><b>The next chip is the link</b> between the point and the statement: contradicts, undermines, disputes, supports, or background. A reviewer chose it and wrote the reason. This is what decides whether the grade moves.</li>
+      <li><b>Then the source</b>: the channel and the month. Its colour follows the point (red against Huang’s account, green for it, grey neutral). Click it for every point taken from that video.</li>
       <li><b>Then the speaker and the basis</b>: what the speaker rests the point on (a record, their own reporting, someone else’s reporting, expert analysis, reasoning, or opinion). The basis sets how much the point can weigh.</li>
       <li><b>The quote</b> is what was said, word for word, checked against the audio. Outside transcripts are automatic, so names can be misheard: play the clip before relying on a quote.</li>
       <li><b>“The point”</b> is a one-sentence restatement of what is being asserted.</li>
       <li><b>The reviewer’s note</b> says why the link was labelled as it was, in terms of the two texts only.</li>
-      <li><b>The play button</b> plays exactly those seconds of the outside video. The line beside it gives the kind of video and its date.</li>
+      <li><b>The play button</b> is solid red, green or grey, never blue, and carries the outlet’s name with the seconds it plays. The line beside it gives the kind of video and its date.</li>
     </ol>
     <p class="small muted">A point appears only where a reviewer found that it bears on that statement. Machine matching only ordered the reading; it decided nothing.</p></section>
 
   <section class="panel stack" id="help-colours"><h2>Colours</h2>
     <div class="help-key">
-      <div><span class="play adv" aria-hidden="true">0:00</span><span><b>Red</b> A clip or point that cuts against Huang’s account. A point that backs a senator’s hostile premise is red too: the colour follows the point, wherever it is shown.</span></div>
-      <div><span class="play sup" aria-hidden="true">0:00</span><span><b>Green</b> A clip or point that backs Huang’s account.</span></div>
-      <div><span class="play ctx" aria-hidden="true">0:00</span><span><b>Grey</b> Neutral background.</span></div>
-      <div><span class="play" aria-hidden="true">0:00</span><span><b>Blue</b> Huang’s own recordings: the hearing and the four earlier appearances. Never an outside voice.</span></div>
+      <div><span class="play adv" aria-hidden="true"><b>Outlet</b> 0:00</span><span><b>Red</b> A clip or point from an outside video that cuts against Huang’s account. A point that backs a senator’s hostile premise is red too: the colour follows the point, wherever it is shown.</span></div>
+      <div><span class="play sup" aria-hidden="true"><b>Outlet</b> 0:00</span><span><b>Green</b> A clip or point from an outside video that backs Huang’s account.</span></div>
+      <div><span class="play ctx" aria-hidden="true"><b>Outlet</b> 0:00</span><span><b>Grey</b> Neutral background from an outside video.</span></div>
+      <div><span class="play" aria-hidden="true">0:00</span><span><b>Blue</b> Huang’s own recordings: the hearing and the four earlier appearances. Never an outside voice. These buttons stay outlined, with a blue dot.</span></div>
     </div>
-    <p class="small muted">Colour is never the only signal: every row also says in words which way it cuts.</p></section>
+    <p class="small muted">Colour is never the only signal: every outside point also carries a tag in words (${cwTagFor("adv")} ${cwTagFor("sup")} ${cwTagFor("ctx")}) and the scales sign, and every outside play button names its outlet.</p></section>
 
   <section class="panel stack" id="help-grade"><h2>How a grade moves</h2>
     <p class="lede">A statement starts from its grade as is: 72 points, plus credit where Huang has said the same elsewhere, minus a penalty where Huang’s own statements conflict. Counterweights then do three things.</p>

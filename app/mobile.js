@@ -936,6 +936,7 @@ const Popup = {
     $("#popup").hidden = false;
     $("#popup-title").textContent = `${clip.who || "Jensen Huang"} · ${v.label}`;
     $("#popup-sub").textContent = `${fmtDate(v.date)} · ${ts(clip.start)}${clip.end ? "–" + ts(clip.end) : ""}`;
+    if (clip.tone) $("#popup-sub").insertAdjacentHTML("afterbegin", cwTagFor(clip.tone) + " ");  // an outside voice: say so in a word, not only by colour
     $("#popup-quote").textContent = clip.quote ? `“${clip.quote}”` : "";
     $("#popup-link").href = ytLink(clip.video, clip.start);
     if (!Player.api) return;  // YouTube script unavailable: the link above still works
