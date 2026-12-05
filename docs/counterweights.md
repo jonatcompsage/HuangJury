@@ -23,6 +23,11 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
   supports, background, echo, unrelated. Every reporting-class link was reviewed twice; the weaker label is kept.
   A pair first judged "background" although the point is directly about the statement got a blind second opinion,
   and counts only if two independent reviewers agreed it cuts the same way.
+- **Background counts lightly.** A pair whose settled label is "background" although the point is about the very matter
+  the statement addresses went to two more readers, who said independently which way the point leans on *that
+  statement*: against it, with it, or neither. Where both put it on the same side it counts as analysis at the weight
+  of a dispute, never as reporting, and background alone costs at most one letter. It works both ways.
+  `BACKGROUND_RULE = False` in `pipeline/counter_scoring.py` turns this off.
 - An interested party's account (a lawmaker who questioned Huang, a short seller) counts as analysis at most, never as
   reporting; NVIDIA's own statements cannot count as outside support.
 - Sources that retell one original report count once. Replays of the hearing inside a video count for nothing.
@@ -58,6 +63,7 @@ The constants and rules are in `pipeline/counter_scoring.py`; `pipeline/counter_
 .venv/bin/python pipeline/25_counter_collect.py --tiebreak          # third opinion where the first two disagree; then 25
 .venv/bin/python pipeline/25_counter_collect.py --second            # second review of reporting-class statement links; then 25
 .venv/bin/python pipeline/25_counter_collect.py --second-questions  # the same for question links; then 25
+.venv/bin/python pipeline/25_counter_collect.py --bearing           # two readers each: which way direct background leans (brief D); then 25
 #   a supplementary reading adds extract.points.2.json to a video; then 23 for it, and 24 <stage> --new for the new points only
 #   data/counter/analysis/wording.json: reviewed rewordings so shown text says "Huang", never "he" or "his"
 .venv/bin/python pipeline/26_counter_score.py              # report only
@@ -86,3 +92,14 @@ hearing, and none contradicts one. At Measured strength 9 of 211 sworn statement
 grade stays B−. The outside videos mostly report what happened around Huang, or express disbelief; they seldom
 assert a fact that conflicts with a sworn statement, and they say almost nothing about the security clearance
 (three sentences, all in one broadcast). `data/counter/analysis/score_report.json` has the comparisons.
+
+### The background rule, tested (5 December 2026)
+
+A first estimate assumed that any direct "background" point from reporting or analysis whose general stance is
+adverse sits against the statement it was paired with. Scored that way, 17 or 18 letters would change instead of 9.
+Reading the links showed the assumption is wrong: a point about disclosure duties lowered "Huang has received a
+security clearance", which the point takes as given. So the 158 such pairs went to two independent readers each.
+Both readers said "neither" on 148; they agreed on a side for 4 (three against, one with) and split on 6. With the
+rule on, those 4 links move three scores by a few points and no letter: the count stays at 9 at Measured and
+Hard-line, 3 at Facts only. The rule stays on because it is the more complete reading, and the Counterpoints page
+shows the result without it.

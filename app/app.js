@@ -1184,10 +1184,11 @@ const cwWas = (s) => (cwOn() && S.cw.base.st[s.sid][0] !== s.grade ? S.cw.base.s
 const cwWasQ = (x) => (cwOn() && S.cw.base.qa[x.qid][1] !== x.q_grade ? S.cw.base.qa[x.qid][1] : "");
 
 /* ---- counterweights: what the pages show when the toggle is on */
-const CW_REL_TONE = { contradicts: "adv", undermines: "adv", disputes: "adv", supports: "sup", context: "ctx", backs: "sup", backs_premise: "adv", undercuts_premise: "sup", same_issue: "ctx" };
-const CW_STAND_TONE = { reporting_contradicts: "adv", reporting_undermines: "adv", analysis_disputes: "adv", mixed: "ctx", reporting_backs: "sup", analysis_backs: "sup", commentary_only: "ctx" };
+const CW_REL_TONE = { contradicts: "adv", undermines: "adv", disputes: "adv", background_against: "adv", supports: "sup", background_for: "sup", context: "ctx", backs: "sup", backs_premise: "adv", undercuts_premise: "sup", same_issue: "ctx" };
+const CW_STAND_TONE = { reporting_contradicts: "adv", reporting_undermines: "adv", analysis_disputes: "adv", background_against: "adv", mixed: "ctx", reporting_backs: "sup", analysis_backs: "sup", background_for: "sup", commentary_only: "ctx" };
 const CW_STAND_COLOR = { reporting_contradicts: "var(--adv)", reporting_undermines: "color-mix(in srgb, var(--adv) 70%, var(--surface-2))", analysis_disputes: "color-mix(in srgb, var(--adv) 45%, var(--surface-2))",
-  mixed: "var(--gC)", reporting_backs: "var(--sup)", analysis_backs: "color-mix(in srgb, var(--sup) 60%, var(--surface-2))", commentary_only: "color-mix(in srgb, var(--ctx) 55%, var(--surface-2))", none: "var(--s8)" };
+  background_against: "color-mix(in srgb, var(--adv) 24%, var(--surface-2))", mixed: "var(--gC)", reporting_backs: "var(--sup)", analysis_backs: "color-mix(in srgb, var(--sup) 60%, var(--surface-2))",
+  background_for: "color-mix(in srgb, var(--sup) 30%, var(--surface-2))", commentary_only: "color-mix(in srgb, var(--ctx) 55%, var(--surface-2))", none: "var(--s8)" };
 const cwLab = (group, key) => { const l = ((S.cw.d.meta.labels || {})[group] || {})[key]; return Array.isArray(l) ? l[0] : l || titleCase(key); };
 const cwStandOf = (sid) => (S.cw.d.statements[sid] || {}).standing || "none";
 const cwOutPass = (v, sid) => !v || !cwOn() || (v === "any" ? cwStandOf(sid) !== "none" : v === "against" ? /contradicts|undermines|disputes/.test(cwStandOf(sid)) : cwStandOf(sid) === v);
@@ -1214,7 +1215,7 @@ function cwRow(l, cls) {
     <div class="metaline">${cwPlay(l.p)}<span class="small muted">${esc(cwLab("format", S.CV[p.v].format))} · ${fmtDate(S.CV[p.v].date)}</span></div></div>`;
 }
 const cwLinks = (sid) => (cwOn() ? S.cw.d.links.st[sid] || [] : []);
-const CW_ORDER = { contradicts: 0, undermines: 1, disputes: 2, supports: 3, context: 4 };
+const CW_ORDER = { contradicts: 0, undermines: 1, disputes: 2, background_against: 3, supports: 4, background_for: 5, context: 6 };
 /* everything outside sources say about one statement, strongest first; `max` cuts the list for cards */
 function cwOutside(sid, cls, max) {
   const ls = cwLinks(sid).slice().sort((x, z) => CW_ORDER[x.r] - CW_ORDER[z.r] || z.w - x.w);
@@ -1276,7 +1277,7 @@ Views.counter = (key) => {
   if (key && S.CV[key]) return cwSourcePage(key);
   const b = C.meta.bank, L = C.agg.outside_ledger, n = L.reduce((t, x) => t + x.n, 0), card = C.agg.report_card, G = C.digest;
   const lim = (k, d) => S.lim[k] || d;
-  const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"]];
+  const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"], ["measured_strict", "Measured, background not counted"]].filter(([k]) => C.strengths[k]);
   return `
   <div class="page-h"><span class="eyebrow">Counterweights · ${b.videos} outside videos · ${b.points} points · ${b.links} reviewed links</span><h1>What outside sources say, set against the sworn record</h1>
     <p>${esc(b.selection)} Each point below is something a named speaker asserted, quoted from the audio and reviewed against the statements it bears on. They are reporting and argument, not findings.</p></div>

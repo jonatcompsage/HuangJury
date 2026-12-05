@@ -119,6 +119,40 @@ only. Here the question is what the outside point says about one **element**, as
 - For an element of `kind: position`, `backs` means the outside speaker agrees with the position and `disputes`
   means they disagree; say so in the note.
 
+## D. Background pairs: which way does it lean?
+
+Each pair here was already judged `context`: reviewers found that the point is about the matter the statement
+addresses and does **not** logically conflict with what Huang said. That finding stands; do not revisit it.
+The question now is narrower, and it is about **this statement**, not about Huang in general:
+
+> If the point is true, is this particular statement by Huang **less** believable or less complete than it would
+> otherwise be, **more** believable, or **neither**?
+
+```json
+{"key": "<pid>|<sid>", "bearing": "against", "note": "one or two neutral sentences"}
+```
+
+| bearing | use when |
+|---|---|
+| `against` | The point, if true, sits badly with this statement: it makes what Huang says here less likely to be accurate, or shows that it leaves out something a listener would need. Example: Huang says site visits found no evidence of diversion; a report says inspectors at the same sites saw only a few thousand of 136,000 chips. |
+| `with` | The point, if true, makes this statement more likely to be accurate. |
+| `neither` | The point reflects badly (or well) on Huang or NVIDIA in general, or adds detail, but leaves this statement as believable as before. |
+
+Rules
+
+- A point that **confirms** what Huang says here is `with` or `neither`, never `against`, however damaging the
+  point is to Huang otherwise. If Huang admits something and the point describes the thing admitted, that is not
+  `against`. Example: Huang says he held a security clearance; an expert says a clearance holder should have
+  disclosed the relationship. The expert's point takes the clearance as given: `neither`.
+- A different entity, period or link in the chain is `neither` (a loan from a company and that company being a
+  customer are different facts).
+- For a statement of belief, knowledge or recollection ("I didn't believe", "I don't recall"): `against` only if
+  the point asserts something Huang would be expected to have known or noticed if it were true. A bare report
+  that the thing happened is `neither`.
+- A relay of what NVIDIA, Huang or their lawyers say is never `with`.
+- When unsure, `neither`.
+- Do not look at the point's `stance` field for this; judge from the two texts.
+
 ## Output
 
 Write a JSON object to the answers file named in your task:
@@ -128,4 +162,4 @@ Write a JSON object to the answers file named in your task:
 ```
 
 Every item must be answered exactly once, with its `key` copied exactly. Work through the items in order; do not
-skip. In your final message report the count of each relation and any item you found genuinely hard.
+skip. In your final message report the count of each relation (or bearing) and any item you found genuinely hard.

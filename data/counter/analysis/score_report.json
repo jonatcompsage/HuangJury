@@ -33,8 +33,8 @@
  },
  "weighted_links": {
   "against:V": 21,
-  "for:R": 21,
-  "against:R": 25,
+  "for:R": 22,
+  "against:R": 28,
   "for:H": 4,
   "against:H": 2
  },
@@ -111,13 +111,14 @@
   }
  },
  "outside_ledger": {
-  "none": 160,
+  "none": 159,
   "analysis_disputes": 18,
-  "analysis_backs": 12,
+  "analysis_backs": 11,
   "reporting_backs": 4,
-  "mixed": 3,
+  "mixed": 4,
   "commentary_only": 13,
-  "reporting_undermines": 1
+  "reporting_undermines": 1,
+  "background_against": 1
  },
  "report_card": {
   "as_is": {
@@ -343,6 +344,17 @@
    ]
   },
   {
+   "sid": "senate-s047",
+   "from": "B 75",
+   "to": "B 72",
+   "standing": "background_against",
+   "claim": "Huang says NVIDIA sent people to Megaspeed's data centres in Malaysia for site visits and that its teams reported back that there was no evidence the ",
+   "points": [
+    "voidzilla-p009",
+    "atlas-p010"
+   ]
+  },
+  {
    "sid": "senate-s065",
    "from": "B 79",
    "to": "B 76",
@@ -465,16 +477,6 @@
    "points": [
     "atlantic-p002"
    ]
-  },
-  {
-   "sid": "senate-s188",
-   "from": "B 82",
-   "to": "B 81",
-   "standing": "commentary_only",
-   "claim": "Huang says he has made deep personal mistakes and learned painful lessons, and that over the last couple of years he has reflected on how NVIDIA has g",
-   "points": [
-    "defrancohearing-p015"
-   ]
   }
  ],
  "ablations_letter_changes_vs_measured": {
@@ -482,6 +484,7 @@
   "no origin grouping": 0,
   "pre-hearing sources only": 4,
   "post-hearing sources only": 7,
+  "without the background rule": 0,
   "no self-corroboration discount": 2,
   "no bonus": 4,
   "no one-origin guard": 0,
@@ -502,8 +505,8 @@
     "F": 1
    },
    "changed_hearing": 9,
-   "lower": 30,
-   "higher": 16
+   "lower": 31,
+   "higher": 15
   },
   "first reviewer only": {
    "hearing": {
@@ -528,6 +531,45 @@
    "changed_hearing": 15,
    "lower": 36,
    "higher": 19
+  }
+ },
+ "background_rule": {
+  "on": true,
+  "links_counted_lightly": {
+   "background_for": 1,
+   "background_against": 3
+  },
+  "letters_without_it": {
+   "measured": {
+    "hearing": {
+     "A": 36,
+     "B": 147,
+     "C": 24,
+     "D": 3,
+     "F": 1
+    },
+    "changed_hearing": 9
+   },
+   "hard_line": {
+    "hearing": {
+     "A": 36,
+     "B": 147,
+     "C": 24,
+     "D": 3,
+     "F": 1
+    },
+    "changed_hearing": 9
+   },
+   "facts_only": {
+    "hearing": {
+     "A": 39,
+     "B": 145,
+     "C": 23,
+     "D": 3,
+     "F": 1
+    },
+    "changed_hearing": 3
+   }
   }
  }
 }

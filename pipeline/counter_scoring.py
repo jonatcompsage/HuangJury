@@ -26,7 +26,17 @@ m08, m09 = mod("08_metrics_sentiment"), mod("09_score_and_build")
 five, share, grade_block, ANSWER_SCORE = m08.five, m08.share, m08.grade_block, m08.ANSWER_SCORE
 CONFLICT_BASE, SEV_FACTOR, SUPPORT_KINDS = m09.CONFLICT_BASE, m09.SEV_FACTOR, m09.SUPPORT_KINDS
 
-REL_W = {"contradicts": 1.0, "undermines": 0.6, "disputes": 0.35, "supports": 1.0}
+REL_W = {"contradicts": 1.0, "undermines": 0.6, "disputes": 0.35, "supports": 1.0, "background_against": 0.35, "background_for": 0.35}
+# The background rule. A reviewer may find that a point is about the very matter a statement addresses (directness 2 or 3)
+# and still label it "background", because it does not logically conflict with what Huang said (a report about events set
+# against a statement of belief, say). Two further readers then say, independently, which way such a point leans on that
+# particular statement. With the rule on, a point both readers place on the same side counts lightly when it comes from
+# reporting or analysis: as analysis, at the weight of a dispute, never as reporting. It works both ways.
+# BACKGROUND_RULE = False restores the stricter reading, in which background never moves a grade.
+BACKGROUND_RULE = True
+BACKGROUND_MIN_DIRECT = 2
+BACKGROUND = {"against": "background_against", "with": "background_for"}
+FOR = {"supports", "background_for"}
 DIRECT_W = {3: 1.0, 2: 0.8, 1: 0.5}  # contradicts / supports only
 BASIS = {"cites_record": ("H", 1.0), "own_reporting": ("H", 0.85), "relayed_reporting": ("H", 0.6), "stated_fact": ("H", 0.6),
          "expert_analysis": ("R", 0.8), "inference": ("R", 0.5), "opinion": ("V", 1.0),
@@ -34,7 +44,7 @@ BASIS = {"cites_record": ("H", 1.0), "own_reporting": ("H", 0.85), "relayed_repo
 FORMAT_W = {"news_report": 1.0, "news_broadcast": 1.0, "documentary": 0.9, "explainer": 0.7, "commentary": 0.6}
 REPORTING_FORMATS = {"news_report", "news_broadcast", "documentary"}
 MODE_W = {"asserts": 1.0, "reports": 1.0, "alleges": 0.8}  # speculates / asks never count
-AGAINST = {"contradicts", "undermines", "disputes"}
+AGAINST = {"contradicts", "undermines", "disputes", "background_against"}
 SOFT_TYPES = {"position", "value", "prediction", "commitment", "self_description", "promotion"}
 CUTS = (("A", 86), ("B", 66), ("C", 48), ("D", 30), ("F", 0))
 ORDER = [g for g, _ in CUTS]
@@ -66,10 +76,13 @@ def sat(x, k):
 
 
 # ------------------------------------------------------------------ one link
-def classify(link, point, fmt, st):
+def classify(link, point, fmt, st, background=None):
     """(side, class, weight, origin group, effective relation) for one reviewed link, or None when it carries no weight.
-    side: 'against' | 'for'.  class: 'H' reporting and records, 'R' analysis, 'V' opinion."""
+    side: 'against' | 'for'.  class: 'H' reporting and records, 'R' analysis, 'V' opinion.
+    background: apply the background rule (default: BACKGROUND_RULE)."""
     rel = link.get("relation")
+    if rel == "context" and (BACKGROUND_RULE if background is None else background) and int(link.get("directness") or 0) >= BACKGROUND_MIN_DIRECT:
+        rel = BACKGROUND.get(link.get("bearing"))
     if rel not in REL_W:
         return None  # context, echo, unrelated
     mode = point.get("mode", "asserts")
@@ -83,10 +96,10 @@ def classify(link, point, fmt, st):
     party = point.get("party", "independent")
     if rel == "contradicts" and (direct == 1 or st.get("type") == "non_answer"):
         rel = "undermines"  # a tangential point, or a "don't recall", can be undermined but not contradicted
-    if rel == "supports" and party == "subject_side":
+    if rel in FOR and party == "subject_side":
         return None  # Huang's own side cannot count as outside support
     origin_party = point.get("origin_party")
-    if rel == "supports" and origin_party == "subject_side":
+    if rel in FOR and origin_party == "subject_side":
         return None  # NVIDIA's own statements, relayed by someone else, are still Huang's side
     if cls == "H" and ({party, origin_party} & {"questioner_side", "other_interested"}):
         cls, bw = "R", min(bw, 0.5)  # an interested party's account (a lawmaker who questioned Huang, a short seller) is never reporting-class
@@ -96,16 +109,18 @@ def classify(link, point, fmt, st):
         cls, bw = "R", 0.4  # a fact stated without a source by a channel that does no reporting: weak, and never reporting-class
     if cls == "H" and basis == "relayed_reporting" and not point.get("origin"):
         cls, bw = "V", 1.0  # "reports say", with no report anyone can name
-    if cls == "H" and rel == "disputes":
-        cls = "R"
+    if cls == "H" and rel in ("disputes", "background_against", "background_for"):
+        cls = "R"  # disbelief, and background, are never reporting-class
+    if cls == "V" and rel in ("background_against", "background_for"):
+        return None  # background counts only when it comes from reporting or analysis
     soft = st.get("type") in SOFT_TYPES or st.get("checkable") is False
     if cls == "H" and soft and rel in AGAINST and not link.get("fact_premise"):
         cls = "R"  # a position or prediction is not contradicted by a report unless it rests on a factual premise
     w = REL_W[rel] * (DIRECT_W.get(direct, 0.8) if rel in ("contradicts", "supports") else 1.0) * bw * FORMAT_W.get(fmt, 0.6) * MODE_W[mode]
-    if rel == "supports" and cls == "V":
+    if rel in FOR and cls == "V":
         return None  # applause is not support
     group = point.get("origin") or point.get("group") or f"voice:{point.get('channel', point.get('video', '?'))}"
-    return ("for" if rel == "supports" else "against", cls, w, group, rel)
+    return ("for" if rel in FOR else "against", cls, w, group, rel)
 
 
 def masses(items):
@@ -120,6 +135,8 @@ def masses(items):
         m[k] = m.get(k, 0.0) + w
         groups[k].add(group)
     m["n_sub"] = len(groups["H"] | groups["R"])  # independent substantive origins against
+    sub = [i for i in items if i[0] == "against" and i[1] in ("H", "R")]
+    m["bg_only"] = bool(sub) and all(i[4] == "background_against" for i in sub)  # nothing against it but background
     m["n_for"] = len(groups["Hs"] | groups["Rs"])
     m["n_voiced"] = len(groups["V"])
     return m
@@ -154,6 +171,12 @@ def score_statement(sup, con, m, P):
         if raw < bound:
             raw = bound
             guards.append("one_origin")
+    # background alone, however many sources, costs at most one letter
+    if m.get("bg_only"):
+        bound = FLOOR[letter_below(letter(round_half(72 + self_credit - conflict)))]
+        if raw < bound:
+            raw = bound
+            guards.append("background")
     # outside evidence alone cannot take a statement below the floor; Huang's own record has to conflict as well
     if P["OUTSIDE_FLOOR"] is not None and con == 0 and raw < P["OUTSIDE_FLOOR"]:
         raw = P["OUTSIDE_FLOOR"]
@@ -171,20 +194,21 @@ def round_half(x):
 
 
 def standing(items, m, P=None):
-    """Outside standing of a statement, first match wins. items: classify() results."""
+    """Outside standing of a statement, first match wins. items: classify() results.
+    Anything that carries weight on both sides makes it "mixed"; on one side, the strongest kind of link names it."""
     facts = bool(P and P.get("FACTS_ONLY"))
-    H, R = m["H"], (0.0 if facts else m["R"])
-    Hs, Rs = m["Hs"], (0.0 if facts else m["Rs"])
-    if (H > 0 or R > 0) and (Hs > 0 or Rs > 0):
+    live = [i for i in items if i[1] == "H" or (i[1] == "R" and not facts)]
+    against, backing = [i for i in live if i[0] == "against"], [i for i in live if i[0] == "for"]
+    if against and backing:
         return "mixed"
-    if H > 0:
-        return "reporting_contradicts" if any(i[0] == "against" and i[1] == "H" and i[4] == "contradicts" for i in items) else "reporting_undermines"
-    if R > 0:
-        return "analysis_disputes"
-    if Hs > 0:
+    if any(i[1] == "H" for i in against):
+        return "reporting_contradicts" if any(i[1] == "H" and i[4] == "contradicts" for i in against) else "reporting_undermines"
+    if against:
+        return "analysis_disputes" if any(i[4] != "background_against" for i in against) else "background_against"
+    if any(i[1] == "H" for i in backing):
         return "reporting_backs"
-    if Rs > 0:
-        return "analysis_backs"
+    if backing:
+        return "analysis_backs" if any(i[4] != "background_for" for i in backing) else "background_for"
     if any(i[0] == "against" for i in items):
         return "commentary_only"
     return "none"

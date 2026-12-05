@@ -126,6 +126,25 @@ def rules():
     for rel in ("context", "echo", "unrelated"):
         assert link(rel, "cites_record") is None
     assert link("supports", "opinion") is None
+    # the background rule: direct background from reporting or analysis counts lightly, as analysis, on the side two readers put it
+    bg = link("context", "cites_record", direct=2, bearing="against")
+    assert bg[:3] == ("against", "R", cs.REL_W["disputes"]) and bg[4] == "background_against"
+    assert link("context", "cites_record", direct=2, bearing="with")[:2] == ("for", "R")
+    assert link("context", "cites_record", direct=1, bearing="against") is None                 # tangential background counts for nothing
+    assert link("context", "cites_record", direct=3, bearing=None) is None                 # background the readers did not place on a side counts for nothing
+    assert link("context", "opinion", direct=3, bearing="against") is None                      # nor does background opinion
+    assert link("context", "own_reporting", direct=3, bearing="with", party="subject_side") is None
+    assert cs.classify({"relation": "context", "directness": 3, "bearing": "against"}, {"basis": "cites_record", "mode": "asserts", "origin": "o1"}, "news_report", st(), background=False) is None
+    many = [link("context", "cites_record", direct=3, bearing="against", origin=f"o{i}") for i in range(12)]
+    for name, preset in cs.PRESETS.items():
+        for sup, con in ((0, 0), (2.5, 0), (0.6, 0.3)):
+            asis = cs.score_statement(sup, con, ZERO, preset)
+            r = cs.score_statement(sup, con, cs.masses(many), preset)
+            assert cs.ORDER.index(r["grade"]) - cs.ORDER.index(asis["grade"]) <= 1, (name, sup, con, asis["grade"], r["grade"])  # background alone: one letter at most
+            assert r["score"] <= asis["score"]
+    assert cs.standing(many, cs.masses(many)) == "background_against"
+    both = many + [link("supports", "own_reporting")]
+    assert cs.standing(both, cs.masses(both)) == "mixed"
     return True
 
 

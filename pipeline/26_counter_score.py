@@ -36,15 +36,18 @@ STANDING = {
     "reporting_contradicts": ("Contradicted by outside reporting", "Contradicted"),
     "reporting_undermines": ("Undermined by outside reporting", "Undermined"),
     "analysis_disputes": ("Disputed by outside analysis", "Disputed"),
+    "background_against": ("Outside reporting sits against it", "Sits against"),
     "mixed": ("Outside sources split", "Split"),
     "reporting_backs": ("Backed by outside reporting", "Backed"),
     "analysis_backs": ("Backed by outside analysis", "Backed (analysis)"),
+    "background_for": ("Outside reporting sits with it", "Sits with"),
     "commentary_only": ("Questioned in commentary only", "Commentary"),
     "none": ("No outside source addresses it", "No outside source"),
 }
 LABELS = {
     "standing": STANDING,
-    "relation": {"contradicts": "Contradicts it", "undermines": "Undermines it", "disputes": "Disputes it", "supports": "Supports it", "context": "Background"},
+    "relation": {"contradicts": "Contradicts it", "undermines": "Undermines it", "disputes": "Disputes it", "supports": "Supports it", "context": "Background",
+                 "background_against": "Background, counted lightly against", "background_for": "Background, counted lightly in favour"},
     "basis": {"cites_record": "cites a record", "own_reporting": "own reporting", "relayed_reporting": "relays reporting", "expert_analysis": "expert analysis",
               "inference": "reasoning from public facts", "opinion": "opinion", "rhetorical": "rhetoric", "prediction": "prediction", "speculation": "speculation"},
     "class": {"H": "reporting and records", "R": "analysis", "V": "opinion"},
@@ -128,7 +131,7 @@ def reading(row, which):
     return max([row[k] for k in ("answer", "second", "b2", "b3") if row.get(k)], key=lambda f: RANK[f["relation"]])
 
 
-def classify_all(d, pts, fmt, links, mutate=None, drop_video=None, only_when=None, flat_format=False, no_groups=False, which="final"):
+def classify_all(d, pts, fmt, links, mutate=None, drop_video=None, only_when=None, flat_format=False, no_groups=False, which="final", background=None):
     """sid -> [classified links], with options used by the ablations."""
     by = {s["sid"]: s for s in d["statements"]}
     out = defaultdict(list)
@@ -141,7 +144,7 @@ def classify_all(d, pts, fmt, links, mutate=None, drop_video=None, only_when=Non
             continue
         final = mutate(reading(row, which), k) if mutate else reading(row, which)
         pp = dict(p, origin=None, group=f"each:{pid}") if no_groups and False else p
-        c = cs.classify(final, pp, "news_report" if flat_format else fmt[p["video"]], by[sid])
+        c = cs.classify(final, pp, "news_report" if flat_format else fmt[p["video"]], by[sid], background=background)
         if c:
             if no_groups:
                 c = c[:3] + (f"each:{pid}",) + c[4:]
@@ -359,14 +362,15 @@ def main(write):
     hearing = [s for s in d["statements"] if s["video"] == ANCHOR]
     # ---- outside ledger and the sixth tile
     ledger = Counter(st[s["sid"]]["standing"] for s in hearing)
-    addressed = sum(ledger[k] for k in ("reporting_contradicts", "reporting_undermines", "analysis_disputes", "mixed", "reporting_backs", "analysis_backs"))
-    stands = ledger["reporting_backs"] + ledger["analysis_backs"] + 0.5 * ledger["mixed"]
+    addressed = sum(ledger[k] for k in ("reporting_contradicts", "reporting_undermines", "analysis_disputes", "background_against", "mixed", "reporting_backs", "analysis_backs", "background_for"))
+    backed = ledger["reporting_backs"] + ledger["analysis_backs"] + ledger["background_for"]
+    stands = backed + 0.5 * ledger["mixed"] + 0.5 * ledger["background_against"]
     sixth = None
     if addressed >= 5:
         sixth = {"grade": cs.share(stands / addressed),
-                 "line": f"Of {addressed} sworn statements that outside reporting or analysis addresses: {ledger['reporting_backs'] + ledger['analysis_backs']} backed, {ledger['mixed']} split, "
-                         f"{ledger['analysis_disputes']} disputed, {ledger['reporting_undermines']} undermined, {ledger['reporting_contradicts']} contradicted.",
-                 "rule": "Share of the sworn statements addressed by outside reporting or analysis that stand: backed counts in full, split counts half. Commentary without a stated basis is not counted. The outside videos were chosen by the site’s owner as counter-opinion; they are not a sample of all coverage."}
+                 "line": f"Of {addressed} sworn statements that outside reporting or analysis addresses: {backed} backed, {ledger['mixed']} split, "
+                         f"{ledger['background_against']} with reporting that sits against them, {ledger['analysis_disputes']} disputed, {ledger['reporting_undermines']} undermined, {ledger['reporting_contradicts']} contradicted.",
+                 "rule": "Share of the sworn statements addressed by outside reporting or analysis that stand: backed counts in full; split, and background reporting that sits against a statement without conflicting with it, count half. Commentary without a stated basis is not counted. The outside videos were chosen by the site’s owner as counter-opinion; they are not a sample of all coverage."}
     senate = next(v for v in d["videos"] if v["key"] == ANCHOR)
     card_as_is = cs.report_card(d, senate["metrics"]["grades"])
     card_cw = cs.report_card(d, agg[ANCHOR]["grades"], sixth["grade"] if sixth else None)
@@ -388,7 +392,8 @@ def main(write):
     abl = {}
     full = st
     for name, kw in (("format weights all 1", dict(flat_format=True)), ("no origin grouping", dict(no_groups=True)),
-                     ("pre-hearing sources only", dict(only_when="before")), ("post-hearing sources only", dict(only_when="after"))):
+                     ("pre-hearing sources only", dict(only_when="before")), ("post-hearing sources only", dict(only_when="after")),
+                     ("without the background rule", dict(background=False))):
         abl[name] = changes(d, full, score_all(d, base, classify_all(d, pts, fmt, links, **kw), P))
     for name, mod_ in (("no self-corroboration discount", dict(SELF_DISCOUNT=0.0)), ("no bonus", dict(BON={"H": 0, "R": 0})), ("no one-origin guard", dict(ONE_ORIGIN_GUARD=False)),
                        ("caps +25%", dict(PEN={k: v * 1.25 for k, v in P["PEN"].items()}, PEN_CAP=P["PEN_CAP"] * 1.25)),
@@ -402,6 +407,10 @@ def main(write):
         rv[name] = {"hearing": letters(d, r_, ANCHOR), "changed_hearing": changes(d, zero, r_, ANCHOR),
                     "lower": sum(1 for s in hearing if r_[s["sid"]]["score"] < s["score"]), "higher": sum(1 for s in hearing if r_[s["sid"]]["score"] > s["score"])}
     rep["review_variants_measured"] = rv
+    strict = classify_all(d, pts, fmt, links, background=False)
+    rep["background_rule"] = {"on": cs.BACKGROUND_RULE, "links_counted_lightly": dict(Counter(c[4] for its in items.values() for c in its if c[4].startswith("background_"))),
+                              "letters_without_it": {name: {"hearing": letters(d, r_, ANCHOR), "changed_hearing": changes(d, zero, r_, ANCHOR)}
+                                                     for name, r_ in ((n_, score_all(d, base, strict, p_)) for n_, p_ in cs.PRESETS.items())}}
     if not os.environ.get("COUNTER_LINKS"):
         cjson(CAN / "score_report.json", rep, indent=1)
     print(json.dumps({k: v for k, v in rep.items() if k not in ("top_movers", "points_by_video")}, ensure_ascii=False, indent=1))
@@ -443,7 +452,10 @@ def main(write):
         f = r["final"]
         if pid in shown and f["relation"] not in ("unrelated", "echo"):
             c = cls_of.get((sid, pid))
-            l_st[sid].append({"p": pid, "r": c[4] if c else f["relation"], "d": f["directness"], "cls": c[1] if c else None, "w": round(c[2], 2) if c else 0, "note": tidy(WORDING["notes"].get(f"{pid}|{sid}", f["note"]))})
+            note = WORDING["notes"].get(f"{pid}|{sid}", f["note"])
+            if c and c[4].startswith("background_"):
+                note = WORDING["notes"].get(f"{pid}|{sid}|bearing", r["bearing"]["a"]["note"]) or note
+            l_st[sid].append({"p": pid, "r": c[4] if c else f["relation"], "d": f["directness"], "cls": c[1] if c else None, "w": round(c[2], 2) if c else 0, "note": tidy(note)})
     l_qa = defaultdict(list)
     for r in links["question"]:
         pid, qid = r["key"].split("|")
@@ -462,14 +474,20 @@ def main(write):
             continue
         pa = r["parts"]
         parts = [{"label": "As is", "v": s["score"]}]
+        its = items.get(s["sid"], [])
+        r_against = {c[4] == "background_against" for c in its if c[0] == "against" and c[1] == "R"}
+        r_for = {c[4] == "background_for" for c in its if c[0] == "for"}
+        only_bg = r_against == {True} and not r["m"]["H"]
         if pa["self_lost"] >= 0.5:
-            parts.append({"label": "Credit for repetition, discounted because outside reporting or analysis contests it", "delta": -pa["self_lost"]})
-        for lab, k in (("Outside reporting and records", "pen_reporting"), ("Outside analysis", "pen_analysis"), ("Outside opinion", "pen_opinion")):
+            parts.append({"label": "Credit for repetition, discounted because outside reporting sits against it" if only_bg else
+                          "Credit for repetition, discounted because outside reporting or analysis contests it", "delta": -pa["self_lost"]})
+        lab_r = "Background reporting, counted lightly" if r_against == {True} else "Outside analysis and background reporting" if True in r_against else "Outside analysis"
+        for lab, k in (("Outside reporting and records", "pen_reporting"), (lab_r, "pen_analysis"), ("Outside opinion", "pen_opinion")):
             if pa[k] >= 0.5:
                 parts.append({"label": lab, "delta": -pa[k]})
         if pa["bonus"] >= 0.5:
-            parts.append({"label": "Outside support", "delta": pa["bonus"]})
-        g = {"opinion": "opinion alone cannot change a letter", "one_origin": "a single independent source costs at most one letter", "outside_floor": "outside evidence alone cannot produce an F"}
+            parts.append({"label": "Background reporting in favour, counted lightly" if r_for == {True} else "Outside support", "delta": pa["bonus"]})
+        g = {"opinion": "opinion alone cannot change a letter", "one_origin": "a single independent source costs at most one letter", "background": "background alone costs at most one letter", "outside_floor": "outside evidence alone cannot produce an F"}
         why = (f"As is {s['grade']} {s['score']}; with counterweights {r['grade']} {r['score']}. {STANDING[r['standing']][0]}"
                f" ({r['m']['n_sub']} independent source{'s' if r['m']['n_sub'] != 1 else ''} against, {r['m']['n_for']} for)."
                + ("".join(f" Limit applied: {g[x]}." for x in r["guards"])))
@@ -498,8 +516,8 @@ def main(write):
         ch = sum(1 for s in ss if st[s["sid"]]["grade"] != s["grade"])
         focus.append({"key": k, "title": title, "sids": [s["sid"] for s in sorted(ss, key=lambda s: st[s["sid"]]["score"] - s["score"])],
                       "counts": dict(led), "changed": ch,
-                      "line": f"{len(ss)} sworn statements. Outside reporting contradicts {led['reporting_contradicts']} and undermines {led['reporting_undermines']}; outside analysis disputes {led['analysis_disputes']}; "
-                              f"{led['reporting_backs'] + led['analysis_backs']} are backed; {led['mixed']} split; {led['none'] + led['commentary_only']} are not addressed. {ch} change letter with counterweights."})
+                      "line": f"{len(ss)} sworn statements. Outside reporting contradicts {led['reporting_contradicts']} and undermines {led['reporting_undermines']}; outside analysis disputes {led['analysis_disputes']}; background reporting sits against {led['background_against']}; "
+                              f"{led['reporting_backs'] + led['analysis_backs'] + led['background_for']} are backed; {led['mixed']} split; {led['none'] + led['commentary_only']} are not addressed. {ch} change letter with counterweights."})
     asked = {r["key"].split("|")[0] for r in links["question"] if r["final"]["q_relation"] in ("backs_premise", "same_issue", "undercuts_premise")}
     unasked = [pid for pid in sorted(shown, key=lambda x: -pts[x]["importance"]) if pts[pid]["stance"] == "adverse" and pts[pid]["importance"] >= 4 and pid not in asked
                and cs.BASIS[pts[pid]["basis"]][0] in ("H", "R")]
@@ -529,7 +547,8 @@ def main(write):
                      "Sources that retell the same original report count once. Replays of the hearing inside an outside video count for nothing.",
                      "One independent source costs at most one letter; two independent reports or records can cost two. Outside evidence alone cannot produce an F. Opinion alone never changes a letter.",
                      "Repetition by Huang stops lifting a statement that outside reporting contests. Outside support raises a grade on the same scale; Huang’s own side cannot count as outside support.",
-                     "A “don’t recall” can be undermined but not contradicted. No outside coverage, no change."],
+                     "A “don’t recall” can be undermined but not contradicted. No outside coverage, no change.",
+                     "Background counts lightly. Reporting or analysis that is about the very matter a statement addresses, but does not conflict with what Huang said, went to two more readers, who said independently which way it leans on that statement. Where both put it on the same side it counts as analysis at the weight of a dispute, never as reporting, and background alone costs at most one letter. It works both ways."],
                      "limits": [
                          "Counterweights show how a statement stands once these fifteen videos are weighed in. They are not findings of fact: a report can be wrong, and a statement nobody has contradicted can be untrue.",
                          "The videos were chosen as counter-opinion, so the outside record leans against Huang by construction.",
@@ -542,8 +561,10 @@ def main(write):
         "agg": {"videos": {k: v for k, v in agg.items()}, "outside_ledger": [{"key": k, "label": STANDING[k][0], "short": STANDING[k][1], "n": ledger.get(k, 0)} for k in STANDING],
                 "sixth_tile": sixth, "report_card": {"as_is": card_as_is, "counter": card_cw}},
         "judge": judge, "digest": digest,
-        "strengths": {name: {"hearing": rep["letters"][name]["hearing"], "changed": rep["letters"][name]["changed_hearing"],
-                             "grades": {sid: [r["grade"], r["score"]] for sid, r in res[name].items() if r["score"] != r["base"]}} for name in cs.PRESETS},
+        "strengths": {**{name: {"hearing": rep["letters"][name]["hearing"], "changed": rep["letters"][name]["changed_hearing"],
+                                "grades": {sid: [r["grade"], r["score"]] for sid, r in res[name].items() if r["score"] != r["base"]}} for name in cs.PRESETS},
+                      **({"measured_strict": {"hearing": rep["background_rule"]["letters_without_it"][STRENGTH]["hearing"],
+                                              "changed": rep["background_rule"]["letters_without_it"][STRENGTH]["changed_hearing"]}} if cs.BACKGROUND_RULE else {})},
     }
     text = json.dumps(overlay, ensure_ascii=False, separators=(",", ":"))
     gen = " ".join([v["line"] for v in judge.values()] + [f["line"] for f in focus] + [v["why"] for v in o_st.values()])

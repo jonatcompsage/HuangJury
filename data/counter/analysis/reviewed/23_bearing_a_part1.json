@@ -1,0 +1,401 @@
+{
+ "queue_id": "30f45cfa3b",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "defrancomeltdown-p008|senate-s041",
+   "bearing": "neither",
+   "note": "The point relays that the President did not tell Huang about the intelligence and that officials did not think Huang knew what Alice Huang was doing; Huang's answer is that Huang does not know whether the President failed in withholding it and does not now believe she is an asset. The point matches the premise of the question rather than either half of the answer, so the answer is as believable as before."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s015",
+   "bearing": "neither",
+   "note": "The point relays reports that intelligence agencies determined Alice Huang was a spy; the statement is about what Huang believed during the interactions and about not receiving a defensive briefing. A report of the agencies' finding does not show what Huang believed at the time or whether a briefing was given."
+  },
+  {
+   "key": "miller-p012|senate-s050",
+   "bearing": "neither",
+   "note": "The point says NVIDIA's general counsel acknowledged the Megaspeed restrictions may not have reached every assembler and distributor; the statement is about why and when Megaspeed was put on the no-ship list and when Huang learned of it. The point takes the listing as given and concerns a later link, how it was communicated, so it does not change how believable this account of the listing is."
+  },
+  {
+   "key": "bloomberg-p028|senate-s066",
+   "bearing": "with",
+   "note": "Huang says the Vice President offered the board access to administration assurances that Huang's return would not pose a national-security risk; the analyst separately asserts that the Vice President told the directors national security was not compromised and that the board relied on it. If so, the offer Huang describes is more likely to have been made, though the analyst portrays more pressure on the board than the statement does."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s089",
+   "bearing": "neither",
+   "note": "The point relays reports of an intelligence determination about Alice Huang; the statement concerns what Huang believed and whether anything raised a red flag at the time. The report does not say Huang was told or saw anything, so it leaves the statement of belief where it was."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s041",
+   "bearing": "neither",
+   "note": "The point repeats Huang's hearing answer that Huang still does not believe she is a spy and sets it beside reports of an agency determination. A report of that determination does not show what Huang believes, and it does not address whether the President failed Huang."
+  },
+  {
+   "key": "voidzilla-p008|senate-s032",
+   "bearing": "neither",
+   "note": "The point is the host's paraphrase of NVIDIA's own earlier statement about visiting the facility and finding no evidence of diversion. It repeats the company's account rather than adding an independent fact, so it does not move the statement either way."
+  },
+  {
+   "key": "atlantic-p003|senate-s150",
+   "bearing": "neither",
+   "note": "The point is an inference that the relationship went on after Megaspeed was investigated and listed; the statement is that Huang does not recall when the stop-ship was reported to Huang. The point does not say when or whether Huang was told, so the recollection is no more or less believable."
+  },
+  {
+   "key": "miller-p006|senate-s020",
+   "bearing": "neither",
+   "note": "The point is the host's reading of what Huang's acknowledgement of smuggling does and does not admit. It takes the statement as made and adds no fact bearing on whether it is accurate."
+  },
+  {
+   "key": "miller-p006|senate-s192",
+   "bearing": "neither",
+   "note": "The host says Huang's smuggling acknowledgement was not an admission of deliberate sales to smugglers, and limits that remark to what was admitted at the hearing. That is a reading of Huang's own words, not an independent fact about whether chips are diverted or whom NVIDIA sells to."
+  },
+  {
+   "key": "miller-p027|senate-s163",
+   "bearing": "neither",
+   "note": "The point relays a congressman's account that NVIDIA agreed to keep certain technology outside the United States as a condition of Chinese approval of the Mellanox deal; Huang acknowledges a non-public agreement and explains it by wanting to keep engineers in Israel. The point describes the agreement Huang admits and does not address whether it was secret or why NVIDIA wanted it."
+  },
+  {
+   "key": "miller-p006|senate-s011",
+   "bearing": "neither",
+   "note": "The host's remark that NVIDIA did not deliberately sell to smugglers is explicitly limited to what Huang admitted at the hearing. It is a reading of Huang's testimony, not independent support for Huang's belief about NVIDIA's sales."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s034",
+   "bearing": "neither",
+   "note": "The point contrasts Huang's earlier public denials with the hearing acknowledgement that smuggling is real; the statement describes the one instance Huang reports knowing of. The contrast concerns consistency over time and does not bear on which instances Huang knew of."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s011",
+   "bearing": "neither",
+   "note": "The point is about the change between Huang's earlier denials and the hearing acknowledgement of smuggling. It asserts nothing about whether NVIDIA sold to a customer it believed was diverting, which is what this statement of belief covers."
+  },
+  {
+   "key": "defrancohearing-p010|senate-s074",
+   "bearing": "neither",
+   "note": "The point takes Huang's dates for the relationship as given and infers that it overlapped with warning signs about Megaspeed. It relies on the statement rather than bearing on whether the dates are accurate."
+  },
+  {
+   "key": "voidzilla-p008|senate-s079",
+   "bearing": "neither",
+   "note": "The point is a paraphrase of NVIDIA's own earlier statement that it visited the facility and found no evidence of diversion. A relay of the company's account does not add independent support for, or cut against, the inventory reconciliation Huang describes."
+  },
+  {
+   "key": "cashco-p012|senate-s032",
+   "bearing": "neither",
+   "note": "The point reports what NVIDIA itself said in December 2025 about spot checks at Megaspeed sites. It restates the company's position and adds nothing independent on whether the site visits found what Huang says."
+  },
+  {
+   "key": "voidzilla-p010|senate-s034",
+   "bearing": "neither",
+   "note": "The point cites a federal indictment over $2.5 billion of NVIDIA chips routed into China; Huang describes one known instance, involving a system maker's employees, that ended in an indictment. The two texts do not show whether this is the same case or a further one, so the point cannot be read as either confirming or cutting against the statement."
+  },
+  {
+   "key": "miller-p002|senate-s146",
+   "bearing": "neither",
+   "note": "The point relays that officials suspected Alice Huang of intelligence connections; the statement is Huang's recollection of first hearing such a suggestion from recent press reporting. The point does not say Huang was told of the suspicion, so the recollection stands as before."
+  },
+  {
+   "key": "miller-p002|senate-s142",
+   "bearing": "neither",
+   "note": "The point says officials reportedly suspected Alice Huang of ties to Chinese intelligence; the statement is that Huang does not recall being told of, or having, any such suspicion. The point does not say the officials' suspicion reached Huang."
+  },
+  {
+   "key": "atlas-p022|senate-s015",
+   "bearing": "neither",
+   "note": "The point reports that the Justice Department had reached no conclusion and that some intelligence officials thought the spy claim went too far. That concerns how settled the claim is, not what Huang believed during the interactions or whether a briefing was given."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s057",
+   "bearing": "neither",
+   "note": "The point says Huang acknowledged for the first time that chip smuggling is real after months of denials. Smuggling by others is a different matter from whether NVIDIA itself violated export-control law, which is what Huang declines to acknowledge here."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s026",
+   "bearing": "neither",
+   "note": "The point describes Huang's earlier public denials and the later acknowledgement of smuggling; the statement explains what investigations Huang knew of when making those denials. The point does not address what Huang knew or believed at the time."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s040",
+   "bearing": "neither",
+   "note": "The point relays officials' doubt that Huang remained unaware of what Alice Huang was doing; the statement is that the President never raised the allegations with Huang. Awareness from any source is a different question from whether the President brought it up, and the same passage says the President apparently did not tell Huang."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s025",
+   "bearing": "neither",
+   "note": "The point sets Huang's earlier denials against the hearing acknowledgement that smuggling is real, and mentions unnamed reports about Megaspeed. It adds no specific fact that Huang would have had to know about Megaspeed, so the statement of belief is unchanged."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s038",
+   "bearing": "neither",
+   "note": "The point is about Huang's shift from denying diversion to acknowledging smuggling; the statement locates the leakage downstream of NVIDIA's own shipments. The point does not say where in the chain diversion occurred."
+  },
+  {
+   "key": "atlas-p003|senate-s125",
+   "bearing": "neither",
+   "note": "The point reports that Alibaba was Megaspeed's biggest customer, which is the premise of the question Huang was answering. It does not bear on whether NVIDIA had concerns about that or welcomed it, which is what the statement asserts."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s140",
+   "bearing": "neither",
+   "note": "The point relays undated doubt among senior officials that Huang remained unaware of Alice Huang's activity; the statement is that by 28 May 2025 no one had suggested an intelligence affiliation to Huang. The officials' doubt gives no date and does not say anyone told Huang, so it does not reach this specific claim."
+  },
+  {
+   "key": "voidzilla-p008|senate-s047",
+   "bearing": "neither",
+   "note": "The point paraphrases NVIDIA's own account of visiting Megaspeed and finding no evidence of diversion. As a relay of the company's position it gives no independent support to what Huang says the teams reported."
+  },
+  {
+   "key": "defrancomeltdown-p002|senate-s083",
+   "bearing": "neither",
+   "note": "The point relays a report of a further affair with an unnamed NVIDIA employee; Huang admits an affair with a senior employee. The point either describes what is admitted or concerns a different relationship, and in neither case changes how believable the admission is."
+  },
+  {
+   "key": "bloomberg-p020|senate-s200",
+   "bearing": "neither",
+   "note": "The congressman says Huang did not mention, in the closed House interview, that Alice Huang had sought a government-relations job at NVIDIA; the Senate statement, given in an exchange about hiring her, says her ideas were passed to the team and NVIDIA decided not to proceed. The omission described is from a different occasion, and the job approach is consistent with the Senate account without confirming it."
+  },
+  {
+   "key": "nyt-p034|senate-s146",
+   "bearing": "neither",
+   "note": "The point reports that Alice Huang had long been in contact with intelligence agents; the statement is Huang's recollection of first hearing any such suggestion from recent press reporting. The point does not say Huang knew of or could have observed those contacts."
+  },
+  {
+   "key": "atlantic-p003|senate-s199",
+   "bearing": "neither",
+   "note": "The point infers from the testimony that the relationship continued after Megaspeed was investigated and listed; the statement describes a meeting Alice Huang requested after leaving Megaspeed. The point does not address that meeting or what was discussed."
+  },
+  {
+   "key": "defrancohearing-p013|senate-s121",
+   "bearing": "neither",
+   "note": "The point relays reports that restricted chips reach China through intermediaries such as Megaspeed; the statement is a general remark that NVIDIA chips are used worldwide, including by Chinese companies. The point adds detail about one alleged route and leaves the general remark as believable as before."
+  },
+  {
+   "key": "cnbc-p002|senate-s122",
+   "bearing": "neither",
+   "note": "The point calls Megaspeed a major NVIDIA customer in passing while describing Alice Huang; Huang says Megaspeed is a customer of a customer. The loose label does not assert that Megaspeed bought directly, and the point says nothing about NVIDIA's vetting."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s126",
+   "bearing": "neither",
+   "note": "The point recalls Huang's earlier claims that NVIDIA carefully tracks who it sells to; the statement is that a chip company can hardly see several layers down the supply chain. Tracking direct buyers and seeing several layers down are different things, so the point does not change the statement's believability."
+  },
+  {
+   "key": "bloomberg-p021|senate-s074",
+   "bearing": "neither",
+   "note": "The point says the Secretary of State told the President about the relationship almost a year earlier; the statement gives the start and end dates of the relationship. The point concerns what the administration knew and does not test either date."
+  },
+  {
+   "key": "nyt-p020|senate-s048",
+   "bearing": "neither",
+   "note": "The point is that press reporting found some Megaspeed chips may have gone directly to China; the statement is Huang's approximate recollection of first becoming aware of possible diversion. A report that it may have happened does not show when Huang became aware."
+  },
+  {
+   "key": "atlas-p022|senate-s089",
+   "bearing": "neither",
+   "note": "The point reports that the Justice Department had reached no conclusion and some officials thought the spy claim overstated. That is about the state of the claim, not about what Huang believed or noticed at the time."
+  },
+  {
+   "key": "miller-p039|senate-s207",
+   "bearing": "neither",
+   "note": "The host calls for the communications behind the administration's no-risk assessment to be released; Huang says that assessment is the administration's own statement. The point takes the assessment as the administration's and adds nothing on whether Huang's description is accurate."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s081",
+   "bearing": "neither",
+   "note": "The point contrasts Huang's earlier denials with the hearing acknowledgement of smuggling; the statement is that NVIDIA will look into reports of Blackwell chips in China and has no conclusions yet. The point asserts nothing specific about Blackwell chips or what NVIDIA has concluded."
+  },
+  {
+   "key": "miller-p031|senate-s068",
+   "bearing": "neither",
+   "note": "The point says there is no public evidence that the President directed NVIDIA share transactions or changed an export decision for personal gain; the statement is that the President never mentioned investing in NVIDIA to Huang. What the President directed and what the President said to Huang are different matters."
+  },
+  {
+   "key": "voidzilla-p007|senate-s025",
+   "bearing": "neither",
+   "note": "The point reads out an NVIDIA spokesman's October 2025 statement on Megaspeed's ownership and the absence of evidence of smuggling. It is the company's own earlier position and gives no independent support to Huang's belief."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s020",
+   "bearing": "neither",
+   "note": "The point describes this acknowledgement of smuggling as a first and contrasts it with earlier denials. It confirms that the statement was made and reflects on Huang's earlier remarks, without making the acknowledgement itself more or less accurate."
+  },
+  {
+   "key": "atlantic-p030|dwarkesh-s035",
+   "bearing": "neither",
+   "note": "The point says Anthropic treats training chips from several vendors as interchangeable; Huang attributes Anthropic's use of Google and AWS chips to those companies' early investments. Interchangeability does not speak to whether investment was the reason, so the statement is unaffected."
+  },
+  {
+   "key": "voidzilla-p008|senate-s156",
+   "bearing": "neither",
+   "note": "The point paraphrases NVIDIA's own claim to have visited the facility and found no evidence of diversion. A relay of the company's account does not independently bear on Huang's statement about site visits or on when Huang knew of the suspicion."
+  },
+  {
+   "key": "cashco-p012|senate-s011",
+   "bearing": "neither",
+   "note": "The point reports NVIDIA's own December 2025 statement about spot checks and Megaspeed's shareholders. It restates the company's position and does not independently bear on Huang's belief about whom NVIDIA sold to."
+  },
+  {
+   "key": "atlas-p016|senate-s023",
+   "bearing": "neither",
+   "note": "The point relays NVIDIA's own statement that its lawyer knew of no personal relationship when contacting officials; the statement is that Alice Huang called Huang after being detained and Huang then called the general counsel. The company's account does not address those two calls and, as NVIDIA's own position, cannot count as outside support."
+  },
+  {
+   "key": "cashco-p012|senate-s156",
+   "bearing": "neither",
+   "note": "The point reports what NVIDIA said in December 2025 about spot checks at Megaspeed sites. It is the company's own account and adds no independent fact about the site visits or about when Huang knew of the suspicion."
+  },
+  {
+   "key": "voidzilla-p007|senate-s047",
+   "bearing": "neither",
+   "note": "The point is an NVIDIA spokesman's October 2025 statement, read by the host, on Megaspeed's ownership and contact with the government. It does not independently bear on what the site-visit teams reported."
+  },
+  {
+   "key": "defrancohearing-p013|senate-s122",
+   "bearing": "neither",
+   "note": "The point relays reports that intermediaries such as Megaspeed buy NVIDIA technology and funnel chips to China; the statement describes Megaspeed as a customer of a customer and NVIDIA's vetting practice. The reports do not say whether Megaspeed bought directly or how NVIDIA vets, so the description is as believable as before."
+  },
+  {
+   "key": "regan-p002|senate-s089",
+   "bearing": "neither",
+   "note": "The point says the State Department called Alice Huang a spy while the CIA and others disputed it. That concerns disagreement among agencies, not what Huang believed or noticed during the relationship."
+  },
+  {
+   "key": "defrancohearing-p014|senate-s012",
+   "bearing": "neither",
+   "note": "The point contrasts Huang's earlier public denials with the hearing acknowledgement that smuggling is real. It gives no specific fact about Megaspeed that Huang would have had to know, so the statement of past belief is unchanged."
+  },
+  {
+   "key": "defrancohearing-p013|senate-s034",
+   "bearing": "neither",
+   "note": "The point relays unnamed reports that chips reach China through intermediaries such as Megaspeed; the statement describes the one instance Huang reports knowing of. Reports of alleged diversion are not the same as an instance known to Huang, so the point does not show the statement to be incomplete."
+  },
+  {
+   "key": "atlas-p013|senate-s034",
+   "bearing": "neither",
+   "note": "The point relays investigators' allegation, which it notes is untested in court and denied by Megaspeed, that Alice Huang moved 240,000 banned chips into China. An untested allegation is not an instance Huang would necessarily count as known, so the statement is left as it was."
+  },
+  {
+   "key": "voidzilla-p007|senate-s026",
+   "bearing": "neither",
+   "note": "The point reads out NVIDIA's own October 2025 statement that there was no evidence of smuggling and that Megaspeed had no China shareholder. It is the company's earlier position and adds nothing independent about what Huang knew or believed then."
+  },
+  {
+   "key": "nyt-p034|senate-s015",
+   "bearing": "neither",
+   "note": "The point reports long-standing contact between Alice Huang and intelligence agents; the statement concerns Huang's belief during the interactions and the absence of a defensive briefing. The point does not say Huang knew of those contacts or was briefed."
+  },
+  {
+   "key": "atlantic-p011|senate-s046",
+   "bearing": "neither",
+   "note": "The guest's impression is that Huang gave inconsistent answers about awareness of the Megaspeed investigation. It is a general reading of the testimony and gives no fact about when Huang was first made aware."
+  },
+  {
+   "key": "cnbc-p022|senate-s034",
+   "bearing": "neither",
+   "note": "The point relays a short seller's allegation that over a fifth of NVIDIA's compute revenue was driven by China through diversion and intermediaries; the statement describes the single instance Huang reports knowing of. The allegation concerns the overall scale of diversion and does not say what Huang knew, so it does not directly reach this statement."
+  },
+  {
+   "key": "miller-p002|senate-s015",
+   "bearing": "neither",
+   "note": "The point says officials reportedly suspected Alice Huang of intelligence connections. It does not say Huang was told or briefed, so it leaves the statement about Huang's belief and the lack of a briefing unchanged."
+  },
+  {
+   "key": "bloomberg-p003|senate-s085",
+   "bearing": "neither",
+   "note": "The reporter reasons that the board's grounds for seeking the November resignation would also justify dismissal if wrongdoing were found; Huang says a code-of-conduct violation was the reason for resigning. The point does not state what the board's grounds were, so it neither backs nor cuts against Huang's stated reason."
+  },
+  {
+   "key": "voidzilla-p006|senate-s034",
+   "bearing": "neither",
+   "note": "The point relays a newspaper's question whether Megaspeed might be a shell used to smuggle chips; the statement describes the one instance Huang reports knowing of. A question raised in the press is not an established instance, so the statement is as believable as before."
+  },
+  {
+   "key": "cashco-p012|senate-s079",
+   "bearing": "neither",
+   "note": "The point reports NVIDIA's own December 2025 statement about spot checks at Megaspeed sites. As a relay of the company's account it gives no independent support to the inventory reconciliation Huang describes."
+  },
+  {
+   "key": "nyt-p026|senate-s199",
+   "bearing": "neither",
+   "note": "The point reports a calendar entry for a Beijing meeting that listed Alice Huang as Megaspeed's chairwoman; the statement describes a meeting she requested after resigning from Megaspeed. The two texts do not show that these are the same meeting, so the entry cannot be set against the account given here."
+  },
+  {
+   "key": "voidzilla-p006|senate-s122",
+   "bearing": "neither",
+   "note": "The point relays a newspaper report describing Megaspeed as one of the largest buyers of NVIDIA chips in the region and asking whether it was a shell company. It does not say whether Megaspeed bought directly from NVIDIA or how NVIDIA vets buyers."
+  },
+  {
+   "key": "atlas-p022|senate-s041",
+   "bearing": "neither",
+   "note": "The point reports that the Justice Department had reached no conclusion and some officials thought the spy claim went too far. It shows the claim was contested but does not show what Huang believes or whether the President failed Huang."
+  },
+  {
+   "key": "bloomberg-p001|senate-s210",
+   "bearing": "neither",
+   "note": "The point reports NVIDIA's own filing saying its board is still investigating Huang's relationships and possible export-control violations; Huang says NVIDIA is conducting an investigation rather than being part of one. The filing is the company's own disclosure and does not address whether NVIDIA is also the subject of an outside investigation."
+  },
+  {
+   "key": "defrancomeltdown-p016|senate-s209",
+   "bearing": "neither",
+   "note": "The point relays a report that NVIDIA's general counsel emailed Commerce investigators for information about the Megaspeed probe; the statement is that there are smuggling investigations NVIDIA is part of, supports and runs itself. The email adds detail about one contact with investigators and does not change how believable the general description is."
+  },
+  {
+   "key": "defrancohearing-p007|senate-s041",
+   "bearing": "neither",
+   "note": "The point asserts that the President was briefed on the finding and chose not to tell Huang, which is the premise of the question. Huang's answer is a judgment about whether that was a failure plus a statement of present belief, and the point bears on neither."
+  },
+  {
+   "key": "cashco-p011|senate-s046",
+   "bearing": "neither",
+   "note": "The point dates Commerce's public confirmation of an active Megaspeed investigation to October 2025; the statement is Huang's recollection of first learning of the investigation in 2024. A later public confirmation does not fix when the inquiry began or when Huang learned of it."
+  },
+  {
+   "key": "defrancohearing-p017|senate-s037",
+   "bearing": "neither",
+   "note": "The point says NVIDIA's lobbying against export controls succeeded and restrictions were eased; the statement is Huang's reflection that the government wants NVIDIA's partnership on national security, a goal distinct from legal compliance. Lobbying over what the rules should be is a different matter from the realisation Huang describes."
+  },
+  {
+   "key": "atlas-p018|senate-s048",
+   "bearing": "neither",
+   "note": "The point says Singapore opened investigations including Megaspeed in February 2025; the statement is Huang's guess at first becoming aware of possible diversion around 2025. The point fits the period Huang names but does not say when Huang became aware."
+  },
+  {
+   "key": "nyt-p034|senate-s089",
+   "bearing": "neither",
+   "note": "The point reports that Alice Huang had long been in contact with intelligence agents. It does not say Huang saw or was told anything, so the statement of what Huang believed and noticed is unchanged."
+  },
+  {
+   "key": "miller-p002|senate-s140",
+   "bearing": "neither",
+   "note": "The point says officials reportedly suspected Alice Huang of intelligence ties, with no date and no mention of Huang being told. It does not bear on whether anyone had suggested this to Huang by 28 May 2025."
+  },
+  {
+   "key": "miller-p010|senate-s122",
+   "bearing": "neither",
+   "note": "The point reports an $804 million Blackwell order by a Megaspeed subsidiary, placed through an American server company a month after the reported no-sell listing. The route through a server company fits the customer-of-a-customer description, while the timing raises a question about the effect of the listing, which is a different matter from this statement."
+  },
+  {
+   "key": "miller-p016|senate-s037",
+   "bearing": "neither",
+   "note": "The point relays a committee account that NVIDIA showed proposed licence conditions to prospective Chinese buyers and passed on suggested edits; the statement is Huang's general reflection on partnering with the government on national security. The point concerns one episode of rule-drafting and does not test the reflection."
+  },
+  {
+   "key": "miller-p010|senate-s101",
+   "bearing": "neither",
+   "note": "The point reports a large order by a Megaspeed subsidiary in July 2025, a month after the reported no-sell listing. It gives dates but not the reason for the listing, which is what Huang disputes in the senator's account."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s014",
+   "bearing": "neither",
+   "note": "The point relays officials' doubt that Huang remained unaware of Alice Huang's activity; the statement is that Huang never gave her sensitive or confidential information. Awareness and disclosure are different matters, and the point says nothing about what Huang provided."
+  },
+  {
+   "key": "voidzilla-p008|senate-s087",
+   "bearing": "neither",
+   "note": "The point is the host's paraphrase of NVIDIA's own claim to have visited the facility and found no evidence of diversion. As a relay of the company's position it gives no independent support to the statement that no red flags were raised."
+  }
+ ]
+}

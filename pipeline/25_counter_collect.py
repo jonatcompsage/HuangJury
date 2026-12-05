@@ -35,6 +35,7 @@ Q_REL = ["backs_premise", "undercuts_premise", "same_issue", "unrelated"]
 J_REL = ["backs", "disputes", "context", "unrelated"]
 BASIS_RANK = ["cites_record", "own_reporting", "relayed_reporting", "stated_fact", "expert_analysis", "inference", "opinion", "rhetorical", "prediction", "speculation"]
 AGAINST_RANK = {"contradicts": 3, "undermines": 2, "disputes": 1}
+BEARING = ("against", "with", "neither")
 
 
 def weaker_st(a, b):
@@ -157,6 +158,14 @@ def collect():
             assert key in items, f"{f.name}: unknown key {key}"
             assert key not in seen, f"{f.name}: {key} answered twice"
             seen.add(key)
+            if purpose == "bearing":
+                # which way a background point leans on this statement: two independent readers, and it counts only if they agree
+                assert ans.get("bearing") in BEARING, (key, ans.get("bearing"))
+                row = by_key[key]
+                row.setdefault("bearing", {})[qj["reader"]] = {"bearing": ans["bearing"], "note": " ".join((ans.get("note") or "").split())[:700]}
+                got = [v["bearing"] for v in row["bearing"].values()]
+                row["final"]["bearing"] = got[0] if len(got) >= 2 and len(set(got)) == 1 and got[0] != "neither" else None
+                continue
             final, auto = normalise(stage, ans, items[key], P)
             n_auto += bool(auto)
             if purpose in ("borderline", "tiebreak"):
@@ -234,6 +243,25 @@ def borderline_queue():
     write_queue("borderline", items, {"purpose": "borderline"})
 
 
+def bearing_queue():
+    """Pairs whose settled label is "background" although the point is about the very matter (directness 2 or 3), rests on
+    reporting or analysis and takes a side. Two readers, independently, say which way each leans on that statement."""
+    links, P, arch = jread(CAN / "links.json", {}), points(), jread(ITEMS / "statements.json", {})
+    items = []
+    for r in links.get("statement", []):
+        f, p = r["final"], P[r["key"].split("|")[0]]
+        if f["relation"] != "context" or f["directness"] < cs.BACKGROUND_MIN_DIRECT or "bearing" in r or r["key"] not in arch:
+            continue
+        if p["stance"] == "neutral" or cs.BASIS[f.get("basis_downgrade") or p["basis"]][0] not in ("H", "R"):
+            continue
+        it = blind(arch[r["key"]])
+        it["point"] = {k: v for k, v in it["point"].items() if k != "stance"}
+        it["statement"] = {k: v for k, v in it["statement"].items() if k != "allowed"}
+        items.append(it)
+    for reader in ("a", "b"):
+        write_queue(f"bearing_{reader}", [dict(it) for it in (items if reader == "a" else items[::-1])], {"purpose": "bearing", "reader": reader}, per=79)
+
+
 def tiebreak_queue():
     links, arch = jread(CAN / "links.json", {}), jread(ITEMS / "statements.json", {})
     items = [blind(arch[r["key"]]) for r in links.get("statement", [])
@@ -300,5 +328,7 @@ if __name__ == "__main__":
         borderline_queue()
     elif "--tiebreak" in sys.argv:
         tiebreak_queue()
+    elif "--bearing" in sys.argv:
+        bearing_queue()
     else:
         collect()
