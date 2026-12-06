@@ -16,12 +16,120 @@ const titleCase = (s) => String(s || "").replace(/[-_]/g, " ").replace(/^\w/, (c
 const by = (k, dir = 1) => (a, b) => (a[k] > b[k] ? dir : a[k] < b[k] ? -dir : 0);
 
 const S = { d: null, V: {}, ST: {}, QA: {}, T: {}, clips: [], f: {}, lim: {}, tr: {}, route: ["overview"] };
+/* Counterweights (see the block further down): outside videos are kept in S.CV, never in S.d.videos, and the
+   overlay with its two sets of grades in S.cw. With no overlay, or the toggle off, the app is as it always was. */
+S.CV = {};
+S.cw = { ready: false, on: false, d: null, base: null, alt: null };
+/* The reader's on/off button for counterweights. false (owner, 5 December 2026): no button, and every visit is
+   counterweighted. true brings back the scales button in the header, the remembered choice and the wording about
+   switching. Both sets of grades are loaded either way (S.cw.base, S.cw.alt) and cwSet() still works. */
+const CW_SWITCH = false;
+const cwOn = () => S.cw.ready && S.cw.on;
+const vidOf = (key) => S.V[key] || S.CV[key] || null;
+
+/* Counterweights, in words: one definition per term, used by the tooltips and by the guide (#help), so the two
+   never drift apart. Text only; nothing here changes a grade. */
+const cwTip = (html) => ` data-tip="${esc(html)}"`;
+const CW_HELP = {
+  relation: {
+    contradicts: "The point asserts a specific fact that cannot be true if Huang’s statement is true. The strongest link there is.",
+    undermines: "The point does not flatly conflict with the statement but, if true, makes it hard to believe or takes away what it rests on.",
+    disputes: "The speaker rejects or doubts the statement without giving a fact or a reason that bears on it. It counts lightly, and never as reporting.",
+    supports: "The point asserts a fact or gives a reason that backs the statement. It raises the grade. Huang’s own side (NVIDIA, its lawyers and spokespeople) never counts as support.",
+    background_against: "Reviewers found that the point does not conflict with the statement, but two further readers each judged that, if true, it sits badly with it. It counts lightly: as analysis, at the weight of a dispute. Background alone can cost at most one letter.",
+    background_for: "Reviewers found that the point does not by itself back the statement, but two further readers each judged that, if true, it makes the statement more believable. It counts lightly, as analysis.",
+    context: "On the same matter, with no bearing on whether the statement is true. It is listed so the reader has it; it never changes a grade.",
+  },
+  q_relation: {
+    backs_premise: "The point asserts what the question takes for granted. If it comes from reporting or records it raises the question’s grade.",
+    undercuts_premise: "The point contradicts what the question takes for granted. From an independent source this lowers the question’s grade.",
+    same_issue: "The point is about the matter the question raises, without bearing on what the question asserts.",
+  },
+  standing: {
+    reporting_contradicts: "At least one independent report or record asserts a fact that cannot be true if the statement is.",
+    reporting_undermines: "At least one independent report or record makes the statement hard to believe, without flatly conflicting with it.",
+    analysis_disputes: "Expert analysis or reasoning from public facts cuts against the statement; no reporting or record does.",
+    background_against: "Nothing outside conflicts with the statement, but background reporting sits badly with it. Counted lightly.",
+    mixed: "Outside reporting or analysis carries weight on both sides of the statement.",
+    reporting_backs: "At least one independent report or record backs the statement and nothing of weight cuts against it.",
+    analysis_backs: "Expert analysis or reasoning from public facts backs the statement and nothing of weight cuts against it.",
+    background_for: "Nothing outside backs the statement directly, but background reporting sits well with it. Counted lightly.",
+    commentary_only: "Only opinion has been voiced against it: disbelief or ridicule with no stated basis. Shown and counted, but it never changes a letter.",
+    none: "None of the outside videos carries a point that reviewers matched to this statement with any weight. Its grade is the grade as is.",
+  },
+  basis: {
+    cites_record: "The speaker points to a document, filing, law, court record or on-the-record official statement. Counts as reporting and records, at full weight.",
+    own_reporting: "The speaker’s own or their newsroom’s reporting. Counts as reporting and records when it comes from a news report, broadcast or documentary; from a commentary channel it counts as analysis.",
+    relayed_reporting: "The speaker passes on reporting by a named outlet or person. Counts as reporting, at reduced weight, and once per original report however many channels repeat it. With no named source it counts as opinion.",
+    stated_fact: "A checkable fact stated flatly with no source given. Counts as reporting only from a newsroom; otherwise as weak analysis.",
+    expert_analysis: "A reasoned assessment by someone presented with relevant expertise. Counts as analysis.",
+    inference: "The speaker’s own reasoning from stated facts. Counts as analysis, at half weight.",
+    opinion: "Assertion, disbelief or ridicule with no stated basis. Shown and counted; never changes a letter by itself.",
+    rhetorical: "A joke, flourish or sarcasm. Never counts.",
+    prediction: "A forecast. Never counts.",
+    speculation: "A guess about what may be true. Never counts.",
+  },
+  cls: {
+    H: ["Reporting and records", "A cited record, a newsroom’s own reporting, or named reporting passed on. The heaviest kind: one independent source can cost a letter, two can cost two."],
+    R: ["Analysis", "Expert assessment, or reasoning from public facts. Also where an interested party’s account lands (a lawmaker who questioned Huang, a short seller). Lighter than reporting."],
+    V: ["Opinion", "Disbelief or ridicule with no stated basis. Listed and counted, but opinion alone never changes a letter."],
+  },
+  bank: {
+    puts_counterpoint: "The question raises a matter that outside sources also raise against Huang’s account, so the senator is putting an outside counterpoint to Huang.",
+    favourable: "The question raises a matter on which outside sources back Huang’s account.",
+  },
+  premise: {
+    grounded: "Outside reporting or records back what the question asserts. This raises the question’s grade (up to half a point on the 1–5 insight scale).",
+    off_base: "Independent outside sources contradict what the question asserts. This lowers the question’s grade (up to one point).",
+    mixed: "Outside sources both back and contradict what the question asserts.",
+  },
+  tag: {
+    elicited_contested: "The question drew an answer that reporting or analysis from before the hearing contests. Counted, not scored.",
+    pressed: "After an answer that sources from before the hearing contest, the senator followed up on it. Counted, not scored.",
+    passed: "After an answer that sources from before the hearing contest, the senator moved on. Counted, not scored.",
+  },
+  judge: {
+    backs: "Outside sources assert every element of the claim.",
+    disputes: "Outside reporting contradicts at least one element of the claim.",
+    mixed: "Outside sources back some of the claim and dispute some of it, or split on the same element.",
+    partial: "Outside sources assert part of the claim and are silent on the rest. A claim about what Huang knew or intended can reach no further than this.",
+    silent: "The outside videos do not bear on this claim as worded.",
+  },
+  element: {
+    backed: "Outside sources assert this element or facts that support it.",
+    disputed: "Outside sources assert facts that contradict this element, or give reasons against it.",
+    mixed: "Outside sources split on this element.",
+    voiced: "Only opinion has been voiced on this element.",
+    silent: "No outside point bears on this element.",
+  },
+  strength: {
+    measured: "What the site shows. One independent source costs at most one letter; two independent reports or records can cost two; outside evidence alone cannot produce an F; opinion alone never changes a letter.",
+    hard_line: "For comparison. Reporting and analysis weigh about 40% and 70% more, opinion may cost one letter, and outside evidence alone may fail a statement.",
+    facts_only: "For comparison. Only reporting and records move a grade; analysis and opinion count for nothing.",
+    measured_strict: "For comparison. Measured, but background never counts, whichever way two readers say it leans.",
+  },
+  tone: {
+    adv: ["Red", "Red: the point cuts against Huang’s account."],
+    sup: ["Green", "Green: the point backs Huang’s account."],
+    ctx: ["Grey", "Grey: neutral background."],
+  },
+};
+/* The scales mark everything that comes from an outside video (the same sign as the header button). The tag puts
+   which way the point cuts into a word, so colour is never the only signal. */
+const CW_ICON = `<svg class="cw-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.2 3.2 0 0 0 6 0L5 7zm14 0l-3 7a3.2 3.2 0 0 0 6 0l-3-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CW_TAG = {
+  adv: ["Counterpoint", "An outside voice, not Huang. This point cuts against Huang’s account."],
+  sup: ["Backs Huang", "An outside voice, not Huang. This point backs Huang’s account."],
+  ctx: ["Outside background", "An outside voice, not Huang. Neutral background: it takes neither side."],
+};
+const cwTagFor = (tone) => `<span class="cw-tag ${tone}"${cwTip(`<b>${CW_TAG[tone][0]}</b><span>${CW_TAG[tone][1]} The chip after it says how the point bears on this particular statement, and whether it counts.</span>`)}>${CW_ICON}${CW_TAG[tone][0]}</span>`;
+const CW_TONE_TITLE = { adv: "Play these seconds of the outside video. Red: the point cuts against Huang’s account", sup: "Play these seconds of the outside video. Green: the point backs Huang’s account", ctx: "Play these seconds of the outside video. Grey: neutral background" };
 
 // Three doors: watch the hearing, analyze the evidence, put a claim to the Judge.
 const MODES = [
   ["mobile", "Hearing", "the video, the timeline and Huang’s statements under oath", [["mobile", "The hearing"]]],
   ["analyze", "Analyze", "the evidence behind what Huang said", [
-    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["positions", "Positions over time"], ["map", "Topic map"],
+    ["overview", "Overview"], ["hearing", "The hearing"], ["conflicts", "Contradictions"], ["counter", "Counterpoints"], ["positions", "Positions over time"], ["map", "Topic map"],
     ["statements", "All statements"], ["qa", "Questions & answers"], ["interactions", "Interactions"], ["talks", "The five talks"], ["profile", "What makes Huang tick"], ["method", "Method"]]],
   ["judge", "Judge", "different claims put to the test", [["judge", "The Judge"]]],
 ];
@@ -53,6 +161,7 @@ const Player = {
     window.onYouTubeIframeAPIReady = () => { this.api = true; if (this.pending) this.play(this.pending); else if (this.pendingCue) { const c = this.pendingCue; this.pendingCue = null; this.cue(c[0], c[1]); } };
   },
   play(clip) {
+    if (!vidOf(clip.video)) return;
     this.clip = { ...clip };
     this.failed = false;
     $("#dock").classList.remove("idle");
@@ -60,7 +169,7 @@ const Player = {
     renderNow();
     if (!this.api) { this.pending = clip; return; }
     this.pending = null;
-    const id = S.V[clip.video].id;
+    const id = vidOf(clip.video).id;
     const opts = { videoId: id, startSeconds: Math.max(0, clip.start) };
     if (!this.yt) {
       this.loadedId = id;
@@ -86,8 +195,8 @@ const Player = {
   },
   // Load a video paused at a moment, without autoplay (phones only start playback from a tap).
   cue(video, start) {
-    const id = S.V[video].id;
-    this.clip = { video, start, end: null, baseStart: start, baseEnd: null, who: S.V[video].label, quote: "" };
+    const id = vidOf(video).id;
+    this.clip = { video, start, end: null, baseStart: start, baseEnd: null, who: vidOf(video).label, quote: "" };
     this.failed = false;
     $("#dock").classList.remove("idle");
     $("#player-empty").hidden = true;
@@ -123,24 +232,26 @@ const Player = {
   keep() { clearInterval(this.watch); if (this.clip) this.clip.end = null; try { this.yt.playVideo(); } catch (e) {} },
 };
 
-function clipBtn(c, label) {
+function clipBtn(c, label, tone) {  // tone: "adv" | "sup" | "ctx" for a clip from an outside video (counterweights); none for Huang's own recordings
   if (c.start == null) return "";
   const clip = { ...c, baseStart: c.start, baseEnd: c.end };
   S.clips.push(clip);
   const range = label || (c.end ? `${ts(c.start)}–${ts(c.end).slice(-5)}` : ts(c.start));
-  return `<button class="play" data-clip="${S.clips.length - 1}" title="Play these seconds from the source video">${range}</button>`;
+  return `<button class="play${tone ? " " + tone : ""}" data-clip="${S.clips.length - 1}" title="${tone ? CW_TONE_TITLE[tone] : "Play these seconds from the source video"}">${range}</button>`;
 }
-const ytLink = (video, start) => `https://www.youtube.com/watch?v=${S.V[video].id}&t=${Math.floor(start)}s`;
+const ytLink = (video, start) => `https://www.youtube.com/watch?v=${vidOf(video).id}&t=${Math.floor(start)}s`;
 
 function renderNow() {
   if (document.body.classList.contains("mview") && typeof mRenderNow === "function") return mRenderNow();
   const c = Player.clip;
   const el = $("#now");
   if (!c) return;
-  const v = S.V[c.video];
+  const v = vidOf(c.video);
+  if (!v) return;
+  if (c.tone) el.dataset.tone = c.tone; else el.removeAttribute("data-tone");
   const vm = c.vm != null ? `<div title="How closely the voice in this clip matches Jensen Huang's voiceprint"><div class="spread small muted"><span>Voice match to Huang</span><span class="mono">${pct(c.vm)}</span></div><div class="meter"><i style="width:${Math.round(c.vm * 100)}%"></i></div></div>` : "";
   el.innerHTML = `
-    <div class="now-label"><span>${c.end ? "Now playing" : "Playing on"}</span><span>${ts(c.baseStart)}${c.baseEnd ? "–" + ts(c.baseEnd) : ""}</span></div>
+    <div class="now-label"><span>${c.tone ? cwTagFor(c.tone) + " " : ""}${c.end ? "Now playing" : "Playing on"}</span><span>${ts(c.baseStart)}${c.baseEnd ? "–" + ts(c.baseEnd) : ""}</span></div>
     <div class="now-src">${c.who === v.label ? "" : esc(c.who || "Jensen Huang") + " · "}${esc(v.label)} <span class="muted">· ${fmtDate(v.date)}</span></div>
     ${c.quote ? `<div class="now-quote">${esc(c.quote)}</div>` : ""}
     ${vm}
@@ -159,8 +270,9 @@ function srcChips(video) {
   const v = S.V[video];
   return `<a class="chip src" href="#talks/${video}">${esc(v.short || v.label)} · ${monthYear(v.date)}</a>${video === S.d.meta.anchor ? `<span class="chip oath">under oath</span>` : ""}`;
 }
-const gradeBox = (g, sm) => `<span class="grade ${g || ""} ${sm ? "sm" : ""}" title="${esc(GRADE_WORD[g] || "Not graded")} — consistency with Huang’s own record">${g || "–"}</span>`;
-const letterBox = (g, title, sm) => `<span class="grade ${g ? g[0] : ""} ${sm ? "sm" : ""}" title="${esc(title || "")}">${g || "–"}</span>`;
+// `was`: the as-is grade, shown as a small badge when counterweights are on and changed it
+const gradeBox = (g, sm, was) => was ? `<span class="grade ${g || ""} ${sm ? "sm" : ""}" data-was="${was}"${cwTip(`<b>${g}: ${GRADE_WORD[g] || ""} (as is: ${was})</b><span>The large letter is the grade with counterweights: Huang’s own record, adjusted for what outside reporting and analysis say. The small badge is the grade as is, from Huang’s own record alone. Open the statement to see the arithmetic.</span>`)}>${g || "–"}</span>` : `<span class="grade ${g || ""} ${sm ? "sm" : ""}" title="${esc(GRADE_WORD[g] || "Not graded")} — ${cwOn() ? `consistency with Huang’s own record, adjusted for what outside sources say${was ? ` (as is: ${was})` : ""}` : "consistency with Huang’s own record"}">${g || "–"}</span>`;
+const letterBox = (g, title, sm, was) => `<span class="grade ${g ? g[0] : ""} ${sm ? "sm" : ""}"${was ? ` data-was="${was}"${cwTip(`<b>${g} with counterweights (as is: ${was})</b><span>${title ? esc(title) + ". " : ""}The grade changed because outside reporting backs or contradicts what the question asserts, or contests the answer. The small badge is the grade as is.</span>`)}` : ` title="${esc(title || "")}"`}>${g || "–"}</span>`;
 const dots = (n, max = 5) => `<span class="dots" aria-label="${n} of ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < Math.round(n) ? "f" : ""}"></i>`).join("")}</span>`;
 const stmtClip = (s) => ({ video: s.video, start: s.start, end: s.end, quote: s.quote, who: "Jensen Huang", vm: s.vm, pid: s.pid });
 
@@ -185,7 +297,7 @@ function stmtCard(s, o = {}) {
   const nSup = (s.rel || []).filter((r) => ["consistent", "support", "refinement"].includes(r.kind)).length;
   return `<article class="card ${o.hl ? "hl" : ""}" id="c-${s.sid}">
     <div class="card-top">
-      ${gradeBox(s.grade)}
+      ${gradeBox(s.grade, false, cwWas(s))}
       <div class="card-body">
         <div class="quote">${esc(s.quote)}</div>
         <div class="claim"><b>In plain terms:</b> ${esc(s.claim)}</div>
@@ -198,13 +310,13 @@ function stmtCard(s, o = {}) {
           ${s.certainty === "hedged" || s.certainty === "uncertain" ? `<span class="chip warn">${esc(s.certainty)}</span>` : ""}
           ${s.self_interest === "against" ? `<span class="chip pos" title="This position cuts against NVIDIA's or Huang’s own interest">against interest</span>` : ""}
           ${nConf ? `<span class="chip neg">${nConf} conflict${nConf > 1 ? "s" : ""}</span>` : ""}
-          ${nSup ? `<span class="chip pos">${nSup} corroborating</span>` : ""}
+          ${nSup ? `<span class="chip pos">${nSup} corroborating</span>` : ""}${cwOn() ? cwMarks(s.sid) + cwStandChip(s.sid) : ""}
           <a class="sid" href="#s/${s.sid}">${s.sid}</a>
         </div>
         ${s.context ? `<div class="small muted">Context: ${esc(s.context)}</div>` : ""}
       </div>
     </div>
-    ${o.rel === false ? "" : relItems(s, o.maxRel || 3)}
+    ${o.rel === false ? "" : relItems(s, o.maxRel || 3)}${cwOn() ? cwItems(s.sid, o.maxRel || 3) : ""}
   </article>`;
 }
 
@@ -261,7 +373,7 @@ Views.overview = () => {
     <p class="lede">Each of Huang’s ${anchor.n_statements} statements under oath, set against everything said in the four earlier appearances and against the rest of the testimony. Where a sworn statement conflicts with an earlier one, both cannot stand: either the testimony is accurate and the earlier statement was not, or the reverse. Where it matches, the account has been the same all along. Click a segment to read those statements.</p>
     <div class="bar tall">${(m.ledger || []).map((x) => x.n ? `<a href="#hearing" ${setf("h", { h_ledger: x.key })} style="width:${(x.n / anchor.n_statements) * 100}%;background:${LEDGER_COLOR[x.key]}" title="${esc(x.label)}: ${x.n} statements — click to read them">${x.n / anchor.n_statements > 0.05 ? `<span>${x.n}</span>` : ""}</a>` : "").join("")}</div>
     <div class="legend">${(m.ledger || []).map((x) => `<a href="#hearing" ${setf("h", { h_ledger: x.key })} style="color:inherit;text-decoration:none"><i style="background:${LEDGER_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></a>`).join("")}</div>
-  </section>
+  </section>${cwOn() ? cwLedgerPanel() : ""}
   <section class="panel stack">
     <div class="spread"><h2>The short version</h2><a class="linkbtn" href="#profile">Full profile and evidence →</a></div>
     <div class="grid g2">${(P.verdicts || []).map((v) => `
@@ -413,16 +525,16 @@ function certBars(t) {
 function threadCard(th) {
   return `<div class="card"><div class="spread"><div class="metaline"><span class="rel-kind ${th.consistent ? "consistent" : "tension"}">${th.consistent ? "Consistent" : "Contested"}</span><a class="chip" href="#positions/${th.topic}">${esc(S.T[th.topic]?.label || titleCase(th.topic))}</a><span class="small muted">${th.members.length} statements · ${th.videos.length} appearances</span></div></div>
     <p style="font-weight:600">${esc(th.title)}</p>
-    <div class="stack" style="gap:6px">${th.videos.map((vk) => { const ms = th.members.filter((m) => S.ST[m]?.video === vk); const s = S.ST[ms[0]]; return s ? `<div class="rel-item"><div class="stack" style="gap:4px;min-width:104px;align-items:flex-start">${srcChips(vk)}</div><div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote.length > 230 ? s.quote.slice(0, 230) + "…" : s.quote)}</div><div class="metaline">${ms.slice(0, 4).map((m) => clipBtn(stmtClip(S.ST[m]))).join("")}${ms.length > 4 ? `<span class="small muted">+${ms.length - 4} more</span>` : ""}</div></div></div>` : ""; }).join("")}</div></div>`;
+    <div class="stack" style="gap:6px">${th.videos.map((vk) => { const ms = th.members.filter((m) => S.ST[m]?.video === vk); const s = S.ST[ms[0]]; return s ? `<div class="rel-item"><div class="stack" style="gap:4px;min-width:104px;align-items:flex-start">${srcChips(vk)}</div><div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote.length > 230 ? s.quote.slice(0, 230) + "…" : s.quote)}</div><div class="metaline">${ms.slice(0, 4).map((m) => clipBtn(stmtClip(S.ST[m]))).join("")}${ms.length > 4 ? `<span class="small muted">+${ms.length - 4} more</span>` : ""}${cwOn() ? cwMarkTags(ms.flatMap(cwLinks), "#s/" + (ms.find((m) => cwLinks(m).length) || ms[0]), ms.length > 1 ? "these statements" : "this statement", true) : ""}</div></div></div>` : ""; }).join("")}</div></div>`;
 }
 
 function sideHtml(x) {
   const s = typeof x === "string" ? S.ST[x] : x;
   if (!s) return "";
-  return `<div class="side"><div class="metaline">${srcChips(s.video)}${s.sid ? gradeBox(s.grade, true) : ""}</div>
+  return `<div class="side"><div class="metaline">${srcChips(s.video)}${s.sid ? gradeBox(s.grade, true, cwWas(s)) : ""}</div>
     <div class="quote">${esc(s.quote)}</div>
     ${s.claim ? `<div class="claim">${esc(s.claim)}</div>` : ""}
-    <div class="metaline">${clipBtn(s.sid ? stmtClip(s) : { video: s.video, start: s.start, end: s.end, quote: s.quote, pid: s.pid })}${s.sid ? `<a class="sid" href="#s/${s.sid}">${s.sid}</a>` : ""}</div></div>`;
+    <div class="metaline">${clipBtn(s.sid ? stmtClip(s) : { video: s.video, start: s.start, end: s.end, quote: s.quote, pid: s.pid })}${s.sid ? `<a class="sid" href="#s/${s.sid}">${s.sid}</a>` : ""}${s.sid && cwOn() ? cwMarks(s.sid) : ""}</div></div>`;
 }
 function eitherOr(c) {
   const va = typeof c.a === "string" ? S.ST[c.a]?.video : c.a.video, vb = typeof c.b === "string" ? S.ST[c.b]?.video : c.b.video;
@@ -450,7 +562,7 @@ Views.hearing = () => {
   const all = S.d.statements.filter((s) => s.video === a);
   const topics = [...new Set(all.map((s) => s.topic))].map((t) => [t, S.T[t]?.label || titleCase(t)]).sort(by(1));
   const types = [...new Set(all.map((s) => s.type))].map((t) => [t, titleCase(t)]);
-  let list = all.filter((s) => (!f.h_topic || s.topic === f.h_topic) && (!f.h_type || s.type === f.h_type) && (!f.h_grade || s.grade === f.h_grade) && (!f.h_ledger || s.ledger === f.h_ledger)
+  let list = all.filter((s) => (!f.h_topic || s.topic === f.h_topic) && (!f.h_type || s.type === f.h_type) && (!f.h_grade || s.grade === f.h_grade) && (!f.h_ledger || s.ledger === f.h_ledger) && cwOutPass(f.h_out, s.sid)
     && (!f.h_rel || (f.h_rel === "conflict" ? (s.rel || []).some((r) => ["contradiction", "reversal", "shift", "tension"].includes(r.kind)) : (s.rel || []).some((r) => S.ST[r.sid]?.video !== a))));
   if (f.h_sort === "importance") list = list.slice().sort((x, y) => (y.importance || 0) - (x.importance || 0) || x.start - y.start);
   const n = limit("hearing", 25);
@@ -468,7 +580,7 @@ Views.hearing = () => {
       ${selectF("h_type", "Kind", types, f.h_type)}
       ${selectF("h_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.h_grade)}
       ${selectF("h_rel", "Show", [["conflict", "Only statements with a conflict"], ["prior", "Only statements with earlier receipts"]], f.h_rel)}
-      ${selectF("h_sort", "Order", [["importance", "Most important first"]], f.h_sort)}
+      ${selectF("h_sort", "Order", [["importance", "Most important first"]], f.h_sort)}${cwOn() ? selectF("h_out", "Outside record", cwOutOpts(), f.h_out) : ""}
     </div>
     <div class="stack">${list.slice(0, n).map((s) => stmtCard(s, { maxRel: 4 })).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
     ${more("hearing", list.length, n)}
@@ -553,7 +665,7 @@ Views.statements = () => {
   const f = S.f, d = S.d;
   const q = f.q || "";
   let list = d.statements.filter((s) => (!f.s_video || s.video === f.s_video) && (!f.s_topic || s.topic === f.s_topic) && (!f.s_domain || s.domain === f.s_domain)
-    && (!f.s_type || s.type === f.s_type) && (!f.s_grade || s.grade === f.s_grade) && (!f.s_int || s.self_interest === f.s_int) && (!f.s_theme || S.T[s.topic]?.theme === f.s_theme) && (!f.s_cert || s.certainty === f.s_cert) && matches(s.quote + " " + s.claim + " " + (s.context || ""), q));
+    && (!f.s_type || s.type === f.s_type) && (!f.s_grade || s.grade === f.s_grade) && (!f.s_int || s.self_interest === f.s_int) && (!f.s_theme || S.T[s.topic]?.theme === f.s_theme) && (!f.s_cert || s.certainty === f.s_cert) && cwOutPass(f.s_out, s.sid) && matches(s.quote + " " + s.claim + " " + (s.context || ""), q));
   const sort = f.s_sort || "importance";
   if (sort === "importance") list = list.slice().sort((a, b) => (b.importance || 0) - (a.importance || 0) || (S.V[b.video].weight - S.V[a.video].weight));
   if (sort === "worst") list = list.slice().sort((a, b) => (a.score ?? 99) - (b.score ?? 99));
@@ -574,7 +686,7 @@ Views.statements = () => {
       ${selectF("s_type", "Kind", uniq("type").map((x) => [x, titleCase(x)]), f.s_type)}
       ${selectF("s_grade", "Grade", "ABCDF".split("").map((g) => [g, `${g} — ${GRADE_WORD[g]}`]), f.s_grade)}
       ${selectF("s_cert", "Certainty", CERT.map(([k, l]) => [k, l]), f.s_cert)}
-      ${selectF("s_int", "Interest", [["aligned", "Aligned with NVIDIA / self"], ["neutral", "Neutral"], ["against", "Against interest"]], f.s_int)}
+      ${selectF("s_int", "Interest", [["aligned", "Aligned with NVIDIA / self"], ["neutral", "Neutral"], ["against", "Against interest"]], f.s_int)}${cwOn() ? selectF("s_out", "Outside record", cwOutOpts(), f.s_out) : ""}
       <select data-f="s_sort" id="f-s_sort" aria-label="Sort"><option value="importance" ${sort === "importance" ? "selected" : ""}>Most important first</option><option value="worst" ${sort === "worst" ? "selected" : ""}>Lowest consistency first</option><option value="recent" ${sort === "recent" ? "selected" : ""}>Most recent first</option></select>
       <span class="count" id="s-count">${list.length} shown</span>
     </div>
@@ -588,14 +700,14 @@ function qaCard(x) {
   const toneCls = x.q_tone_score <= -1.5 ? "neg" : x.q_tone_score < 0 ? "warn" : x.q_tone_score > 0 ? "pos" : "";
   return `<article class="card" id="c-${x.qid}">
     <div class="metaline"><b>${esc(x.questioner)}</b>${srcChips(x.video)}<span class="chip ${toneCls}">${esc(titleCase(x.q_tone))}</span>
-      ${x.q_grade ? `<span class="row" style="gap:5px">${letterBox(x.q_grade, "Insight of this question: 65% quality, 35% difficulty", true)}<span class="small muted">question</span></span>` : ""}
-      <span class="small muted">challenge ${dots(x.q_challenge)}</span><span class="small muted">quality ${dots(x.q_quality)}</span><span class="sid">${x.qid}</span></div>
+      ${x.q_grade ? `<span class="row" style="gap:5px">${letterBox(x.q_grade, "Insight of this question: 65% quality, 35% difficulty", true, cwWasQ(x))}<span class="small muted">question</span></span>` : ""}
+      <span class="small muted">challenge ${dots(x.q_challenge)}</span><span class="small muted">quality ${dots(x.q_quality)}</span><span class="sid">${x.qid}</span>${cwOn() ? cwQMarks(x.qid) : ""}</div>
     <div><span class="eyebrow">Question</span><p style="font-weight:600;margin-top:3px">${esc(x.question)}</p>
       <div class="metaline" style="margin-top:6px">${clipBtn({ video: x.video, start: x.q_start, end: x.q_end, quote: x.q_quote, who: x.questioner, pid: x.q_pid })}<span class="small muted">“${esc((x.q_quote || "").slice(0, 150))}${(x.q_quote || "").length > 150 ? "…" : ""}”</span></div></div>
     <div><span class="eyebrow">Huang’s answer</span> <span class="chip" style="background:color-mix(in srgb, ${r[1]} 22%, transparent);color:var(--ink)">${esc(r[0])}</span> <span class="chip">${esc(titleCase(x.a_tone))}</span>
       <p style="margin-top:4px">${esc(x.answer || "No answer given.")}</p>
       ${x.a_quote ? `<div class="quote" style="font-size:15.5px;margin-top:6px">${esc(x.a_quote)}</div><div class="metaline" style="margin-top:6px">${clipBtn({ video: x.video, start: x.a_start, end: x.a_end, quote: x.a_quote, who: "Jensen Huang", vm: x.a_vm, pid: x.a_pid })}</div>` : ""}</div>
-    ${x.notable ? `<div class="note"><b>Why it matters:</b> ${esc(x.notable)}</div>` : ""}
+    ${x.notable ? `<div class="note"><b>Why it matters:</b> ${esc(x.notable)}</div>` : ""}${cwQBlock(x, "rel-item")}
   </article>`;
 }
 
@@ -605,7 +717,7 @@ Views.qa = () => {
   const pool = d.qa.filter((x) => !f.q_video || x.video === f.q_video);
   const who = [...new Set(pool.map((x) => x.questioner))].sort();
   const list = pool.filter((x) => (!f.q_who || x.questioner === f.q_who) && (!f.q_topic || x.topic === f.q_topic) && (!f.q_resp || x.a_responsiveness === f.q_resp)
-    && (!f.q_tone || x.q_tone === f.q_tone) && (!f.q_hard || x.q_challenge >= +f.q_hard) && matches(x.question + " " + x.answer + " " + (x.q_quote || "") + " " + (x.a_quote || ""), q));
+    && (!f.q_tone || x.q_tone === f.q_tone) && (!f.q_hard || x.q_challenge >= +f.q_hard) && cwQPass(f.q_out, x.qid) && matches(x.question + " " + x.answer + " " + (x.q_quote || "") + " " + (x.a_quote || ""), q));
   const n = limit("qa", 25);
   pageSet("The exchanges listed on this page, with the filters you have set, and the questions Huang was asked more than once.", [["questions_answers", { ids: list.map((x) => x.qid) }], ["question_groups"]]);
   const groups = d.qa_groups || [];
@@ -617,7 +729,7 @@ Views.qa = () => {
     <div class="stack">${groups.slice(0, limit("qag", 6)).map((g) => `<div class="card"><div class="spread"><h3 style="font-size:15.5px">${esc(g.label)}</h3><span class="rel-kind ${g.verdict === "consistent" ? "consistent" : g.verdict === "inconsistent" ? "contradiction" : "tension"}">${esc(titleCase(g.verdict))}</span></div>
       <p class="note">${esc(g.note)}</p>
       ${g.members.map((id) => { const x = S.QA[id]; return x ? `<div class="rel-item"><div class="stack" style="gap:4px;min-width:96px;align-items:flex-start">${srcChips(x.video)}<span class="small muted">${esc(x.questioner)}</span></div>
-        <div class="stack" style="gap:5px"><p class="small"><b>Q.</b> ${esc(x.question)}</p><p class="small"><b>A.</b> ${esc(x.answer)}</p><div class="metaline">${clipBtn({ video: x.video, start: x.a_start ?? x.q_start, end: x.a_end ?? x.q_end, quote: x.a_quote || x.q_quote, who: x.a_start != null ? "Jensen Huang" : x.questioner, pid: x.a_pid || x.q_pid })}<a class="sid" href="#qa/${x.qid}">${x.qid}</a></div></div></div>` : ""; }).join("")}</div>`).join("")}</div>
+        <div class="stack" style="gap:5px"><p class="small"><b>Q.</b> ${esc(x.question)}</p><p class="small"><b>A.</b> ${esc(x.answer)}</p><div class="metaline">${clipBtn({ video: x.video, start: x.a_start ?? x.q_start, end: x.a_end ?? x.q_end, quote: x.a_quote || x.q_quote, who: x.a_start != null ? "Jensen Huang" : x.questioner, pid: x.a_pid || x.q_pid })}<a class="sid" href="#qa/${x.qid}">${x.qid}</a>${cwOn() ? cwQMarks(x.qid, true) : ""}</div></div></div>` : ""; }).join("")}</div>`).join("")}</div>
     ${more("qag", groups.length, limit("qag", 6))}</section>` : ""}
   <section class="panel stack"><div class="spread"><h2>The catalog</h2><span class="count">${list.length} of ${d.qa.length}</span></div>
     <div class="filters">
@@ -627,7 +739,7 @@ Views.qa = () => {
       ${selectF("q_topic", "Topic", d.topics.map((t) => [t.slug, t.label]), f.q_topic)}
       ${selectF("q_resp", "Answer", Object.entries(RESP).map(([k, v]) => [k, v[0]]), f.q_resp)}
       ${selectF("q_tone", "Question tone", ["hostile", "adversarial", "skeptical", "neutral", "friendly", "admiring"].map((x) => [x, titleCase(x)]), f.q_tone)}
-      ${selectF("q_hard", "Difficulty", [["4", "Hard questions only (4–5)"], ["5", "Hardest only (5)"]], f.q_hard)}
+      ${selectF("q_hard", "Difficulty", [["4", "Hard questions only (4–5)"], ["5", "Hardest only (5)"]], f.q_hard)}${cwOn() ? selectF("q_out", "Outside record", cwQOpts(), f.q_out) : ""}
     </div>
     <div class="stack" id="list">${list.slice(0, n).map(qaCard).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div>
     ${more("qa", list.length, n)}</section>`;
@@ -1000,7 +1112,7 @@ function judgeResult(r) {
   return `<article class="card" style="gap:16px">
     <div><span class="eyebrow">The claim</span><p style="font:500 19px/1.4 var(--serif);margin-top:4px">${esc(r.claim)}</p></div>
     ${R ? `<div class="verdict-banner" style="border-color:${vs[1]}"><div class="spread"><b style="font-size:18px">${esc(vs[0])}</b><div class="row"><span class="chip">${P.votes.length > 1 ? `bench: ${esc(P.agreement)} agree` : "single judge"}</span><span class="chip">confidence: ${esc(P.confidence)}</span></div></div><p style="font:500 17px/1.45 var(--serif)">${esc(R.ruling)}</p>${P.split ? `<p class="note"><b>Split bench:</b> the judges did not agree; the full ruling is shown and confidence is low.</p>` : ""}</div>
-      <p>${esc(R.reasoning)}</p>
+      <p>${esc(R.reasoning)}</p>${cwOn() ? cwJudgePanel(r.id) : ""}
       <div class="stack" style="gap:8px"><span class="eyebrow">The claim, element by element</span>
         <p class="small muted">A claim holds only if each of its parts holds. ${esc(R.claim_analysis.restated)}${q && (q.negation || /\w/.test((q.temporal + q.numeric + q.modal).replace(/none/gi, ""))) ? ` <b>Watch for:</b> ${[q.negation ? "negation" : "", /none|^$/i.test(q.temporal) ? "" : "timing — " + q.temporal, /none|^$/i.test(q.numeric) ? "" : "numbers — " + q.numeric, /^none|^$/i.test(q.modal) ? "" : "wording — " + q.modal].filter(Boolean).map(esc).join("; ")}.` : ""}</p>
         <div class="tablewrap"><table class="t t-stack"><thead><tr><th>Element</th><th>Kind</th><th>What Huang’s words show</th><th>Evidence</th></tr></thead><tbody>${el.map((e) => { const f = R.findings.find((x) => x.element === e.id) || {}; const ss = STATUS_STYLE[f.status] || [f.status || "–", ""]; return `<tr><td data-l="Element"><b>${esc(e.id)}</b> ${esc(e.element)}</td><td class="small" data-l="Kind">${esc(titleCase(e.kind))}</td><td data-l="What Huang’s words show"><span class="chip ${ss[1]}">${esc(ss[0])}</span><div class="small" style="margin-top:4px">${esc(f.note || "")}</div></td><td data-l="Evidence"><div class="metaline">${evClips(f.evidence)}</div></td></tr>`; }).join("")}</tbody></table></div></div>
@@ -1017,7 +1129,7 @@ function judgeResult(r) {
             <div class="small muted">Evidence was retrieved by BM25 keyword match and sentence-embedding similarity (rank-fused), then every statement was scored against the claim by an entailment model.</div></div></div>
         </div></div>` : `<div class="caveat"><b>No written ruling.</b> ${esc(r.note || r.error || "")}</div>`}
     <details><summary>The ${sts.length} statements${(r.evidence?.qa || []).length ? ` and ${r.evidence.qa.length} exchanges` : ""} the judges were shown, with the machine entailment score for each</summary>
-      <div class="stack" style="margin-top:10px">${sts.map((s) => { const g = sig[s.sid] || {}; return `<div class="rel-item">${gradeBox(s.grade, true)}<div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote)}</div><div class="metaline">${clipBtn(stmtClip(s))}${srcChips(s.video)}<a class="sid" href="#s/${s.sid}">${s.sid}</a>${nliChip(g)}${g.expanded ? `<span class="small muted">added because it conflicts with a retrieved statement</span>` : `<span class="small muted mono">embedding #${g.rank_dense} · keyword #${g.rank_bm25}</span>`}</div></div></div>`; }).join("")}
+      <div class="stack" style="margin-top:10px">${sts.map((s) => { const g = sig[s.sid] || {}; return `<div class="rel-item">${gradeBox(s.grade, true, cwWas(s))}<div class="stack" style="gap:5px"><div class="quote" style="font-size:15px">${esc(s.quote)}</div><div class="metaline">${clipBtn(stmtClip(s))}${srcChips(s.video)}<a class="sid" href="#s/${s.sid}">${s.sid}</a>${nliChip(g)}${g.expanded ? `<span class="small muted">added because it conflicts with a retrieved statement</span>` : `<span class="small muted mono">embedding #${g.rank_dense} · keyword #${g.rank_bm25}</span>`}</div></div></div>`; }).join("")}
       ${(r.evidence?.qa || []).map((id) => S.QA[id]).filter(Boolean).map((x) => `<div class="rel-item"><span class="chip">Q&amp;A</span><div class="stack" style="gap:4px"><p class="small"><b>${esc(x.questioner)}:</b> ${esc(x.question)}</p><p class="small"><b>Huang answered:</b> ${esc(x.answer || "")}</p><div class="metaline">${evClips([x.qid])}${srcChips(x.video)}</div></div></div>`).join("")}</div></details>
     ${r.usage ? `<div class="small muted">${r.usage.calls} ruling${r.usage.calls > 1 ? "s" : ""} by ${esc(r.usage.model)}, from the evidence shown above only (${r.usage.input_tokens.toLocaleString()} tokens read, ${r.usage.output_tokens.toLocaleString()} written).</div>` : ""}
   </article>`;
@@ -1048,7 +1160,7 @@ Views.judge = (pick) => {
   return `
   <div class="page-h"><span class="eyebrow">Claims put to the record</span><h1>The Judge</h1>
     <p>${list.length || "Ten"} claims about Huang, NVIDIA and China, each tested against Huang’s own recorded statements. For each claim the closest statements were retrieved by keyword and by meaning, the claim was broken into its elements, and a bench of three ruled independently, one of them on the opposite claim: sustained, contradicted, conflicted, or not established. The rulings were prepared in advance; choosing a claim loads its saved ruling.</p></div>
-  <div class="caveat"><b>What a ruling means.</b> The only evidence is what Huang said, and where reviewers found those statements in conflict. A ruling tells you whether those words support a claim. It cannot establish facts Huang disputes, what was in Huang’s mind, or whether anyone broke a law, and it is not a finding of guilt or innocence.</div>
+  <div class="caveat"><b>What a ruling means.</b> ${cwOn() ? "Each ruling was made on one kind of evidence only: what Huang said. With counterweights, a panel under the ruling adds what outside sources assert; it does not change the verdict. In the ruling itself, the" : "The"} only evidence is what Huang said, and where reviewers found those statements in conflict. A ruling tells you whether those words support a claim. It cannot establish facts Huang disputes, what was in Huang’s mind, or whether anyone broke a law, and it is not a finding of guilt or innocence.</div>
   ${list.length ? `<section class="panel stack">
     <label for="jpick" class="sec-h" style="font-size:15px">The claim</label>
     <select id="jpick" class="jpick" data-jpick>${themes.map((th) => `<optgroup label="${esc(th)}">${list.filter((c) => c.theme === th).map((c) => `<option value="${c.id}" ${c.id === J.id ? "selected" : ""}>${esc(c.title)} — ${VERDICT_WORD[c.verdict] || "no ruling"}</option>`).join("")}</optgroup>`).join("")}</select>
@@ -1079,7 +1191,7 @@ Views.method = () => {
       <tr><td>“Contradiction” flag vs pairs reviewers found in conflict</td><td class="num">${m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.predicted}</td><td class="num">${pct(m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.precision)}</td><td class="num">${pct(m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.recall)}</td><td class="num">${m.benchmark.nli.contradiction_flag_vs_reviewed_conflict.f1.toFixed(2)}</td></tr>
       <tr><td>“Entailment” flag vs pairs reviewers found supporting</td><td class="num">${m.benchmark.nli.entailment_flag_vs_reviewed_support.predicted}</td><td class="num">${pct(m.benchmark.nli.entailment_flag_vs_reviewed_support.precision)}</td><td class="num">${pct(m.benchmark.nli.entailment_flag_vs_reviewed_support.recall)}</td><td class="num">${m.benchmark.nli.entailment_flag_vs_reviewed_support.f1.toFixed(2)}</td></tr></tbody></table></div>
     <p class="note">Three-way accuracy of the entailment model is ${pct(m.benchmark.nli.three_way_accuracy)}, below the ${pct(m.benchmark.nli.majority_baseline_accuracy)} you would get by always answering “unrelated”. Its contradiction flag is right about one time in twenty. That is why no conflict in this app rests on the model alone: every one was reviewed in context, and the Judge uses a language model with a three-way vote and a negation test on top of retrieval.</p></section>` : ""}
-  <section class="panel stack"><h2>What to keep in mind</h2><ul class="clean">${(M.limits || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>
+  <section class="panel stack"><h2>What to keep in mind</h2><ul class="clean">${(M.limits || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>${cwOn() ? cwMethod() : ""}
   <section class="panel stack"><h2>Attribution checks, by appearance</h2>
     <p class="lede">Speakers were assigned in two independent ways — by voiceprint and by a line-by-line reading of who is asking, answering and being addressed — and the reading has the final say. A statement is kept only if its quote is found in the audio transcript and the speaker in that span is Huang.</p>
     <div class="tablewrap"><table class="t"><thead><tr><th>Appearance</th><th class="num">Sentences</th><th class="num">Corrected by reading</th><th class="num">Split (two speakers)</th><th class="num">Quotes extracted</th><th class="num">Verified</th><th class="num">Dropped</th></tr></thead><tbody>${S.d.videos.map((v) => `<tr><td><a href="#talks/${v.key}">${esc(v.label)}</a></td><td class="num">${v.review?.units ?? "–"}</td><td class="num">${v.review?.overrides ?? "–"}</td><td class="num">${v.review?.units_split ?? "–"}</td><td class="num">${v.align?.extracted ?? "–"}</td><td class="num"><a href="#statements" ${setf("s", { s_video: v.key })}>${v.align?.verified ?? "–"}</a></td><td class="num">${v.align?.dropped ?? "–"}</td></tr>`).join("")}</tbody></table></div></section>`;
@@ -1093,11 +1205,460 @@ Views.s = (sid) => {
   return `
   <div class="page-h"><a class="linkbtn" href="javascript:history.back()">← Back</a><span class="eyebrow">${s.sid} · ${esc(S.V[s.video].label)} · ${fmtDate(S.V[s.video].date)}</span><h1>${esc(s.claim)}</h1></div>
   ${stmtCard(s, { hl: true, maxRel: 50 })}
-  <section class="panel stack"><h2>Why this grade</h2><p class="note">${esc(s.why || `Score ${s.score ?? "–"} of 100. ${GRADE_WORD[s.grade] || ""}.`)}</p></section>
+  <section class="panel stack"><h2>Why this grade</h2><p class="note">${esc(s.why || `Score ${s.score ?? "–"} of 100. ${GRADE_WORD[s.grade] || ""}.`)}</p>${cwOn() ? cwWhy(s) : ""}</section>
   ${near.length ? `<section class="panel stack"><h2>Closest statements by meaning</h2><div class="stack">${near.map((x) => stmtCard(x, { rel: false })).join("")}</div></section>` : ""}`;
 };
 
+
+/* ------------------------------------------------------------------ counterweights
+   An optional overlay, data/counter.json, holds what outside videos (news reports, commentary) assert about the same
+   matters, each point reviewed against Huang's statements, and a second set of grades computed with those links taken
+   into account. The header toggle chooses which set the whole app shows. Rather than touch every place a grade is read,
+   the chosen values are written onto the live objects (cwApply) from two snapshots kept on the side, so with the toggle
+   off S.d is exactly the data as loaded. A missing, stale or malformed overlay hides the feature completely. */
+const cwFetch = () => fetch("data/counter.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+function cwInit(o) {
+  if (!o || !o.meta || o.meta.schema !== 1 || !o.statements || !o.points) return;
+  if (o.meta.base.data_built !== S.d.meta.built) return;              // computed for a different build of the data
+  if ((o.sources || []).some((s) => S.V[s.k])) return;                // an outside video may never shadow one of Huang's
+  const C = S.cw, st = S.d.statements, agg = (o.agg && o.agg.videos) || {};
+  C.d = o;
+  o.sources.forEach((s) => { S.CV[s.k] = { key: s.k, id: s.id, label: s.label, short: s.short, date: s.date, channel: s.channel, title: s.title, format: s.format, when: s.when, outside: true }; });
+  C.base = { st: {}, qa: {}, v: {} };
+  C.alt = { st: {}, qa: {}, v: {} };
+  st.forEach((s) => { const a = o.statements[s.sid]; C.base.st[s.sid] = [s.grade, s.score]; C.alt.st[s.sid] = a ? [a.grade, a.score] : [s.grade, s.score]; });
+  S.d.qa.forEach((x) => { const a = (o.qa || {})[x.qid]; C.base.qa[x.qid] = [x.insight, x.q_grade, x.a_score, x.x_score]; C.alt.qa[x.qid] = a ? [a.insight, a.q_grade, a.a_score, a.x_score] : C.base.qa[x.qid]; });
+  S.d.videos.forEach((v) => {
+    const m = v.metrics || {}, bq = m.by_questioner || {}, a = agg[v.key] || {}, counts = {};
+    st.forEach((s) => { if (s.video === v.key) { const g = C.alt.st[s.sid][0]; counts[g] = (counts[g] || 0) + 1; } });
+    C.base.v[v.key] = { grades: v.grades, mg: m.grades, bq: Object.fromEntries(Object.keys(bq).map((n) => [n, bq[n].grades])) };
+    C.alt.v[v.key] = { grades: counts, mg: a.grades && m.grades ? Object.assign({}, m.grades, a.grades) : m.grades,
+      bq: Object.fromEntries(Object.keys(bq).map((n) => [n, (a.by_questioner || {})[n] ? Object.assign({}, bq[n].grades, a.by_questioner[n]) : bq[n].grades])) };
+  });
+  C.ready = true;
+  // with the button: on unless the reader switched them off. Without it: always on, whatever an earlier visit stored
+  let stored = null;
+  try { stored = localStorage.getItem("cw-v1"); } catch (err) {}
+  C.on = CW_SWITCH ? stored !== "off" : true;
+  C.first = stored == null;
+  const b = $("#cw");
+  if (b) b.hidden = !CW_SWITCH;
+  if (CW_SWITCH) document.documentElement.dataset.cwsw = "1";  // the header makes room for the button only when there is one
+  cwApply();
+}
+/* write the as-is values or the counterweighted ones onto the live objects (assigns from the snapshots; never swaps) */
+function cwApply() {
+  const C = S.cw;
+  if (!C.ready) return;
+  const src = C.on ? C.alt : C.base;
+  S.d.statements.forEach((s) => { const a = src.st[s.sid]; s.grade = a[0]; s.score = a[1]; });
+  S.d.qa.forEach((x) => { const a = src.qa[x.qid]; x.insight = a[0]; x.q_grade = a[1]; x.a_score = a[2]; x.x_score = a[3]; });
+  S.d.videos.forEach((v) => {
+    const a = src.v[v.key];
+    v.grades = a.grades;
+    if (!v.metrics) return;
+    if ("grades" in v.metrics) v.metrics.grades = a.mg;
+    Object.keys(a.bq).forEach((n) => { v.metrics.by_questioner[n].grades = a.bq[n]; });
+  });
+  document.documentElement.dataset.cw = C.on ? "on" : "off";
+  const b = $("#cw");
+  if (b) { b.setAttribute("aria-pressed", String(C.on)); b.removeAttribute("title"); b.dataset.tip = cwBtnTip(); }
+}
+function cwSet(on) {
+  const C = S.cw;
+  if (!C.ready) return;
+  C.on = !!on;
+  try { localStorage.setItem("cw-v1", C.on ? "on" : "off"); } catch (err) {}
+  cwApply();
+  if (typeof mCwReset === "function") mCwReset();
+  cwRedraw();
+}
+/* redraw whatever is on screen without moving it: the video keeps playing, the page keeps its place */
+function cwRedraw() {
+  TIP.hidden = true;
+  const name = S.route[0];
+  if (name === "counter" && !cwOn()) { location.hash = "#overview"; return; }
+  if (name === "mobile" && typeof mCwRedraw === "function") return mCwRedraw();
+  if (name === "talks" || name === "profile") { paintNav(name, modeOf(name)); return; }  // no grades on these pages; keep what is typed and open
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
+const cwD = () => S.cw.d;
+const cwBaseOf = (s) => (S.cw.ready ? S.cw.base.st[s.sid] : null);
+/* the as-is grade, only when counterweights are on and it differs from the one now shown */
+const cwWas = (s) => (cwOn() && S.cw.base.st[s.sid][0] !== s.grade ? S.cw.base.st[s.sid][0] : "");
+const cwWasQ = (x) => (cwOn() && S.cw.base.qa[x.qid][1] !== x.q_grade ? S.cw.base.qa[x.qid][1] : "");
+
+/* ---- counterweights: what the pages show when the toggle is on */
+const CW_REL_TONE = { contradicts: "adv", undermines: "adv", disputes: "adv", background_against: "adv", supports: "sup", background_for: "sup", context: "ctx", backs: "sup", backs_premise: "adv", undercuts_premise: "sup", same_issue: "ctx" };
+const CW_STAND_TONE = { reporting_contradicts: "adv", reporting_undermines: "adv", analysis_disputes: "adv", background_against: "adv", mixed: "ctx", reporting_backs: "sup", analysis_backs: "sup", background_for: "sup", commentary_only: "ctx" };
+const CW_STAND_COLOR = { reporting_contradicts: "var(--adv)", reporting_undermines: "color-mix(in srgb, var(--adv) 70%, var(--surface-2))", analysis_disputes: "color-mix(in srgb, var(--adv) 45%, var(--surface-2))",
+  background_against: "color-mix(in srgb, var(--adv) 24%, var(--surface-2))", mixed: "var(--gC)", reporting_backs: "var(--sup)", analysis_backs: "color-mix(in srgb, var(--sup) 60%, var(--surface-2))",
+  background_for: "color-mix(in srgb, var(--sup) 30%, var(--surface-2))", commentary_only: "color-mix(in srgb, var(--ctx) 55%, var(--surface-2))", none: "var(--s8)" };
+const cwLab = (group, key) => { const l = ((S.cw.d.meta.labels || {})[group] || {})[key]; return Array.isArray(l) ? l[0] : l || titleCase(key); };
+const cwStandOf = (sid) => (S.cw.d.statements[sid] || {}).standing || "none";
+const cwOutPass = (v, sid) => !v || !cwOn() || (v === "any" ? cwStandOf(sid) !== "none" : v === "against" ? /contradicts|undermines|disputes/.test(cwStandOf(sid)) : cwStandOf(sid) === v);
+const cwOutOpts = () => [["any", "Any outside source addresses it"], ["against", "Contested outside (reporting or analysis)"], ...Object.keys(CW_STAND_COLOR).map((k) => [k, cwLab("standing", k)])];
+const cwQPass = (v, qid) => { if (!v || !cwOn()) return true; const q = S.cw.d.qa[qid] || {}; return v === "puts_counterpoint" || v === "favourable" ? q.bank === v : v === "grounded" || v === "off_base" ? q.premise === v : (q.tags || []).includes(v); };
+const cwQOpts = () => [["puts_counterpoint", cwLab("bank", "puts_counterpoint")], ["favourable", cwLab("bank", "favourable")], ["grounded", cwLab("premise", "grounded")], ["off_base", cwLab("premise", "off_base")], ["elicited_contested", cwLab("tag", "elicited_contested")], ["pressed", cwLab("tag", "pressed")], ["passed", cwLab("tag", "passed")]];
+const cwStOf = (sid) => (cwOn() ? S.cw.d.statements[sid] || null : null);
+const cwP = (pid) => S.cw.d.points[pid];
+/* colour follows the point, not the place it is shown: red if it cuts against Huang's account, green if it backs it */
+const cwTone = (p) => (p.stance === "adverse" ? "adv" : p.stance === "favourable" ? "sup" : "ctx");
+const cwPlay = (pid) => { const p = cwP(pid); return p ? clipBtn({ video: p.v, start: p.t[0], end: p.t[1], quote: p.q || p.pt, who: p.sp || "Outside speaker", tone: cwTone(p) }, `<b>${esc(S.CV[p.v].short)}</b> ${ts(p.t[0])}–${ts(p.t[1]).slice(-5)}`, cwTone(p)) : ""; };
+const cwSrc = (p) => `<a class="chip ${cwTone(p)}" href="#counter/${p.v}"${cwTip(`<b>${esc(S.CV[p.v].title || S.CV[p.v].label)}</b><span>${esc(cwLab("format", S.CV[p.v].format))} from ${esc(S.CV[p.v].channel || S.CV[p.v].short)}, ${fmtDate(S.CV[p.v].date)}, ${p.when === "before" ? "published before the hearing" : "published on or after the day of the hearing"}. ${CW_HELP.tone[cwTone(p)][1]} Click for every point taken from this video.</span>`)}>${esc(S.CV[p.v].short)} · ${monthYear(S.CV[p.v].date)}</a>`;
+function cwStandChip(sid) {
+  const o = cwStOf(sid);
+  return o && CW_STAND_TONE[o.standing] ? `<span class="chip cw-st ${CW_STAND_TONE[o.standing]}"${cwTip(`<b>${esc(cwLab("standing", o.standing))}</b><span>How this statement stands against the outside videos. ${CW_HELP.standing[o.standing] || ""} Independent sources behind it: ${o.origins[0]} against, ${o.origins[1]} for${o.origins[2] ? `, ${o.origins[2]} voicing opinion only` : ""}.</span>`)}>${CW_ICON}${esc(cwLab("standing", o.standing))}</span>` : "";
+}
+/* one outside point set against a statement (l.r), a question (l.q) or a claim element */
+function cwRow(l, cls) {
+  const p = cwP(l.p);
+  if (!p) return "";
+  const rel = l.r ? cwLab("relation", l.r) : l.q ? titleCase(cwLab("q_relation", l.q)) : "";
+  const relTip = l.r ? `<b>${esc(rel)}</b><span>${CW_HELP.relation[l.r] || ""}${l.cls ? ` Here it counts as ${esc(cwLab("class", l.cls))}, weight ${l.w.toFixed(2)} of 1.` : l.r === "context" || l.w === 0 ? " It carries no weight in the grade." : ""}</span>` : l.q ? `<b>${esc(rel)}</b><span>${CW_HELP.q_relation[l.q] || ""}</span>` : "";
+  const basisTip = `<b>${esc(titleCase(cwLab("basis", p.basis)))}</b><span>What the speaker rests the point on. ${CW_HELP.basis[p.basis] || ""}${p.detail ? ` In this case: ${esc(p.detail)}.` : ""}</span>`;
+  return `<div class="${cls} cw ${cwTone(p)}"><div class="metaline">${cwTagFor(cwTone(p))}${rel ? `<span class="chip ${CW_REL_TONE[l.r || l.q] || "ctx"}"${cwTip(relTip)}>${esc(rel)}</span>` : ""}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · <span class="cw-term"${cwTip(basisTip)}>${esc(cwLab("basis", p.basis))}</span>${p.when === "before" ? " · said before the hearing" : ""}</span></div>
+    ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p>${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
+    <div class="metaline">${cwPlay(l.p)}<span class="small muted">${esc(cwLab("format", S.CV[p.v].format))} · ${fmtDate(S.CV[p.v].date)}</span></div></div>`;
+}
+const cwLinks = (sid) => (cwOn() ? S.cw.d.links.st[sid] || [] : []);
+/* a marker at the top of a card: how many outside points are set against this statement or question and which way each
+   cuts, in the words and colours of the tag on each point. Solid when at least one carries weight here, soft when all
+   of them are background to this card, so a page of cards can be scanned for the red ones. */
+const CW_MARK = { adv: ["counterpoint", "counterpoints", "that cut against Huang’s account"], sup: ["backs Huang", "back Huang", "that back Huang’s account"], ctx: ["outside background", "outside background", "that take neither side"] };
+const cwCounts = (l) => l.w > 0 || /premise/.test(l.q || "") || /contradicts|undermines|disputes|supports/.test(l.a || "");
+function cwMarkTags(ls, href, what, tight) {
+  const n = { adv: 0, sup: 0, ctx: 0 }, w = { adv: 0, sup: 0, ctx: 0 };
+  ls.forEach((l) => { const pt = cwP(l.p); if (!pt) return; const t = cwTone(pt); n[t]++; if (cwCounts(l)) w[t]++; });
+  return ["adv", "sup", "ctx"].filter((t) => n[t]).map((t) => `<a class="cw-tag cw-n ${t}${w[t] ? "" : " soft"}${tight ? " tight" : ""}" href="${href}" aria-label="${n[t]} ${CW_MARK[t][n[t] === 1 ? 0 : 1]}"${cwTip(`<b>${n[t]} ${CW_MARK[t][n[t] === 1 ? 0 : 1]}</b><span>Points from the outside videos ${CW_MARK[t][2]}, set against ${what} by reviewers: ${n[t]}. ${w[t] ? `Carrying weight here: ${w[t]}${w[t] < n[t] ? "; the rest are background" : ""}.` : "All background here: listed for the reader, with no effect on the grade."} Click to read ${n[t] === 1 ? "it" : "them"}.</span>`)}>${CW_ICON}${n[t]}<span class="cw-w">${CW_MARK[t][n[t] === 1 ? 0 : 1]}</span></a>`).join("");
+}
+const cwMarks = (sid) => cwMarkTags(cwLinks(sid), "#s/" + sid, "this statement");
+const cwQMarks = (qid, tight) => cwMarkTags((cwOn() && S.cw.d.links.qa[qid]) || [], "#qa/" + qid, "this question", tight);
+const CW_ORDER = { contradicts: 0, undermines: 1, disputes: 2, background_against: 3, supports: 4, background_for: 5, context: 6 };
+/* everything outside sources say about one statement, strongest first; `max` cuts the list for cards */
+function cwOutside(sid, cls, max) {
+  const ls = cwLinks(sid).slice().sort((x, z) => CW_ORDER[x.r] - CW_ORDER[z.r] || z.w - x.w);
+  if (!ls.length) return "";
+  return ls.slice(0, max || ls.length).map((l) => cwRow(l, cls)).join("") + (max && ls.length > max ? `<div class="small muted">+ ${ls.length - max} more outside points — <a href="#s/${sid}">open ${sid}</a></div>` : "");
+}
+const cwItems = (sid, max) => { const h = cwOutside(sid, "rel-item", max); return h ? `<div class="cw-list"><span class="eyebrow cw-eye">${CW_ICON}What outside voices say <a class="cw-q-mark" href="#help/read" aria-label="How to read an outside point"${cwTip("<b>What outside voices say</b><span>Points made in the outside videos that reviewers set against this statement, strongest first. Red cuts against Huang’s account, green backs it, grey is background. Click for the guide.</span>")}>?</a></span>${h}</div>` : ""; };
+/* the arithmetic behind a counterweighted grade */
+function cwWhy(s) {
+  const o = cwStOf(s.sid), b = cwBaseOf(s);
+  if (!o) return `<p class="cw-why"><b>With counterweights:</b> unchanged. No outside reporting or analysis in the fifteen videos was matched to this statement.</p>`;
+  return `<div class="cw-why"><p><b>With counterweights:</b> ${esc(o.why)}${o.fragile ? " The letter is sensitive to how individual links were labelled." : ""}</p>
+    <ul>${o.parts.map((p) => `<li><span>${esc(p.label)}</span><b>${p.v != null ? `${b[0]} ${p.v}` : `${p.delta > 0 ? "+" : "−"}${Math.abs(p.delta).toFixed(1)}`}</b></li>`).join("")}<li class="tot"><span>With counterweights</span><b>${o.grade} ${o.score}</b></li></ul>
+    <p class="small muted">A counterweighted grade says how the statement stands once these outside videos are weighed in. It is not a finding of fact. <a href="#help/grade">How this is worked out</a></p></div>`;
+}
+/* a question rated against the outside record */
+function cwQBlock(x, cls) {
+  if (!cwOn()) return "";
+  const o = S.cw.d.qa[x.qid], ls = S.cw.d.links.qa[x.qid] || [];
+  if (!o) return "";
+  const qt = (g, k) => cwTip(`<b>${esc(cwLab(g, k))}</b><span>${CW_HELP[g][k] || ""}</span>`);
+  const chips = [o.bank && o.bank !== "none" ? `<span class="chip ${o.bank === "puts_counterpoint" ? "adv" : "sup"}"${qt("bank", o.bank)}>${esc(cwLab("bank", o.bank))}</span>` : "", o.premise ? `<span class="chip ${o.premise === "grounded" ? "adv" : o.premise === "off_base" ? "sup" : "ctx"}"${qt("premise", o.premise)}>${esc(cwLab("premise", o.premise))}</span>` : "",
+    ...(o.tags || []).map((t) => `<span class="chip ctx"${qt("tag", t)}>${esc(cwLab("tag", t))}</span>`)].join("");
+  const adj = (o.adj || []).map((a) => `<li><span>${esc(a.label)}. ${esc(a.why)}</span><b>${a.delta > 0 ? "+" : "−"}${Math.abs(a.delta).toFixed(2)}</b></li>`).join("");
+  if (!chips && !adj && !ls.length) return "";
+  return `<div class="cw-q"><span class="eyebrow">Against the outside record <a class="cw-q-mark" href="#help/questions" aria-label="How questions are rated against the outside record"${cwTip("<b>Against the outside record</b><span>How this question and its answer stand against the outside videos: whether the question puts an outside point to Huang, whether reporting backs what it asserts, and whether sources contest the answer. Click for the guide.</span>")}>?</a></span><div class="metaline">${chips || `<span class="small muted">No outside point bears on this question.</span>`}</div>${adj ? `<ul class="cw-adj">${adj}</ul>` : ""}${ls.slice(0, 4).map((l) => cwRow(l, cls)).join("")}</div>`;
+}
+function cwJudgePanel(id) {
+  const o = S.cw.d.judge[id], L = (S.cw.d.links.judge || {})[id] || {};
+  if (!o) return "";
+  const tone = { backs: "sup", disputes: "adv", mixed: "ctx", partial: "ctx", silent: "" }[o.outside];
+  const rows = Object.keys(L).map((e) => L[e].filter((l) => l.r !== "context").map((l) => cwRow({ p: l.p, note: `Element ${e}: ${l.r === "backs" ? "backs it" : "disputes it"}. ${l.note || ""}` }, "rel-item")).join("")).join("");
+  return `<div class="cw-judge"><div class="spread"><b>With counterweights <a class="cw-q-mark" href="#help/judge" aria-label="What this panel means">?</a></b><span class="chip ${tone}"${cwTip(`<b>${esc(cwLab("judge", o.outside))}</b><span>${CW_HELP.judge[o.outside] || ""} The verdict above is not changed by this.</span>`)}>${esc(cwLab("judge", o.outside))}</span></div>
+    <p>${esc(o.line || "The fifteen outside videos do not bear on this claim as worded. The ruling above stands on Huang’s words alone.")}</p>
+    <p class="small muted">The ruling above uses only what Huang said. This panel adds what outside sources assert about each element; it does not change the verdict and is not a finding of fact.</p>
+    ${Object.keys(o.elements).some((e) => o.elements[e].outside !== "silent") ? `<div class="metaline">${Object.keys(o.elements).map((e) => `<span class="chip ${{ backed: "sup", disputed: "adv", mixed: "ctx", voiced: "ctx" }[o.elements[e].outside] || ""}"${cwTip(`<b>Element ${e}: ${esc(o.elements[e].outside)}</b><span>${CW_HELP.element[o.elements[e].outside] || ""}${o.elements[e].cls ? ` “${esc(o.elements[e].cls)}” says whether that rests on reporting or on argument.` : ""}</span>`)}>${e}: ${esc(o.elements[e].outside)}${o.elements[e].cls ? ` (${o.elements[e].cls})` : ""}</span>`).join("")}</div>` : ""}
+    ${rows ? `<details><summary>The outside points behind this</summary><div class="cw-list">${rows}</div></details>` : ""}</div>`;
+}
+/* the Counterpoints page (Analyze): the outside record as a whole */
+function cwPointCard(pid, extra) {
+  const p = cwP(pid);
+  return p ? `<div class="rel-item cw ${cwTone(p)}"><div class="metaline">${cwTagFor(cwTone(p))}${cwSrc(p)}<span class="small muted">${esc(p.sp)} · ${esc(cwLab("basis", p.basis))}${p.when === "before" ? " · said before the hearing" : ""}</span></div>
+    ${p.q ? `<div class="quote">${esc(p.q)}</div>` : ""}<p class="claim"><b>The point:</b> ${esc(p.pt)}</p><div class="metaline">${cwPlay(pid)}${extra || ""}</div></div>` : "";
+}
+/* Overall with counterweights on: the number behind the letter, what it was, and how topics are counted */
+const cwImp = () => S.cw.d.agg.importance || null;
+const cwTopicLabel = (slug) => S.T[slug]?.label || titleCase(slug);
+function cwOverallLine(G) {
+  const card = S.cw.d.agg.report_card, I = cwImp();
+  return `With counterweights it is worked out again: ${G.gp.toFixed(2)} of 4 (${G.overall}), against ${card.as_is.gpa.toFixed(2)} (${card.as_is.overall}) as is. A sixth grade, the outside record, joins the average${I && I.on ? `, and within every grade a sworn statement or an exchange counts by the importance of its topic: ${I.tiers.map((t) => `${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"} for ${t.label.charAt(0).toLowerCase() + t.label.slice(1)}`).join(", ")}` : ""}.`;
+}
+const cwOverallTip = (G) => `<b>Overall ${G.overall}: ${G.gp.toFixed(2)} of 4, was ${S.cw.d.agg.report_card.as_is.gpa.toFixed(2)}</b><span>${esc(cwOverallLine(G))} A letter covers a band, so the number can move while the letter stays.</span>`;
+function cwImportancePanel() {
+  const I = cwImp(), card = S.cw.d.agg.report_card;
+  if (!I || !I.on || !card.weighted) return "";
+  const V = I.variants, row = (lab, c, note) => `<tr><td>${lab}<br><span class="small muted">${note}</span></td>${c.tiles.concat(Array(6).fill("–")).slice(0, 6).map((g) => `<td class="num">${g}</td>`).join("")}<td class="num"><b>${c.overall}</b> ${c.gpa.toFixed(2)}</td></tr>`;
+  return `<section class="panel stack" id="cw-importance"><div class="spread"><h2>Overall, weighted by the importance of the topic</h2><a class="linkbtn" href="#help/importance">How this works</a></div>
+    <p>With counterweights on, the hearing’s report card counts each sworn statement and each exchange by how much its topic matters. It changes the report card only; no single statement or question is graded differently because of its topic.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Counts</th><th>Topics</th><th class="num">Sworn statements</th><th class="num">Exchanges</th></tr></thead><tbody>
+      ${I.tiers.map((t) => `<tr><td><b>× ${t.w}</b><br><span class="small muted">${esc(t.label)}</span></td><td>${t.topics.map((k) => `<a class="chip" href="#positions/${k}">${esc(cwTopicLabel(k))}</a>`).join(" ")}</td><td class="num">${t.statements}</td><td class="num">${t.exchanges}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Report card</th><th class="num">Questions</th><th class="num">Answers</th><th class="num">Interactions</th><th class="num">Consistency</th><th class="num">Vs. record</th><th class="num">Outside</th><th class="num">Overall</th></tr></thead><tbody>
+      ${row("As is", card.as_is, "Huang’s own record only, every topic counted once")}
+      ${row("With counterweights, every topic counted once", V.unweighted, "the outside record weighed in")}
+      ${row("<b>With counterweights, weighted by importance</b>", card.weighted, "what the site shows")}
+      ${row("Top tier counted 5 times", V.top_x5, "for comparison")}
+      ${row("Top tier counted 10 times", V.top_x10, "for comparison")}
+      ${row("Top tier alone", V.top_only, "for comparison: the other topics left out")}</tbody></table></div>
+    <p class="note">The weighting moves the overall little because the hearing was already about the weightiest matters: ${I.tiers[0].statements} of ${I.tiers.reduce((n, t) => n + t.statements, 0)} sworn statements are in the top tier. Overall is the average of six letters (A 4, B 3, C 2, D 1, F 0, with a third of a point for plus and minus); B− covers 2.50 to 2.84.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Topic</th><th class="num">Counts</th><th class="num">Statements</th><th class="num">C or lower</th><th class="num">Answers</th><th class="num">Stand outside</th></tr></thead><tbody>
+      ${I.by_topic.filter((r) => r.statements).map((r) => `<tr><td><a href="#positions/${r.slug}">${esc(cwTopicLabel(r.slug))}</a></td><td class="num">× ${r.w}</td><td class="num">${r.statements}</td><td class="num">${r.low}</td><td class="num">${r.answers || "–"}</td><td class="num">${r.addressed ? `${r.stands % 1 ? r.stands.toFixed(1) : r.stands} of ${r.addressed}` : "–"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">Sworn statements only, graded with counterweights. “Answers” is the grade for how directly Huang answered the questions on that topic (shown where there are at least five). “Stand outside” counts the statements that outside reporting or analysis addresses: backed counts in full, split counts half.</p></section>`;
+}
+/* the pages under the Counterpoints tab: the outside record, and the guide to counterweights */
+const cwSub = (cur) => (cwOn() ? `<nav class="cw-sub" aria-label="Under Counterpoints">${[["counter", "The outside record"], ["help", "Guide: how to use counterweights"]].map(([k, t]) => `<a href="#${k}"${k === cur ? ' aria-current="page"' : ""}>${k === "help" ? '<span aria-hidden="true">?</span>' : CW_ICON}${t}</a>`).join("")}</nav>` : "");
+function cwSourcePage(key) {
+  const C = S.cw.d, s = C.sources.find((x) => x.k === key), back = {};
+  Object.keys(C.links.st).forEach((sid) => C.links.st[sid].forEach((l) => { (back[l.p] = back[l.p] || []).push(sid); }));
+  const pids = Object.keys(C.points).filter((p) => C.points[p].v === key).sort((p, q) => C.points[p].t[0] - C.points[q].t[0]);
+  return `${cwSub("counter")}<div class="page-h"><a class="linkbtn" href="#counter">← All outside sources</a><span class="eyebrow">${esc(cwLab("format", s.format))} · ${fmtDate(s.date)} · ${s.when === "before" ? "before the hearing" : s.when === "after" ? "after the hearing" : "the day of the hearing"}</span><h1>${esc(s.channel)}: ${esc(s.title)}</h1>
+    <p>${esc(s.summary || "")}</p><p class="small muted">Speakers: ${s.speakers.map((x) => esc(x.name || "") + (x.role ? ` (${esc(titleCase(x.role))})` : "")).join(", ")}. <a href="https://www.youtube.com/watch?v=${s.id}" target="_blank" rel="noopener">Open on YouTube ↗</a></p></div>
+  <section class="panel stack"><h2>${pids.length} points from this video that bear on the record</h2><div class="cw-list">${pids.map((p) => cwPointCard(p, (back[p] || []).slice(0, 4).map((sid) => `<a class="sid" href="#s/${sid}">${sid}</a>`).join(""))).join("")}</div></section>`;
+}
+const cwLedgerPanel = () => { const L = S.cw.d.agg.outside_ledger, n = L.reduce((t, x) => t + x.n, 0) || 1, b = S.cw.d.meta.bank;
+  return `<section class="panel stack"><div class="spread"><h2>The sworn statements against the outside record</h2><a class="linkbtn" href="#counter">Open the counterpoints →</a></div>
+    <p class="lede">With counterweights on, each sworn statement is also set against ${b.videos} outside videos: news reports, analysis and commentary. These are what named speakers assert, not findings. Click a segment to read the statements.</p>
+    <div class="bar tall">${L.map((x) => (x.n ? `<a href="#hearing" ${setf("h", { h_out: x.key })} style="width:${(x.n / n) * 100}%;background:${CW_STAND_COLOR[x.key]}"${cwTip(`<b>${esc(x.label)}: ${x.n} statements</b><span>${CW_HELP.standing[x.key] || ""} Click to read them.</span>`)}>${x.n / n > 0.05 ? `<span>${x.n}</span>` : ""}</a>` : "")).join("")}</div>
+    <div class="legend">${L.filter((x) => x.n).map((x) => `<a href="#hearing" ${setf("h", { h_out: x.key })} style="color:inherit;text-decoration:none"${cwTip(`<b>${esc(x.label)}: ${x.n} statements</b><span>${CW_HELP.standing[x.key] || ""} Click to read them.</span>`)}><i style="background:${CW_STAND_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></a>`).join("")}</div></section>`; };
+Views.counter = (key) => {
+  const C = S.cw.d;
+  if (key && S.CV[key]) return cwSourcePage(key);
+  const b = C.meta.bank, L = C.agg.outside_ledger, n = L.reduce((t, x) => t + x.n, 0), card = C.agg.report_card, G = C.digest;
+  const lim = (k, d) => S.lim[k] || d;
+  const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"], ["measured_strict", "Measured, background not counted"]].filter(([k]) => C.strengths[k]);
+  return `${cwSub("counter")}
+  <div class="page-h"><span class="eyebrow">Counterweights · ${b.videos} outside videos · ${b.points} points · ${b.links} reviewed links</span><h1>What outside sources say, set against the sworn record</h1>
+    <p>${esc(b.selection)} Each point below is something a named speaker asserted, quoted from the audio and reviewed against the statements it bears on. They are reporting and argument, not findings. <a href="#help">How to read all this: the counterweights guide</a></p></div>
+  <section class="panel stack">
+    <div class="spread"><h2>The sworn statements against the outside record</h2></div>
+    <div class="bar tall">${L.map((x) => (x.n ? `<span style="width:${(x.n / n) * 100}%;background:${CW_STAND_COLOR[x.key]}"${cwTip(`<b>${esc(x.label)}: ${x.n} statements</b><span>${CW_HELP.standing[x.key] || ""}</span>`)}></span>` : "")).join("")}</div>
+    <div class="legend">${L.filter((x) => x.n).map((x) => `<span${cwTip(`<b>${esc(x.label)}: ${x.n} statements</b><span>${CW_HELP.standing[x.key] || ""}</span>`)}><i style="background:${CW_STAND_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></span>`).join("")}</div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Strength</th>${"ABCDF".split("").map((g) => `<th class="num">${g}</th>`).join("")}<th class="num">Letters changed</th></tr></thead><tbody>
+      <tr><td>As is (Huang’s own record only)</td>${"ABCDF".split("").map((g) => `<td class="num">${S.cw.base.v[S.d.meta.anchor].grades[g] || 0}</td>`).join("")}<td class="num">–</td></tr>
+      ${strengths.map(([k, lab]) => `<tr><td><span class="cw-term"${cwTip(`<b>${lab}</b><span>${CW_HELP.strength[k]}</span>`)}>${lab}</span>${k === C.meta.strength ? " <b>(the one shown)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">Report card: as is ${card.as_is.tiles.join(", ")} (overall ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)} of 4); with counterweights ${(card.weighted || card.counter).tiles.join(", ")} (overall ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4).</p>
+  </section>
+  ${cwImportancePanel()}
+  ${G.focus.map((f) => `<section class="panel stack"><h2>${esc(f.title)}</h2><p class="note">${esc(f.line)}</p><div class="stack">${f.sids.slice(0, lim("cwf-" + f.key, 3)).map((sid) => stmtCard(S.ST[sid], { rel: false, maxRel: 3 })).join("")}</div>${more("cwf-" + f.key, f.sids.length, lim("cwf-" + f.key, 3))}</section>`).join("")}
+  <section class="panel stack"><h2>Most moved by the outside record</h2><div class="stack">${G.top_contested.slice(0, lim("cwtop", 6)).map((sid) => stmtCard(S.ST[sid], { rel: false, maxRel: 3 })).join("")}</div>${more("cwtop", G.top_contested.length, lim("cwtop", 6))}</section>
+  <section class="panel stack"><h2>The senators’ questions against the outside record</h2>
+    <p class="note">${G.questions.grounded.length} questions rest on a premise outside reporting backs; ${G.questions.off_base.length} on a premise it contradicts; ${G.questions.mixed.length} are disputed both ways. After an answer that sources from before the hearing contest, senators pressed ${G.questions.pressed.length} times and let it pass ${G.questions.passed.length} times.</p>
+    <div class="stack">${[...G.questions.off_base, ...G.questions.grounded].slice(0, lim("cwq", 4)).map((q) => qaCard(S.QA[q])).join("")}</div>${more("cwq", G.questions.off_base.length + G.questions.grounded.length, lim("cwq", 4))}</section>
+  ${G.unasked.length ? `<section class="panel stack"><h2>Raised outside, not asked at the hearing</h2><p class="note">Points from reporting or analysis that cut against Huang’s account and that no senator’s question was matched to.</p><div class="cw-list">${G.unasked.slice(0, lim("cwun", 6)).map((p) => cwPointCard(p)).join("")}</div>${more("cwun", G.unasked.length, lim("cwun", 6))}</section>` : ""}
+  <section class="panel stack"><h2>The ${C.sources.length} outside videos</h2><div class="grid g2">${C.sources.map((s) => `<a class="card src-card" href="#counter/${s.k}" style="text-decoration:none;color:inherit"><span class="eyebrow">${esc(cwLab("format", s.format))} · ${fmtDate(s.date)} · ${s.when === "before" ? "before the hearing" : "after the hearing"}</span>
+      <b>${esc(s.channel)}</b><span>${esc(s.title)}</span><div class="metaline"><span class="chip">${s.n} points</span>${s.stance.adverse ? `<span class="chip adv">${s.stance.adverse} against</span>` : ""}${s.stance.favourable ? `<span class="chip sup">${s.stance.favourable} for</span>` : ""}${s.stance.neutral ? `<span class="chip ctx">${s.stance.neutral} background</span>` : ""}</div></a>`).join("")}</div></section>
+  ${cwMethod()}`;
+};
+const cwMethod = () => { const M = S.cw.d.meta.method; return `<section class="panel stack"><div class="spread"><h2>How counterweights work</h2><a class="linkbtn" href="#help">The full guide →</a></div><ol class="clean">${M.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ol><h2>What to keep in mind about them</h2><ul class="clean">${M.limits.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>`; };
+
+/* ------------------------------------------------------------------ counterweights: the button's tooltip, the notice, the guide */
+const cwChanged = () => (S.cw.d.strengths[S.cw.d.meta.strength] || {}).changed || 0;
+function cwBtnTip() {
+  const n = S.cw.d.meta.bank.videos;
+  return S.cw.on
+    ? `<b>Counterweights are on</b><span>Every grade now also weighs what ${n} outside videos say. Reporting and records count most, analysis less, and opinion alone never changes a letter. A small badge shows the grade as is wherever a letter changed. Click to return to the grades as is.</span>`
+    : `<b>Counterweights are off</b><span>Grades use Huang’s own record only. Click to weigh in ${n} outside videos (news reports, analysis, commentary) and see which grades move and why. The video, the transcript and the Judge’s verdicts stay as they are.</span>`;
+}
+/* a short notice when the scale is pressed: what just changed, and where the guide is. It sits over the page (no
+   layout moves) and leaves by itself. ✕ means "I know": after that only a two-word confirmation is shown. */
+let cwToastTimer = 0;
+function cwToast(show) {
+  let el = $("#cw-toast");
+  if (show === false) { if (el) el.hidden = true; return; }
+  if (!S.cw.ready) return;
+  let quiet = false;
+  try { quiet = localStorage.getItem("cw-toast-v1") === "x"; } catch (err) {}
+  if (!el) { el = document.createElement("div"); el.id = "cw-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  const on = S.cw.on, n = cwChanged();
+  el.dataset.on = on ? "1" : "0";
+  el.innerHTML = !on ? `<p><b>Counterweights off.</b> Grades as is: Huang’s own record only.</p>`
+    : show === "first" ? `<p><b>${CW_SWITCH ? "Counterweights are on." : "These grades are counterweighted."}</b> Grades weigh in ${S.cw.d.meta.bank.videos} outside videos as well as Huang’s own record; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. ${CW_SWITCH ? "The scales button at the top gives the grades as is." : "A small badge shows the grade as is wherever a letter changed."} <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`
+    : quiet ? `<p><b>Counterweights on.</b> Grades weigh in the outside videos. <a href="#help" data-cwtoast="go">Guide</a></p>`
+    : `<p><b>Counterweights on.</b> Grades now weigh in ${S.cw.d.meta.bank.videos} outside videos; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. Look for the small “was” badges and the red, green and grey clips. <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`;
+  el.hidden = false;
+  clearTimeout(cwToastTimer);
+  cwToastTimer = setTimeout(() => { el.hidden = true; }, show === "first" ? 12000 : on && !quiet ? 9000 : 3000);
+}
+
+/* The guide. It can be read with the scale off (it explains how to turn it on); it needs only the overlay. */
+Views.help = () => {
+  const C = S.cw.d, b = C.meta.bank, on = cwOn(), L = C.agg.outside_ledger, card = C.agg.report_card, G = C.digest;
+  const anchor = S.d.meta.anchor, nSworn = S.d.statements.filter((s) => s.video === anchor).length;
+  const term = (t, tip) => `<span class="cw-term"${cwTip(tip)}>${t}</span>`;
+  const relCount = {};
+  Object.values(C.links.st).forEach((ls) => ls.forEach((l) => { relCount[l.r] = (relCount[l.r] || 0) + 1; }));
+  const nOpinion = Object.values(C.statements).filter((o) => o.standing === "commentary_only").length;
+  // a worked example taken from the data: the statement the outside record moves most, and the strongest point against it
+  const exSid = G.top_contested.find((sid) => C.statements[sid] && (C.links.st[sid] || []).some((l) => l.w > 0)) || Object.keys(C.statements)[0];
+  const ex = C.statements[exSid], exS = S.ST[exSid], exBase = S.cw.base.st[exSid];
+  const exLinks = (C.links.st[exSid] || []).slice().sort((x, z) => CW_ORDER[x.r] - CW_ORDER[z.r] || z.w - x.w);
+  const strengths = [["measured", "Measured"], ["hard_line", "Hard-line"], ["facts_only", "Facts only"], ["measured_strict", "Measured, background not counted"]].filter(([k]) => C.strengths[k]);
+  const toc = [["start", "Quick start"], ["where", "Where it works"], ["read", "Reading an outside point"], ["colours", "Colours"], ["grade", "How a grade moves"], ["questions", "Questions"], ["judge", "The Judge"], ["terms", "Every term"], ["strengths", "Three strengths"], ["importance", "Overall and topic importance"], ["areas", "The three focus areas"], ["limits", "Limits"], ["faq", "Common questions"]];
+  const where = [
+    ["Hearing", "Report card", `Questions, Huang’s answers and The interaction are recomputed. A sixth grade appears, “Outside” (now ${card.counter.tiles[5] || "–"}), and Overall is worked out again as the average of six, with each statement and exchange counted by the importance of its topic (now ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4; as is ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}). The number sits under the letter on a wide screen and in the tip on the Overall box. The <b>i</b> button explains each grade.`, "#mobile"],
+    ["Hearing", "Statement cards", "The grade is the counterweighted one, with a small badge showing the grade as is if the letter changed. A coloured chip says how the statement stands outside, and the foot of the card counts the outside points.", "#mobile"],
+    ["Hearing", "A statement’s own page", "“Why it has this grade” gains the arithmetic. “What outside voices say” lists every outside point with its clip. The question that drew the statement is rated against the outside record.", `#mobile/${exSid}`],
+    ["Hearing", "Timeline and colour lens", "The third progress bar becomes “Outside record”. The Category menu under the video gains “Disputed” (which sworn statements outside reporting, analysis or commentary dispute) and “Vs. outside sources” (how each statement stands outside, backed as well as disputed); either colours the bar under the video and can be used to pick statements.", "#mobile"],
+    ["Hearing", "Outside clips", "A red, green or grey play button opens the outside video over the hearing at the quoted seconds. “Back to the hearing” returns you to the moment you left.", "#mobile"],
+    ["Analyze", "Overview", "A panel is added under the sworn ledger: all sworn statements sorted by how they stand outside. Click a segment to list them. Grade bars are recounted.", "#overview"],
+    ["Analyze", "The hearing", "Counterweighted grades, standing chips and outside points on each card. Beside the chips, a count in red, green or grey says how many outside points are set against the statement. A new filter, “Outside record”.", "#hearing"],
+    ["Analyze", "Contradictions", "Each side of a conflict shows its counterweighted grade, with the badge where the letter changed, and a count of the outside points set against it. The conflicts themselves come from Huang’s own record and do not change.", "#conflicts"],
+    ["Analyze", "Counterpoints", `${CW_SWITCH ? "Exists only with counterweights on. " : ""}Two pages: this guide, and the outside record as a whole: the ledger, the three strengths, the three focus areas, the statements moved most, the questions, points raised outside that no senator asked about, and a page for each of the videos.`, "#counter"],
+    ["Analyze", "Positions over time, Topic map", "Statement cards opened on these pages carry the counterweighted grade and outside points, and each row of a position counts the outside points set against its statements. The charts are unchanged.", "#positions"],
+    ["Analyze", "All statements", "As on The hearing, for all five appearances, with the “Outside record” filter. Outside points are matched mostly to the sworn testimony.", "#statements"],
+    ["Analyze", "Questions &amp; answers", "Question grades are re-rated where outside reporting backs or contradicts a premise. Each exchange gains “Against the outside record” and, at the top, a count of the outside points set against it. A new filter, “Outside record”.", "#qa"],
+    ["Analyze", "Interactions", "Each senator’s grades for questions, answers and the interaction are recomputed from the re-rated exchanges.", "#interactions"],
+    ["Analyze", "Method", "A section on how counterweights work is added at the end.", "#method"],
+    ["Judge", "Each ruling", "The verdict is never changed. A panel under it says what outside sources assert about each element of the claim, with the points behind it.", "#judge"],
+  ];
+  const same = ["The video, the transcript and every quote.", "The Judge’s verdicts.", "Which of Huang’s statements conflict with each other, and the sworn ledger.", "The five talks and “What makes Huang tick”.", "Anything at all while the scale is off."];
+  const faq = [
+    ["Why do so few grades change?", `With counterweights on, ${cwChanged()} of ${nSworn} sworn statements change letter. The outside videos mostly report what happened around Huang, or voice disbelief. They seldom assert a fact that conflicts with what Huang swore to, and a report of events does not conflict with a statement of what Huang believed, knew or recalled. Among the links shown, ${relCount.contradicts || 0} contradict a statement, ${relCount.undermines || 0} undermine one, ${relCount.disputes || 0} dispute one, ${relCount.supports || 0} support one and ${relCount.context || 0} are background.`],
+    ["A red clip is listed under a statement, but the grade did not move. Why?", `Red says which way the <i>point</i> cuts: against Huang’s account in general. Whether it moves <i>this</i> grade depends on the link. Background carries no weight, and opinion (${nOpinion} sworn statements have only that against them) never changes a letter. The chip at the start of each row says which it is; hover or tap it.`],
+    ["Why did a grade go up?", "Outside support counts on the same scale as outside doubt. Where a report or an expert backs what Huang said, the grade rises. Huang’s own side cannot provide that support."],
+    ["Can outside sources fail a statement by themselves?", "Not at the Measured strength. One independent source costs at most one letter, two independent reports or records can cost two, and an F still needs Huang’s own record to conflict. The Hard-line comparison lifts those limits."],
+    ["Several channels repeat the same report. Is it counted several times?", `No. Points that trace to one original report or record count once, at the weight of the strongest of them. ${b.origins} separate origins were identified across the ${b.videos} videos. Two videos from one channel count as one voice.`],
+    ["A video replays the hearing. Does that count against Huang?", "No. Replays of the hearing or of Huang’s earlier appearances inside an outside video are detected and never count, and a host who only repeats what was said in the room adds nothing."],
+    ["Does a senator’s remark outside the hearing count as reporting?", "No. A lawmaker who questioned Huang, or anyone else with a stake such as a short seller, counts as analysis at most."],
+    ["Does this decide who is telling the truth?", "No. A counterweighted grade says how a statement stands once these videos are weighed in. A report can be wrong, and a statement nobody has contested can still be untrue. Each link shows its reason and its clip so that you can judge it yourself."],
+    ["Who chose the videos?", `${esc(b.selection)} That is why the outside record leans against Huang, and why this site says so wherever its totals are shown.`],
+    ["Is my choice remembered?", "Yes, in this browser. Counterweights are on the first time; after that the page opens the way you left it. Nothing is sent anywhere."],
+    ["Can I see the grades without counterweights?", "Yes, grade by grade. Wherever the outside record changed a letter, a small badge on the grade shows the letter as is, and a statement’s page shows the arithmetic from one to the other. The report card gives the Overall as is beside the counterweighted one. The grades as is rest on Huang’s own record alone."],
+  ].filter(([q]) => (CW_SWITCH ? q !== "Can I see the grades without counterweights?" : q !== "Is my choice remembered?"));
+  return `${cwSub("help")}
+  <div class="page-h"><span class="eyebrow">${CW_SWITCH ? `Guide · counterweights are ${on ? "on" : "off"}` : "Guide"}</span><h1>How to use counterweights</h1>
+    <p>Every grade on this site normally rests on one kind of evidence: Huang’s own words, set against each other. <b>Counterweights</b> add a second kind: what ${b.videos} outside videos (news reports, analysis and commentary) assert about the same matters. ${CW_SWITCH ? "The site opens with them on: each grade is worked out with that outside record weighed in. Switch them off and every grade rests on Huang’s own record alone." : "Every grade shown is worked out with that outside record weighed in. Where that changed a letter, a small badge shows the grade as is: the one that rests on Huang’s own record alone."}</p>${CW_SWITCH ? `
+    <div class="row"><button class="btn primary" type="button" data-cwset="${on ? "off" : "on"}">${on ? "Switch counterweights off" : "Switch counterweights on"}</button><span class="small muted">The same as the scales button at the top right of every page.</span></div>` : ""}
+    <nav class="help-toc" aria-label="On this page">${toc.map(([k, t]) => `<a class="chip" href="#help/${k}">${t}</a>`).join("")}</nav></div>
+
+  <section class="panel stack" id="help-start"><h2>Quick start</h2>
+    <ol class="clean help-steps">
+      <li>${CW_SWITCH ? "<b>Counterweights are on when the site opens.</b> The scales button at the top right is filled red while they are on. Press it for the grades as is, and again to come back. The video keeps playing and the page keeps its place." : "<b>Every grade is counterweighted.</b> It weighs what the outside videos say as well as Huang’s own record. There is nothing to switch on."}</li>
+      <li><b>Look for the small badge on a grade.</b> A statement graded <span class="help-demo">${gradeBox(ex.grade, false, exBase[0] !== ex.grade ? exBase[0] : "")}</span> with a small “${exBase[0]}” was ${exBase[0]} as is and is ${ex.grade} once the outside record is weighed in. No badge means the letter did not change.</li>
+      <li><b>Open a statement</b> to see why: “Why this grade” shows the arithmetic and “What outside voices say” lists each outside point.</li>
+      <li><b>Press a solid coloured play button</b> to hear the outside speaker say it. It names the outlet. Red cuts against Huang’s account, green backs it, grey is background. Blue is always Huang.</li>
+      <li><b>Hover over, or on a phone tap, any coloured chip</b> for a one-line explanation of what it means and how much it counts.</li>
+      <li><b>Open <a href="#counter">Analyze › Counterpoints</a></b> for the whole outside record in one place.</li>
+    </ol>
+    <p class="small muted">${CW_SWITCH ? "Right now, with counterweights on," : "Right now"} ${cwChanged()} of ${nSworn} sworn statements change letter and the overall grade for the hearing is ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4 (as is: ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}).</p></section>
+
+  <section class="panel stack" id="help-where"><h2>Where it works</h2>
+    <p class="lede">Counterweights reach every page that shows a grade. ${CW_SWITCH ? "This is what changes on each while they are on." : "This is what they add to each."}</p>
+    <div class="tablewrap"><table class="t help-where"><thead><tr><th>Part of the site</th><th>Page</th><th>${CW_SWITCH ? "What changes while counterweights are on" : "What counterweights add"}</th></tr></thead><tbody>
+      ${where.map(([m, p, w, h]) => `<tr><td>${m}</td><td><a href="${h}">${p}</a></td><td>${w}</td></tr>`).join("")}</tbody></table></div>
+    <h3>What never changes</h3><ul class="clean">${same.map((x) => `<li>${x}</li>`).join("")}</ul></section>
+
+  <section class="panel stack" id="help-read"><h2>Reading an outside point</h2>
+    <p class="lede">Each row under “What outside voices say” is one assertion by a named speaker in one outside video, set against one statement by Huang. This is a real one, from <a href="#s/${exSid}">${exSid}</a>: “${esc(exS.claim)}”</p>
+    ${exLinks.length ? `<div class="cw-list">${cwRow(exLinks[0], "rel-item")}</div>` : ""}
+    <ol class="clean help-steps">
+      <li><b>The solid tag comes first</b> and says whose voice this is and which way it cuts: ${cwTagFor("adv")} is an outside voice against Huang’s account, ${cwTagFor("sup")} is one in its favour, ${cwTagFor("ctx")} takes neither side. The scales mark everything taken from an outside video.</li>
+      <li><b>The next chip is the link</b> between the point and the statement: contradicts, undermines, disputes, supports, or background. A reviewer chose it and wrote the reason. This is what decides whether the grade moves.</li>
+      <li><b>Then the source</b>: the channel and the month. Its colour follows the point (red against Huang’s account, green for it, grey neutral). Click it for every point taken from that video.</li>
+      <li><b>Then the speaker and the basis</b>: what the speaker rests the point on (a record, their own reporting, someone else’s reporting, expert analysis, reasoning, or opinion). The basis sets how much the point can weigh.</li>
+      <li><b>The quote</b> is what was said, word for word, checked against the audio. Outside transcripts are automatic, so names can be misheard: play the clip before relying on a quote.</li>
+      <li><b>“The point”</b> is a one-sentence restatement of what is being asserted.</li>
+      <li><b>The reviewer’s note</b> says why the link was labelled as it was, in terms of the two texts only.</li>
+      <li><b>The play button</b> is solid red, green or grey, never blue, and carries the outlet’s name with the seconds it plays. The line beside it gives the kind of video and its date.</li>
+    </ol>
+    <p class="small muted">A point appears only where a reviewer found that it bears on that statement. Machine matching only ordered the reading; it decided nothing.</p></section>
+
+  <section class="panel stack" id="help-colours"><h2>Colours</h2>
+    <div class="help-key">
+      <div><span class="play adv" aria-hidden="true"><b>Outlet</b> 0:00</span><span><b>Red</b> A clip or point from an outside video that cuts against Huang’s account. A point that backs a senator’s hostile premise is red too: the colour follows the point, wherever it is shown.</span></div>
+      <div><span class="play sup" aria-hidden="true"><b>Outlet</b> 0:00</span><span><b>Green</b> A clip or point from an outside video that backs Huang’s account.</span></div>
+      <div><span class="play ctx" aria-hidden="true"><b>Outlet</b> 0:00</span><span><b>Grey</b> Neutral background from an outside video.</span></div>
+      <div><span class="play" aria-hidden="true">0:00</span><span><b>Blue</b> Huang’s own recordings: the hearing and the four earlier appearances. Never an outside voice. These buttons stay outlined, with a blue dot.</span></div>
+    </div>
+    <p class="small muted">Colour is never the only signal: every outside point also carries a tag in words (${cwTagFor("adv")} ${cwTagFor("sup")} ${cwTagFor("ctx")}) and the scales sign, and every outside play button names its outlet.</p>
+    <p><b>Finding them.</b> ${CW_SWITCH ? "The Counterpoints tab (this guide sits under it) and the scales button are red." : "The Counterpoints tab (this guide sits under it) is red."} On the Analyze pages, a card that has outside points carries a count beside its chips: <span class="cw-tag adv">${CW_ICON}2 counterpoints</span> is solid when at least one of them carries weight in that card’s grade, and <span class="cw-tag soft adv">${CW_ICON}1 counterpoint</span> is outlined when they are all background there. Green and grey counts work the same way. Click a count to open the statement or question and read the points.</p></section>
+
+  <section class="panel stack" id="help-grade"><h2>How a grade moves</h2>
+    <p class="lede">A statement starts from its grade as is: 72 points, plus credit where Huang has said the same elsewhere, minus a penalty where Huang’s own statements conflict. Counterweights then do three things.</p>
+    <ol class="clean help-steps">
+      <li><b>Subtract for outside points against it</b>, by kind: ${term("reporting and records", `<b>${CW_HELP.cls.H[0]}</b><span>${CW_HELP.cls.H[1]}</span>`)} most (up to 32 points), ${term("analysis", `<b>${CW_HELP.cls.R[0]}</b><span>${CW_HELP.cls.R[1]}</span>`)} less (up to 14), ${term("opinion", `<b>${CW_HELP.cls.V[0]}</b><span>${CW_HELP.cls.V[1]}</span>`)} least (up to 4, and never enough to change the letter).</li>
+      <li><b>Add for outside support</b>: up to 16 points from reporting and 6 from analysis.</li>
+      <li><b>Discount repetition.</b> Saying the same thing in several appearances normally lifts a grade. Where outside reporting or analysis contests the statement, up to three quarters of that lift is withheld.</li>
+    </ol>
+    <p>How much one point weighs is the product of the link (contradicts 1, undermines 0.6, disputes and background 0.35), the basis, the kind of video (a news report counts in full, an explainer 0.7, commentary 0.6) and how firmly it was said (“allegedly” counts 0.8). Sources that retell one original report count once.</p>
+    <h3>Limits at the Measured strength</h3>
+    <ul class="clean"><li>One independent source costs at most one letter. Two independent reports or records can cost two.</li><li>Outside evidence alone cannot produce an F.</li><li>Opinion alone never changes a letter, however many voices.</li><li>Background alone costs at most one letter.</li><li>A “don’t recall” can be undermined but not contradicted. A position or prediction is not contradicted by a report unless it rests on a fact the report disputes.</li><li>No outside coverage, no change: silence never lowers a grade.</li></ul>
+    <h3>A worked example</h3>
+    <p><a href="#s/${exSid}">${exSid}</a>: ${esc(ex.why)}</p>
+    <div class="cw-why help-sum"><ul>${ex.parts.map((p) => `<li><span>${esc(p.label)}</span><b>${p.v != null ? `${exBase[0]} ${p.v}` : `${p.delta > 0 ? "+" : "−"}${Math.abs(p.delta).toFixed(1)}`}</b></li>`).join("")}<li class="tot"><span>With counterweights</span><b>${ex.grade} ${ex.score}</b></li></ul></div>
+    <p class="small muted">Letters: A from 86, B from 66, C from 48, D from 30, F below. The same list appears on every statement page whose score changed.</p></section>
+
+  <section class="panel stack" id="help-questions"><h2>Questions against the outside record</h2>
+    <p class="lede">Each exchange at the hearing is rated three ways. Find them under “Against the outside record” on any question, or filter <a href="#qa">Questions &amp; answers</a> by “Outside record”.</p>
+    <dl class="help-terms">
+      ${["puts_counterpoint", "favourable"].map((k) => `<div><dt><span class="chip ${k === "puts_counterpoint" ? "adv" : "sup"}">${esc(cwLab("bank", k))}</span></dt><dd>${CW_HELP.bank[k]}</dd></div>`).join("")}
+      ${["grounded", "off_base", "mixed"].map((k) => `<div><dt><span class="chip ${k === "grounded" ? "adv" : k === "off_base" ? "sup" : "ctx"}">${esc(cwLab("premise", k))}</span></dt><dd>${CW_HELP.premise[k]} <span class="muted">(${(G.questions[k] || []).length} question${(G.questions[k] || []).length === 1 ? "" : "s"})</span></dd></div>`).join("")}
+      ${["elicited_contested", "pressed", "passed"].map((k) => `<div><dt><span class="chip ctx">${esc(cwLab("tag", k))}</span></dt><dd>${CW_HELP.tag[k]}</dd></div>`).join("")}
+    </dl>
+    <p>Only the premise check moves a question’s grade. An answer that outside reporting or analysis contests is discounted by up to half, which feeds the grades for Huang’s answers and for the interaction. The Counterpoints page also lists <a href="#counter">points raised outside that no senator asked about</a>.</p></section>
+
+  <section class="panel stack" id="help-judge"><h2>The Judge</h2>
+    <p class="lede">The Judge rules on a claim using Huang’s words only, and counterweights never change a verdict. With them on, each ruling gains a panel headed “With counterweights”.</p>
+    <dl class="help-terms">${["backs", "disputes", "mixed", "partial", "silent"].map((k) => `<div><dt><span class="chip ${{ backs: "sup", disputes: "adv" }[k] || "ctx"}">${esc(cwLab("judge", k))}</span></dt><dd>${CW_HELP.judge[k]}</dd></div>`).join("")}</dl>
+    <p>Under it, one chip per element of the claim (E1, E2, …) says whether outside sources back it, dispute it, split, or are silent, and whether that rests on reporting or on argument. “The outside points behind this” opens the clips. <a href="#judge">Open the Judge</a></p></section>
+
+  <section class="panel stack" id="help-terms"><h2>Every term</h2>
+    <h3>The link between a point and a statement</h3>
+    <dl class="help-terms">${["contradicts", "undermines", "disputes", "background_against", "supports", "background_for", "context"].map((k) => `<div><dt><span class="chip ${CW_REL_TONE[k]}">${esc(cwLab("relation", k))}</span></dt><dd>${CW_HELP.relation[k]} <span class="muted">(${relCount[k] || 0} shown)</span></dd></div>`).join("")}</dl>
+    <h3>How a statement stands outside</h3>
+    <p class="small muted">One label per statement, from the links above. It is the chip on each card, the “Outside record” filter and the coloured bar.</p>
+    <dl class="help-terms">${L.map((x) => `<div><dt><i class="help-sw" style="background:${CW_STAND_COLOR[x.key]}"></i>${esc(x.label)}</dt><dd>${CW_HELP.standing[x.key] || ""} <span class="muted">(${x.n} sworn statement${x.n === 1 ? "" : "s"})</span></dd></div>`).join("")}</dl>
+    <h3>Three kinds of evidence</h3>
+    <dl class="help-terms">${["H", "R", "V"].map((k) => `<div><dt>${CW_HELP.cls[k][0]}</dt><dd>${CW_HELP.cls[k][1]}</dd></div>`).join("")}<div><dt>Never counted</dt><dd>Rhetoric, predictions, speculation and questions; replays of the hearing; anything said by Huang.</dd></div></dl>
+    <h3>What a speaker rests a point on</h3>
+    <dl class="help-terms">${["cites_record", "own_reporting", "relayed_reporting", "stated_fact", "expert_analysis", "inference", "opinion"].map((k) => `<div><dt>${esc(titleCase(cwLab("basis", k)))}</dt><dd>${CW_HELP.basis[k]}</dd></div>`).join("")}</dl>
+    <h3>Other words you will see</h3>
+    <dl class="help-terms">
+      <div><dt>Was</dt><dd>The small badge on a grade: the letter as is, shown only where counterweights changed it.</dd></div>
+      <div><dt>Independent source</dt><dd>An original report, record or voice. Retellings of it by other channels do not add to the count.</dd></div>
+      <div><dt>Said before the hearing</dt><dd>The video was published before 3 December 2026, so the speaker cannot be reacting to the testimony.</dd></div>
+      <div><dt>Limit applied</dt><dd>One of the limits above held the grade: a single source, opinion alone, background alone, or outside evidence alone.</dd></div>
+      <div><dt>Sensitive to labelling</dt><dd>In repeated re-scorings with individual links nudged one step either way, this statement kept its letter less than four times in five.</dd></div>
+    </dl></section>
+
+  <section class="panel stack" id="help-strengths"><h2>Three strengths</h2>
+    <p class="lede">The site shows one strength, Measured. The others are worked out alongside so you can see how much rests on that choice.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Strength</th>${"ABCDF".split("").map((g) => `<th class="num">${g}</th>`).join("")}<th class="num">Letters changed</th></tr></thead><tbody>
+      <tr><td>As is</td>${"ABCDF".split("").map((g) => `<td class="num">${S.cw.base.v[anchor].grades[g] || 0}</td>`).join("")}<td class="num">–</td></tr>
+      ${strengths.map(([k, lab]) => `<tr><td>${lab}${k === C.meta.strength ? " <b>(shown)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">Counts are the ${nSworn} sworn statements at the hearing.</p>
+    <dl class="help-terms"><div><dt>As is</dt><dd>${CW_SWITCH ? "Huang’s own record only: what the site shows with counterweights off." : "Huang’s own record only, before the outside videos are weighed in. Shown as the small badge on a grade."}</dd></div>${strengths.map(([k, lab]) => `<div><dt>${lab}</dt><dd>${CW_HELP.strength[k]}</dd></div>`).join("")}</dl></section>
+
+  <section class="panel stack" id="help-importance"><h2>Overall and topic importance</h2>
+    <p>The hearing’s Overall grade is the average of the grades on the report card. With counterweights it is worked out again in three ways: the grades for the questions, Huang’s answers and the interactions use the re-rated exchanges; a sixth grade, “Against the outside record”, joins the average; and within every grade a sworn statement or an exchange counts by the importance of its topic.</p>
+    ${cwImp() && cwImp().on ? `<ul class="clean">${cwImp().tiers.map((t) => `<li><b>Counted ${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"}: ${esc(t.label)}.</b> ${t.topics.map((k) => esc(cwTopicLabel(k))).join("; ")}.</li>`).join("")}</ul>
+    <p>Right now Overall is <b>${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4</b> with counterweights, against ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)} as is. A letter covers a band (B− is 2.50 to 2.84), so the number can move while the letter stays. Counting topics by importance changes little by itself, because ${cwImp().tiers[0].statements} of the ${nSworn} sworn statements are already in the top tier; <a href="#counter">the Counterpoints page</a> shows the report card with heavier weights and topic by topic.</p>
+    <p class="small muted">The ranking of topics is the site owner’s judgment. It changes the report card only: no statement or question gets a different grade because of its topic.</p>` : ""}</section>
+  <section class="panel stack" id="help-areas"><h2>The three focus areas</h2>
+    <p class="lede">The Counterpoints page gives these their own sections. This is where each stands now.</p>
+    <ul class="clean">${G.focus.map((f) => `<li><b>${esc(f.title)}.</b> ${esc(f.line)}</li>`).join("")}</ul>
+    <p><a href="#counter">Open Counterpoints</a></p></section>
+
+  <section class="panel stack" id="help-limits"><h2>Limits</h2>
+    <ul class="clean">${C.meta.method.limits.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></section>
+
+  <section class="panel stack" id="help-faq"><h2>Common questions</h2>
+    <div class="help-faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`;
+};
+
 /* ------------------------------------------------------------------ router + events */
+function paintNav(tabName, mode) {
+  $("#modes").innerHTML = MODES.map(([k, label, sub, tabs]) => `<a class="mode" href="#${tabs[0][0]}" title="${label}: ${sub}" ${k === mode ? 'aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></a>`).join("");
+  // the Counterpoints tab exists only while counterweights are switched on; the guide (#help) is a page under it
+  if (tabName === "help") tabName = "counter";
+  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].filter(([k]) => k !== "counter" || cwOn()).map(([k, t]) => `<a class="tab${k === "counter" ? " cw" : ""}" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  const cur = $('#tabs [aria-current="page"]');
+  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
 function render() {
   const [name, a, b] = S.route;
   S.clips = [];
@@ -1105,11 +1666,9 @@ function render() {
   S.page = null;  // the view says what data it shows (pageSet), for the Download dataset sheet
   $("#view").innerHTML = view(a, b);
   const tabName = name === "s" ? "statements" : Views[name] ? name : "overview", mode = modeOf(tabName);
-  $("#modes").innerHTML = MODES.map(([k, label, sub, tabs]) => `<a class="mode" href="#${tabs[0][0]}" title="${label}: ${sub}" ${k === mode ? 'aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></a>`).join("");
-  $("#tabs").innerHTML = MODES.find((m) => m[0] === mode)[3].map(([k, t]) => `<a class="tab" href="#${k}" ${k === tabName ? 'aria-current="page"' : ""}>${t}</a>`).join("");
-  const cur = $('#tabs [aria-current="page"]');
-  if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  paintNav(tabName, mode);
   if (name === "qa" && a) { const el = $("#c-" + a); if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); } }
+  if (name === "help" && a) { const el = $("#help-" + a); if (el) { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -110); } }
   document.body.classList.toggle("watching", name === "watch");
   const wasM = document.body.classList.contains("mview");
   document.body.classList.toggle("mview", name === "mobile");
@@ -1125,9 +1684,12 @@ function go() {
   S.route = h.split("/");
   if (S.route[0] === "watch") S.route = ["mobile"];  // the Watch view was folded into the hearing view
   if (S.route[0] === "ask") S.route = ["judge"];  // "Ask the record" was removed; old links land on the Judge
+  if (S.route[0] === "counter" && !cwOn()) S.route = ["overview"];  // the Counterpoints page exists only with counterweights on
+  if (S.route[0] === "help" && !S.cw.ready) S.route = ["overview"];  // the guide needs the outside record; it can be read with the scale off
+  if (cwOn()) TIP.hidden = true;  // a tooltip opened by tapping a link does not follow the reader to the next page
   render();
   const withinMobile = S.route[0] === "mobile" && prev.split("/")[0] === "mobile";  // the mobile view places itself (card ↔ its page)
-  if (prev !== S.route.join("/") && !withinMobile && !(S.route[0] === "talks" && S.route[2]) && !(S.route[0] === "qa" && S.route[1])) window.scrollTo(0, 0);
+  if (prev !== S.route.join("/") && !withinMobile && !(S.route[0] === "talks" && S.route[2]) && !(S.route[0] === "qa" && S.route[1]) && !(S.route[0] === "help" && S.route[1])) window.scrollTo(0, 0);
 }
 
 document.addEventListener("click", (e) => {
@@ -1179,6 +1741,13 @@ $("#theme").addEventListener("click", () => {
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
   try { localStorage.setItem("theme-v2", root.dataset.theme); } catch (err) {}
+});
+if ($("#cw")) $("#cw").addEventListener("click", () => { cwSet(!S.cw.on); TIP.hidden = true; cwToast(); });
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-cwtoast]");
+  if (t) { if (t.dataset.cwtoast === "x") { try { localStorage.setItem("cw-toast-v1", "x"); } catch (err) {} } cwToast(false); }
+  const sw = e.target.closest && e.target.closest("[data-cwset]");
+  if (sw) { cwSet(sw.dataset.cwset === "on"); cwToast(); }
 });
 // the starting theme (light unless the reader has chosen dark) is set by a one-line script in index.html, before the page is drawn
 window.addEventListener("hashchange", go);
@@ -1268,6 +1837,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
 
 (async function boot() {
   try {
+    const overlay = cwFetch();  // optional; started alongside the main data
     const d = await (await fetch("data/data.json")).json();
     S.d = d;
     d.videos.forEach((v) => (S.V[v.key] = v));
@@ -1277,9 +1847,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
     const named = (x) => x.replace(/\bhis\b/g, "Huang’s").replace(/\bHis\b/g, "Huang’s").replace(/\b[Hh]e\b/g, "Huang").replace(/\bhim\b/g, "Huang");
     d.topics.forEach((t) => { t.label = named(t.label); S.T[t.slug] = t; });
     (d.themes || []).forEach((th) => { th.label = named(th.label); });
+    try { cwInit(await overlay); } catch (err) { console.warn("counterweights overlay ignored:", err); }
     Player.init();
     if (!location.hash) location.hash = "#mobile";  // the hearing view is the front page; it lays itself out for an upright phone, a phone on its side or a laptop
     go();
+    // a first visit: say once that the grades are counterweighted (and, with the button, where to switch that off)
+    if (S.cw.ready && S.cw.first && S.cw.on) { cwToast("first"); try { localStorage.setItem("cw-v1", "on"); } catch (err) {} }
   } catch (err) {
     $("#view").innerHTML = `<div class="panel"><h2>Could not load the data</h2><p class="lede">This app needs to be served over http so it can read <span class="mono">data/data.json</span>. From the project folder run <span class="mono">./run_app.sh</span> and open the address it prints.</p><p class="small muted">${esc(err.message)}</p></div>`;
   }

@@ -1,0 +1,57 @@
+{
+  "format": "news_report",
+  "format_reason": "An episode of the New York Times podcast The Daily in which the host interviews a Times correspondent about his own year-long reporting on Alice Huang, which is a newsroom's own reporting.",
+  "summary": "Recorded on Wednesday 2 December 2026, the eve of Jensen Huang's public Senate testimony, the episode has a New York Times correspondent retrace Alice Huang's rise from a factory town in Hunan through Chinese state television, a Hong Kong master's degree, HSBC and Shanghai finance to founding the NVIDIA customer Megaspeed in 2023. It reports that her business partner, whom she presents as her husband, has long-standing ties to China's Ministry of State Security, that the pair advertised her closeness to Huang to investors as the route to chips, that Megaspeed received billions of dollars of advanced chips within a year, and that a US Commerce Department investigation opened in 2025 is now with the Justice Department. Its overall line is that Huang may sincerely not have believed she was a spy, but that he was aware of and part of her business and must have known of the smuggling suspicions, while when and how she became an intelligence asset remains unknown.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Natalie Kitroeff",
+      "role": "host",
+      "affiliation": "The New York Times (The Daily)",
+      "id_basis": "Self-introduction at u0000 and sign-off at u0310 (transcribed 'Natalie Kittrowev' and 'natalie kittrow f'; the standard spelling of The Daily host's name is supplied here, not heard)."
+    },
+    {
+      "label": "reporter",
+      "name": "Paul Mozur",
+      "role": "reporter",
+      "affiliation": "The New York Times (technology correspondent based in Taiwan, formerly in China)",
+      "id_basis": "Introduced by the host as 'my colleague' at u0006 and addressed by name at u0008 (transcribed 'Paul Moser'; the standard spelling is supplied here, not heard); his beat and base are described at u0012-u0015 and confirmed by him at u0017."
+    },
+    {
+      "label": "supreme_court_clip",
+      "name": null,
+      "role": "other",
+      "affiliation": "US Supreme Court",
+      "id_basis": "Not identified; a one-line courtroom clip at u0299 ('We will hear argument this morning in case 25-238') inside the unrelated closing news summary.",
+      "clip_only": true
+    }
+  ],
+  "relies_on": [
+    "The New York Times's own investigation of Alice Huang over more than a year: interviews in Singapore and Malaysia, reporters sent to her hometown in Hunan, investor sources in Shanghai, former classmates in Hong Kong and at her nursing school (u0012, u0038-u0042)",
+    "US intelligence briefings and memos that the New York Times has reported on (u0260-u0267)",
+    "What has come out about Jensen Huang's closed-door testimony to lawmakers earlier that week (u0019, u0186-u0187, u0236-u0238, u0243)",
+    "Photos and videos from Alice Huang's social media that the Times says it verified (u0224-u0228)",
+    "An entry in Jensen Huang's calendar (u0230-u0231)",
+    "Published essays by China's Ministry of State Security, including one on AI by its head (u0148-u0151)",
+    "The US Commerce Department's and Singapore police's questioning of Alice Huang in 2025 and the Commerce investigation later passed to the Justice Department (u0212-u0222, u0246-u0250)"
+  ],
+  "segments": [
+    {"u0": 0, "u1": 7, "kind": "own_voice"},
+    {"u0": 8, "u1": 156, "kind": "interview"},
+    {"u0": 157, "u1": 157, "kind": "ad_or_unrelated"},
+    {"u0": 158, "u1": 296, "kind": "interview"},
+    {"u0": 297, "u1": 310, "kind": "ad_or_unrelated"}
+  ],
+  "mentions_hearing": "previews",
+  "huang_clips": [],
+  "name_variants": [
+    "Alice Wong for Alice Huang in most of the host's lines (u0006, u0012, u0019, u0020, u0131, u0158, u0237); 'Alice Huang' at u0004, u0142 and u0154; otherwise just 'Alice'",
+    "Jensen Huang is 'Jensen Huang' or 'Jensen' throughout",
+    "Megaspeed is transcribed as 'Megaspeed' throughout",
+    "Tim Teeter is not mentioned",
+    "Kong Wei (u0116, u0129, u0158, u0159), Kongway (u0111, u0142), Kongwei (u0154, u0263) and Conway (u0188) for the man Alice Huang presents as her husband and business partner",
+    "Natalie Kittrowev / natalie kittrow f for the host (u0000, u0310); Paul Moser for the reporter (u0006, u0008)",
+    "MSS for China's Ministry of State Security; 'Nanjushan' (u0047) and 'Xiangtan' (u0056) for places in Hunan, spellings uncertain"
+  ],
+  "notes": "Recorded the day before the hearing (the host says at u0018 they are speaking on Wednesday, the eve of the testimony) and published on the day, so nothing here reacts to the sworn testimony; it previews it and relays parts of Huang's earlier closed-door testimony to lawmakers. There is no clip of Huang or of the hearing and no unit carries a REPLAY, Huang-voice or low-confidence hint. The host's paraphrases of Huang's closed-door statements (u0237-u0238) and the reporter's (u0187, u0243) are paraphrase of testimony that is not in the record, not readings from the hearing; three points record them as relayed statements of Huang's own account, and one of them (u0243: Huang 'said he left his phone and computer open with her around when he was out') is offered by the reporter in Huang's favour but sits awkwardly with Huang's sworn statement that he gave her no device access. The two voices were told apart from content (questions versus answers), not from speaker labels. Words are lost at several edit points, so some sentences begin mid-way: u0005, u0031, u0037-u0038, u0045, u0051, u0059, u0071, u0091, u0109, u0124, u0139, u0187, u0191-u0194, u0202, u0235, u0239-u0240, u0265; no quote runs across them. The man Alice Huang presents as her husband is named in the audio but is described by role in the points. Much of the first eleven minutes is biography of Alice Huang with little direct bearing on Huang's conduct, so points are thinner there. u0157 and u0297 are 'We'll be right back' break markers (the ads themselves are not in the audio); u0298-u0305 are unrelated news items (a Supreme Court argument on AR-15 bans, an Iowa explosives disposal) and u0306-u0310 are credits."
+}

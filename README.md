@@ -5,11 +5,13 @@
 On 3 December 2026 NVIDIA CEO Jensen Huang testified under oath to the U.S. Senate Banking Committee
 for 3 hours 16 minutes. HuangJury breaks that testimony into 211 sworn statements and 287 exchanges
 with 23 senators, plays each one from the exact second of the video, grades it, and sets it against
-what Huang said in four earlier public appearances.
+what Huang said in four earlier public appearances. Since release 1.1 every grade is also
+**counterweighted**: it weighs in what fifteen outside videos (news reports, analysis, commentary)
+assert about the same matters.
 
 > **What this is not.** A grade here measures whether a statement agrees with the rest of Huang's own
-> recorded words. It is not a finding of truth, and nothing on the site is a finding of guilt or
-> innocence. A hearing is not a trial.
+> recorded words and how it stands against what those outside videos report and argue. It is not a
+> finding of truth, and nothing on the site is a finding of guilt or innocence. A hearing is not a trial.
 
 This repository holds everything: the pipeline that built the data, the prompts, the reviewed labels,
 the web app, and the scripts that publish it. The whole project, from the first download to the public
@@ -39,6 +41,7 @@ site, was built in one working session with Claude Code on 3–4 December 2026.
 |---|---|---|
 | **Hearing** (front page) | everyone, on any screen | The hearing video beside every sworn statement as a card. One timeline bar with two dropdowns: the category it is drawn in (senators, question grades, Huang's answers, statement grades, statement kinds, against recent podcasts, against Huang's record, topics) and the values to show. Three progress bars across the top track Huang's answers, statements and record as the video plays. Tapping a card opens a page with everything about that statement. Three layouts: phone upright, phone on its side, laptop. |
 | **Analyze** | people who want the evidence | Overview and sworn ledger, the hearing statement by statement, contradictions, positions over time, topic map, all 704 statements, the question-and-answer catalogue, interaction grades, the five talk summaries, the hearing transcript, the profile, and the method with its benchmark. |
+| **Counterpoints** (a tab in Analyze) | people who want the other side | The outside record: 237 points from 15 outside videos, each quoted from the audio, timed and set against the statements, questions and Judge claims it bears on. Red play buttons cut against Huang's account, green back it, grey is background. A guide explains every term. |
 | **Judge** | people with a claim to test | Ten prepared claims about Huang, NVIDIA and China, each ruled on once by a bench of three and saved. A dropdown loads the ruling; the page makes no API call. |
 | **Static pages** | search engines and readers who want text | [`/senate-testimony.html`](https://huangjury.ai/senate-testimony.html) (the hearing in summary) and one page per senator under `/senators/`, listing every question that senator asked and how Huang answered. |
 
@@ -177,6 +180,31 @@ flowchart TD
   SEO["senate-testimony.html<br/>senators/*.html"] -.->|"links into"| IDX
 ```
 
+### 2.5 Counterweights: the outside record
+
+Consistency alone is generous to a claim nobody outside believes: a statement Huang never contradicted
+grades B however implausible outside sources find it. Release 1.1 adds a second kind of evidence, kept
+apart from Huang's own words: 15 outside videos chosen by the owner as counter-opinion (so the outside
+record leans against Huang by construction, and the site says so).
+
+- A **counterpoint** is one assertion by a named speaker, quoted from the audio and timed. What it rests
+  on sets its class: reporting and records, analysis, or opinion.
+- A reviewer set each point against the statements it bears on (contradicts, undermines, disputes,
+  supports, background, echo, unrelated). Reporting-class links were reviewed twice and the weaker label
+  kept. Sources retelling one original report count once; replays of the hearing count for nothing.
+- At the strength shown ("Measured"), one independent source costs at most one letter, two independent
+  reports can cost two, outside evidence alone cannot produce an F, and opinion alone never changes a
+  letter. Outside support raises a grade the same way.
+- Questions are rated against the outside record too, the hearing's report card gains a sixth grade, and
+  within the report card topics count by importance (counter-intelligence, national security, smuggling
+  and China most). The Judge's saved rulings do not change; each gains a panel on what outside sources say.
+- The grade "as is" (Huang's own record only) stays visible as a small badge wherever a letter changed.
+  9 of the 211 sworn statements change letter; the hearing's overall grade stays B− (2.62 of 4, from 2.80).
+
+The outside layer is one extra file, `app/data/counter.json`, written by steps 20 to 26; it never
+rewrites `data.json`. The rules, the rebuild steps and what the first run found are in
+[docs/counterweights.md](docs/counterweights.md).
+
 ---
 
 ## 3. The five sources
@@ -293,6 +321,7 @@ app/                       THE WEBSITE (static; this folder is what gets publish
   senators/*.html          one static page per senator, 23 in all   (written by step 13)
   sitemap.xml, robots.txt                                           (written by step 13)
   data/data.json           everything the app shows                 (written by step 09)
+  data/counter.json        the outside record and the counterweighted grades (written by step 26)
   data/transcripts/        the hearing transcript
   data/judge/              the ten saved rulings                    (written by step 12)
   data/dataset/            the flat-table dataset                   (written by step 11; not uploaded to the site)
@@ -322,6 +351,9 @@ pipeline/                  EVERY SCRIPT AND PROMPT, IN ORDER
 
 data/
   judge/claims.json        the ten claims put to the Judge
+  counter/                 THE OUTSIDE RECORD (steps 20 to 26; see docs/counterweights.md)
+    videos/<date>_<key>_<id>/   source card, verified points with short quotes, public metadata
+    analysis/                origins, review answers, links, score report
   videos/<date>_<key>_<id>/   ONE FOLDER PER RECORDING
     meta.public.json         title, channel, date, duration
     voice_embeddings.npy     a 256-number voiceprint for every sentence
@@ -466,6 +498,7 @@ Read the total as an estimate, for these reasons:
 13. **Published.** First to GitHub Pages, then (after the repository was made private) to the owner's own domain on AWS: a private S3 bucket behind CloudFront with HTTPS.
 14. **Made it work on phones.** Upright: the cards fill the space under the video and nothing scrolls beneath it. On its side: the video and the cards lock in two columns. Tooltips can be closed on touch screens.
 15. **Made it findable.** A share picture and link-preview tags; a summary page, 23 senator pages, a sitemap and structured data.
+16. **Added counterweights (release 1.1, 5 December 2026).** 15 outside videos were transcribed locally, read for what each speaker asserts and on what basis, checked quote by quote against the audio, and set against the statements, questions and Judge claims they bear on. Every grade now weighs that outside record; the grade as is stays visible beside it.
 
 ---
 
@@ -500,7 +533,7 @@ Each of these was built, used, and then taken out at the owner's request.
 
 - **Site:** a private S3 bucket holds a copy of `app/`; CloudFront is the only thing allowed to read it and serves it over HTTPS at `huangjury.ai` and `www.huangjury.ai`; the certificate is from AWS Certificate Manager and the DNS is in Route 53.
 - **To publish a change:** `./publish_site.sh` (needs the AWS command line tool, signed in to the owning account). It uploads `app/`, leaves out `app/data/dataset/`, and refreshes CloudFront. The page itself is always re-checked by browsers; scripts and styles carry a version stamp.
-- **After the data changes:** re-run steps 09, 11 and 13, then publish.
+- **After the data changes:** re-run steps 09, 11, 26 (`--write`; the outside layer is tied to one build of `data.json` and the app ignores it otherwise) and 13, then publish.
 - **Rules for what may be public:** no API keys, no personal file paths, no logs, no download metadata (it contains a network address), full transcripts for the sworn hearing only. The feedback address in the page header is the one deliberate exception.
 
 ---
@@ -516,6 +549,7 @@ Each of these was built, used, and then taken out at the owner's request.
 | F | Directly contradicted by another statement, or in conflict with many. |
 
 - **Consistency is not truth.** A statement repeated five times can be false; a statement contradicted once can be the true one.
+- **Counterweights are not findings of fact either.** The table above describes a grade as is. The grade shown also weighs the outside videos, which were chosen as counter-opinion: a report can be wrong, whether a point undermines a statement is a reviewer's judgment, and each link shows its reason and its clip so a reader can judge it.
 - **Five recordings are a sample**, not Huang's whole public record. "Nothing found against it" means nothing in these five.
 - **Transcripts are automatic.** Names and numbers are sometimes misheard; play the clip before relying on a quote.
 - **Speaker identification** is automatic and then reviewed by reading. Each statement shows a voice-match figure; low values deserve a listen.

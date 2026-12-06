@@ -1,0 +1,37 @@
+{
+  "format": "explainer",
+  "format_reason": "A single scripted host walks through published material on the AI 'stack' (chips, models, data) to explain China's rise, with his own judgments as asides and no original reporting or interviews.",
+  "summary": "Asian Boss host Stephen Park explains how China became competitive in AI, from the 2016 AlphaGo matches and the 2017 national AI plan through the hardware layer (NVIDIA GPUs, TSMC, U.S. export bans), the model layer (DeepSeek's efficiency techniques on older NVIDIA chips) and the data layer (ByteDance's video data behind Seedance 2.0). Its line is that U.S. controls did create a real hardware bottleneck for China, but that the bottleneck forced Chinese engineers into software efficiency and that China holds a structural advantage in data, so the West was caught off guard. It was published months before the Senate hearing and does not mention the hearing, Megaspeed, chip smuggling or any controversy about Jensen Huang; Huang appears only in a passing remark about a GPU he gifted to Elon Musk.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Stephen Park",
+      "role": "host",
+      "affiliation": "Asian Boss",
+      "id_basis": "self-introduction at u0401 ('i'm stephen park'); channel name; refers to 'at Asian Boss, we' at u0383"
+    }
+  ],
+  "relies_on": [
+    "Asian Boss's own unspecified research ('based on our research', u0310, u0334)",
+    "Unattributed report that DeepSeek's model cost just under $6 million to build ('reportedly', u0242)",
+    "DeepSeek's open-source model release and its engineers' own published account (u0248, u0304)",
+    "Elon Musk's public statements on Tesla's planned chip factory and on synthetic training data (u0151-u0152, u0337)",
+    "China's 2017 Next Generation Artificial Intelligence Development Plan (u0041, u0154)"
+  ],
+  "segments": [
+    {"u0": 0, "u1": 44, "kind": "own_voice"},
+    {"u0": 45, "u1": 67, "kind": "ad_or_unrelated"},
+    {"u0": 68, "u1": 388, "kind": "own_voice"},
+    {"u0": 389, "u1": 402, "kind": "ad_or_unrelated"}
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [],
+  "name_variants": [
+    "Janssen Huang (u0123, for Jensen Huang)",
+    "DeepSeq / DeepSix (for DeepSeek)",
+    "C-Dance (for Seedance)",
+    "DuoBao (for Doubao)",
+    "Lee's head or / Dizedor (for Lee Sedol)"
+  ],
+  "notes": "Published 2026-04-14, before the scandal and the 3 December 2026 hearing; background only. One scripted narrator throughout, no clips, no interviews, no REPLAY hints. u0045-u0067 is a sponsor read (Incogni) and u0389-u0402 is channel housekeeping. Only u0068-u0265 (hardware and model layers, roughly 0:07-0:29) bears on Huang's claims about China, chips and export controls; u0000-u0044 (AlphaGo history) and u0266-u0388 (training data, ByteDance, Seedance) are general material on Chinese AI and were segmented as own_voice with almost no points taken. The video says nothing about chip smuggling or diversion, Megaspeed, Huawei's own AI chips, or licensed sales of downgraded NVIDIA chips to China: it describes China as 'completely cut off' from top-tier GPUs and working from older NVIDIA chips 'stockpiled' before the bans. Several technical statements are loose or contestable (e.g. that OpenAI pioneered mixture-of-experts, that U.S. law 'strictly' bans any foreign company using American technology from selling advanced AI chips to China) and are given flatly without sources. The transcript drops words at some unit boundaries (e.g. u0120/u0121, u0226/u0227, u0293/u0294)."
+}

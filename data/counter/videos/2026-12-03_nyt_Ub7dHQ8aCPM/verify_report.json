@@ -1,0 +1,12 @@
+{
+ "video": "nyt",
+ "extracted": 37,
+ "verified": 37,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "news_report",
+ "format_in_registry": "news_report",
+ "spoken_words": 4202,
+ "quoted_words": 1011,
+ "warnings": []
+}

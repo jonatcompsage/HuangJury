@@ -1,0 +1,12 @@
+{
+ "video": "atlantic",
+ "extracted": 36,
+ "verified": 36,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "commentary",
+ "format_in_registry": "commentary",
+ "spoken_words": 4835,
+ "quoted_words": 985,
+ "warnings": []
+}

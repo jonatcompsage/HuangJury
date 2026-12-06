@@ -1,0 +1,117 @@
+{
+  "format": "explainer",
+  "format_reason": "A solo host retells two weeks of published reporting (the New York Times, Reuters, 'multiple outlets', Singapore's government) on Huang's resignation and the Megaspeed affair in scripted narration, with his own judgments confined to short asides and one closing prediction.",
+  "summary": "The first eight and a half minutes of this daily news rundown cover Jensen Huang's resignation as NVIDIA's CEO on 12 November 2026 after reports of a second and then a third affair, and bring viewers up to date on the earlier reporting: his relationship with Alice Huang, the former Megaspeed chief executive whom US intelligence reportedly concluded was a Chinese asset, the Commerce Department's Megaspeed smuggling investigation and its transfer to the Justice Department after an NVIDIA general counsel email citing a Commerce official, President Trump's reported briefing on the intelligence, and Singapore's complaint that the US gave its own probe little help. The host also covers the market fall, NVIDIA's dependence on Huang, the interim leadership, and calls in Congress for investigations and testimony. His line is that the story is bigger than a personal scandal and points to serious, still unproven allegations about Huang, NVIDIA and a Trump administration he calls corrupt; the remaining 24 and a half minutes are unrelated news items and two sponsor reads.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Philip DeFranco",
+      "role": "host",
+      "affiliation": "The Philip DeFranco Show",
+      "id_basis": "self-introduction at u0420; show name at u0006; channel name. The only voice in the stretches about Huang and NVIDIA (u0000-u0001, u0007-u0093)."
+    },
+    {
+      "label": "ceremony_voices",
+      "name": null,
+      "role": "other",
+      "affiliation": null,
+      "id_basis": "Not identified; an announcer introducing the Secretary of War at Arlington (u0099) and a following remark (u0100). Unrelated Hegseth segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "tomb_guard",
+      "name": null,
+      "role": "other",
+      "affiliation": "US Army guard at the Tomb of the Unknown Soldier",
+      "id_basis": "Introduced by the host at u0102-u0103; heard at u0104-u0105. Unrelated Hegseth segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "paul_rieckhoff",
+      "name": "Paul Rieckhoff",
+      "role": "guest",
+      "affiliation": "Iraq war veteran and veterans advocate, speaking on MS NOW",
+      "id_basis": "Introduced by the host at u0114 (transcribed 'Paul Rykova'); heard at u0115-u0127. Unrelated Hegseth segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "scott_colom",
+      "name": "Scott Colom",
+      "role": "official",
+      "affiliation": "Senator-elect from Mississippi",
+      "id_basis": "Introduced by the host at u0192-u0197, u0252 and u0291 (transcribed 'Cologne'); heard at u0198, u0253-u0258 and u0293. Unrelated segments only.",
+      "clip_only": true
+    },
+    {
+      "label": "cindy_hyde_smith",
+      "name": "Cindy Hyde-Smith",
+      "role": "official",
+      "affiliation": "U.S. Senator from Mississippi",
+      "id_basis": "Introduced by the host at u0205 and u0210; heard at u0206, u0211-u0213 and inside the campaign ad at u0230-u0231. Unrelated segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "campaign_ad_voices",
+      "name": null,
+      "role": "other",
+      "affiliation": "Colom campaign advertisement",
+      "id_basis": "Not identified; several voters in the 'pick another protein' ad at u0232-u0238. Unrelated segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "akela_lacy",
+      "name": "Akela Lacy",
+      "role": "reporter",
+      "affiliation": "The Intercept (senior politics reporter)",
+      "id_basis": "Introduced by the host at u0268 as interviewed by the show; heard in interview clips between u0270 and u0352. Unrelated AIPAC segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "abdul_el_sayed",
+      "name": "Abdul El-Sayed",
+      "role": "official",
+      "affiliation": "Senator-elect from Michigan",
+      "id_basis": "Introduced by the host at u0285; heard at u0286-u0289. Unrelated AIPAC segment only.",
+      "clip_only": true
+    },
+    {
+      "label": "voter",
+      "name": null,
+      "role": "other",
+      "affiliation": null,
+      "id_basis": "Not identified; a voter questioning Scott Colom at u0292. Unrelated AIPAC segment only.",
+      "clip_only": true
+    }
+  ],
+  "relies_on": [
+    "New York Times report of about two weeks earlier (late October 2026) on Jensen Huang's relationship with Alice Huang and the conclusion of US intelligence agencies that she was a Chinese asset",
+    "New York Times report of 11 November 2026 that Huang also had an affair with an NVIDIA vice president",
+    "Reuters report of 12 November 2026 of a third affair with an unnamed NVIDIA employee",
+    "New York Times report earlier in the week of 9 November 2026 on the Commerce Department's Megaspeed investigation, the NVIDIA general counsel's email and the transfer of the case to the Justice Department",
+    "New York Times description of Huang as running NVIDIA almost single-handedly and being 'unusually central to his company's success'",
+    "NVIDIA's code of conduct",
+    "Statement by Singapore's government on 12 November 2026 about its own investigation of Alice Huang and the limited help it received from the US",
+    "Unnamed 'reports', 'multiple outlets', 'some outlets' and 'sources': President Trump's briefing on the intelligence (including by Secretary of State Marco Rubio), Huang's donation to Trump's ballroom fund, the hotel filming and NDA, the seizure of Alice Huang's passport, Supermicro as a supplier of Megaspeed, and the fall in NVIDIA's market value",
+    "Statement by the chair of the Foreign Affairs Committee that Huang had agreed to testify before Congress",
+    "China's denial that Alice Huang was a spy; Huang's own public confirmation of an affair; NVIDIA board announcements (investigation, interim CEO, first chair)",
+    "The host's own earlier 'Monday video' (9 November 2026), which he says he will link"
+  ],
+  "segments": [
+    {"u0": 0, "u1": 1, "kind": "own_voice"},
+    {"u0": 2, "u1": 6, "kind": "ad_or_unrelated"},
+    {"u0": 7, "u1": 93, "kind": "own_voice"},
+    {"u0": 94, "u1": 422, "kind": "ad_or_unrelated"}
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [],
+  "name_variants": [
+    "Wong for Jensen Huang (u0010, u0014, u0032, u0034, u0052); Jensen-Wang (u0021); Huan (u0068); 'Huang' elsewhere",
+    "Alice Wong (u0014) and Alice Wang (u0029) for Alice Huang; 'Alice Huang' once, at u0072; mostly just 'Alice'",
+    "Megaspeed is transcribed as 'Megaspeed' throughout",
+    "Tim Teeter is not named: 'NVIDIA's general counsel' (u0078)",
+    "Howard Lutnick is not named: 'the Commerce Secretary' (u0084)",
+    "'Pal' (u0032) for the NVIDIA vice president named at u0030",
+    "'advanced ships' for advanced chips (u0084)"
+  ],
+  "notes": "Published on Thursday 12 November 2026, three weeks before the Senate Banking Committee hearing, which it does not mention; the only forward look is that House committee leaders had asked Huang to appear for briefings and that the chair of the Foreign Affairs Committee said he had agreed to testify before Congress (u0071-u0072). Only u0000-u0001 and u0007-u0093 (0:00-0:06 and 0:25-8:23) concern Huang and NVIDIA. u0002-u0006 are teasers for other items and the show intro. u0094-u0422 are unrelated: Pete Hegseth at the Tomb of the Unknown Soldier and the failed impeachment vote (u0094-u0174), an AG1 sponsor read (u0175-u0189), Scott Colom's Senate win in Mississippi (u0190-u0258), AIPAC's midterm spending with interview clips of Akela Lacy of The Intercept (u0259-u0354), a ZBiotics sponsor read (u0355-u0367), GTA 6 pre-orders (u0368-u0378), a Brooklyn building collapse (u0379-u0391), a shooting in Washington DC (u0392-u0416) and the sign-off (u0417-u0422); the many clips inside those items are not segmented separately. There is no clip of Huang, of the hearing or of anyone else in the relevant stretch, no REPLAY or Huang-voice hint anywhere in the file, and only two low-confidence units (u0236, u0385), both in unrelated items. The Huang segment is scripted narration relaying other outlets' reporting, much of it hedged ('reportedly', 'allegedly', 'apparently') and some with no source named; the host's own contributions are asides (u0024 'that's fucking insane', a Helen of Troy joke at u0047-u0049, 'this corrupt administration' at u0093) and a prediction that Democrats will investigate when they take control of Congress in January (u0092). The transcript drops words at several jump cuts, leaving incomplete sentences: u0013, u0018 (start), u0031 (start), u0041, u0064 to u0065, u0071 to u0072, u0080 to u0082 and u0086 to u0087. In particular the subject of u0082 ('hadn't been ruled out as a subject of the investigation') is lost, so the apparent claim that the Commerce official was discussing the case with a party not ruled out as a subject of the investigation could not be recorded. Internal inconsistency: u0021 says Trump was briefed on the intelligence 'about a year ago', while u0075 places a personal briefing by Marco Rubio just before a state visit to China in May (2026). u0029 says the board announced that 'he would investigate the matter', evidently a slip for 'it'. The market figures (a fall of as much as 14% on the day, $2 trillion of market value lost, 35% below an October record, from a $4.5 trillion valuation) are relayed loosely from 'some outlets'. The NVIDIA vice president reported to have had an affair with Huang is named in the audio at u0030; the counterpoints describe that person by role only. Relative dates resolve from the publication date: 'this morning' and 'today' are 12 November 2026, 'yesterday' is 11 November, 'Monday' is 9 November."
+}

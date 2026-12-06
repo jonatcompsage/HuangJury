@@ -1,0 +1,186 @@
+{
+ "queue_id": "1cc4bab206",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "nyt-p035|senate-s143",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Intelligence about spying around Alice Huang; statement concerns the timing of legal advice."
+  },
+  {
+   "key": "atlas-p012|senate-s177",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "A Shanghai data centre linked to Alice Huang; statement concerns the destination of Singapore-billed revenue."
+  },
+  {
+   "key": "asianbossai-p017|senate-s123",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Chinese researchers' efficiency on older chips; statement concerns vetting of cloud providers."
+  },
+  {
+   "key": "miller-p004|senate-s112",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Miller says President Trump encouraged Huang's return and that NVIDIA acknowledged senior government officials gave input to its board; Huang attributes the return to an outpouring of encouragement from employees, partners and the industry. The point names a further source of encouragement that Huang's answer does not mention, without denying the one Huang gives."
+  },
+  {
+   "key": "nyt-p036|senate-s183",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Whether Alice Huang set out to cultivate Huang; statement is about whether the two were in love."
+  },
+  {
+   "key": "atlas-p011|senate-s179",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Alleged undercount of sales to Megaspeed; statement is about tax revenue from sales."
+  },
+  {
+   "key": "defrancohearing-p026|lex-s012",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Calls for accountability over what Huang and the board knew; statement concerns the board and the CUDA bet."
+  },
+  {
+   "key": "defrancohearing-p009|senate-s024",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Alice Huang's job request to NVIDIA; statement concerns the general counsel's call to Commerce."
+  },
+  {
+   "key": "atlantic-p013|senate-s181",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Wong says Huang has become the face of the argument that selling advanced chips to China makes it dependent on American technology; Huang says it is advantageous for the United States that the world builds on American technology. The point describes Huang's stance and does not bear on whether it is right."
+  },
+  {
+   "key": "defrancomeltdown-p020|senate-s050",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Supermicro's cooperation with Singapore's probe; statement concerns NVIDIA's inspection of Megaspeed boxes."
+  },
+  {
+   "key": "miller-p019|senate-s036",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Intermediary firms in H200 sales; statement describes NVIDIA's chip-location technology."
+  },
+  {
+   "key": "nyt-p018|senate-s083",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Alice Huang's bragging about her tie to Huang; statement is about an affair with an NVIDIA employee."
+  },
+  {
+   "key": "tomorrow-p017|jre-s123",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Chinese firms stockpiling H20 chips; statement concerns CUDA's early cost and the share price."
+  },
+  {
+   "key": "tomorrow-p030|dwarkesh-s082",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narrator relays a Bloomberg report that Huawei aims to roughly double output to about 600,000 Ascend 910C chips in 2026, and adds that the factory remains the real limit; Huang cites Huawei's record year as evidence that China can manufacture enough AI chips. The figures show rising output and a constraint at once, so they do not settle whether it is enough."
+  },
+  {
+   "key": "defrancohearing-p008|senate-s184",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "When Huang learned of the spying allegation; statement concerns what Huang told Huang's wife."
+  },
+  {
+   "key": "bloomberg-p032|senate-s127",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Kuiken says the US-China commission's view is that no chips, old or new, should go to China; Huang says the new export rule is a step in the right direction but needs chip-location monitoring as well. The point is a different policy position on the same subject and does not address Huang's assessment of the rule."
+  },
+  {
+   "key": "defrancomeltdown-p013|senate-s075",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Silicon Valley support for keeping Huang; statement concerns Alice Huang's claim about access to chips."
+  },
+  {
+   "key": "atlas-p011|senate-s078",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Alleged undercount of sales to Megaspeed; statement is about America's share of the computing market."
+  },
+  {
+   "key": "bloomberg-p035|lex-s008",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Bipartisan concern over NVIDIA's controls; statement concerns the CUDA-on-GeForce decision."
+  },
+  {
+   "key": "nyt-p025|senate-s141",
+   "relation": "unrelated",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "A later dinner and car ride with Alice Huang; statement concerns their first meeting in 2023."
+  }
+ ]
+}

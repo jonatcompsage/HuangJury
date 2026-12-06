@@ -148,6 +148,8 @@ p { margin: 0; }
 }
 .tab:hover { color: var(--ink); }
 .tab[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab.cw, .tab.cw:hover { color: var(--adv); }
+.tab.cw[aria-current="page"] { color: var(--adv); border-bottom-color: var(--adv); }
 .tab .n { font: 500 11px var(--mono); color: var(--ink-3); margin-left: 5px; }
 
 /* ---------- shell ---------- */
@@ -1131,3 +1133,210 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
   .top-in .theme-btn, .top-in .fb-btn, .top-in .fb-btn.gh-btn { width: 32px; }
 }
 @media (max-width: 345px) { .top-in { column-gap: 3px; } .top-in .modes { gap: 2px; } .top-in .mode { padding: 7px 3px; font-size: 12px; } .top-in .theme-btn, .top-in .fb-btn, .top-in .fb-btn.gh-btn { width: 29px; } }
+
+/* ================= counterweights (outside sources as a second set of grades) =================
+   Colour says which way an outside point cuts against Huang's account, the same everywhere: red against, green for,
+   grey for background. Blue stays the colour of Huang's own recordings. */
+:root {
+  --adv: #b3261e; --adv-soft: #f6d9d6; --adv-fill: #c62828;
+  --sup: #157a55; --sup-soft: #d9f0e6; --sup-fill: #157a55;
+  --ctx: #445063; --ctx-soft: #e4e9f0; --ctx-fill: #5b6678;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --adv: #f2726a; --adv-soft: #431a17; --adv-fill: #d6453d;
+    --sup: #4fc796; --sup-soft: #11382a; --sup-fill: #1f8f66;
+    --ctx: #aab4c5; --ctx-soft: #1d2634; --ctx-fill: #6f7b8f;
+  }
+}
+:root[data-theme="dark"] {
+  --adv: #f2726a; --adv-soft: #431a17; --adv-fill: #d6453d;
+  --sup: #4fc796; --sup-soft: #11382a; --sup-fill: #1f8f66;
+  --ctx: #aab4c5; --ctx-soft: #1d2634; --ctx-fill: #6f7b8f;
+}
+
+/* the header toggle; every rule that makes room for it applies only when the button is shown (:root[data-cwsw], set when CW_SWITCH is true in app.js) */
+.cw-btn { flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); font: 600 13px/1 var(--sans); cursor: pointer; }
+.cw-btn { color: var(--adv); }  /* the counterweights label is red whether the scale is off or on */
+.cw-btn:hover { border-color: var(--adv); color: var(--adv); }
+.cw-btn[aria-pressed="true"] { background: var(--adv-soft); border-color: var(--adv); color: var(--adv); }
+:root[data-cwsw] .theme-btn { margin-left: 0; }
+:root[data-cwsw] .top-in { flex-wrap: nowrap; }
+:root[data-cwsw] .top-in .mode { flex-shrink: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+@media (max-width: 1760px) { :root[data-cwsw] .mode span { display: none; } }
+@media (max-width: 999px) { .cw-btn { width: 36px; padding: 0; } .cw-btn span { display: none; } }
+@media (max-width: 480px) {
+  :root[data-cwsw] .top-in { column-gap: 4px; } :root[data-cwsw] .top-in .modes { gap: 3px; }
+  :root[data-cwsw] .top-in .mode { padding: 7px 6px; }
+  :root[data-cwsw] .top-in .theme-btn, :root[data-cwsw] .top-in .fb-btn, :root[data-cwsw] .top-in .cw-btn { width: 32px; }
+}
+@media (max-width: 389px) {
+  :root[data-cwsw] .top-in { column-gap: 3px; } :root[data-cwsw] .top-in .modes { gap: 2px; }
+  :root[data-cwsw] .top-in .mode { padding: 7px 4px; } :root[data-cwsw] .top-in .mode b { font-size: 13px; }
+  :root[data-cwsw] .top-in .theme-btn, :root[data-cwsw] .top-in .fb-btn, :root[data-cwsw] .top-in .cw-btn { width: 30px; }
+}
+@media (max-width: 345px) {
+  :root[data-cwsw] .top-in .mode { padding: 7px 3px; } :root[data-cwsw] .top-in .mode b { font-size: 12px; }
+  :root[data-cwsw] .top-in .theme-btn, :root[data-cwsw] .top-in .fb-btn, :root[data-cwsw] .top-in .cw-btn { width: 28px; }
+}
+
+/* play buttons for clips from outside videos */
+/* play buttons for outside videos: a solid background (red against Huang's account, green for it, grey neutral), so
+   they can never be taken for Huang's own recordings, whose buttons stay outlined with a blue dot. The solid colours
+   are the same in light and dark: white text on each is at least 5:1. */
+:root { --adv-btn: #c62828; --sup-btn: #157a55; --ctx-btn: #566174; }
+.play.adv, .play.sup, .play.ctx { color: #fff; font-weight: 600; max-width: 100%; }
+.play.adv { background: var(--adv-btn); border-color: var(--adv-btn); }
+.play.sup { background: var(--sup-btn); border-color: var(--sup-btn); }
+.play.ctx { background: var(--ctx-btn); border-color: var(--ctx-btn); }
+.play.adv::before, .play.sup::before, .play.ctx::before { background-color: rgba(255, 255, 255, 0.24); flex: none; }
+.play.adv b, .play.sup b, .play.ctx b { font: 700 12px/1 var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.play.adv:hover, .play.sup:hover, .play.ctx:hover { filter: brightness(1.12); }
+.play.adv:hover, .play.adv.is-playing, .play.adv.on { background: var(--adv-btn); border-color: var(--adv-btn); }
+.play.sup:hover, .play.sup.is-playing, .play.sup.on { background: var(--sup-btn); border-color: var(--sup-btn); }
+.play.ctx:hover, .play.ctx.is-playing, .play.ctx.on { background: var(--ctx-btn); border-color: var(--ctx-btn); }
+.play.adv.is-playing, .play.adv.on { box-shadow: 0 0 0 3px var(--adv-soft); }
+.play.sup.is-playing, .play.sup.on { box-shadow: 0 0 0 3px var(--sup-soft); }
+.play.ctx.is-playing, .play.ctx.on { box-shadow: 0 0 0 3px var(--ctx-soft); }
+/* the tag that names an outside voice and the side it takes, and the scales sign */
+.cw-ico { flex: none; vertical-align: -1.5px; }
+.cw-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px 4px 6px; border-radius: 5px; color: #fff; font: 700 10.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: help; }
+.cw-tag.adv { background: var(--adv-btn); }
+.cw-tag.sup { background: var(--sup-btn); }
+.cw-tag.ctx { background: var(--ctx-btn); }
+/* the count at the top of a card: solid when a point carries weight there, soft when all are background to that card */
+a.cw-tag { text-decoration: none; cursor: pointer; }
+a.cw-tag:hover { filter: brightness(1.08); }
+@media (max-width: 640px) { .cw-tag.tight .cw-w { display: none; } }  /* narrow rows on a phone: the scales sign and the count; the words are in the tip */
+.cw-tag.soft.adv { background: var(--surface); color: var(--adv); box-shadow: inset 0 0 0 1px var(--adv); }
+.cw-tag.soft.sup { background: var(--surface); color: var(--sup); box-shadow: inset 0 0 0 1px var(--sup); }
+.cw-tag.soft.ctx { background: var(--surface); color: var(--ctx); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ctx) 55%, transparent); }
+.popup-head .cw-tag, .now-label .cw-tag { color: #fff; font-size: 10px; vertical-align: 1px; }
+.chip.cw-st { display: inline-flex; align-items: center; gap: 4px; }
+.eyebrow.cw-eye { display: inline-flex; align-items: center; gap: 5px; }
+.chip.adv { background: var(--adv-soft); color: var(--adv); }
+.chip.sup { background: var(--sup-soft); color: var(--sup); }
+.chip.ctx { background: var(--ctx-soft); color: var(--ctx); }
+#popup[data-tone="adv"] .popup-card, #now[data-tone="adv"] { box-shadow: inset 4px 0 0 var(--adv-fill); }
+#popup[data-tone="sup"] .popup-card, #now[data-tone="sup"] { box-shadow: inset 4px 0 0 var(--sup-fill); }
+#popup[data-tone="ctx"] .popup-card, #now[data-tone="ctx"] { box-shadow: inset 4px 0 0 var(--ctx-fill); }
+
+/* "was B": the as-is grade, as a small badge on the corner of the grade box (takes no room in the layout) */
+.grade[data-was] { position: relative; }
+.grade[data-was]::after { content: attr(data-was); position: absolute; top: -7px; right: -9px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-3); font: 600 10px/14px var(--sans); text-align: center; text-decoration: line-through; }
+.grade.sm[data-was]::after { top: -8px; right: -10px; min-width: 10px; height: 14px; padding: 0 2px; font-size: 9px; line-height: 12px; }  /* on a small box the badge sits on the corner, clear of the letter */
+
+/* outside points, wherever they are listed: a coloured left edge says which way the point cuts */
+.cw-list { display: flex; flex-direction: column; gap: 8px; }
+.rel-item.cw { display: flex; flex-direction: column; gap: 6px; }
+.rel-item.cw, .mrel-item.cw { border-left: 4px solid var(--ctx-fill); }
+.rel-item.cw.adv, .mrel-item.cw.adv { border-left-color: var(--adv-fill); }
+.rel-item.cw.sup, .mrel-item.cw.sup { border-left-color: var(--sup-fill); }
+.rel-item.cw .claim, .mrel-item.cw .claim { font-size: 14px; color: var(--ink-2); }
+.cw-why { border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.cw-why ul, .cw-adj { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+.cw-why li, .cw-adj li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.cw-why li b, .cw-adj li b { font-family: var(--mono); white-space: nowrap; }
+.cw-why li.tot { border-top: 1px solid var(--line); padding-top: 4px; font-weight: 600; }
+.cw-q { border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.cw-judge { border: 1px solid var(--line); border-left: 6px solid var(--ctx-fill); background: var(--surface); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.card.src-card { display: flex; flex-direction: column; gap: 6px; }
+.card.src-card:hover { border-color: var(--ink-3); }
+.grade.out { outline: 1px dashed var(--ink-3); outline-offset: 1px; }
+
+/* the one-line grade strip on a phone held sideways. Five boxes at their usual size do not fit a narrow column (they
+   ran into the word "Overall"), and with counterweights there are six: smaller boxes, tighter gaps, and the strip is
+   allowed to shrink rather than overlap its neighbour. */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.mview .m-sub { min-width: 0; overflow: hidden; }
+  body.mview .m-sub-strip { gap: 3px; }
+  body.mview .m-sub-strip > span { gap: 0; }
+  body.mview .m-sub-strip .grade.sm { width: 22px; height: 22px; font-size: 11.5px; border-radius: 5px; }
+  body.mview .m-sub-strip.six .grade.sm { width: 20px; height: 20px; font-size: 10.5px; }
+  body.mview .m-rhead { padding-right: 6px; }
+  body.mview .m-report { padding-left: 8px; gap: 6px; }
+}
+/* the same strip, made to fit whatever width the column has: the boxes share the space and shrink together */
+@media (orientation: landscape) and (max-height: 600px) {
+  body.mview .m-sub { flex: 1 1 0; }
+  body.mview .m-sub-strip { justify-content: flex-end; gap: 3px; width: 100%; }
+  body.mview .m-sub-strip > span { flex: 0 1 22px; min-width: 0; }
+  body.mview .m-sub-strip .grade.sm, body.mview .m-sub-strip.six .grade.sm { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(9px, 1.5vw, 11.5px); letter-spacing: -0.03em; }
+  body.mview .m-report .m-info { width: 30px; height: 30px; }
+  body.mview .m-report { padding-right: 42px; }
+}
+/* a narrow phone on its side (iPhone SE and the like): the column is about 200px wide. The word "Overall" gives way
+   to its grade box (it stays for screen readers), and the Play button is the icon alone so the card's heading fits. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 760px) {
+  body.mview .m-rhead h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.mview .m-rhead { border-right: 0; padding-right: 2px; }
+  .m-carousel .mcard .mplay { min-width: 44px; width: 44px; padding: 0; justify-content: center; }
+  .m-carousel .mcard .mplay em { display: none; }
+}
+/* laptop: the sixth tile must not push the summary onto another line and shrink the video */
+@media (orientation: landscape) and (min-height: 601px) { :root[data-cw="on"] body.mview .m-oneline { flex-basis: 180px; } :root[data-cw="on"] body.mview .m-sub-strip { gap: 6px 9px; } }
+@media (orientation: landscape) and (min-height: 601px) {
+  :root[data-cw="on"] body.mview .m-sub-strip.six .sub-l { display: none; }
+  :root[data-cw="on"] body.mview .m-sub-strip.six .sub-s { display: inline; font-size: 12px; }
+  :root[data-cw="on"] body.mview .m-sub-strip.six { gap: 5px 8px; }
+  :root[data-cw="on"] body.mview .m-sub-strip.six > span { gap: 4px; }
+}
+@media (orientation: landscape) and (min-height: 601px) and (max-width: 1499px) { :root[data-cw="on"] body.mview .m-sub-strip.six .sub-s { display: none; } }
+
+/* ---- counterweights: tooltips on terms, the notice when the scale is pressed, and the guide (#help) */
+.cw-term { border-bottom: 1px dotted currentColor; cursor: help; }
+.chip[data-tip], .grade[data-tip] { cursor: help; }
+a.chip[data-tip] { cursor: pointer; }
+.cw-q-mark { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 700 10.5px/1 var(--sans); letter-spacing: 0; text-decoration: none; vertical-align: 1px; }
+.cw-q-mark:hover { border-color: var(--accent); color: var(--accent); }
+#cw-toast { position: fixed; z-index: 85; top: 58px; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(600px, calc(100vw - 24px)); display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); border-left: 5px solid var(--ctx-fill); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: 13.5px; line-height: 1.45; }
+#cw-toast[data-on="1"] { border-left-color: var(--adv); }
+#cw-toast p { margin: 0; }
+#cw-toast a { font-weight: 600; white-space: nowrap; }
+#cw-toast button { flex: none; width: 28px; height: 28px; margin: -3px -5px -3px 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 600 13px/1 var(--sans); cursor: pointer; }
+.cw-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.cw-sub a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--adv); border-radius: 999px; background: var(--surface); color: var(--adv); font: 600 13px/1.2 var(--sans); text-decoration: none; }
+.cw-sub a > span { font: 700 12px/1 var(--mono); }
+.cw-sub a[aria-current="page"] { background: var(--adv-btn); border-color: var(--adv-btn); color: #fff; }
+.help-toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.help-toc .chip { text-decoration: none; }
+body[data-view="help"] .panel > h3 { font: 700 15px/1.25 var(--sans); margin-top: 6px; }
+body[data-view="help"] ol.clean { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.help-steps { max-width: 80ch; gap: 9px !important; }
+.help-demo { display: inline-block; position: relative; margin: 0 10px 0 4px; vertical-align: middle; }
+.help-key { display: flex; flex-direction: column; gap: 10px; }
+.help-key > div { display: flex; align-items: flex-start; gap: 12px; }
+.help-key .play { flex: none; pointer-events: none; }
+.help-key b { margin-right: 6px; }
+.help-terms { margin: 0; display: grid; grid-template-columns: minmax(150px, 250px) 1fr; gap: 0; }
+.help-terms > div { display: contents; }
+.help-terms dt, .help-terms dd { margin: 0; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.help-terms dt { font-weight: 600; display: flex; align-items: flex-start; gap: 8px; }
+.help-terms > div:last-child dt, .help-terms > div:last-child dd { border-bottom: 0; }
+.help-sw { flex: none; width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
+.help-where td:first-child { white-space: nowrap; color: var(--ink-3); }
+.help-where td:nth-child(2) { font-weight: 600; min-width: 130px; }
+.help-sum { border-top: 0; padding-top: 0; max-width: 620px; }
+.help-faq { display: flex; flex-direction: column; }
+.help-faq details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.help-faq details:last-child { border-bottom: 0; }
+.help-faq summary { font-weight: 600; cursor: pointer; }
+.help-faq p { margin: 8px 0 0; color: var(--ink-2); max-width: 80ch; }
+@media (max-width: 640px) {
+  .help-terms { grid-template-columns: 1fr; }
+  .help-terms dt { border-bottom: 0; padding-bottom: 2px; }
+  .help-terms dd { padding-top: 0; }
+  .help-terms > div:last-child dt { border-bottom: 0; }
+  .help-where thead { display: none; }
+  .help-where, .help-where tbody { display: block; }
+  .help-where tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .help-where tr:last-child { border-bottom: 0; }
+  table.help-where td { display: block; padding: 1px 0; border: 0; min-width: 0; white-space: normal; }
+  .help-where td:first-child { font: 600 10.5px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  #cw-toast { top: 54px; }
+}
+
+/* Overall with counterweights on: the number behind the letter and what it was, under the word. The one-line strip of a
+   phone on its side has no room for it; there it is in the tip on the grade box and behind the (i). */
+.m-ogp { display: block; margin-top: 4px; font: 600 11px/1.3 var(--mono); letter-spacing: 0; color: var(--ink-3); white-space: nowrap; }
+@media (orientation: landscape) and (max-height: 600px) { body.mview .m-ogp { display: none; } }

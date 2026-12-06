@@ -1,0 +1,158 @@
+{
+  "format": "commentary",
+  "format_reason": "A single host walks through published reporting as a timeline but argues his own line throughout: that NVIDIA and Jensen Huang deceived the public about Megaspeed and that the affair is a national-security matter.",
+  "summary": "voidzilla, a channel about scams, argues that Jensen Huang's affair with Megaspeed's Alice Huang is not a private matter but the end of a long pattern of deception about NVIDIA chips reaching China. It retells as a timeline the New York Times and Bloomberg reporting on Megaspeed, a Southern District of New York indictment involving dummy servers, a data-centre operator dropping Megaspeed, the Culper Research short report, the New York Times spy-plot story, Huang's admission and the board's inquiry, with clips of Huang denying diversion. Its line is that NVIDIA either knew Megaspeed was a Chinese cutout or was incompetent, that Huang lied when he called his dealings with Alice Huang normal, and that the board's investigation is prejudged.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": null,
+      "role": "host",
+      "affiliation": "voidzilla (YouTube channel)",
+      "id_basis": "not identified by name; channel name from the file header; describes his beat as scams ('deception and money') at u0031-u0033"
+    },
+    {
+      "label": "huang",
+      "name": "Jensen Huang",
+      "role": "other",
+      "affiliation": "NVIDIA",
+      "clip_only": true,
+      "id_basis": "REPLAY hints at u0140-u0149 (Dwarkesh Patel interview); first-person statements for NVIDIA at u0078-u0080 and u0085, introduced by the host as what 'Jensen' says"
+    },
+    {
+      "label": "unidentified_defender",
+      "name": null,
+      "role": "other",
+      "affiliation": null,
+      "clip_only": true,
+      "id_basis": "not identified; u0011-u0014 appear to be a clip of someone defending Huang ('I think he's an honorable guy'), played after the host says people are defending him; the voice measure differs from the host's there, but this could be the host mimicking"
+    }
+  ],
+  "relies_on": [
+    "New York Times report of 9 October 2025 on Megaspeed, including an NVIDIA spokesman's statement",
+    "Bloomberg report of 22 December 2025 on Megaspeed's imports of NVIDIA chips and what NVIDIA officials saw on site visits",
+    "A Southern District of New York indictment over NVIDIA chips routed into China, with photographs of dummy servers",
+    "Bloomberg on the data-centre operator 'BDC' dropping Megaspeed in April 2026",
+    "Culper Research short report 'The China Problem' (13 May 2026), including its anonymous sources",
+    "New York Times report that the NVIDIA chief was seen as the target of a Chinese spy plot, citing U.S. intelligence, with quotes from Huang",
+    "Financial Times report that Huang had a romantic relationship with an alleged Chinese spy",
+    "Huang's message to NVIDIA employees admitting he was unfaithful",
+    "NVIDIA board press release announcing an independent investigation",
+    "Bill Ackman's public statement in support of Huang",
+    "Clips of Huang on diversion and on being '100% out of China' (recordings not in the record) and from the Dwarkesh Patel interview",
+    "Footage of Huang at Computex 2024 and of Huang walking with Alice Huang"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 10,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 11,
+      "u1": 14,
+      "kind": "clip_of_other"
+    },
+    {
+      "u0": 15,
+      "u1": 77,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 78,
+      "u1": 80,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 81,
+      "u1": 84,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 85,
+      "u1": 85,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 86,
+      "u1": 93,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 94,
+      "u1": 95,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 96,
+      "u1": 139,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 140,
+      "u1": 149,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 150,
+      "u1": 221,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 222,
+      "u1": 223,
+      "kind": "ad_or_unrelated"
+    }
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [
+    {
+      "u0": 78,
+      "u1": 80,
+      "note": "Huang, from a recording not in the record: people have speculated about diversion, 'we've chased down every single concern', data centres sampled around the world and no diversion found"
+    },
+    {
+      "u0": 85,
+      "u1": 85,
+      "note": "Huang, from a recording not in the record: 'At the moment, we are 100% out of China.'"
+    },
+    {
+      "u0": 94,
+      "u1": 95,
+      "note": "Fragment 'And found no diversion', apparently a replay of the clip at u0078-u0080 (it may be the host repeating the words)"
+    },
+    {
+      "u0": 140,
+      "u1": 149,
+      "note": "Huang in the Dwarkesh Patel interview (REPLAY) on dialogue with China and on wanting all AI developers on the American tech stack"
+    },
+    {
+      "u0": 119,
+      "u1": 120,
+      "note": "Not a clip: the host voicing NVIDIA's and Huang's line ('0% of our business', 'We are 100% out of China') while summarising the Culper report"
+    },
+    {
+      "u0": 171,
+      "u1": 174,
+      "note": "Not a clip: the host reading Huang's words and paraphrased statements from the New York Times article ('we've studied all their deployments ... counted every one'; interactions 'typical'; 'She's no longer with Megaspeed')"
+    },
+    {
+      "u0": 177,
+      "u1": 177,
+      "note": "Not a clip: the host reading Huang's quoted words that his interactions related to Megaspeed were 'completely normal and not unusual'"
+    },
+    {
+      "u0": 188,
+      "u1": 190,
+      "note": "Not a clip: the host reading Huang's message to the company ('I was unfaithful to my wife ...')"
+    }
+  ],
+  "name_variants": [
+    "'Jinsun Huang' (u0027) and 'Nvidius Wang' (u0185, a Financial Times headline read aloud) for Jensen Huang; mostly 'Jensen'",
+    "'mega speed' (u0081, u0219) for Megaspeed",
+    "'Bainbridge's data center' (u0110) and 'BDC' (u0112) for the data-centre operator that dropped Megaspeed, apparently Bain's Bridge Data Centres",
+    "'culprit report' (u0128) for the Culper Research report; 'New York time' (u0061)",
+    "'CMAI' and 'Novigate' for companies whose websites are said to match Megaspeed's; 'Speed Matrix SDN BHD' and 'Apex Enterprises Solutions' / 'Apex Enterprises' in the ownership chain",
+    "Tim Teeter is never mentioned"
+  ],
+  "notes": "Published 9 November 2026, just after Huang's admission and before the hearing, which it does not mention. The 'voice resembles Huang' hint is unreliable in this video: it sits on about half of the host's own lines, including ones that are plainly his ('we didn't need artificial intelligence for this at all', u0003; 'A scam, it's really nothing other than deception and money', u0033), and the voice measure does not separate the host from the Huang clips. Speakers were therefore decided from content: third-person narration about 'Jensen', NVIDIA, Alice Huang and the Culper report is the host; the only stretches where Huang himself is heard are u0078-u0080, u0085, probably u0094-u0095, and the REPLAY at u0140-u0149. Thirteen quotes come from units carrying that hint and are the host's by content. The host states as fact that Alice Huang is 'a Chinese spy' and Megaspeed 'a Chinese cutout'; in the video these rest on New York Times reporting of a U.S. intelligence assessment and on a short seller's report (Culper Research, which profits if NVIDIA's shares fall). Much of the Megaspeed detail (dummy servers as the reason Megaspeed was dropped, Alice Huang still a director, the Speed Matrix / Apex / Alibaba chain, the look-alike websites) is Culper's. Figures differ from other videos in the bank: $4.6 billion and at least 136,000 chips here against more than $4.8 billion elsewhere, and Megaspeed dropped by the data-centre operator in April 2026 here against February 2026 elsewhere. The host calls the Culper report 'a short report back in 2026' (u0213) although it is the same year. The title and the closing lines pun on 'Chinese model' (an AI model and Alice Huang); the 'RSI' line at u0221 is a joke. The host reads Huang's quoted words aloud at u0171-u0174, u0177 and u0188-u0190 and the board's press release at u0199; none of Huang's words is used as a quote. Words are lost at u0009-u0010, u0036-u0038, u0049-u0050, u0106-u0107, u0112-u0113, u0138-u0139, u0163-u0164 (the verb after 'US intelligence has'), u0172-u0173, u0177-u0178 and u0217-u0218; no quote crosses those points. u0222-u0223 are the sign-off."
+}

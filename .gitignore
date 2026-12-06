@@ -38,3 +38,17 @@ data/videos/*/meta.youtube.json
 # local Claude Code settings stay local; the skill under .claude/skills/ is part of the repository
 .claude/settings*.json
 .claude/*.local.*
+
+# counter bank (outside videos): local by default; only derived files with short quotes may be committed
+data/counter/**
+!data/counter/**/
+!data/counter/videos/*/meta.public.json
+!data/counter/videos/*/source.json
+!data/counter/videos/*/points.json
+!data/counter/videos/*/verify_report.json
+!data/counter/analysis/origins.json
+!data/counter/analysis/links.json
+!data/counter/analysis/wording.json
+!data/counter/analysis/leads.*.json
+!data/counter/analysis/reviewed/*.json
+!data/counter/analysis/score_report.json

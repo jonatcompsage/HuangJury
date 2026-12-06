@@ -1,0 +1,34 @@
+{
+  "format": "explainer",
+  "format_reason": "A single scripted narrator retells Huawei's history, the US restrictions on it and its AI chip and data-centre plans from published material and the channel's own desk research, with his judgments as asides and a short conclusion.",
+  "summary": "Asian Boss host Stephen Park traces Huawei from a 1987 telephone-switch reseller to the world's largest telecom equipment maker, through the US Entity List designation of May 2019 and the 2020 rule that cut it off from TSMC, with a long middle section on its patent portfolio. The last quarter covers Huawei's AI push: Ascend 910C chips made in China, SuperPoD clusters, the planned Atlas 950 supercluster and Huawei Cloud's supply of domestic computing power to Chinese model companies such as DeepSeek and Moonshot AI. Its overall line is that the US ban badly damaged Huawei at first but increasingly looks to have backfired by pushing Huawei to build the whole AI technology stack itself, although its individual chips remain behind NVIDIA's.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Stephen Park",
+      "role": "host",
+      "affiliation": "Asian Boss",
+      "id_basis": "self-introduction at u0446 ('I'm Stephen Park') and channel name; the only voice in the video"
+    }
+  ],
+  "relies_on": [
+    "Asian Boss's own desk research ('from our research', 'we dug out'); no interviews",
+    "US Commerce Department Entity List designation of Huawei (16 May 2019) and its 2020 foundry rule, including the department's statement that Huawei's use of overseas foundries undermined the original ban",
+    "US House Intelligence Committee 2012 recommendation against using Huawei equipment",
+    "US Justice Department February 2020 case accusing Huawei of trade-secret theft",
+    "Public court record of Huawei's patent suits against Verizon and Motorola",
+    "World Intellectual Property Organization Patent Cooperation Treaty filing rankings",
+    "Huawei's November 2025 IP forum (remarks by its chief legal officer) and Huawei's own product claims for the Ascend 910C, SuperPoD and Atlas 950",
+    "Unspecified public statements by Jensen Huang about Chinese AI models being optimised for Huawei hardware"
+  ],
+  "segments": [
+    {"u0": 0, "u1": 425, "kind": "own_voice"},
+    {"u0": 426, "u1": 448, "kind": "ad_or_unrelated"}
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [],
+  "name_variants": [
+    "Janssen Huang (transcription of Jensen Huang, u0420)"
+  ],
+  "notes": "Published 1 September 2026, three months before the hearing; it does not mention Megaspeed, chip smuggling, Alice Huang or any hearing. One scripted narrator throughout, no clips and no interviews. Roughly u0035-u0104 (brand history, founding, early telecom business) and u0133-u0236 (patents and intellectual property) are general Huawei history from which no points were taken; they are segmented as own_voice. Relevant material is the Entity List and 2020 foundry rule (u0014-u0032, u0105-u0131, u0237-u0331) and the AI chips and computing section (u0332-u0425). Huang appears once, in a one-sentence paraphrase by the host (u0420-u0421), not a clip. u0426-u0448 is channel housekeeping. The transcript mishears several names: 'Ascent' for Ascend, 'DeepSeq' for DeepSeek, 'Karen' for Kirin, 'high silicon' for HiSilicon, 'Guyan' for Gui'an, 'Anthropik', 'Moon Wanzhou'/'mung guanzhou' for Meng Wanzhou. Words are lost at a number of unit boundaries (for example u0260/u0261, u0356/u0357, u0373/u0374, u0410/u0411), and u0019 'could license' and u0419 'very few companies can't' appear to have the opposite of the intended sense; no quote is taken across those places. Part of the transcript (u0106-u0132, u0167-u0169, u0226-u0227, u0250-u0251, u0360-u0361, u0416-u0418) is in lower case without punctuation. Figures such as the Atlas 950 scale and the 1.4-nanometre-equivalent density by 2031 are Huawei's own claims or unnamed expectations relayed without independent checking."
+}

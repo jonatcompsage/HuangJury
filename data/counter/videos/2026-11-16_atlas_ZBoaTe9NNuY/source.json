@@ -1,0 +1,73 @@
+{
+  "format": "explainer",
+  "format_reason": "Scripted narration that assembles and attributes published reporting (New York Times, Bloomberg, CBS, Axios, CNN, ABC, Straits Times) and official statements into a structured walk-through, with short dramatised skits for colour and almost no argument of its own.",
+  "summary": "Atlas Napkin walks 'door by door' through Megaspeed, the Singapore cloud company that bought more than $4.8 billion of NVIDIA equipment: its Alibaba customer and lender, its origin in a Chinese game studio bought by Alice Huang's shell company, its thin branch offices, the servers found in crates and the gaps reporters found in the chip counts, and the Shanghai data-centre links. It then covers the investigations in the United States, Singapore and Malaysia, the New York Times report on NVIDIA's general counsel contacting investigators, the intelligence claim about Alice Huang, and Jensen Huang's note to staff and resignation. Its line is careful and attributed, giving Megaspeed's, NVIDIA's and officials' denials, and it ends by noting that nothing is proven, every case is open and Huang is due to testify on 3 December.",
+  "speakers": [
+    {
+      "label": "narrator",
+      "name": null,
+      "role": "narrator",
+      "affiliation": "Atlas Napkin (YouTube channel)",
+      "id_basis": "not identified; channel name from meta.public.json"
+    },
+    {
+      "label": "skit_voices",
+      "name": null,
+      "role": "other",
+      "affiliation": null,
+      "id_basis": "not identified; short dramatised lines for invented characters (a visitor knocking on doors, a chip renter, officials, a landlord) interleaved with the narration, e.g. u0004-u0005, u0024-u0025, u0045-u0048, u0114-u0117, u0139-u0142"
+    }
+  ],
+  "relies_on": [
+    "Straits Times visit to Megaspeed's Singapore office",
+    "New York Times reporting: office visit, the Tim Teeter email to Commerce investigators, the halted Commerce inquiry and Justice Department criminal investigation, and the 29 October 2026 report on Alice Huang and U.S. intelligence",
+    "Bloomberg reporting: NVIDIA's auditors' count, trade records versus NVIDIA's figures to Washington, the Shanghai data centre and Megaspeed's 'Chinese corporate twin'",
+    "CBS News reporting on what American investigators say about Alice Huang and 240,000 chips",
+    "Axios reporting on President Trump approving action on the case three times",
+    "CNN reporting on intelligence officials' doubts about the spy claim",
+    "ABC News (Australia) reporting on Megaspeed's Australian company and its listed director",
+    "'Several reports' naming Alibaba as Megaspeed's biggest customer",
+    "Reporting on customs and shipping records in Malaysia and Indonesia (outlet not named)",
+    "Megaspeed statements (read aloud)",
+    "NVIDIA statement on its contacts with officials",
+    "Singapore authorities' statements, including the trade ministry's figure for chips delivered to Singapore",
+    "Malaysia's trade ministry statement of 13 November 2026 and a minister's earlier remark",
+    "U.S. Attorney General statement; China's foreign ministry statement",
+    "Chris McGuire of the Council on Foreign Relations",
+    "Megaspeed's balance sheet and LinkedIn page; Bridge Data Centres' notice to its lenders",
+    "Jensen Huang's note to NVIDIA staff of 8 November 2026 (read aloud)"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 156,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 157,
+      "u1": 160,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 161,
+      "u1": 190,
+      "kind": "own_voice"
+    }
+  ],
+  "mentions_hearing": "previews",
+  "huang_clips": [
+    {
+      "u0": 157,
+      "u1": 160,
+      "note": "Not a recording of Huang: his 8 November 2026 note to NVIDIA staff ('I was unfaithful to my wife ...') read aloud in the video. It is Huang's own words, so it is segmented as a clip and not quoted. No REPLAY hint; the note is not one of the recordings in the record."
+    }
+  ],
+  "name_variants": [
+    "'Jensen' alone at u0156; otherwise the standard 'Jensen Huang', 'Alice Huang', 'Megaspeed' and 'Tim Teeter'",
+    "'Huang Lei' given as Alice Huang's Chinese name, and 'Huang Lei Limited' as her British Virgin Islands shell company",
+    "'Speedmatrix' for Megaspeed's Malaysian arm; 'SwiftData' for the company that took Megaspeed over; 'Seven Road International' for its predecessor",
+    "'Averis' (u0081) for Aivres, the American arm of Inspur ('InSpur'); another video in the bank has 'IVERS'",
+    "'Blackwell' (u0083) for NVIDIA's Blackwell chips"
+  ],
+  "notes": "Animated explainer: the narration is interrupted every few lines by one- or two-line dramatised skits (u0004-u0005, u0007, u0012-u0015, u0024-u0025, u0037-u0041, u0045-u0048, u0061-u0062, u0071-u0072, u0077-u0078, u0085-u0086, u0090-u0091, u0095-u0097, u0114-u0117, u0123-u0125, u0132, u0139-u0142, u0150-u0152, u0174-u0176, u0181-u0183, u0189). These are invented dialogue, not sources, and nothing is quoted from them. Several statements are read aloud as quotations, apparently in the video's own voices: Megaspeed's (u0105, u0167), China's foreign ministry's (u0165) and Huang's staff note (u0157-u0160). Made after Huang's resignation (stated as four days after 8 November 2026) and before his reinstatement: it says the scandal 'just ended Jensen Huang's time running NVIDIA' (u0011). It previews the hearing in one line (u0186-u0187: Huang to testify on 3 December, Howard Lutnick on 10 December). Words are lost at unit boundaries in many places, often just before a number or name: u0057-u0058 (the sale to SwiftData), u0088-u0089 ('U.S. [Commerce] department'), u0101-u0102 (the verb in the CBS claim about 240,000 chips), u0111-u0112 (the month of the Teeter email), u0125-u0127 (Singapore as the subject), u0133-u0135, u0144-u0145, u0161-u0163 and u0185-u0187; no quote crosses these. The resignation itself (u0161) is too short a unit to quote as a point. No REPLAY hints; five short units carry 'low transcription confidence' (all skit lines or fragments)."
+}

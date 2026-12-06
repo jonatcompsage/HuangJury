@@ -1,0 +1,141 @@
+{
+ "queue_id": "a4b4a01f21",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "bloomberg-p027|senate-s066",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Vance called Huang and offered the board access to the administration and assurances that Huang's return would pose no national-security risk. O'Brien says, naming no source, that Vance pressed the board to bring Huang back and told it national security was not compromised; that matches the assurance Huang describes, though O'Brien describes pressure on the board rather than an offer made through Huang."
+  },
+  {
+   "key": "miller-p014|senate-s050",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says general counsel Tim Teeter put Megaspeed on the no-ship list on learning that Megaspeed did not want some boxes inspected. Miller relays Reuters and House committee members as saying Teeter told lawmakers that Teeter was not in charge of NVIDIA's export-control compliance operation, which sits uneasily with Teeter being the person who took that compliance step; the point does not say who made the no-ship decision."
+  },
+  {
+   "key": "voidzilla-p010|senate-s034",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says the one instance Huang knows of involved a system maker's employees and ended in an indictment that NVIDIA helped law enforcement reach. The host cites a New York federal indictment over $2.5 billion of NVIDIA chips routed into China, but the two texts do not show whether this is the same case, so the point neither confirms Huang's account of that instance nor establishes a second one."
+  },
+  {
+   "key": "defrancomeltdown-p009|senate-s140",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says that as of 28 May 2025 no one had suggested to Huang that Alice Huang might be tied to Chinese intelligence. DeFranco relays that officials at first did not believe Huang knew, and that unnamed senior officials later called it doubtful Huang remained unaware; no date or reason is given, so the point does not bear on what Huang had been told by that date."
+  },
+  {
+   "key": "defrancomeltdown-p002|senate-s083",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang admits a sexual affair with a senior NVIDIA employee. DeFranco relays a Reuters report of a third affair with an unnamed NVIDIA employee, whose seniority is not given and which the source treats as separate from the reported affair with an executive, so it cannot be matched to the affair Huang admits."
+  },
+  {
+   "key": "cnbc-p001|senate-s017",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Huang's affairs brought turmoil to NVIDIA and takes responsibility. The CNBC narrator, before the hearing, says NVIDIA faces the biggest crisis in its history with Huang accused of multiple affairs, including with a direct report, which matches the plural affairs and the turmoil Huang describes; the narrator reports the affairs as accusations."
+  },
+  {
+   "key": "voidzilla-p014|senate-s035",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says NVIDIA complies fully with export controls and requires its computer-maker customers to comply, and that those customers then sell on to data centres. The host relays a short seller's report that China remains a substantial part of NVIDIA's business, moved and funnelled through companies that divert chips; if so, full compliance by NVIDIA and its buyers is harder to credit, though the report as relayed does not name a rule NVIDIA broke."
+  },
+  {
+   "key": "defrancohearing-p017|senate-s037",
+   "relation": "context",
+   "directness": 1,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Huang has learned in recent years that the government wants NVIDIA's partnership in enforcing national security, a goal that only partly overlaps with export-control compliance. DeFranco says NVIDIA lobbied heavily against stronger export controls and that the Trump administration has eased them; that concerns what the rules should be and does not show what Huang had or had not learned about the government's expectations."
+  },
+  {
+   "key": "miller-p010|senate-s101",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Huang does not believe the senator's sequence is correct, in which the June 2025 no-sell decision followed from a May 2025 Commerce records request. Miller relays a Reuters account of an $804 million order by a Megaspeed subsidiary in July 2025, a month after the listing; that concerns what happened after the listing, not when or why Megaspeed was listed."
+  },
+  {
+   "key": "atlantic-p001|senate-s066",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Vance offered that the administration would assure NVIDIA's board that Huang's return would pose no national-security risk. Warzel states in passing, with no source, that the president and vice president did assure the board of this, which matches Huang's account; Warzel's main point, about the Fifth Amendment, does not bear on it."
+  },
+  {
+   "key": "atlantic-p012|senate-s076",
+   "relation": "disputes",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says the Megaspeed relationship was managed by the business team, not by Huang, the entire time. Matteo Wong says Huang's hearing answers mean either Huang lied or the picture of Huang as personally in charge of every customer relationship is untrue; this voices doubt in general terms, without choosing between the two and without a fact about who managed the Megaspeed relationship."
+  },
+  {
+   "key": "voidzilla-p016|senate-s199",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says that after resigning from Megaspeed, Alice Huang asked NVIDIA's team for a meeting about her investing and banking plans. The host relays a short seller's report, citing anonymous sources, that Alice Huang remained a Megaspeed director and one of its top three people after her announced departure; that concerns her actual standing at Megaspeed, not whether she asked for the meeting or what she said."
+  },
+  {
+   "key": "voidzilla-p010|senate-s047",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says NVIDIA's teams visited Megaspeed's Malaysian data centres and reported no evidence that the diversion claims were substantiated. The host cites an indictment over $2.5 billion of NVIDIA chips routed into China and dummy servers used to pass audits, without tying it to Megaspeed or to those visits; it speaks to whether diversion occurred, not to what NVIDIA's teams reported."
+  },
+  {
+   "key": "atlas-p013|senate-s075",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says Alice Huang's reported claim that she could always get NVIDIA chips through close relationships at NVIDIA was boasting and untrue. The narrator relays CBS as saying investigators allege she used industry contacts to get 240,000 banned chips into China, unproven and denied by Megaspeed; that is about moving chips into China through industry contacts, not about obtaining supply through people at NVIDIA."
+  },
+  {
+   "key": "cashco-p009|senate-s047",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "Huang says NVIDIA's teams visited Megaspeed's Malaysian data centres and reported no evidence that the diversion claims were substantiated. The narrator says Commerce officials inspecting the site in September 2024 found racks of NVIDIA systems unopened in shipping boxes months after delivery; that is a different inspection and describes hardware present but unused, so it does not show what NVIDIA's teams found or reported."
+  }
+ ]
+}

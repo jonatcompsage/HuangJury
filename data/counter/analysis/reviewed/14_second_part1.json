@@ -1,0 +1,177 @@
+{
+ "queue_id": "bd552ea3c7",
+ "stage": "statements",
+ "answers": [
+  {
+   "key": "bloomberg-p028|senate-s066",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "O'Brien says, without giving a source, that Vance pressed NVIDIA's directors and told them Huang had not broken the law and national security was not compromised. Huang's statement is about a call from Vance to Huang offering the board access and assurances if that was helpful; the point describes what Vance told the directors, not the call to Huang or the terms of the offer."
+  },
+  {
+   "key": "defrancohearing-p006|senate-s041",
+   "relation": "context",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "DeFranco repeats Huang's hearing statement that Huang does not believe Alice Huang is a spy and sets it beside unnamed reports that US intelligence agencies determined she was. What the agencies determined is a claim about her; Huang's statement is about what Huang believes, which the reports do not show to be otherwise."
+  },
+  {
+   "key": "cnbc-p006|senate-s141",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narration says the story between Huang and Alice Huang dates back to 2023, without a source and without saying when or how they met. Huang says they first met at the end of 2023 at an NVIDIA dinner in Southeast Asia; the year is compatible, but the narration can be read as dating the wider story rather than the meeting."
+  },
+  {
+   "key": "bloomberg-p028|senate-s208",
+   "relation": "supports",
+   "directness": 3,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "O'Brien says, without giving a source, that Vance told NVIDIA's directors Huang had not broken the law and national security was not compromised, and that the board relied on that guarantee. Huang says Huang's understanding is that the administration gave the board access to the highest levels of government and assurances about Huang; the point asserts that such assurances were given."
+  },
+  {
+   "key": "miller-p008|senate-s046",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays a Commerce Department statement that it opened its Megaspeed investigation in 2024. Huang says Huang was first made aware of the investigation sometime in 2024; the dates are compatible, but when the investigation opened does not show when Huang was told."
+  },
+  {
+   "key": "cnbc-p009|senate-s209",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narration says NVIDIA's board and government bodies from House committees to the FBI are investigating what happened, in a passage about the wider affair. Huang says there are smuggling-related investigations NVIDIA is part of, supports and conducts; the narration does not say its investigations concern smuggling or what NVIDIA's part in them is."
+  },
+  {
+   "key": "nyt-p031|senate-s046",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The Times reporter says the Commerce Department opened its investigation into Megaspeed in 2025, when Singapore police stopped Alice Huang. Huang says, while not recalling exactly, that Huang was first made aware of the Commerce investigation sometime in 2024; Huang could not have been told of an investigation before it was opened, so the two datings sit badly together."
+  },
+  {
+   "key": "atlas-p023|senate-s022",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point says 22% of NVIDIA's revenue in the July 2025 quarter was billed to Singapore while Singapore's trade ministry put chips delivered there below 1%. Huang's statement gives NVIDIA's reason for changing its reporting; the gap between billing and delivery is the background to the change and fits the stated reason or another, so it does not show why the change was made."
+  },
+  {
+   "key": "atlas-p023|senate-s176",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point says 22% of NVIDIA's revenue in the July 2025 quarter was billed to Singapore while Singapore's trade ministry put chips delivered there below 1%. That backs the factual part of Huang's answer, that Singapore is a billing location and not a destination for much product; it does not address why NVIDIA changed its reporting."
+  },
+  {
+   "key": "defrancomeltdown-p001|senate-s083",
+   "relation": "supports",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "DeFranco relays reports, which he attributes to the New York Times, that Huang had an affair with an executive who reported to Huang. At the hearing Huang admits a sexual affair with a senior NVIDIA employee; the earlier reports assert the same fact."
+  },
+  {
+   "key": "atlas-p022|senate-s041",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays that the Attorney General said the Justice Department had reached no conclusions and that CNN reported some intelligence officials thought the spy claim went too far. Huang's statement is that Huang does not believe Alice Huang is a Chinese intelligence asset; what officials had or had not concluded is about her, not about what Huang believes."
+  },
+  {
+   "key": "atlas-p013|senate-s026",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays a CBS News report that American investigators say Alice Huang got 240,000 banned chips into China, noting that this is unproven and denied. Huang's statement is about what NVIDIA's own investigations led it to believe in 2025 and what Huang still believes; an allegation of what happened does not show what NVIDIA or Huang believed."
+  },
+  {
+   "key": "atlas-p013|senate-s025",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays a CBS News report that American investigators say Alice Huang got 240,000 banned chips into China, noting that this is unproven and denied. Huang states a belief that Megaspeed did not divert chips and says the recent reports are still to be looked into; an allegation of what happened does not show what Huang believes."
+  },
+  {
+   "key": "voidzilla-p009|senate-s047",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays a December 2025 Bloomberg report that NVIDIA officials who had recently visited Megaspeed's data centres saw hardware with only a few thousand GPUs, against at least 136,000 imported. Huang describes site visits made before the May 2025 records request, after which NVIDIA's teams reported no evidence; read that way the Bloomberg visit is a later one and does not show what the earlier teams reported."
+  },
+  {
+   "key": "atlas-p010|senate-s047",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays a Bloomberg report that NVIDIA's auditors 'later' found only a few thousand of the latest chips at Megaspeed's data centre. Huang describes site visits made before the May 2025 records request, after which NVIDIA's teams reported no evidence; the point does not date the audit or say what the auditors concluded, so it can be read as a later visit that does not show what the earlier teams reported."
+  },
+  {
+   "key": "tomorrow-p032|dwarkesh-s083",
+   "relation": "undermines",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The point relays an IDC figure, seen by Reuters, that Huawei shipped about 812,000 AI chips in China in 2025. Huang, speaking in April 2026, says Huawei shipped 'millions' of chips in its record year; a count of about 812,000 for the latest full year sits badly with 'millions', though the IDC figure is limited to AI chips sold in China."
+  },
+  {
+   "key": "nyt-p020|senate-s026",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The host says Times reporting revealed that some of Megaspeed's chips may have been sent directly to China, and the reporter agrees. Huang's statement is about what NVIDIA's investigations led it to believe in 2025 and what Huang still believes; a report that diversion may have occurred does not show what NVIDIA or Huang believed."
+  },
+  {
+   "key": "cnbc-p018|senate-s121",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The narration says NVIDIA redesigned three chips between 2022 and 2024 to keep selling GPUs legally in China. Huang says, in answer to a question about DeepSeek, that NVIDIA's chips are used worldwide and some by Chinese companies; the point concerns NVIDIA's lawful sales in earlier years and can be read as background rather than as bearing on present use."
+  },
+  {
+   "key": "cnbc-p004|senate-s017",
+   "relation": "context",
+   "directness": 2,
+   "fact_premise": false,
+   "echo_of": null,
+   "basis_downgrade": null,
+   "note": "The broadcast clip says Huang resigned as CEO following reports of a second affair. Huang's statement is an apology in which Huang says the affairs brought turmoil and takes responsibility; the resignation is the background to that apology rather than a fact that makes it more or less likely to be true."
+  }
+ ]
+}

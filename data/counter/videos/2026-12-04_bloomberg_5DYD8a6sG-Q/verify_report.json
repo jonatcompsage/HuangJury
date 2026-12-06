@@ -1,0 +1,14 @@
+{
+ "video": "bloomberg",
+ "extracted": 57,
+ "verified": 57,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "news_broadcast",
+ "format_in_registry": "news_broadcast",
+ "spoken_words": 8892,
+ "quoted_words": 1549,
+ "warnings": [
+  "bloomberg-p046: voice resembles Huang (1.00) but attributed to 'mike_shepard': And whatever was said there certainly informed the board's decision an"
+ ]
+}

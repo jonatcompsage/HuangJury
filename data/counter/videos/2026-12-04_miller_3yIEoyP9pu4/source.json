@@ -1,0 +1,68 @@
+{
+  "format": "explainer",
+  "format_reason": "A single host walks through published material (Reuters, CBS, CNBC, Fox News, Washington Post, New York Times, House Foreign Affairs Committee accounts and the Senate hearing itself), attributing and hedging each item, with jokes and a closing take layered on top rather than any reporting of his own.",
+  "summary": "Rod Miller ('Uncle Rod') recaps the 3 December 2026 Senate Banking hearing and the week's related disclosures: the Trump and Vance calls during Huang's 11 days out of NVIDIA, the Megaspeed timeline and NVIDIA's no-sell list, the general counsel's testimony to House lawmakers, Chinese buyers suggesting edits to H200 security conditions, the 25 percent tariff arrangement, the Mellanox approval conditions, a CNBC report on a Chinese satellite firm, Trump's NVIDIA holdings and donations, and alleged interference inside the Commerce Department. He repeatedly notes what is not established (no evidence Trump directed trades, donations do not prove a purchase, consultation is not inherently improper, the CEO and general counsel may have been describing different things). His overall line is that the affair has become a national security investigation marked by extraordinary mutual access between NVIDIA, the White House and Commerce, and that Congress should obtain the underlying records before anyone concludes who acted improperly.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Rod Miller",
+      "role": "host",
+      "affiliation": "Rod Miller YouTube channel; he calls the show 'ai news for people who ain't stupid'",
+      "id_basis": "self-introduction as 'uncle rod' at u0020 and 'Uncle Rod' at u0316; channel name 'Rod Miller' in meta.public.json"
+    }
+  ],
+  "relies_on": [
+    "Senate Banking Committee hearing of 3 December 2026, including Huang's prepared testimony and exchanges with Senators Warner, Warren, McCormick and Kennedy",
+    "House Foreign Affairs Committee account of NVIDIA general counsel Tim Teeter's closed-door testimony",
+    "Statement by Rep. Gregory Meeks, ranking Democrat on the House Foreign Affairs Committee",
+    "Statement by Rep. John Moolenaar ('John Molinar' in the transcript) on the Mellanox approval",
+    "Reuters reporting on internal documents (Speed Matrix order of about $804 million) and on Teeter's testimony",
+    "Commerce Department statement that it opened a Megaspeed investigation in 2024; Commerce and Justice Department descriptions of inspections and criminal investigations",
+    "New York Times reporting on visits to registered addresses of companies handling advanced chips",
+    "CNBC investigation into a Chinese satellite company ('Chongguang Satellite Technology'), citing a Chinese research paper",
+    "Washington Post analysis of President Trump's financial disclosures",
+    "President Trump's financial disclosures",
+    "Presidential proclamation of January on the tariff on certain advanced chips; White House statements on its policy and on Trump's investments",
+    "President Trump's published statement of 3 December defending Huang",
+    "CBS News reporting on alleged interference with Commerce Department investigations",
+    "Fox News reporting on NVIDIA lobbyists approaching Senator Jim Banks's office",
+    "The channel's own earlier episodes (November, including 23 November) on the same story",
+    "Unattributed 'reportedly' items (NVIDIA's June 2025 no-sell listing, Huang's closed-door interview, suspicions about Alice Huang)"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 73,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 74,
+      "u1": 75,
+      "kind": "clip_of_hearing"
+    },
+    {
+      "u0": 76,
+      "u1": 317,
+      "kind": "own_voice"
+    }
+  ],
+  "mentions_hearing": "analyses",
+  "huang_clips": [
+    {
+      "u0": 74,
+      "u1": 75,
+      "note": "Not played audio: the host reads aloud one sentence of Huang's hearing testimony on smuggling ('regretfully, I do believe that computers are being smuggled with our chips in it'), framed by 'Quote ... End quote'. The REPLAY hint matches it to the hearing at 0:26:45 and names Sen. Tim Scott as the speaker there, whereas the host presents the words as Huang's."
+    }
+  ],
+  "name_variants": [
+    "'Jensen-Wong' (u0014) and 'jensen long' (u0021) for Jensen Huang; elsewhere 'Jensen Huang' or just 'Jensen'",
+    "'Alice Wong' (u0026, u0256) for Alice Huang; elsewhere just 'Alice'",
+    "'Titor' (u0124, u0132) for Tim Teeter; elsewhere 'Tim Teeter' / 'Teeter'",
+    "'Megaspeed' used as standard; its Malaysian subsidiary is 'Speed Matrix'",
+    "'invidious profits' (u0163) for NVIDIA's profits",
+    "'John Molinar' for Rep. John Moolenaar; 'Lutnik' / 'Lutnick'; 'Scott Besant' for Scott Bessent",
+    "'Chongguang' / 'Chong Guang' Satellite Technology; 'CG EarthEye'; 'NVIDIA 8800' processors (probably a mishearing of a model name)",
+    "'Mellanox' / 'Milanox'; 'H200' / 'H-200'; 'MagInfra' and 'New Matrix'"
+  ],
+  "notes": "Solo host throughout, no guests and no played clips; folksy comic asides (leather jacket, colonoscopy, Steelers coach) but the factual passages are carefully attributed and hedged. The only REPLAY hint (u0074-u0075) is the host reading a Huang quotation aloud, segmented here as clip_of_hearing so that it is not treated as an outside voice. The 'voice resembles Huang' hint on u0236-u0238 is a false positive: it is the host talking about Bessent, Commerce and the Justice Department. The transcript drops words mid-sentence in several places (u0029, u0038, u0096, u0149, u0161, u0187-u0188, u0195, u0239, u0296-u0297), and two units appear to have lost a negation and so read as the opposite of what the context requires: u0042 ('would impose a national security risk', against u0304 'posed no national security risk') and u0072 ('had knowingly sold restricted chips', against u0078); neither is quoted. There is an untranscribed gap of about 14 seconds between u0218 (0:22:14) and u0219 (0:22:28). u0061-u0062 ('Mike McCarthy?') may be a second off-microphone voice or the host answering himself; it is an unrelated aside. The host says 'this morning' and 'tonight' of the hearing, so the episode was evidently recorded on 3 December and published on 4 December. He refers back to earlier episodes of his own for the affair and the Megaspeed background, which he does not repeat."
+}

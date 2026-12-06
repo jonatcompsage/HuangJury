@@ -1,0 +1,74 @@
+{
+  "format": "explainer",
+  "format_reason": "Scripted single-voice narration that retells published reporting and research (SemiAnalysis, the Financial Times, Bloomberg, an IDC report seen by Reuters, Fortune, TechInsights, Omdia) as a history of Huawei, with the narrator's judgments as asides and no reporting of its own.",
+  "summary": "Tomorrow Engineered traces Huawei from its 2019 smartphone peak through the U.S. entity listing and the loss of TSMC to its return with SMIC-made chips and its Ascend AI processors. It explains how Huawei offsets weaker chips by wiring many of them together with optical links and abundant power (CloudMatrix 384, the Atlas 950 SuperPoD roadmap), how Chinese labs such as DeepSeek moved inference onto Huawei while still training on NVIDIA, and how Beijing steered buyers toward domestic chips. Its overall line is that Huawei has become the centre of China's AI computing despite U.S. controls, although chip for chip NVIDIA and its CUDA software remain well ahead and SMIC's manufacturing is the bottleneck.",
+  "speakers": [
+    {
+      "label": "narrator",
+      "name": null,
+      "role": "narrator",
+      "affiliation": "Tomorrow Engineered (YouTube channel)",
+      "id_basis": "not identified; channel name from the file header; speaks as 'we' for the channel and its e-book at u0134 and u0189"
+    }
+  ],
+  "relies_on": [
+    "Jensen Huang's public statement of October 2025 that NVIDIA's share of China's AI chip market fell from 95% to zero, and his remark that export policy has largely backfired",
+    "SemiAnalysis estimates of Ascend 910C capability and of CloudMatrix 384 computing power and power draw",
+    "Financial Times reporting on DeepSeek's attempt to train on Ascend chips",
+    "Bloomberg reporting on Huawei's 2026 chip production targets",
+    "IDC report seen by Reuters on 2025 AI chip shipments in China",
+    "Fortune on DeepSeek V4 Pro and OpenAI token prices",
+    "TechInsights teardown of the Mate 60 Pro",
+    "Omdia figures for Huawei's 2021 phone shipments",
+    "Letter from HiSilicon president He Tingbo to staff (May 2019) and an interview with Huawei founder Ren Zhengfei",
+    "Huawei's own announcements at Huawei Connect (September 2025 and September 2026) and at Mobile World Congress (March 2026)",
+    "Unnamed reports ('reportedly') on H20 stockpiling, on instructions to state-funded data centres, on DeepSeek's planned Inner Mongolia data centre, and on accusations by U.S. officials that DeepSeek used banned NVIDIA Blackwell chips"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 132,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 133,
+      "u1": 134,
+      "kind": "ad_or_unrelated"
+    },
+    {
+      "u0": 135,
+      "u1": 187,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 188,
+      "u1": 189,
+      "kind": "ad_or_unrelated"
+    },
+    {
+      "u0": 190,
+      "u1": 233,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 234,
+      "u1": 236,
+      "kind": "ad_or_unrelated"
+    }
+  ],
+  "mentions_hearing": "none",
+  "huang_clips": [],
+  "name_variants": [
+    "'DeepSeq' (mostly) and 'DeepSeek' for DeepSeek",
+    "'SMYC' (u0075, u0213) and 'SMIC' for SMIC; 'T, SMC' (u0087) for TSMC",
+    "'1910C' (u0081) and '910c' for the Ascend 910C",
+    "'Sofco' (u0089) for the Chinese chip designer, presumably Sophgo",
+    "'CAN' (u0158) and 'CANN' for Huawei's software toolkit",
+    "'Semi-Analysis' / 'Semi-analysis' for SemiAnalysis; 'Tech Insights' for TechInsights",
+    "'Cloud Matrix' / 'cloud matrix' / 'CloudMatrix'; 'SuperPo-D' for SuperPoD",
+    "'Ulankab' for the Inner Mongolia city (Ulanqab); 'Hao Jin Long' for Huawei's digital power head",
+    "'1919' at u0021 is a mishearing of 2019",
+    "Jensen Huang is named in full once and then 'Huang'; Alice Huang, Megaspeed and Tim Teeter are never mentioned"
+  ],
+  "notes": "Published 24 September 2026, ten weeks before the hearing; it does not mention the hearing, Megaspeed, Alice Huang or any allegation about Jensen Huang's conduct. It is background on Huawei and Chinese AI computing. Huang appears only as the source of two relayed statements (95% to zero in October 2025 at u0000-u0001 and u0013; export policy 'has largely backfired' at u0225); there are no clips of him or of anyone else, no guests and no REPLAY or voice hints. The only mention of smuggling is the narrator's remark at u0229 that China's AI no longer runs on smuggled NVIDIA chips alone, plus the unnamed-officials accusation that DeepSeek trained on banned Blackwell chips (u0160-u0161). The first six minutes are Huawei's phone history (entity list, TSMC cutoff, Mate 60 Pro), kept as own_voice because it is about the effect of U.S. controls on Huawei. u0133-u0134 plug the channel's e-book, u0188-u0189 ask for subscriptions and u0234-u0236 tease another video about photonic chips. Many figures are relayed with 'reportedly' and no named outlet. Words are lost mid-sentence at u0011-u0012 (what Beijing told Alibaba and ByteDance to stop testing), u0016-u0017, u0085-u0086, u0115-u0116, u0145-u0146 (the subject, evidently Huawei's chips already sold in China, is missing), u0172-u0173, u0199-u0200, u0205-u0206, u0213-u0214 and u0234-u0235; no quote crosses those points. Even, polished delivery; I cannot tell whether the voice is synthetic."
+}

@@ -1,0 +1,12 @@
+{
+ "video": "cnbc",
+ "extracted": 35,
+ "verified": 35,
+ "dropped": [],
+ "drop_reasons": {},
+ "format": "documentary",
+ "format_in_registry": "documentary",
+ "spoken_words": 3220,
+ "quoted_words": 948,
+ "warnings": []
+}

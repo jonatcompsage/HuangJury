@@ -1,0 +1,194 @@
+{
+  "format": "commentary",
+  "format_reason": "An episode of The Atlantic's Galaxy Brain podcast in which the host argues a line of his own throughout (the hearing humiliated Huang and showed Congress regaining power over Silicon Valley) and then trades judgments with a colleague; it contains no new reporting, only reactions to the hearing they both watched.",
+  "summary": "Charlie Warzel opens with a monologue arguing that the Senate hearing showed one of America's most powerful chief executives 'looking like a deer in the headlights' and that the balance of power between Congress and Silicon Valley has, for now, shifted. He then talks with Atlantic staff writer Matteo Wong about the moments that stood out (Senator Warren on the 'I counted every one of those chips' statement, the bipartisan hostility, Huang's claims not to know or recall), arguing that the testimony exposed the 'myth' of Huang as the executive in charge of everything and that his claimed late understanding of NVIDIA's geopolitical importance contradicts years of lobbying. They close with scenarios: Huang most likely stays and NVIDIA keeps its lead, customers may treat chips as interchangeable, and President Trump's New York Times remarks may leave a door open to dropping him.",
+  "speakers": [
+    {
+      "label": "host",
+      "name": "Charlie Warzel",
+      "role": "host",
+      "affiliation": "The Atlantic (Galaxy Brain podcast)",
+      "id_basis": "self-introduction at u0067 ('I'm Charlie Warzel, and this is Galaxy Brain'); says at u0051 he has covered the industry for 15 years"
+    },
+    {
+      "label": "guest",
+      "name": "Matteo Wong",
+      "role": "reporter",
+      "affiliation": "The Atlantic (staff writer covering the business of artificial intelligence)",
+      "id_basis": "introduced by the host at u0065 as 'my colleague Mateo Wong ... a staff writer at The Atlantic' and thanked by name at u0321 and u0326 (transcribed 'Mateo Wong'; the standard spelling is supplied here, not heard)"
+    },
+    {
+      "label": "huang_clip",
+      "name": "Jensen Huang",
+      "role": "other",
+      "affiliation": "NVIDIA (chief executive)",
+      "id_basis": "hearing clips: REPLAY hints at u0010, u0030-u0032, u0081; first-person answers at u0008-u0009, u0020-u0024 and u0040 carry no Huang hint but are plainly his",
+      "clip_only": true
+    },
+    {
+      "label": "gallego_clip",
+      "name": "Sen. Ruben Gallego",
+      "role": "official",
+      "affiliation": "US Senate",
+      "id_basis": "REPLAY hint at u0004-u0005; not named in the video",
+      "clip_only": true
+    },
+    {
+      "label": "warnock_clip",
+      "name": "Sen. Raphael Warnock",
+      "role": "official",
+      "affiliation": "US Senate",
+      "id_basis": "REPLAY hints at u0006 and u0015 (u0016 continues the same sentence without a hint); not named in the video",
+      "clip_only": true
+    },
+    {
+      "label": "van_hollen_clip",
+      "name": "Sen. Chris Van Hollen",
+      "role": "official",
+      "affiliation": "US Senate",
+      "id_basis": "REPLAY hint at u0007; not named in the video",
+      "clip_only": true
+    },
+    {
+      "label": "warren_clip",
+      "name": "Sen. Elizabeth Warren",
+      "role": "official",
+      "affiliation": "US Senate",
+      "id_basis": "REPLAY hints at u0037 and u0077-u0080; named by the guest at u0075",
+      "clip_only": true
+    }
+  ],
+  "relies_on": [
+    "The Senate Banking Committee hearing of 3 December 2026, which both speakers say they watched live",
+    "Huang's written testimony to the hearing (host, u0186)",
+    "New York Times phone interview with President Trump, read aloud by the host (u0297-u0300)",
+    "President Trump's Truth Social post about Huang (mentioned, not quoted, u0295)",
+    "Matteo Wong's Atlantic article on 'the myth of Jensen Huang', said to be publishing around the time of recording (u0234)",
+    "Anthropic's stated view, before it went public, that training chips are interchangeable (guest, u0262-u0263; no document named)"
+  ],
+  "segments": [
+    {
+      "u0": 0,
+      "u1": 3,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 4,
+      "u1": 10,
+      "kind": "clip_of_hearing"
+    },
+    {
+      "u0": 11,
+      "u1": 14,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 15,
+      "u1": 16,
+      "kind": "clip_of_hearing"
+    },
+    {
+      "u0": 17,
+      "u1": 19,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 20,
+      "u1": 24,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 25,
+      "u1": 29,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 30,
+      "u1": 32,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 33,
+      "u1": 36,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 37,
+      "u1": 37,
+      "kind": "clip_of_hearing"
+    },
+    {
+      "u0": 38,
+      "u1": 39,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 40,
+      "u1": 40,
+      "kind": "clip_of_huang"
+    },
+    {
+      "u0": 41,
+      "u1": 67,
+      "kind": "own_voice"
+    },
+    {
+      "u0": 68,
+      "u1": 76,
+      "kind": "interview"
+    },
+    {
+      "u0": 77,
+      "u1": 82,
+      "kind": "clip_of_hearing"
+    },
+    {
+      "u0": 83,
+      "u1": 324,
+      "kind": "interview"
+    },
+    {
+      "u0": 325,
+      "u1": 332,
+      "kind": "ad_or_unrelated"
+    }
+  ],
+  "mentions_hearing": "analyses",
+  "huang_clips": [
+    {
+      "u0": 8,
+      "u1": 10,
+      "note": "Cold-open montage: Huang at the hearing answering Sen. Van Hollen ('I did not share', 'I had sex with Alice'); the hints label u0008-u0009 as Van Hollen but the words are Huang's"
+    },
+    {
+      "u0": 20,
+      "u1": 24,
+      "note": "Montage of short Huang answers at the hearing ('I don't understand the question', 'I don't recall', 'I don't know if anybody vetted her, sir'); no REPLAY hints"
+    },
+    {
+      "u0": 30,
+      "u1": 32,
+      "note": "Huang at the hearing on going to China for 25 years and NVIDIA starting as a video game company"
+    },
+    {
+      "u0": 40,
+      "u1": 40,
+      "note": "Huang at the hearing: 'I don't understand the question' (no REPLAY hint)"
+    },
+    {
+      "u0": 80,
+      "u1": 82,
+      "note": "Huang answering Sen. Warren on the 'I counted every one of those chips' statement ('I made statements that were truthful'); the guest talks over the clip inside u0080 and u0082 and the host starts speaking at the end of u0082"
+    }
+  ],
+  "name_variants": [
+    "'Wong' and 'Jensen Wong' for Jensen Huang throughout the host's monologue (u0025-u0046, u0186, u0191, u0234)",
+    "'Jenison Huang' / 'Jenison' for Jensen Huang (u0151, u0153)",
+    "'Alice Wong' for Alice Huang (u0046, u0145)",
+    "'Mateo Wong' for the guest Matteo Wong: his real surname, so 'Wong' means the guest at u0065, u0321 and u0326 and Huang elsewhere",
+    "'Vidya' for NVIDIA (u0191)",
+    "'Anthropik' for Anthropic (u0262); 'Tranium' for Amazon's Trainium chip (u0273)",
+    "'Tractown' at u0094 is probably 'tracked down'; 'ex-procron falls' at u0208 is 'export controls'; 'feign avity' at u0222 is 'feigned naivety'"
+  ],
+  "notes": "Published 4 December 2026 but recorded on the day of the hearing: both speakers say 'today' and 'this morning' for 3 December 2026. No original reporting; the monologue (u0000-u0067) and the conversation are opinion and inference from watching the hearing, with scenario speculation in the last third. The transcript writes 'Wong' for Huang in the host's narration, and the guest's own surname is Wong, so the name is ambiguous. The REPLAY hint on u0036 ('Lawmakers didn't buy it') is wrong: that line is the host, and the Warren clip is u0037 only. u0016 is the end of the Warnock clip without a hint, and u0020-u0024 and u0040 are unhinted Huang hearing clips. In u0080 and u0082 the guest's commentary is interleaved with the Warren-Huang clip inside single units, so nothing is quoted from u0077-u0082. The guest loosely paraphrases hearing exchanges in his own words (Sen. Britt at u0121-u0128, whom he names with 'I think ... maybe'; Sen. Kennedy at u0145-u0152; Huang's defence at u0173-u0178); these are left in the interview segment as paraphrase, not readings. The host reads a New York Times account of a Trump phone interview aloud at u0297-u0300. Words are lost at cuts at u0028 (ends mid-sentence), u0101 and before u0222. The guest's remark about 'treason' (u0244-u0245) is explicitly not literal. The closing u0325-u0332 is channel housekeeping."
+}
