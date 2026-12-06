@@ -20,6 +20,10 @@ const S = { d: null, V: {}, ST: {}, QA: {}, T: {}, clips: [], f: {}, lim: {}, tr
    overlay with its two sets of grades in S.cw. With no overlay, or the toggle off, the app is as it always was. */
 S.CV = {};
 S.cw = { ready: false, on: false, d: null, base: null, alt: null };
+/* The reader's on/off button for counterweights. false (owner, 5 December 2026): no button, and every visit is
+   counterweighted. true brings back the scales button in the header, the remembered choice and the wording about
+   switching. Both sets of grades are loaded either way (S.cw.base, S.cw.alt) and cwSet() still works. */
+const CW_SWITCH = false;
 const cwOn = () => S.cw.ready && S.cw.on;
 const vidOf = (key) => S.V[key] || S.CV[key] || null;
 
@@ -99,7 +103,7 @@ const CW_HELP = {
     silent: "No outside point bears on this element.",
   },
   strength: {
-    measured: "What the toggle shows. One independent source costs at most one letter; two independent reports or records can cost two; outside evidence alone cannot produce an F; opinion alone never changes a letter.",
+    measured: "What the site shows. One independent source costs at most one letter; two independent reports or records can cost two; outside evidence alone cannot produce an F; opinion alone never changes a letter.",
     hard_line: "For comparison. Reporting and analysis weigh about 40% and 70% more, opinion may cost one letter, and outside evidence alone may fail a statement.",
     facts_only: "For comparison. Only reporting and records move a grade; analysis and opinion count for nothing.",
     measured_strict: "For comparison. Measured, but background never counts, whichever way two readers say it leans.",
@@ -1156,7 +1160,7 @@ Views.judge = (pick) => {
   return `
   <div class="page-h"><span class="eyebrow">Claims put to the record</span><h1>The Judge</h1>
     <p>${list.length || "Ten"} claims about Huang, NVIDIA and China, each tested against Huang’s own recorded statements. For each claim the closest statements were retrieved by keyword and by meaning, the claim was broken into its elements, and a bench of three ruled independently, one of them on the opposite claim: sustained, contradicted, conflicted, or not established. The rulings were prepared in advance; choosing a claim loads its saved ruling.</p></div>
-  <div class="caveat"><b>What a ruling means.</b> ${cwOn() ? "Each ruling was made on one kind of evidence only: what Huang said. With counterweights on, a panel under the ruling adds what outside sources assert; it does not change the verdict. In the ruling itself, the" : "The"} only evidence is what Huang said, and where reviewers found those statements in conflict. A ruling tells you whether those words support a claim. It cannot establish facts Huang disputes, what was in Huang’s mind, or whether anyone broke a law, and it is not a finding of guilt or innocence.</div>
+  <div class="caveat"><b>What a ruling means.</b> ${cwOn() ? "Each ruling was made on one kind of evidence only: what Huang said. With counterweights, a panel under the ruling adds what outside sources assert; it does not change the verdict. In the ruling itself, the" : "The"} only evidence is what Huang said, and where reviewers found those statements in conflict. A ruling tells you whether those words support a claim. It cannot establish facts Huang disputes, what was in Huang’s mind, or whether anyone broke a law, and it is not a finding of guilt or innocence.</div>
   ${list.length ? `<section class="panel stack">
     <label for="jpick" class="sec-h" style="font-size:15px">The claim</label>
     <select id="jpick" class="jpick" data-jpick>${themes.map((th) => `<optgroup label="${esc(th)}">${list.filter((c) => c.theme === th).map((c) => `<option value="${c.id}" ${c.id === J.id ? "selected" : ""}>${esc(c.title)} — ${VERDICT_WORD[c.verdict] || "no ruling"}</option>`).join("")}</optgroup>`).join("")}</select>
@@ -1232,13 +1236,14 @@ function cwInit(o) {
       bq: Object.fromEntries(Object.keys(bq).map((n) => [n, (a.by_questioner || {})[n] ? Object.assign({}, bq[n].grades, a.by_questioner[n]) : bq[n].grades])) };
   });
   C.ready = true;
-  // on unless the reader switched them off: the site opens with the outside record weighed in
+  // with the button: on unless the reader switched them off. Without it: always on, whatever an earlier visit stored
   let stored = null;
   try { stored = localStorage.getItem("cw-v1"); } catch (err) {}
-  C.on = stored !== "off";
+  C.on = CW_SWITCH ? stored !== "off" : true;
   C.first = stored == null;
   const b = $("#cw");
-  if (b) b.hidden = false;
+  if (b) b.hidden = !CW_SWITCH;
+  if (CW_SWITCH) document.documentElement.dataset.cwsw = "1";  // the header makes room for the button only when there is one
   cwApply();
 }
 /* write the as-is values or the counterweighted ones onto the live objects (assigns from the snapshots; never swaps) */
@@ -1381,7 +1386,7 @@ const cwImp = () => S.cw.d.agg.importance || null;
 const cwTopicLabel = (slug) => S.T[slug]?.label || titleCase(slug);
 function cwOverallLine(G) {
   const card = S.cw.d.agg.report_card, I = cwImp();
-  return `With counterweights on it is worked out again: ${G.gp.toFixed(2)} of 4 (${G.overall}), against ${card.as_is.gpa.toFixed(2)} (${card.as_is.overall}) as is. A sixth grade, the outside record, joins the average${I && I.on ? `, and within every grade a sworn statement or an exchange counts by the importance of its topic: ${I.tiers.map((t) => `${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"} for ${t.label.charAt(0).toLowerCase() + t.label.slice(1)}`).join(", ")}` : ""}.`;
+  return `With counterweights it is worked out again: ${G.gp.toFixed(2)} of 4 (${G.overall}), against ${card.as_is.gpa.toFixed(2)} (${card.as_is.overall}) as is. A sixth grade, the outside record, joins the average${I && I.on ? `, and within every grade a sworn statement or an exchange counts by the importance of its topic: ${I.tiers.map((t) => `${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"} for ${t.label.charAt(0).toLowerCase() + t.label.slice(1)}`).join(", ")}` : ""}.`;
 }
 const cwOverallTip = (G) => `<b>Overall ${G.overall}: ${G.gp.toFixed(2)} of 4, was ${S.cw.d.agg.report_card.as_is.gpa.toFixed(2)}</b><span>${esc(cwOverallLine(G))} A letter covers a band, so the number can move while the letter stays.</span>`;
 function cwImportancePanel() {
@@ -1395,7 +1400,7 @@ function cwImportancePanel() {
     <div class="tablewrap"><table class="t"><thead><tr><th>Report card</th><th class="num">Questions</th><th class="num">Answers</th><th class="num">Interactions</th><th class="num">Consistency</th><th class="num">Vs. record</th><th class="num">Outside</th><th class="num">Overall</th></tr></thead><tbody>
       ${row("As is", card.as_is, "Huang’s own record only, every topic counted once")}
       ${row("With counterweights, every topic counted once", V.unweighted, "the outside record weighed in")}
-      ${row("<b>With counterweights, weighted by importance</b>", card.weighted, "what the toggle shows")}
+      ${row("<b>With counterweights, weighted by importance</b>", card.weighted, "what the site shows")}
       ${row("Top tier counted 5 times", V.top_x5, "for comparison")}
       ${row("Top tier counted 10 times", V.top_x10, "for comparison")}
       ${row("Top tier alone", V.top_only, "for comparison: the other topics left out")}</tbody></table></div>
@@ -1434,7 +1439,7 @@ Views.counter = (key) => {
     <div class="legend">${L.filter((x) => x.n).map((x) => `<span${cwTip(`<b>${esc(x.label)}: ${x.n} statements</b><span>${CW_HELP.standing[x.key] || ""}</span>`)}><i style="background:${CW_STAND_COLOR[x.key]}"></i>${esc(x.label)} <b class="mono">${x.n}</b></span>`).join("")}</div>
     <div class="tablewrap"><table class="t"><thead><tr><th>Strength</th>${"ABCDF".split("").map((g) => `<th class="num">${g}</th>`).join("")}<th class="num">Letters changed</th></tr></thead><tbody>
       <tr><td>As is (Huang’s own record only)</td>${"ABCDF".split("").map((g) => `<td class="num">${S.cw.base.v[S.d.meta.anchor].grades[g] || 0}</td>`).join("")}<td class="num">–</td></tr>
-      ${strengths.map(([k, lab]) => `<tr><td><span class="cw-term"${cwTip(`<b>${lab}</b><span>${CW_HELP.strength[k]}</span>`)}>${lab}</span>${k === C.meta.strength ? " <b>(shown by the toggle)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
+      ${strengths.map(([k, lab]) => `<tr><td><span class="cw-term"${cwTip(`<b>${lab}</b><span>${CW_HELP.strength[k]}</span>`)}>${lab}</span>${k === C.meta.strength ? " <b>(the one shown)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
     <p class="small muted">Report card: as is ${card.as_is.tiles.join(", ")} (overall ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)} of 4); with counterweights ${(card.weighted || card.counter).tiles.join(", ")} (overall ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4).</p>
   </section>
   ${cwImportancePanel()}
@@ -1471,7 +1476,7 @@ function cwToast(show) {
   const on = S.cw.on, n = cwChanged();
   el.dataset.on = on ? "1" : "0";
   el.innerHTML = !on ? `<p><b>Counterweights off.</b> Grades as is: Huang’s own record only.</p>`
-    : show === "first" ? `<p><b>Counterweights are on.</b> Grades weigh in ${S.cw.d.meta.bank.videos} outside videos as well as Huang’s own record; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. The scales button at the top gives the grades as is. <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`
+    : show === "first" ? `<p><b>${CW_SWITCH ? "Counterweights are on." : "These grades are counterweighted."}</b> Grades weigh in ${S.cw.d.meta.bank.videos} outside videos as well as Huang’s own record; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. ${CW_SWITCH ? "The scales button at the top gives the grades as is." : "A small badge shows the grade as is wherever a letter changed."} <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`
     : quiet ? `<p><b>Counterweights on.</b> Grades weigh in the outside videos. <a href="#help" data-cwtoast="go">Guide</a></p>`
     : `<p><b>Counterweights on.</b> Grades now weigh in ${S.cw.d.meta.bank.videos} outside videos; ${n} sworn statement${n === 1 ? "" : "s"} change${n === 1 ? "s" : ""} letter. Look for the small “was” badges and the red, green and grey clips. <a href="#help" data-cwtoast="go">How to use counterweights</a></p><button type="button" data-cwtoast="x" aria-label="Close, and keep this notice short from now on" title="Close, and keep this notice short from now on">✕</button>`;
   el.hidden = false;
@@ -1502,7 +1507,7 @@ Views.help = () => {
     ["Analyze", "Overview", "A panel is added under the sworn ledger: all sworn statements sorted by how they stand outside. Click a segment to list them. Grade bars are recounted.", "#overview"],
     ["Analyze", "The hearing", "Counterweighted grades, standing chips and outside points on each card. Beside the chips, a count in red, green or grey says how many outside points are set against the statement. A new filter, “Outside record”.", "#hearing"],
     ["Analyze", "Contradictions", "Each side of a conflict shows its counterweighted grade, with the badge where the letter changed, and a count of the outside points set against it. The conflicts themselves come from Huang’s own record and do not change.", "#conflicts"],
-    ["Analyze", "Counterpoints", "Exists only with counterweights on. Two pages: this guide, and the outside record as a whole: the ledger, the three strengths, the three focus areas, the statements moved most, the questions, points raised outside that no senator asked about, and a page for each of the videos.", "#counter"],
+    ["Analyze", "Counterpoints", `${CW_SWITCH ? "Exists only with counterweights on. " : ""}Two pages: this guide, and the outside record as a whole: the ledger, the three strengths, the three focus areas, the statements moved most, the questions, points raised outside that no senator asked about, and a page for each of the videos.`, "#counter"],
     ["Analyze", "Positions over time, Topic map", "Statement cards opened on these pages carry the counterweighted grade and outside points, and each row of a position counts the outside points set against its statements. The charts are unchanged.", "#positions"],
     ["Analyze", "All statements", "As on The hearing, for all five appearances, with the “Outside record” filter. Outside points are matched mostly to the sworn testimony.", "#statements"],
     ["Analyze", "Questions &amp; answers", "Question grades are re-rated where outside reporting backs or contradicts a premise. Each exchange gains “Against the outside record” and, at the top, a count of the outside points set against it. A new filter, “Outside record”.", "#qa"],
@@ -1522,27 +1527,28 @@ Views.help = () => {
     ["Does this decide who is telling the truth?", "No. A counterweighted grade says how a statement stands once these videos are weighed in. A report can be wrong, and a statement nobody has contested can still be untrue. Each link shows its reason and its clip so that you can judge it yourself."],
     ["Who chose the videos?", `${esc(b.selection)} That is why the outside record leans against Huang, and why this site says so wherever its totals are shown.`],
     ["Is my choice remembered?", "Yes, in this browser. Counterweights are on the first time; after that the page opens the way you left it. Nothing is sent anywhere."],
-  ];
+    ["Can I see the grades without counterweights?", "Yes, grade by grade. Wherever the outside record changed a letter, a small badge on the grade shows the letter as is, and a statement’s page shows the arithmetic from one to the other. The report card gives the Overall as is beside the counterweighted one. The grades as is rest on Huang’s own record alone."],
+  ].filter(([q]) => (CW_SWITCH ? q !== "Can I see the grades without counterweights?" : q !== "Is my choice remembered?"));
   return `${cwSub("help")}
-  <div class="page-h"><span class="eyebrow">Guide · counterweights are ${on ? "on" : "off"}</span><h1>How to use counterweights</h1>
-    <p>Every grade on this site normally rests on one kind of evidence: Huang’s own words, set against each other. <b>Counterweights</b> add a second kind: what ${b.videos} outside videos (news reports, analysis and commentary) assert about the same matters. The site opens with them on: each grade is worked out with that outside record weighed in. Switch them off and every grade rests on Huang’s own record alone.</p>
-    <div class="row"><button class="btn primary" type="button" data-cwset="${on ? "off" : "on"}">${on ? "Switch counterweights off" : "Switch counterweights on"}</button><span class="small muted">The same as the scales button at the top right of every page.</span></div>
+  <div class="page-h"><span class="eyebrow">${CW_SWITCH ? `Guide · counterweights are ${on ? "on" : "off"}` : "Guide"}</span><h1>How to use counterweights</h1>
+    <p>Every grade on this site normally rests on one kind of evidence: Huang’s own words, set against each other. <b>Counterweights</b> add a second kind: what ${b.videos} outside videos (news reports, analysis and commentary) assert about the same matters. ${CW_SWITCH ? "The site opens with them on: each grade is worked out with that outside record weighed in. Switch them off and every grade rests on Huang’s own record alone." : "Every grade shown is worked out with that outside record weighed in. Where that changed a letter, a small badge shows the grade as is: the one that rests on Huang’s own record alone."}</p>${CW_SWITCH ? `
+    <div class="row"><button class="btn primary" type="button" data-cwset="${on ? "off" : "on"}">${on ? "Switch counterweights off" : "Switch counterweights on"}</button><span class="small muted">The same as the scales button at the top right of every page.</span></div>` : ""}
     <nav class="help-toc" aria-label="On this page">${toc.map(([k, t]) => `<a class="chip" href="#help/${k}">${t}</a>`).join("")}</nav></div>
 
   <section class="panel stack" id="help-start"><h2>Quick start</h2>
     <ol class="clean help-steps">
-      <li><b>Counterweights are on when the site opens.</b> The scales button at the top right is filled red while they are on. Press it for the grades as is, and again to come back. The video keeps playing and the page keeps its place.</li>
+      <li>${CW_SWITCH ? "<b>Counterweights are on when the site opens.</b> The scales button at the top right is filled red while they are on. Press it for the grades as is, and again to come back. The video keeps playing and the page keeps its place." : "<b>Every grade is counterweighted.</b> It weighs what the outside videos say as well as Huang’s own record. There is nothing to switch on."}</li>
       <li><b>Look for the small badge on a grade.</b> A statement graded <span class="help-demo">${gradeBox(ex.grade, false, exBase[0] !== ex.grade ? exBase[0] : "")}</span> with a small “${exBase[0]}” was ${exBase[0]} as is and is ${ex.grade} once the outside record is weighed in. No badge means the letter did not change.</li>
       <li><b>Open a statement</b> to see why: “Why this grade” shows the arithmetic and “What outside voices say” lists each outside point.</li>
       <li><b>Press a solid coloured play button</b> to hear the outside speaker say it. It names the outlet. Red cuts against Huang’s account, green backs it, grey is background. Blue is always Huang.</li>
       <li><b>Hover over, or on a phone tap, any coloured chip</b> for a one-line explanation of what it means and how much it counts.</li>
       <li><b>Open <a href="#counter">Analyze › Counterpoints</a></b> for the whole outside record in one place.</li>
     </ol>
-    <p class="small muted">Right now, with counterweights on, ${cwChanged()} of ${nSworn} sworn statements change letter and the overall grade for the hearing is ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4 (as is: ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}).</p></section>
+    <p class="small muted">${CW_SWITCH ? "Right now, with counterweights on," : "Right now"} ${cwChanged()} of ${nSworn} sworn statements change letter and the overall grade for the hearing is ${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4 (as is: ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)}).</p></section>
 
   <section class="panel stack" id="help-where"><h2>Where it works</h2>
-    <p class="lede">Counterweights reach every page that shows a grade. This is what changes on each while they are on.</p>
-    <div class="tablewrap"><table class="t help-where"><thead><tr><th>Part of the site</th><th>Page</th><th>What changes while counterweights are on</th></tr></thead><tbody>
+    <p class="lede">Counterweights reach every page that shows a grade. ${CW_SWITCH ? "This is what changes on each while they are on." : "This is what they add to each."}</p>
+    <div class="tablewrap"><table class="t help-where"><thead><tr><th>Part of the site</th><th>Page</th><th>${CW_SWITCH ? "What changes while counterweights are on" : "What counterweights add"}</th></tr></thead><tbody>
       ${where.map(([m, p, w, h]) => `<tr><td>${m}</td><td><a href="${h}">${p}</a></td><td>${w}</td></tr>`).join("")}</tbody></table></div>
     <h3>What never changes</h3><ul class="clean">${same.map((x) => `<li>${x}</li>`).join("")}</ul></section>
 
@@ -1569,7 +1575,7 @@ Views.help = () => {
       <div><span class="play" aria-hidden="true">0:00</span><span><b>Blue</b> Huang’s own recordings: the hearing and the four earlier appearances. Never an outside voice. These buttons stay outlined, with a blue dot.</span></div>
     </div>
     <p class="small muted">Colour is never the only signal: every outside point also carries a tag in words (${cwTagFor("adv")} ${cwTagFor("sup")} ${cwTagFor("ctx")}) and the scales sign, and every outside play button names its outlet.</p>
-    <p><b>Finding them.</b> The Counterpoints tab (this guide sits under it) and the scales button are red. On the Analyze pages, a card that has outside points carries a count beside its chips: <span class="cw-tag adv">${CW_ICON}2 counterpoints</span> is solid when at least one of them carries weight in that card’s grade, and <span class="cw-tag soft adv">${CW_ICON}1 counterpoint</span> is outlined when they are all background there. Green and grey counts work the same way. Click a count to open the statement or question and read the points.</p></section>
+    <p><b>Finding them.</b> ${CW_SWITCH ? "The Counterpoints tab (this guide sits under it) and the scales button are red." : "The Counterpoints tab (this guide sits under it) is red."} On the Analyze pages, a card that has outside points carries a count beside its chips: <span class="cw-tag adv">${CW_ICON}2 counterpoints</span> is solid when at least one of them carries weight in that card’s grade, and <span class="cw-tag soft adv">${CW_ICON}1 counterpoint</span> is outlined when they are all background there. Green and grey counts work the same way. Click a count to open the statement or question and read the points.</p></section>
 
   <section class="panel stack" id="help-grade"><h2>How a grade moves</h2>
     <p class="lede">A statement starts from its grade as is: 72 points, plus credit where Huang has said the same elsewhere, minus a penalty where Huang’s own statements conflict. Counterweights then do three things.</p>
@@ -1620,15 +1626,15 @@ Views.help = () => {
     </dl></section>
 
   <section class="panel stack" id="help-strengths"><h2>Three strengths</h2>
-    <p class="lede">The toggle shows one strength, Measured. The others are worked out alongside so you can see how much rests on that choice.</p>
+    <p class="lede">The site shows one strength, Measured. The others are worked out alongside so you can see how much rests on that choice.</p>
     <div class="tablewrap"><table class="t"><thead><tr><th>Strength</th>${"ABCDF".split("").map((g) => `<th class="num">${g}</th>`).join("")}<th class="num">Letters changed</th></tr></thead><tbody>
       <tr><td>As is</td>${"ABCDF".split("").map((g) => `<td class="num">${S.cw.base.v[anchor].grades[g] || 0}</td>`).join("")}<td class="num">–</td></tr>
-      ${strengths.map(([k, lab]) => `<tr><td>${lab}${k === C.meta.strength ? " <b>(the toggle)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
+      ${strengths.map(([k, lab]) => `<tr><td>${lab}${k === C.meta.strength ? " <b>(shown)</b>" : ""}</td>${"ABCDF".split("").map((g) => `<td class="num">${C.strengths[k].hearing[g] || 0}</td>`).join("")}<td class="num">${C.strengths[k].changed}</td></tr>`).join("")}</tbody></table></div>
     <p class="small muted">Counts are the ${nSworn} sworn statements at the hearing.</p>
-    <dl class="help-terms"><div><dt>As is</dt><dd>Huang’s own record only: what the site shows with counterweights off.</dd></div>${strengths.map(([k, lab]) => `<div><dt>${lab}</dt><dd>${CW_HELP.strength[k]}</dd></div>`).join("")}</dl></section>
+    <dl class="help-terms"><div><dt>As is</dt><dd>${CW_SWITCH ? "Huang’s own record only: what the site shows with counterweights off." : "Huang’s own record only, before the outside videos are weighed in. Shown as the small badge on a grade."}</dd></div>${strengths.map(([k, lab]) => `<div><dt>${lab}</dt><dd>${CW_HELP.strength[k]}</dd></div>`).join("")}</dl></section>
 
   <section class="panel stack" id="help-importance"><h2>Overall and topic importance</h2>
-    <p>The hearing’s Overall grade is the average of the grades on the report card. With counterweights on it is worked out again in three ways: the grades for the questions, Huang’s answers and the interactions use the re-rated exchanges; a sixth grade, “Against the outside record”, joins the average; and within every grade a sworn statement or an exchange counts by the importance of its topic.</p>
+    <p>The hearing’s Overall grade is the average of the grades on the report card. With counterweights it is worked out again in three ways: the grades for the questions, Huang’s answers and the interactions use the re-rated exchanges; a sixth grade, “Against the outside record”, joins the average; and within every grade a sworn statement or an exchange counts by the importance of its topic.</p>
     ${cwImp() && cwImp().on ? `<ul class="clean">${cwImp().tiers.map((t) => `<li><b>Counted ${t.w === 1 ? "once" : t.w === 2 ? "twice" : t.w + " times"}: ${esc(t.label)}.</b> ${t.topics.map((k) => esc(cwTopicLabel(k))).join("; ")}.</li>`).join("")}</ul>
     <p>Right now Overall is <b>${(card.weighted || card.counter).overall}, ${(card.weighted || card.counter).gpa.toFixed(2)} of 4</b> with counterweights, against ${card.as_is.overall}, ${card.as_is.gpa.toFixed(2)} as is. A letter covers a band (B− is 2.50 to 2.84), so the number can move while the letter stays. Counting topics by importance changes little by itself, because ${cwImp().tiers[0].statements} of the ${nSworn} sworn statements are already in the top tier; <a href="#counter">the Counterpoints page</a> shows the report card with heavier weights and topic by topic.</p>
     <p class="small muted">The ranking of topics is the site owner’s judgment. It changes the report card only: no statement or question gets a different grade because of its topic.</p>` : ""}</section>
@@ -1845,7 +1851,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") dlClose();
     Player.init();
     if (!location.hash) location.hash = "#mobile";  // the hearing view is the front page; it lays itself out for an upright phone, a phone on its side or a laptop
     go();
-    // a first visit opens with counterweights on: say so once, and where to switch them off
+    // a first visit: say once that the grades are counterweighted (and, with the button, where to switch that off)
     if (S.cw.ready && S.cw.first && S.cw.on) { cwToast("first"); try { localStorage.setItem("cw-v1", "on"); } catch (err) {} }
   } catch (err) {
     $("#view").innerHTML = `<div class="panel"><h2>Could not load the data</h2><p class="lede">This app needs to be served over http so it can read <span class="mono">data/data.json</span>. From the project folder run <span class="mono">./run_app.sh</span> and open the address it prints.</p><p class="small muted">${esc(err.message)}</p></div>`;

@@ -1155,29 +1155,29 @@ body.mview .site-foot { display: none; }  /* the hearing view is a fixed, app-li
   --ctx: #aab4c5; --ctx-soft: #1d2634; --ctx-fill: #6f7b8f;
 }
 
-/* the header toggle; every rule that makes room for it applies only when an overlay has loaded (:root[data-cw]) */
+/* the header toggle; every rule that makes room for it applies only when the button is shown (:root[data-cwsw], set when CW_SWITCH is true in app.js) */
 .cw-btn { flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); font: 600 13px/1 var(--sans); cursor: pointer; }
 .cw-btn { color: var(--adv); }  /* the counterweights label is red whether the scale is off or on */
 .cw-btn:hover { border-color: var(--adv); color: var(--adv); }
 .cw-btn[aria-pressed="true"] { background: var(--adv-soft); border-color: var(--adv); color: var(--adv); }
-:root[data-cw] .theme-btn { margin-left: 0; }
-:root[data-cw] .top-in { flex-wrap: nowrap; }
-:root[data-cw] .top-in .mode { flex-shrink: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
-@media (max-width: 1760px) { :root[data-cw] .mode span { display: none; } }
+:root[data-cwsw] .theme-btn { margin-left: 0; }
+:root[data-cwsw] .top-in { flex-wrap: nowrap; }
+:root[data-cwsw] .top-in .mode { flex-shrink: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+@media (max-width: 1760px) { :root[data-cwsw] .mode span { display: none; } }
 @media (max-width: 999px) { .cw-btn { width: 36px; padding: 0; } .cw-btn span { display: none; } }
 @media (max-width: 480px) {
-  :root[data-cw] .top-in { column-gap: 4px; } :root[data-cw] .top-in .modes { gap: 3px; }
-  :root[data-cw] .top-in .mode { padding: 7px 6px; }
-  :root[data-cw] .top-in .theme-btn, :root[data-cw] .top-in .fb-btn, :root[data-cw] .top-in .cw-btn { width: 32px; }
+  :root[data-cwsw] .top-in { column-gap: 4px; } :root[data-cwsw] .top-in .modes { gap: 3px; }
+  :root[data-cwsw] .top-in .mode { padding: 7px 6px; }
+  :root[data-cwsw] .top-in .theme-btn, :root[data-cwsw] .top-in .fb-btn, :root[data-cwsw] .top-in .cw-btn { width: 32px; }
 }
 @media (max-width: 389px) {
-  :root[data-cw] .top-in { column-gap: 3px; } :root[data-cw] .top-in .modes { gap: 2px; }
-  :root[data-cw] .top-in .mode { padding: 7px 4px; } :root[data-cw] .top-in .mode b { font-size: 13px; }
-  :root[data-cw] .top-in .theme-btn, :root[data-cw] .top-in .fb-btn, :root[data-cw] .top-in .cw-btn { width: 30px; }
+  :root[data-cwsw] .top-in { column-gap: 3px; } :root[data-cwsw] .top-in .modes { gap: 2px; }
+  :root[data-cwsw] .top-in .mode { padding: 7px 4px; } :root[data-cwsw] .top-in .mode b { font-size: 13px; }
+  :root[data-cwsw] .top-in .theme-btn, :root[data-cwsw] .top-in .fb-btn, :root[data-cwsw] .top-in .cw-btn { width: 30px; }
 }
 @media (max-width: 345px) {
-  :root[data-cw] .top-in .mode { padding: 7px 3px; } :root[data-cw] .top-in .mode b { font-size: 12px; }
-  :root[data-cw] .top-in .theme-btn, :root[data-cw] .top-in .fb-btn, :root[data-cw] .top-in .cw-btn { width: 28px; }
+  :root[data-cwsw] .top-in .mode { padding: 7px 3px; } :root[data-cwsw] .top-in .mode b { font-size: 12px; }
+  :root[data-cwsw] .top-in .theme-btn, :root[data-cwsw] .top-in .fb-btn, :root[data-cwsw] .top-in .cw-btn { width: 28px; }
 }
 
 /* play buttons for clips from outside videos */

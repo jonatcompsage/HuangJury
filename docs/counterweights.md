@@ -1,39 +1,46 @@
 # Counterweights (development branch `feature/counterweights`)
 
-A second set of grades that weighs in what outside videos say, behind a toggle in the header (the scales
-button). They are **on by default** (owner's decision, 5 December 2026): a first visit opens with them on and a
-one-time notice saying so; after that the browser remembers the reader's choice. Off: the app is exactly what is
-live. On: every grade takes the outside record into account, and each
+A second set of grades that weighs in what outside videos say. The site is **always counterweighted** (owner's
+decision, 5 December 2026: "take the counterweights button off but let it always be counterweighted. leave the backend
+functionality. may change later"). There is no button in the header; a first visit gets a one-time notice. Every grade
+takes the outside record into account, a small badge shows the grade as is wherever a letter changed, and each
 statement shows the outside points behind its grade, with red play buttons for clips that cut against Huang's
 account, green for clips that back it and grey for background.
+
+**The switch is still there, turned off.** `CW_SWITCH` near the top of `app/app.js` is `false`. Set it to `true` and the
+scales button returns to the header, the browser remembers the reader's choice (on for a first visit), the guide and
+notices talk about switching again, and with the button off the app is exactly what is live. Both sets of grades are
+loaded either way (`S.cw.base`, `S.cw.alt`) and `cwSet()` still swaps them. The header rules that make room for the
+button apply only when it is shown (`:root[data-cwsw]`), so without it the header is laid out exactly as in production.
 
 This branch is not merged into `main`, not pushed and not deployed. `publish_site.sh` refuses to run from it.
 
 ## Run it
 
 ```sh
-./run_app.sh            # http://localhost:8777; counterweights are on, the scales button at the top right switches them off
+./run_app.sh            # http://localhost:8777; every grade is counterweighted
 ```
 
-The app reads one extra file, `app/data/counter.json`. Without it the toggle does not appear.
+The app reads one extra file, `app/data/counter.json`. Without it (or with a broken or stale one) the app is exactly
+what is live.
 
 ## Help inside the app
 
 - **The guide** is at `#help`, under the Counterpoints tab (Analyze › Counterpoints › "Guide: how to use
-  counterweights"; the tab shows while counterweights are on, and the address also works with them off). It covers a quick start, what changes on every page, how to read an outside point, the colours, how
+  counterweights"). It covers a quick start, what changes on every page, how to read an outside point, the colours, how
   a grade moves with a worked example from the data, questions, the Judge, every term, the three strengths, limits and
   common questions. Its numbers come from the overlay, so it stays right after a rebuild.
 - **Tooltips**: hover, or on a phone tap, any coloured chip (the link between a point and a statement, the source, the
   speaker's basis, how a statement stands, question labels, Judge elements), a grade with a "was" badge, a segment of
-  the outside-record bar, or the scales button. One glossary (`CW_HELP` in `app/app.js`) feeds both the tooltips and
+  the outside-record bar. One glossary (`CW_HELP` in `app/app.js`) feeds both the tooltips and
   the guide.
-- **A short notice** appears when the scales button is pressed, saying what changed and linking to the guide. Its ✕
-  keeps later notices to one line.
+- **A short notice** appears once, on a first visit, saying the grades are counterweighted and linking to the guide.
+  (With `CW_SWITCH` on, a notice also follows each press of the scales button; its ✕ keeps later ones to one line.)
 - **Marking outside voices**: every outside point starts with a solid tag carrying the scales sign and a word
   (Counterpoint in red, Backs Huang in green, Outside background in grey); its play button is solid in the same colour
   and names the outlet, where Huang's own clips keep an outlined button with a blue dot. The evidence player and the
   pop-up player show the same tag while an outside clip plays.
-- **Finding them**: the Counterpoints tab and the scales button are red. On the Analyze pages
+- **Finding them**: the Counterpoints tab is red. On the Analyze pages
   (statement cards, each side of a contradiction, each row of a position, question cards and question groups) a count
   beside the chips says how many outside points are set against that statement or question: solid when at least one
   carries weight there, outlined when all are background to that card. It links to the statement or question.
@@ -59,7 +66,7 @@ The app reads one extra file, `app/data/counter.json`. Without it the toggle doe
 - An interested party's account (a lawmaker who questioned Huang, a short seller) counts as analysis at most, never as
   reporting; NVIDIA's own statements cannot count as outside support.
 - Sources that retell one original report count once. Replays of the hearing inside a video count for nothing.
-- Strength "Measured" (what the toggle shows): one independent source costs at most one letter; two independent
+- Strength "Measured" (what the site shows): one independent source costs at most one letter; two independent
   reports or records can cost two; outside evidence alone cannot produce an F; opinion alone never changes a
   letter; repetition by Huang stops lifting a statement that outside reporting contests; outside support raises a
   grade the same way; a "don't recall" can be undermined but not contradicted. "Hard-line" and "Facts only" are
