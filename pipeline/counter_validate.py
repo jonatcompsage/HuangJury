@@ -61,8 +61,8 @@ def main():
         if f != "pipeline/counter_validate.py" and re.search(r"/Users/[a-z]+/|sk-ant-[A-Za-z0-9]|AKIA[0-9A-Z]{16}|[a-z0-9-]+\.googlevideo\.com|[?&]ip=\d", t):
             bad.append(f"private string in {f}")
     pub = (ROOT / "publish_site.sh").read_text()
-    if "refusing to publish" not in pub or "data/counter*.json" not in pub:
-        bad.append("publish_site.sh has lost its branch guard or its overlay exclusion")
+    if "refusing to publish" not in pub:   # the overlay itself is published since release 1.1
+        bad.append("publish_site.sh has lost its branch guard")
     o = jread(OVERLAY)
     if not o:
         bad.append("no overlay")

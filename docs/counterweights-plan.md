@@ -1,5 +1,9 @@
 # Counterweights: outside sources as a second set of grades (development branch only)
 
+> **Historical document.** This is the plan as approved on 5 December 2026, before any work started. What was built
+> differs in places (counterweights are always on, with no header button; topics are weighted by importance), and it was
+> released as 1.1 the same day. For what exists now, read [counterweights.md](counterweights.md).
+
 **Status (2026-12-05): planned, not started.** Nothing in the project has been changed: no branch
 created, no file written, no video downloaded. To pick this up: read "Decisions already taken", then
 follow "Order of work". Appendices A-D hold the detail worked out during planning, so it does not have

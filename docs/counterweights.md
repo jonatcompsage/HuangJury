@@ -1,4 +1,4 @@
-# Counterweights (development branch `feature/counterweights`)
+# Counterweights
 
 A second set of grades that weighs in what outside videos say. The site is **always counterweighted** (owner's
 decision, 5 December 2026: "take the counterweights button off but let it always be counterweighted. leave the backend
@@ -13,7 +13,8 @@ notices talk about switching again, and with the button off the app is exactly w
 loaded either way (`S.cw.base`, `S.cw.alt`) and `cwSet()` still swaps them. The header rules that make room for the
 button apply only when it is shown (`:root[data-cwsw]`), so without it the header is laid out exactly as in production.
 
-This branch is not merged into `main`, not pushed and not deployed. `publish_site.sh` refuses to run from it.
+Built on the branch `feature/counterweights` and released as 1.1 on 5 December 2026: merged into `main`, pushed and
+published to huangjury.ai at the owner's request. `publish_site.sh` still refuses to run from any branch but `main`.
 
 ## Run it
 
@@ -111,9 +112,11 @@ The constants and rules are in `pipeline/counter_scoring.py`; `pipeline/counter_
 .venv/bin/python pipeline/26_counter_score.py              # report only
 .venv/bin/python pipeline/26_counter_score.py --write      # writes app/data/counter.json
 .venv/bin/python pipeline/counter_validate.py              # production data untouched; overlay sound
+.venv/bin/python pipeline/13_seo_pages.py                  # the static pages state the counterweighted grades too
 ```
 
-Nothing here writes to `app/data/data.json`, `data/analysis/` or `data/videos/`. Audio, transcripts, units and
+Nothing here writes to `app/data/data.json`, `data/analysis/` or `data/videos/`; step 13 reads the overlay when it
+rewrites the static pages. Audio, transcripts, units and
 voiceprints of the outside videos stay on this machine (`.gitignore`); only source cards, verified points with
 short quotes, the review answers, the links and the overlay are committed.
 

@@ -26,6 +26,22 @@ NAME = "HuangJury"
 TODAY = datetime.date.today().isoformat()
 
 d = json.loads((APP / "data" / "data.json").read_text())
+# The site shows counterweighted grades (docs/counterweights.md), so these pages state the same ones. The overlay is
+# used only if it was built for this data.json, the same test the app applies.
+CW = None
+_cw = APP / "data" / "counter.json"
+if _cw.exists():
+    _o = json.loads(_cw.read_text())
+    if _o.get("meta", {}).get("base", {}).get("data_built") == d["meta"]["built"]:
+        CW = _o
+        for _s in d["statements"]:
+            _g = CW["statements"].get(_s["sid"])
+            if _g:
+                _s["grade"], _s["score"] = _g["grade"], _g["score"]
+        for _x in d["qa"]:
+            _g = CW["qa"].get(_x["qid"])
+            if _g and _g.get("q_grade"):
+                _x["q_grade"] = _g["q_grade"]
 KEY = d["meta"]["anchor"]
 V = next(v for v in d["videos"] if v["key"] == KEY)
 QA = sorted((x for x in d["qa"] if x["video"] == KEY), key=lambda x: x["q_start"] or 0)
@@ -211,7 +227,7 @@ FAQ = [
      f"Of the {len(ANSWERED)} exchanges in which Huang had the chance to answer, {RC['direct']} were answered directly, {RC['partial']} partially, {RC['deflect']} were deflected, and in {RC['no_recall']} Huang said he did not recall or did not know."),
     ("Which senators questioned Jensen Huang?", "In order of appearance: " + ", ".join(names) + ". Each senator has a page listing every question asked and how Huang answered."),
     ("How consistent was the testimony with what Huang had said before?",
-     f"Each of the {len(ST)} sworn statements is graded A to F for consistency with the rest of the testimony and with earlier appearances: " + ", ".join(f"{GC[g]} graded {g}" for g in "ABCDF" if GC[g]) + ". A grade measures agreement between statements, not whether a statement is true."),
+     f"Each of the {len(ST)} sworn statements is graded A to F for consistency with the rest of the testimony and with earlier appearances" + (f", with what {CW['meta']['bank']['videos']} outside videos report and argue weighed in" if CW else "") + ": " + ", ".join(f"{GC[g]} graded {g}" for g in "ABCDF" if GC[g]) + (". A grade measures how a statement stands against Huang’s own record and that outside record, not whether a statement is true." if CW else ". A grade measures agreement between statements, not whether a statement is true.")),
 ]
 topics_html = "".join(f"<li>{e(TOPIC.get(k, k))} <span class='meta'>({n} sworn statements)</span></li>" for k, n in TC.most_common(10))
 sen_html = "".join(f'<li><a href="/senators/{slug(n)}.html">{e(n)}</a> <span class="meta">({e(WHO.get(n, {}).get("affiliation", ""))}, {len(BY[n])} exchanges)</span></li>' for n in ORDER)
